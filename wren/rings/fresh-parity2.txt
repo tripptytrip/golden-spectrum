@@ -1,0 +1,10 @@
+1462 candidate primes
+   300 primes done (to 330241)
+   600 primes done (to 361561)
+   900 primes done (to 392809)
+   1200 primes done (to 424129)
+
+primes with varying answers and a non-empty pattern: 541
+E3 golden ratio a square: the pattern is a parity relation in 353 of 353: held
+E4 golden ratio not a square: the pattern is a relation in 1 of 188 (under 3% predicted): held
+cases where the two disagree (prime, kind, dials, equalities, hits): [(446881, 'U', '', 10, 1)]

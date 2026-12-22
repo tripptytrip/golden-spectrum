@@ -1,0 +1,3 @@
+ten-factor witnesses in Rowan's file: 59049; distinct codes 59049
+word from the prime alone (E*k_i) equals Rowan's recorded word: 59049 of 59049; equals its negative: 0; prime outside my conditions: 0; anything else: 0
+check on 400 of them with the full answer column: the column accepts one member per pattern, linearly in the signs, with Rowan's word: 400 of 400  []

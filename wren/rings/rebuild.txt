@@ -1,0 +1,8 @@
+1. sources: 1536 built; identical to the team's catalogue (mask, member, both starts): 1536 of 1536
+   norms of the starts, as multiples of b^3: [1, 4]
+   third term equals 18 x second - first: 1536 of 1536
+   answers at the team's eleven fixed primes equal their recorded bit strings: 1536 of 1536
+   a source and its mirror give the same answers: 14 of 14 primes tried
+2. census of the 3245 primes up to 30,000: rows identical to the team's (kind, hits, equalities, dials, first yes): 3245 of 3245
+   never 2039, always 574, varies and member does not matter 161, varies and member matters 471
+   dial sizes seen (size: primes, first): 2: 51, 401, 3: 51, 199, 4: 17, 769, 5: 101, 211, 6: 1, 9001, 7: 18, 2269, 8: 4, 3329, 9: 6, 919, 10: 6, 5081, 11: 3, 859, 13: 2, 911, 15: 3, 10711, 17: 2, 3299, 18: 1, 28729, 19: 2, 3079, 20: 1, 28001, 21: 1, 2521, 25: 1, 13451, 26: 1, 23609, 27: 1, 21871, 30: 1, 16561, 123: 1, 18451

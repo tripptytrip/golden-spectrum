@@ -1,0 +1,2 @@
+PARI stack size set to 600000000 bytes, maximum size set to 600002560
+K2 member relation with weights read from Pi: every yes-source satisfies it for 219 of 219 primes with a yes (p = 1 mod 9, phi a cube, 30,000 to 150,000): held  []

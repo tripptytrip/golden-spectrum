@@ -1,0 +1,7 @@
+PARI stack size set to 600000000 bytes, maximum size set to 600002560
+field: x^4 + 2*x^3 - 7*x^2 - 8*x + 31; class group []; (units mod 9) has cyclic factors [72, 3, 3, 3, 3]; coordinates kept: 5
+coordinates of the ten generators: [[0, 0, 2, 0, 2], [0, 0, 1, 0, 2], [0, 0, 0, 0, 1], [0, 0, 0, 0, 2], [0, 0, 0, 0, 2], [0, 0, 1, 0, 1], [0, 0, 1, 0, 0], [0, 0, 2, 0, 1], [0, 0, 1, 0, 0], [0, 0, 1, 0, 2]]
+793 primes, 7930 symbol pairs; m = r with no correction in 2500
+alternating matrix H: exact solution found; rank of the system 7 of 10 unknowns
+equations satisfied by H: 7930 of 7930
+H (upper triangle, pairs in order): {(0, 1): 0, (0, 2): 1, (0, 3): 0, (0, 4): 0, (1, 2): 2, (1, 3): 0, (1, 4): 2, (2, 3): 0, (2, 4): 0, (3, 4): 0}

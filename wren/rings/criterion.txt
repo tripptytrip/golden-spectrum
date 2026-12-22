@@ -1,0 +1,9 @@
+   L1: 200 primes done
+   L1: 400 primes done
+   L1: 600 primes done
+   L1: 800 primes done
+   L1: 1000 primes done
+L1 formula column equals the computed column: 1099 of 1099 primes (1069 between 30,000 and 60,000 not 1 mod 8; 30 between one and two million; 1,688,064 answers): held
+   (side check by brute force: primes +-2 mod 5 between 30,000 and 33,000 that never say yes: 150 of 150)
+L4 every yes-source has the predicted parity on the pattern: 337 of 337 primes with at least one yes (30,000 to 150,000): held
+   of these, primes with an empty pattern: 0; predicted target even for 0

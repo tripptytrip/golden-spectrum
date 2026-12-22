@@ -1,0 +1,5 @@
+candidates 1 mod 16, +-1 mod 5, 30,000 to 450,000: 2146; with phi a fourth power: 512
+R2 every yes-source satisfies the weight sum modulo 4: 268 of 268 primes with at least one yes: held
+   primes where the target is not a fourth root of unity (predicted never): 244; never in fact: 244
+R3 primes with an empty non-square pattern: 1; switches of weight 2 form a parity relation actually seen: 1: held
+    (259169, '101011010', ['101011010'], True)

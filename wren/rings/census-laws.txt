@@ -1,0 +1,7 @@
+census rows: 50,847,534 (primes to 999,999,937)
+L2 primes that are +-2 modulo 5 never say yes: 25,424,814 of 25,424,814: held
+split primes above 89 up to 20,000,000: 635,161
+L3 member law.  3 divides the order of phi: kinds {'N': 59901, 'U': 178217}; 3 does not: kinds {'A': 227327, 'C': 70116, 'N': 99600}
+   exceptions: 0: held  []
+L5 never law, primes 1 mod 4.  (phi/p)(b/p) = -1: kinds {'N': 158954}; = +1: kinds {'A': 61978, 'C': 37059, 'N': 254, 'U': 59173}
+   exceptions: 0: held  []

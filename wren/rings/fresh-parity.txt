@@ -1,0 +1,14 @@
+2827 candidate primes
+   400 primes done (to 65881)
+   800 primes done (to 101161)
+   1200 primes done (to 139169)
+   1600 primes done (to 176369)
+   2000 primes done (to 217201)
+   2400 primes done (to 256721)
+   2800 primes done (to 297049)
+
+even-dial primes in the fresh range: 644; by dial size: [('2', 443), ('4', 109), ('6', 19), ('8', 20), ('10', 31), ('12', 4), ('14', 2), ('16', 7), ('20', 5), ('22', 1), ('28', 1), ('30', 1), ('42', 1)]
+with exactly one parity relation: 621
+E1 the non-square pattern is a parity relation of the yes-inputs: 643 of 644: FAILED   exceptions [(259169, '4', 1)]
+   number of the ten factors at which p is a non-square: [(0, 1), (2, 11), (4, 277), (6, 294), (8, 59), (10, 2)]
+E2 that number is always even and never 0 or 2: FAILED

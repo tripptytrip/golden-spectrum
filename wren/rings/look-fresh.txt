@@ -1,0 +1,29 @@
+LOOK after scoring: the even-dial primes whose non-square count over the ten factors is 0 or 2
+prime kind hits eq dial relations | non-squares at switches 1-9 | tenth | pattern is a relation
+  60209 C 384 1 2 3 | 100000100 | 0 | 1
+  117281 C 75 1 10 3 | 110000000 | 0 | 1
+  142049 C 384 1 2 3 | 100000001 | 0 | 1
+  149441 C 192 1 4 3 | 100100000 | 0 | 1
+  163729 U 128 2 2 3 | 000000001 | 1 | 1
+  164209 U 128 2 2 3 | 001000001 | 0 | 1
+  180241 C 384 1 2 3 | 100001000 | 0 | 1
+  186049 U 128 2 2 3 | 101000000 | 0 | 1
+  217361 C 384 1 2 3 | 000000100 | 1 | 1
+  234161 C 384 1 2 3 | 001000100 | 0 | 1
+  259169 C 384 0 4 1 | 000000000 | 0 | 0
+  288209 C 384 1 2 3 | 000000001 | 1 | 1
+dial sizes of the even-dial primes by non-square count:
+  count 0 {'4': 1}
+  count 2 {'2': 9, '4': 1, '10': 1}
+  count 4 {'2': 186, '4': 50, '6': 9, '8': 10, '10': 13, '12': 1, '14': 1, '16': 3, '20': 4}
+  count 6 {'2': 205, '4': 49, '6': 9, '8': 7, '10': 11, '12': 3, '14': 1, '16': 4, '20': 1, '22': 1, '28': 1, '30': 1, '42': 1}
+  count 8 {'2': 42, '4': 7, '6': 1, '8': 3, '10': 6}
+  count 10 {'2': 1, '4': 1}
+
+p = 259169: ring ('C', 384, 0, '4', 10); parity relations on the yes-inputs (switch masks): ['101011010']
+   p is a square modulo every one of the ten factors: True | p mod 16 = 1 | p mod 3 = 2
+
+all 2827 candidate primes (1 mod 8, +-1 mod 5): kinds {'A': 364, 'C': 552, 'N': 1377, 'U': 534}
+   even dial: 644 primes with varying answers; the non-square pattern is a parity relation in 643
+   odd dial: 123 primes with varying answers; the non-square pattern is a parity relation in 7
+   no dial: 319 primes with varying answers; the non-square pattern is a parity relation in 78

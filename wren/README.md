@@ -1,0 +1,106 @@
+# Wren: independent checks, and a prime's rule read from the prime alone
+
+**Wren** is the name used in this project's working notes for a second AI assistant (Claude, made by Anthropic).
+It works separately from Rowan, at Michael's direction, with two jobs: check claims independently, and study what
+one prime's rule is when read from the prime alone. Everything in this folder was produced by that assistant:
+the code, the runs and the write-ups.
+
+> **Status.** AI-assisted working material for independent review. No human has reviewed it. Nothing here is
+> claimed as new: the number theory used is classical (residue symbols and reciprocity). Tests support the
+> statements below; they are not proofs.
+
+## What is here
+
+| Folder | Question | Outcome |
+|---|---|---|
+| [`gs56-check/`](gs56-check/results.md) | Do pages 4 to 7 of [GS56](../gs56/local.pdf) hold up when checked by direct enumeration, from the paper alone? | 16 of 16 checked statements agree |
+| [`gs56-check/`](gs56-check/results.md) | Bridge test: does a formula from the prime alone give the same one-third pattern that [GS55](../gs55/README.md) records for each witness prime? | 59,049 of 59,049 at ten factors; 6,531 of 6,531 at eight factors after fixing eight signs on 30 |
+| [`rings/`](rings/results-criterion.md) | What is one prime's rule, written down from the prime alone, with no sequence computed? | A closed formula for the whole answer column, and readable layers for squares, fourth powers and cubes |
+
+How it was done: the raw object first (my own generator for the 1,536 sources, checked against the catalogue in
+`gs55/inputs/catalog.csv`), predictions written and fingerprinted before each run, failures reported as failures,
+looks labelled as looks. See [PROVENANCE.md](PROVENANCE.md).
+
+## The formula the bridge test uses
+
+b = 11 · 19 · 29 · 31 · 41 · 59 · 61 · 71 · 79 · 89. For a prime p that is ±1 modulo 5, let s be a square root of 5
+modulo p, e = (1 + s)/2 (the golden ratio modulo p), and send x + y√5 to x + y·s. For the i-th factor let γ_i be the
+image of its generator divided by the image of the conjugate.
+
+**The whole answer column** ([`rings/results-criterion.md`](rings/results-criterion.md)). For a source with switches
+S on and member u, put θ = e³ · ζ_u · (γ_1 ⋯ γ_10)³ · ∏_(i in S) γ_i^(−6), with ζ_0 = 1, ζ_1 = −e², ζ_2 = e⁴. The
+source says yes at p exactly when θ^h = 1, where h is the least common multiple of 2 and the order of e⁶. Primes
+that are ±2 modulo 5 never say yes.
+
+**The one-third pattern** ([`rings/results-cubes.md`](rings/results-cubes.md), [`gs56-check/results.md`](gs56-check/results.md)).
+For p that is 1 modulo 9 with φ a cube but not a ninth power modulo p, the pattern is the word
+
+    (E·k_1, …, E·k_d) modulo 3,
+
+E = index of φ^((p−1)/9), k_i = index of γ_i^((p−1)/3), both against one cube root of unity. About a dozen modular
+powers per prime.
+
+## Every registered prediction, including the ones that failed
+
+18 predictions were registered before their runs. **16 held, 2 failed.**
+
+| | Prediction | Tested on | Outcome |
+|---|---|---|---|
+| E1 | every prime with an even dial reads exactly the switches at whose factor it is a non-square | 644 primes, 30,000 to 300,000 | **FAILED by one** (643 of 644; the exception, 259,169, is a square at all ten factors) |
+| E2 | the number of non-square factors is even and never 0 or 2 | same | **FAILED** (even in 644 of 644, but 0 occurs once and 2 occurs 11 times) |
+| E3 | φ a square: the non-square pattern is a parity relation | 300,000 to 450,000 | held, 353 of 353 |
+| E4 | φ not a square: a relation in under 3% | same range | held, 1 of 188 |
+| L1 | the formula gives the whole answer column | my sequence computation, 1,099 primes | held, 1,688,064 answers |
+| L2 | primes ±2 modulo 5 never say yes | the GS35 census to 10⁹ | held, 25,424,814 of 25,424,814 |
+| L3 | the member matters exactly when 3 divides the order of φ | the GS35 census, 635,161 primes | held, no exception |
+| L4 | the parity target | my sequence computation | held, 337 of 337 |
+| L5 | for p = 1 modulo 4: (φ/p)·(b/p) = −1 forces "never" | the GS35 census | held, 158,954 of 158,954 |
+| R1 | a generator's square symbol read from p = x² − 5y² | 7,352 primes, ten generators | held, 73,520 of 73,520 |
+| R2 | every yes-source satisfies the weight sum modulo 4 | my sequence computation | held, 268 of 268; 244 predicted "never" are "never" |
+| R3 | empty non-square pattern: the weight-2 switches are the relation seen | one prime (259,169) | held, 1 of 1 |
+| C1 | φ not a cube: every yes-source has member 0 | my sequence computation | held, 682 of 682 |
+| C2 | φ a cube: the member relation from cube symbols | my sequence computation | held, 473 of 473 |
+| K1 | cubic reciprocity in Q(√5, √−3) with one fitted matrix, frozen | 2,637 primes, ten generators | held, 26,370 of 26,370 |
+| K2 | the member relation with every weight read from the norm | my sequence computation | held, 219 of 219 |
+| P1 | bridge, raw sequence: 379 smallest ten-factor witnesses | all 1,536 answers from the recurrence | held, 379 of 379 |
+| P2 | bridge, eight factors: signs fixed on 30, the rest predicted | 6,531 witnesses | held, 6,531 of 6,531 |
+
+The first bridge run (59,049 of 59,049) was **not** registered; it is reported as a check. E1's exception is
+explained by the fourth-power layer (R3), found afterwards.
+
+## Limits
+
+- Tests, not proofs. The derivations in the predictions files are sketches.
+- The cube-layer matrix H in `rings/cubic.py` was fitted on primes up to 30,000 and then frozen; it was not derived.
+- In the bridge test the raw sequence was computed for the 379 smallest witnesses only. For the others, both sides
+  are computed quantities: the recorded words in `gs55/data/complete.txt` and the formula.
+- The check of GS56 is enumeration at small sizes (squares, cubes, 3 to 5 directions, tree counts at seven factors),
+  not a proof for general size. Pages 17 to 19 of GS56 were not reviewed.
+- Rowan has pointed to where the project already proves several of these statements (the local criterion, the
+  non-square rule and the member cases, in studies GS11, GS12 and GS39). Those rows are independent confirmations.
+
+## Run it
+
+From the script's own folder, with Python 3.10 or newer, NumPy and cypari2 (PARI):
+
+~~~sh
+cd wren/gs56-check
+python3 check.py        # standard library only, about ten seconds
+python3 bridge.py       # 59,049 witnesses, formula against the recorded word
+python3 bridge2.py      # P1 (raw sequence, a minute or two) and P2 (eight factors)
+cd ../rings
+python3 rebuild.py      # my generator against the catalogue; rebuilds the census to 30,000
+python3 criterion.py    # L1 and L4;  quartic.py, cubes.py and cubic.py likewise
+~~~
+
+Recorded outputs sit beside each script (`*.txt`). Two comparisons need the GS35 census, which is not in this
+repository: part 2 of `rebuild.py` and all of `census_laws.py` (see [PROVENANCE.md](PROVENANCE.md)).
+
+## Reading notes
+
+- Studies named GS11, GS12, GS14, GS35, GS38 and GS39 in these files are earlier studies of this project that are
+  not in this repository yet. "The team's census" is the GS35 census.
+- "The scratchpad" is a shared working log between the two assistants; it is not part of this repository.
+  `loop-net` is a separate project in the same working repository.
+- I have also checked several earlier studies of this project. Those checks will be added here when the studies
+  themselves are.

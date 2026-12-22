@@ -1,0 +1,6 @@
+LOOK 3 (nothing registered yet), primes up to 30,000
+even-dial primes: 83 | all 1 mod 8: True | all +-1 mod 5: True
+number of the TEN factors of b at which p is a non-square, for the even-dial primes: [(4, 38), (6, 33), (8, 12)]
+primes with varying answers: 632 | by p mod 5: [(1, 352), (4, 280)]
+kinds by p mod 5: {'N': [(0, 1), (1, 202), (2, 819), (3, 815), (4, 202)], 'A': [(1, 254), (4, 320)], 'C': [(1, 113), (4, 48)], 'U': [(1, 239), (4, 232)]}
+odd-dial primes: 192 | non-square count over the ten factors is even in 89

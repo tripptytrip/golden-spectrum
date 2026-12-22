@@ -1,0 +1,24 @@
+1. Page 4: rules on one square (any three answers fix the fourth)
+  [ok] rules for the fourth corner from the other three; of those, sums with coefficients +-1 plus a constant: (24, 24)
+2. Page 4: cubes whose six faces fit together
+  [ok] systems of six face rules in which the corner 0 and its three neighbours can be chosen freely and everything else follows: 41472
+  [ok] of these, systems where the same freedom holds at every one of the eight corners: 41472
+  [ok] systems by number of edges on which the two faces give different signs: {0: 10368, 4: 31104}
+  [ok] when four edges disagree they are the four parallel to one direction: True
+  [ok] counts as products: 4 * 2^7 * 3^4 and 2^7 * 3^4: (41472, 10368)
+3. Page 6: one forbidden pattern per pair of directions leaves at most d + 1 masks, and d + 1 masks form a tree
+  [ok] d = 3: largest number of masks; choices leaving exactly d + 1; of those, trees with each direction naming one edge; of those, every pair of directions showing exactly three combinations; distinct mask sets: (4, 32, 32, 32, 32)
+  [ok] d = 4: largest number of masks; choices leaving exactly d + 1; of those, trees with each direction naming one edge; of those, every pair of directions showing exactly three combinations; distinct mask sets: (5, 400, 400, 400, 400)
+  [ok] d = 5: largest number of masks; choices leaving exactly d + 1; of those, trees with each direction naming one edge; of those, every pair of directions showing exactly three combinations; distinct mask sets: (6, 6912, 6912, 6912, 6912)
+4. Page 7 and the counts on the page: trees with seven named edges and one colour marked
+  [ok] labelled trees on eight vertices (8^6): 262144
+  [ok] systems (edge-named trees with a marked colour) in all: 65536
+  [ok] systems by number k of marked vertices: {1: 1, 2: 672, 3: 14175, 4: 35840, 5: 14175, 6: 672, 7: 1}
+     k: systems, full patterns 3^k: 1: 1, 3, 2: 672, 9, 3: 14175, 27, 4: 35840, 81, 5: 14175, 243, 6: 672, 729, 7: 1, 2187
+  [ok] systems with all seven leaves marked (the star), and with k = 6: (1, 672)
+  [ok] k = 6: systems by the smaller degree of the two unmarked vertices, 1, 2, 3 (page 8: first ties at that distance): {1: 42, 2: 210, 3: 420}
+5. Pages 6 and 7: every tree gives a system in which every cube passes (all trees at d = 4, a spread at d = 5)
+  [ok] d = 4: tree systems checked, and how many pass every face and every cube: (400, 400)
+  [ok] d = 5: tree systems checked, and how many pass every face and every cube: (150, 150)
+
+16 of 16 checked statements agree with the note

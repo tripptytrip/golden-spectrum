@@ -1,0 +1,7 @@
+LOOK after scoring (30,000 < p <= 300,000; p = 1 mod 8, +-1 mod 5; answers vary): 1086 primes
+   ('pattern empty', 'phi square', 'no relation') 1
+   ('pattern not empty', 'phi not square', 'no relation') 357
+   ('pattern not empty', 'phi not square', 'relation') 3
+   ('pattern not empty', 'phi square', 'relation') 725
+mismatches between 'phi is a square mod p' and 'the pattern is a relation' (pattern not empty): 3 [(127601, 'C', '', '3', '000001110', False, True), (275449, 'C', '', '9', '000011000', False, True), (299281, 'C', '', '8', '010011001', False, True)]
+kinds by whether phi is a square: [(('A', False), 364), (('C', False), 86), (('C', True), 466), (('N', False), 694), (('N', True), 683), (('U', False), 274), (('U', True), 260)]

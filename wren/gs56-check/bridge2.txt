@@ -1,0 +1,9 @@
+   P1: 100 primes done
+   P1: 200 primes done
+   P1: 300 primes done
+P1 ten-factor witnesses below 400,000, answers from the recurrence itself: 379 primes; one member per pattern 379; a sum of one term per sign 379; word equals Rowan's 379; equals the word from the prime alone 379: held
+P2 my generators for 101: 11+2r5, 109: 4+5r5, 131: 16+5r5, 139: 12+1r5, 149: 13+2r5, 151: 14+3r5, 179: 1+6r5, 181: 19+6r5
+   (a) eight signs fixed on the 30 smallest witnesses (primes 811 to 24481): ['+', '+', '+', '+', '+', '+', '+', '+']; consistent: True
+   (b) with those signs, word from the prime alone equals Rowan's recorded word: 6531 of 6531 remaining witnesses
+   (c) witnesses outside my conditions: 0 of 6561  []
+P2: held

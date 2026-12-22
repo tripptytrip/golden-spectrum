@@ -1,0 +1,4 @@
+R1 on 7352 primes +-1 mod 5 between 30,000 and 200,000; agreements per generator (factor: count):
+   11: 7352, 19: 7352, 29: 7352, 31: 7352, 41: 7352, 59: 7352, 61: 7352, 71: 7352, 79: 7352, 89: 7352
+R1 the generator's square symbol equals the base formula for every prime and generator: 73520 of 73520: held
+   by (x mod 4, y mod 4): (0, 1): 9220 of 9220, (0, 3): 9210 of 9210, (1, 0): 9010 of 9010, (1, 2): 9220 of 9220, (2, 1): 9270 of 9270, (2, 3): 9220 of 9220, (3, 0): 9260 of 9260, (3, 2): 9110 of 9110

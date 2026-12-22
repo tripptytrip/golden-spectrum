@@ -1,0 +1,3 @@
+C1 phi not a cube: every yes-source has member 0: 682 of 682 primes with a yes (30,000 to 90,000): held  []
+C2 phi a cube: every yes-source satisfies the relation modulo 3: 473 of 473 primes with a yes (30,000 to 300,000): held  []
+   of these, phi not a ninth power (the relation picks the member): 313; phi a ninth power (a dial of three on the switches): 160

@@ -1,0 +1,18 @@
+PARI stack size set to 600000000 bytes, maximum size set to 600002560
+K1 on 2637 primes between 30,000 and 150,000: the symbol read from Pi equals the symbol the rule uses: 26370 of 26370: held  []
+Traceback (most recent call last):
+  File "cypari2/convert.pyx", line 388, in cypari2.convert.gtoi
+  File "cypari2/handle_error.pyx", line 211, in cypari2.handle_error._pari_err_handle
+cypari2.handle_error.PariError: incorrect type in gtrunc (t_FFELT)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "rings/cubic.py", line 97, in <module>
+    s5 = int(rint(L, S5, P)) % p; W = int(rint(L, OM, P)) % p; assert (s5 * s5 - 5) % p == 0 and pow(W, 3, p) == 1 and W != 1
+         ^^^^^^^^^^^^^^^^^^^
+  File "cypari2/gen.pyx", line 1838, in cypari2.gen.Gen.__int__
+  File "cypari2/convert.pyx", line 302, in cypari2.convert.gen_to_integer
+  File "cypari2/convert.pyx", line 349, in cypari2.convert.PyInt_FromGEN
+  File "cypari2/convert.pyx", line 403, in cypari2.convert.gtoi
+TypeError: unable to convert PARI object 1988 of type t_FFELT to an integer
