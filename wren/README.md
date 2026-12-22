@@ -68,12 +68,14 @@ powers per prime.
 | P1 | bridge, raw sequence: 379 smallest ten-factor witnesses | all 1,536 answers from the recurrence | held, 379 of 379 |
 | P2 | bridge, eight factors: signs fixed on 30, the rest predicted | 6,531 witnesses | held, 6,531 of 6,531 |
 
-The first bridge run (59,049 of 59,049) was **not** registered; it is reported as a check. Rows E1 to K2 test every
-eligible prime in a stated range. Rows P1 and P2 test selected primes: GS55's witnesses, one per pattern.
+The first bridge run (59,049 of 59,049) was **not** registered; it is reported as a check. E1's exception is
+explained by the fourth-power layer (R3), found afterwards.
+
+Which primes each row used: rows E1 to K2 take every eligible prime in a stated range (L1 adds 30 primes drawn at
+random between one and two million). Rows P1 and P2 test selected primes: GS55's witnesses, one per pattern.
 
 The check of GS57 is separate from these 18: what would count as agreement was written and fingerprinted before the
-run ([`gs57-check/predictions.md`](gs57-check/predictions.md)), and all of it was met. E1's exception is
-explained by the fourth-power layer (R3), found afterwards.
+run ([`gs57-check/predictions.md`](gs57-check/predictions.md)), and all of it was met.
 
 ## Limits
 
