@@ -1,0 +1,19 @@
+{
+  "diagonals_passed_of_six": {
+    "4": 384,
+    "6": 128
+  },
+  "complete": "complete shuffled family passed, replaced set rejected",
+  "5": {
+    "eight_group_sets": 20,
+    "rectangles": 100
+  },
+  "6": {
+    "eight_group_sets": 260,
+    "rectangles": 720
+  },
+  "7": {
+    "eight_group_sets": 2800,
+    "rectangles": 4816
+  }
+}

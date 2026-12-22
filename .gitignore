@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.aux
+*.log
+!gs56/data/*.log
+*.out
+*.synctex.gz
+*.toc
+.venv/
+.DS_Store

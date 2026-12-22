@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite this research software and the relevant study number. The papers are AI-assisted working drafts."
+title: "Golden Spectrum: Local-to-Global Rigidity of Ternary Equations on Folded Cubes"
+type: software
+authors:
+  - name: "Michael (tripptytrip)"
+    website: "https://github.com/tripptytrip"
+version: "0.1.0"
+date-released: 2026-12-22
+repository-code: "https://github.com/tripptytrip/golden-spectrum"
+url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.1.0"
+abstract: >-
+  Working papers, observations from prime divisibility tests on recurrence
+  sequences, and software for replaying reconstructions of a ternary code
+  on a folded cube. Includes a separate arithmetic hypothesis and its limits.
+keywords:
+  - combinatorics
+  - prime divisibility
+  - folded cubes
+  - affine Cartesian codes
+  - recurrence sequences

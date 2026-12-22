@@ -1,0 +1,6 @@
+648 prime columns, 995328 individual answers, all reproduced from reflected starts.
+325 distinct one-step combinations, 2 found among the new columns.
+Primes 3331 5869 20235421 with projective periods 185 163 562095
+Same member in 168 triples, third member in 344 triples.
+Primes 4861 10099 20699101 with projective periods 135 561 574975
+Same member in 168 triples, third member in 344 triples.

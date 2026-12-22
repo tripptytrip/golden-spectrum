@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The missing third · Golden Spectrum 55</title>
+<style>
+@font-face{font-family:DM;src:url(data:font/woff2;base64,~DM~);font-weight:100 900}
+@font-face{font-family:News;src:url(data:font/woff2;base64,~News~);font-weight:100 900}
+*{box-sizing:border-box}
+:root{--paper:#f7f5ec;--ink:#133b38;--sub:#45615e;--green:#076859;--dark:#0d3c36;--tint:#d7ede0;--line:#bdcec3;--card:#fffef9;--rust:#a03d1f;--gold:#ffce8d;--mint:#aae6c7}
+body{background:var(--paper);color:var(--ink);font:16px/1.54 DM,system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:0}
+header,main,footer{width:min(1060px,92vw);margin:auto}
+header,footer,.line,nav,.actions{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+nav,.actions{justify-content:flex-start}
+header,footer{border-bottom:1px solid var(--line);padding:21px 0}
+footer{border:0;font-size:.9rem;color:var(--sub)}
+a{color:var(--green);text-underline-offset:.2em;font-weight:650}
+a:hover{color:var(--rust)}
+button,select,input{font:inherit;color:inherit}
+button,select{border:1px solid #9bb6aa;border-radius:9px;min-height:42px;padding:7px 13px;cursor:pointer;background:var(--card);font-size:.93rem;font-weight:650}
+button[aria-pressed=true],.primary{background:var(--green);color:#fff;border-color:var(--green)}
+button:hover,select:hover{box-shadow:0 0 0 1px currentColor}
+:focus-visible{outline:3px solid #e59634;outline-offset:3px}
+input[type=range]{display:block;width:100%;accent-color:var(--green);margin:9px auto 15px}
+h1,h2,.big,.number{font-family:News,Georgia,serif;font-weight:470;letter-spacing:-.035em;line-height:1.04;margin:0}
+h1{font-size:clamp(3.3rem,7vw,5.8rem)}h2{font-size:clamp(2.1rem,4.3vw,3.55rem);margin:9px 0 16px}
+.intro{padding:43px 0 4px}.intro p{font-size:1.16rem;margin:13px 0 0;max-width:850px;color:var(--sub)}
+section{padding:38px 0 43px;border-bottom:1px solid var(--line)}
+p{max-width:820px;margin:0 0 17px}
+.cap,header b{font-size:.76rem;font-weight:790;letter-spacing:.115em;text-transform:uppercase}
+.cap,header span{color:var(--rust)}
+.panel{padding:26px 30px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.dark{background:var(--dark);color:var(--paper);border-color:var(--dark)}
+.dark .cap{color:var(--gold)}.dark .actions button{color:var(--ink);background:var(--mint);border-color:var(--mint)}.dark .actions button:last-child{color:var(--paper);background:transparent;border-color:#8bb4a8}
+.split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:34px}
+#square{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:6px 0}
+#square:before{content:"";position:absolute;inset:24%;border:2px dashed #87b9a6}
+.corner{position:relative;text-align:center;min-width:0;background:#1e514a;padding:16px;border-radius:13px}
+.corner span{display:block;letter-spacing:.02em;font-size:.9rem;margin-bottom:10px;font-weight:680}
+.choice{display:flex;justify-content:center;gap:6px}
+.choice button,.choice output{color:#e7f3ed;border-radius:8px;background:#123c37;width:min(30%,48px);min-width:0;padding:5px 0;font-weight:720;font-size:1.23rem}
+.choice button{border-color:#75988d}
+.choice button[aria-pressed=true]{color:var(--ink);background:var(--mint)}
+.corner:last-child{background:#58452f}
+.choice output{background:var(--gold);color:#382c1f;width:100%;min-height:42px}
+.big{font-size:clamp(2.3rem,5vw,4.15rem);display:block;margin:9px 0 6px;color:var(--gold)}
+#eq{font-size:1.22rem;font-weight:610;padding:13px 0 15px;border-top:1px solid #639080}
+#ids{margin-bottom:19px}
+.dark .small{color:#d3e6da}
+.small{font-size:.93rem;color:var(--sub)}
+.note{border-left:3px solid #589b82;padding:3px 0 3px 16px;margin:21px 0 0}
+.rule{height:1px;background:var(--line);margin:20px 0}
+.actions{gap:7px}
+#dots{display:grid;gap:3px;margin:16px 0 12px}
+.dot{aspect-ratio:1;border-radius:50%;background:#d6e3dc}
+.dot.left{background:#116b5b}
+.dot.home{background:#d48336;box-shadow:0 0 0 2px #78401d}
+.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:.84rem;color:var(--sub)}
+.legend i{width:.8em;display:inline-block;vertical-align:baseline;margin-right:5px}
+.number{font-size:2.75rem;display:block;margin:8px 0}
+#left{color:var(--green);font-size:1.08rem}
+.sliders{margin:22px 0}
+.tokens{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:8px 0 19px;max-width:690px}
+.tokens button,.token{font:690 1.27rem DM;border:0;text-align:center;min-width:0;border-radius:8px;padding:10px 0;line-height:1}
+.tokens button{color:var(--ink);background:#d6ecdf}
+.token{background:#f9d4a5;color:#613318}
+.wline{display:grid;grid-template-columns:minmax(136px,1fr) minmax(0,2.7fr);gap:25px;align-items:center}
+.wline b{font-size:1.1rem;font-weight:720}.wline .tokens{margin:0;width:100%}
+#lab{display:grid;gap:15px;margin:20px 0}
+.result{margin:0;padding:15px 17px;border-radius:11px;background:var(--tint)}
+#words{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:20px}
+#probe{font-size:1.04rem;font-weight:640}
+#words input{flex:1 1 210px}
+.muted{margin:15px 0 0}
+@media(max-width:830px){
+.split{grid-template-columns:1fr;gap:18px}section{padding:29px 0}.panel{padding:21px}
+.intro{padding-top:30px}.intro p{font-size:1.07rem}#square{gap:18px}.corner{padding:12px}
+}
+@media(max-width:570px){
+.panel{padding:14px}.cap,header b{font-size:.71rem}header{padding:16px 0}nav{gap:13px;font-size:.9rem}.wline{grid-template-columns:1fr;gap:5px}
+#square{gap:12px}.corner{padding:11px 6px}.corner span{font-size:.83rem}.choice{gap:4px}
+#dots{gap:2px}.legend{gap:8px;font-size:.74rem}.tokens{gap:4px}.tokens button,.token{font-size:1.07rem}
+button,select{padding:6px 9px;font-size:.86rem}.number{font-size:2.4rem}.line{gap:8px}
+}
+</style>
+</head>
+<body>
+<header><b>Golden Spectrum <span>&nbsp; 55</span></b><nav><a href="#squarelab">Square</a><a href="#graph">Neighbours</a><a href="#combine">Prime lookup</a><a href="four.pdf">Proof ↗</a></nav></header>
+<main>
+<div class="intro"><h1>The missing third</h1>
+<p>Each prime gives a yes or no for each recurrence source. Hide every prime with a yes on exactly one third of the sources. How much of the missing mathematics can the remaining relationships reveal?</p></div>
+<section id="squarelab">
+<div class="cap">01 &nbsp; / &nbsp; Five factors · 48 sources</div>
+<h2>Choose three corners. The fourth follows.</h2>
+<p>Each group contains three sources. Choose a member at each of the first three corners. If a prime accepts exactly four sources, one at each corner of this square, your choices force its fourth answer.</p>
+<div class="panel dark split">
+<div id="square"></div>
+<div aria-live="polite">
+<div class="cap">A verified prime making these choices</div>
+<b class="big" id="prime"></b><p id="ids"></p>
+<div id="eq"></div>
+<p class="small">Add the numbers on each diagonal. Both sums leave the same remainder when divided by three. On this square all 27 arrangements of the first three corners occur.</p>
+<div class="actions"><button id="next">Next arrangement</button><button id="reset">Reset</button></div>
+</div></div>
+<p class="note small">We checked all 40 squares in this catalogue. Starting with five choices, we filled in the remaining groups using the observed fourth corners. This gave exactly 243 complete patterns. The number four counts positive answers per test. We used many tests.</p>
+</section>
+<section id="graph">
+<div class="cap">02 &nbsp; / &nbsp; Ten and eight factors</div>
+<h2>Find neighbours by what never happens</h2>
+<p>Here we kept only tests accepting fewer than one source in six, with a positive count not divisible by three. Each selected group contributes one source. From the pairs of sources never selected together, we recovered all the triples.</p>
+<p>If a test includes neighbouring groups, the same sign flip pairs up every group in that test. Its size must be even. Reveal the odd tests and eliminate every pair you see together.</p>
+<div class="panel">
+<div class="line"><div class="actions" id="gchoose"><button data-d="10">Ten factors</button><button data-d="8">Eight factors</button></div>
+<span class="small" id="total"></span></div>
+<div class="split">
+<div>
+<div id="dots" aria-hidden="true"></div>
+<div class="legend"><span><i class="dot home"></i>Selected group</span><span><i class="dot left"></i>Possible neighbour</span><span><i class="dot"></i>Ruled out</span></div>
+</div>
+<div>
+<div class="sliders">
+<label for="ref">Selected group &nbsp;<strong id="refl"></strong></label><input id="ref" type="range" min="0" step="1" value="0">
+<label for="reveal">Odd tests revealed &nbsp;<strong id="step"></strong></label><input id="reveal" type="range" min="0" value="0" step="1">
+<div class="actions"><button id="none">Hide all</button><button id="half">Halfway</button><button id="all" class="primary">Reveal all</button></div>
+</div><div class="cap">Possible neighbours</div><b class="number" id="count"></b><div id="left" aria-live="polite"></div>
+</div></div></div>
+<p class="small note">Dots are in catalogue order, starting with group zero. The geometry was recovered before these labels were restored. At full exposure, the remaining pairs give every edge of the folded cube. The calculation uses primes through five million.</p>
+</section>
+<section id="combine">
+<div class="cap">03 &nbsp; / &nbsp; The recovered patterns</div>
+<h2>Combine two patterns. Find a prime.</h2>
+<p>Each row of digits describes one complete pattern. Change a digit in either of the first two rows. At each position keep matching digits, otherwise take the remaining digit. This gives the same result as combining the choices directly in every group.</p>
+<div class="panel">
+<div class="line"><div class="actions" id="wchoose"><button data-d="10">Ten factors</button><button data-d="8">Eight factors</button></div><div class="actions"><button id="original">First example</button><button id="random">Random pair</button></div></div>
+<div id="lab">
+<div class="wline"><div><span class="small">Prime A</span><br><b id="pa"></b></div><div id="a" class="tokens"></div></div>
+<div class="wline"><div><span class="small">Prime B</span><br><b id="pb"></b></div><div id="b" class="tokens"></div></div>
+<div class="wline"><div><span class="small">Combined pattern</span><br><b id="pc"></b></div><div id="c" class="tokens"></div></div>
+</div>
+<div class="result" id="coverage" aria-live="polite"></div>
+<div id="words"><label for="which">Check group &nbsp;<b id="gid"></b></label><input type="range" id="which" min="0" value="2"></div><div id="probe"></div>
+<div class="rule"></div><div class="line"><span id="extent" class="small"></span><button id="download">Save prime table · CSV</button></div>
+</div>
+<p class="small note">Each displayed prime has been checked from the first two terms of every source. The third prime comes from a table of witnesses. Other primes can produce the same pattern. The largest value in each table is an upper bound for seeing every pattern.</p>
+</section>
+<section id="meaning">
+<h2>What did the relationships force?</h2>
+<p>The recovered groups, sign changes and allowed member choices agree with the original catalogue. Excluding the one-third tests, the last two indistinguishable sources separate at prime <b>91,099</b> for ten factors and <b>56,809</b> for eight. Precisely there, the remaining tests determine the entire missing space.</p>
+<p>In the abstract model with at least five factors, the complete collection of tests giving four positive answers determines that space. All tests giving at most three positives still allow a swap in a single triple. The finite four-answer experiments use five and six factors. The wider claim about primes requires an additional distribution argument.</p>
+</section>
+</main>
+<footer><span>Primes Research &nbsp; / &nbsp; Rowan · 22 December 2026</span><nav><a href="four.pdf">Twelve-page proof</a><a href="data/square.csv">Square data</a><a href="README.md">Verification notes</a></nav></footer>
+<script>
+const {primes,odd,corners}=~DATA~;
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-GB'),seq=n=>Array.from({length:n},(_,i)=>i);
+const choose=(id,d)=>[...$(id).children].forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.d)===d));
+let state=5;
+for(let g of seq(4)){
+ const box=document.createElement('div');box.className='corner';
+ box.innerHTML='<span>Group '+g+'</span><div id="choices'+g+'" class="choice"></div>';
+ $('square').appendChild(box);
+ if(g===3){$('choices3').innerHTML='<output id="solution" aria-label="Fourth member"></output>';continue}
+ for(let t of seq(3)){
+  let b=document.createElement('button');b.textContent=t;b.setAttribute('aria-label','Group '+g+', member '+t);
+  b.onclick=()=>{state+=(t-corners[state][g])*3**(2-g);showSquare()};
+  $('choices'+g).appendChild(b);
+ }
+}
+function showSquare(){
+ let [a,b,c,e,p]=corners[state];
+ for(let i of seq(3))[...$('choices'+i).children].forEach((btn,t)=>btn.setAttribute('aria-pressed',t===corners[state][i]));
+ $('solution').textContent=e;
+ $('prime').textContent=fmt(p);
+ $('ids').textContent='Accepts only source IDs '+[a+1,b+4,c+7,e+10].join(', ')+'.';
+ $('eq').textContent=a+' + '+e+' ≡ '+b+' + '+c+'   (mod 3)';
+}
+$('next').onclick=()=>{state=(state+1)%27;showSquare()};
+$('reset').onclick=()=>{state=5;showSquare()};
+let gdim,n,m,bytes,dots,earliest,anchor;
+function graph(d){
+ gdim=d;n=2**(d-1);bytes=atob(odd[d]);m=bytes.length*8/n;
+ choose('gchoose',d);$('ref').max=n-1;$('ref').value=0;
+ $('reveal').max=m;$('reveal').value=m;
+ $('total').textContent=fmt(n)+' groups · '+fmt(n*d/2)+' confirmed edges';
+ $('dots').style.gridTemplateColumns='repeat('+(d===10?32:16)+',1fr)';
+ dots=seq(n).map(i=>{let el=document.createElement('i');el.className='dot';return el});
+ $('dots').replaceChildren(...dots);refChange();
+}
+function includes(t,x){return bytes.charCodeAt(t*n/8+(x>>3))>>(x&7)&1}
+function refChange(){
+ anchor=+$('ref').value;
+ earliest=Array(n).fill(m+1);
+ for(let t=0;t<m;t++)if(includes(t,anchor)){
+  for(let j=0;j<n;j++)if(includes(t,j)&&earliest[j]>t)earliest[j]=t+1;
+ }
+ paint();
+}
+function paint(){
+ const r=+$('reveal').value,options=[];
+ $('refl').textContent=anchor;$('step').textContent=r+' / '+m;
+ dots.forEach((dot,i)=>{
+  dot.className='dot'+(i===anchor?' home':earliest[i]>r?' left':'');
+  if(i!==anchor&&earliest[i]>r)options.push(i);
+ });
+ $('count').textContent=options.length;
+ $('left').textContent=options.length<=14?'Groups '+options.join(', ')+'.':(n-1-options.length)+' ruled out by co-occurrence.';
+}
+for(let b of $('gchoose').children)b.onclick=()=>graph(+b.dataset.d);
+$('ref').oninput=refChange;$('reveal').oninput=paint;
+for(const [key,v] of [['none',0],['half',.5],['all',1]])$(key).onclick=()=>{$('reveal').value=Math.floor(v*m);paint()};
+let wd,A,B,C;
+const digits=x=>x.toString(3).padStart(wd,'0').split('').map(Number);
+const code=u=>u.reduce((s,x)=>3*s+x,0);
+const combine=(u,v)=>u===v?u:3-u-v;
+const groupValue=(w,j)=>w.reduce((s,v,i)=>s+((j>>i&1)?-v:v),3*wd)%3;
+function words(d){
+ wd=d;choose('wchoose',d);$('which').max=2**(d-1)-1;$('which').value=2;
+ A=digits(d===10?48449:1612);B=digits(d===10?40871:3125);
+ for(let k of ['a','b','c']){
+  const row=$(k);row.style.gridTemplateColumns='repeat('+d+',1fr)';
+  row.replaceChildren(...seq(d).map(i=>{
+   const e=document.createElement(k==='c'?'span':'button');
+   if(k==='c')e.className='token';else e.onclick=()=>{let t=k==='a'?A:B;t[i]=(t[i]+1)%3;renderWords()};
+   return e;
+  }));
+ }
+ $('extent').innerText=fmt(3**wd)+' checked prime witnesses · Largest '+fmt(primes[wd].reduce((a,b)=>Math.max(a,b)));
+ renderWords();
+}
+function renderWords(){
+ C=A.map((v,i)=>combine(v,B[i]));
+ for(let [k,w] of [['a',A],['b',B],['c',C]]){
+  $('p'+k).textContent=fmt(primes[wd][code(w)]);
+  [...$(k).children].forEach((el,i)=>{el.textContent=w[i];el.setAttribute('aria-label','Pattern '+k.toUpperCase()+', coordinate '+(i+1)+', value '+w[i])});
+ }
+ let same=0,ok=0,total=2**(wd-1);
+ for(let j=0;j<total;j++){
+  let x=groupValue(A,j),y=groupValue(B,j),z=groupValue(C,j);
+  same+=x===y;ok+=combine(x,y)===z;
+ }
+ $('coverage').textContent=same+' agreements · '+(total-same)+' uses of the third member · '+ok+' / '+total+' choices match the result.';
+ probe();
+}
+function probe(){
+ const j=+$('which').value;
+ $('gid').textContent=j;
+ $('probe').textContent='A chooses '+groupValue(A,j)+', B chooses '+groupValue(B,j)+'. The result is '+groupValue(C,j)+'.';
+}
+for(let b of $('wchoose').children)b.onclick=()=>words(+b.dataset.d);
+$('original').onclick=()=>words(wd);
+$('random').onclick=()=>{A=digits(Math.floor(Math.random()*3**wd));B=digits(Math.floor(Math.random()*3**wd));renderWords()};
+$('which').oninput=probe;
+$('download').onclick=()=>{
+ const title=seq(wd).map(i=>'w'+(i+1)).join(',')+',prime';
+ const raw=[title,...primes[wd].map((p,i)=>digits(i).join(',')+','+p)].join('\n')+'\n';
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([raw],{type:'text/csv'}));
+ link.href=url;link.download='gs55-'+wd+'-factors.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+showSquare();graph(10);words(10);
+</script>
+</body></html>

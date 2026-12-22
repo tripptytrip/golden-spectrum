@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={How much geometry survives the loss of names?},pdfsubject={Recovering structure from prime divisibility relations}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 54}
+\fancyhead[R]{\small\sffamily\color{muted}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\TT}{\mathsf T}
+
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\bb}{\mathbf 1}
+\newcommand{\joint}{\operatorname{joint}}
+\newcommand{\hit}[1]{\colorbox{teal}{\color{white}\sffamily\bfseries\makebox[16pt]{#1}}}
+\newcommand{\nohit}[1]{\colorbox{pale}{\color{muted}\sffamily\makebox[16pt]{#1}}}
+\tagline{01 \quad THE INVERSE QUESTION \qquad ROWAN \quad / \quad GS54}
+\headline{How much geometry survives\\the loss of names?}
+\lead{Start with 1,536 recurrence sources and a table of yes-or-no divisibility answers. Remove the names of all the primes, the starting values of the recurrences and the coordinates used to build them. Can the relationships give us the coordinates back?}
+
+\topic{An example you can do by hand}
+A prime asks whether it ever divides a term of a source. For our chosen tests, each group of three sources has exactly one yes. Take the tests for 3,331 and 5,869. If they choose the same member, keep that member. If they differ, take the one left over.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Test & Group 1 & Group 3 & Group 4 \\\midrule
+$3{,}331$ &\hit{0}\nohit{1}\nohit{2}&\nohit{0}\hit{1}\nohit{2}&\hit{0}\nohit{1}\nohit{2}\\
+$5{,}869$ &\hit{0}\nohit{1}\nohit{2}&\hit{0}\nohit{1}\nohit{2}&\nohit{0}\nohit{1}\hit{2}\\\midrule
+Combined &\hit{0}\nohit{1}\nohit{2}&\nohit{0}\nohit{1}\hit{2}&\nohit{0}\hit{1}\nohit{2}\\
+$20{,}235{,}421$ &\hit{0}\nohit{1}\nohit{2}&\nohit{0}\nohit{1}\hit{2}&\nohit{0}\hit{1}\nohit{2}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The combined answers agree with those of the third prime in \textbf{all 512 groups}. There are 168 agreements between the first two tests and 344 uses of the remaining member. This example was identified after comparing the columns. It gives a rule for combining answers. It supplies no formula for the numerical value of the third prime.
+
+\topic{Three results}
+\begin{enumerate}\setlength\itemsep{2pt}
+\item From 26 anonymous answer columns, the rule of combination generates a space of $3^{10}$ patterns. Its ten directions can be recognised by disjointness.
+\item Within the GS35 one-third model, just 210 pairwise overlap counts of 21 tests uniquely determine the ten coordinates of the tests up to their natural symmetries. Another five tests distinguish the remaining duplicated row profiles.
+\item The scope matters. Changing six choices can preserve \emph{all} 210 counts but change a three-way count and increase the dimension from ten to eleven.
+\end{enumerate}
+\remark{This working paper concerns the specific GS14 catalogue. It gives two exact inverse calculations, a separate validation interval and a counterexample. No general assertion that all arithmetic has this form is intended.}
+
+\startpage{02 \quad THE OBSERVABLE}{Why one third is special}
+In GS14 a source represents a pair of reflected recurrence families. For a starting pair $(t,r)$ define $U(t,r)=t^2+5tr+5r^2$ and $T(t,r)=(2t+5r,t+2r)$. The terms are $U(T^j(t,r))$ for $j\ge0$. They obey
+\[
+                      u_{j+2}=18u_{j+1}-u_j .
+\]
+A prime $p$ gives one yes-or-no answer per source. A yes means that $p$ divides at least one term. We study the primes whose answer set has size $512$ out of $1,536$. These cardinalities can be read with the labels removed.
+
+\topic{The forward model from GS35}
+The original coordinates are nine bits $x$ and a member $u\in\{0,1,2\}$. The tenth sign in the underlying description fixes the reference. GS35 derives an equivalent prime test of the form
+\[
+             A\prod_{i=1}^9 B_i^{x_i}\,C^u=1,\qquad C^3=1
+\]
+in a commutative group. The exceptional primes treated separately there give no one-third tests. The derivation and the catalogue conventions are in \code{gs35/proof.md} and \code{gs14/optimal.md}. The inverse argument needs only this form. We also verify the selected columns directly using the recurrence.
+
+If $C=1$ then every hit count is a multiple of three. Otherwise at most one member per bit vector succeeds. Since $512$ hits are required, exactly one member must succeed at every vector. Evaluate at zero and the nine single-bit vectors. It follows that $A$ and all $B_i$ are in $\langle C\rangle$. The successful member is therefore affine in the bits modulo three.
+
+\topic{A homogeneous form}
+Write $s=(1,1-2x_1,\ldots,1-2x_9)$ and use arithmetic in $\F$, the field of remainders modulo three. Every response under discussion has the form
+\[
+       u=f_w(s)=w\cdot s,\qquad w\in\F^{10}.
+\]
+The $3^{10}$ choices give different functions by evaluation at zero and the single-bit patterns. Equivalently allow all ten signs and identify $(s,u)$ with $(-s,-u)$. The $2^9$ sign directions each carry three members.
+
+\lead{\textbf{What is assumed?} This model explains why the reconstruction should work. Page 3 begins with the incidence table alone. Pages 4--5 solve a different inverse problem in which the response model is assumed and far less data are supplied.}
+
+\startpage{03 \quad ROUTE ONE}{Recovering arithmetic from choices}
+Forget the prime values and randomly permute all source rows and the first 21 test columns. Use 26 distinct one-third tests in total. A candidate group of three rows has precisely one yes in each of the 26 positions.
+
+Represent each row as a 26-bit mask. For two disjoint masks the third must be the complement of their union. All masks are distinct. Enumeration gives 513 candidate triples. Whenever a row belongs to just one candidate, that candidate is forced. Removing its rows and all competing candidates leaves, after iteration, a unique partition into 512 triples. This result uses neither arithmetic labels nor a fitted equation.
+
+\topic{Combining two choices}
+For choices $a,b$ in a triple write $a*b$ for their common choice if they agree, otherwise the remaining one. Label the members $0,1,2$ in \emph{any} order, independently at each triple. In these labels $a*b=-a-b\bmod3$. The operation has four useful properties.
+\[
+ a*a=a,\qquad a*b=b*a,\qquad a*(a*b)=b,
+ \qquad (a*b)*(c*d)=(a*c)*(b*d).
+\]
+Conversely these identities alone on any nonempty set recover addition. Choose $o$ and define $a+b=o*(a*b)$. This is commutative and has identity $o$. The last identity also holds for $+$, since $x\mapsto o*x$ preserves $*$ by the first and last identities. Thus $(a+b)+(o+c)=(a+o)+(b+c)$ gives associativity. Finally $a+a=o*a$ and $a+(o*a)=o$. This makes the set a vector space over $\F$ with origin $o$.
+
+\topic{The measured dimension}
+Apply $*$ independently in every triple. Pick an observed test $o$. Repeated combination generates exactly the affine span of the observed functions, since it both stays in that span and implements addition relative to $o$. Subtracting $o$ leaves a space $V$ of differences. Its rank is \textbf{ten}, calculated over $\F$. Thus the closure has $3^{10}=59{,}049$ patterns.
+
+Any relabelling of three members has the form $u\mapsto b+cu$ with $c=\pm1$. The translation cancels in differences. Each coordinate of $V$ can therefore change sign independently. Rank and the property of having no zero entries survive.
+
+\remark{The operation always gives ternary arithmetic after a triple partition is supplied. The empirical content here is the forced partition, the small dimension and the special directions on the next page. Closure is algebraic. Individual primes have not been exhibited for all 59,049 patterns.}
+
+\startpage{04 \quad TEN DIRECTIONS}{What never agrees with the origin?}
+Count the differences in $V$ that are nonzero on every group. These are the responses in the closure that never choose the same member as $o$. Of 59,049 differences, exactly 20 have that property. They come in ten opposite pairs. Choose one representative of each pair and read its values as signs.
+
+This gives ten signs per group. An unknown reversal of the labels in one group reverses all ten signs there, so regard each vector and its negative as equivalent. The 512 groups produce 512 different sign directions. That exhausts all $2^{10}/2$ possibilities. In particular the ten representatives are independent, since a linear form vanishing on all sign vectors must vanish identically. The comparisons $s_i s_j$ give 45 partitions into halves, each unaffected by simultaneous sign reversal. We recover the original 45 partitions up to exchange of sides.
+
+\topic{Why ten pairs appear}
+The calculation holds in any dimension $d$. Compare two different words $v,w\in\F^d$ on all sign directions. If they differ in $k$ coordinates, agreement amounts to a sum of $k$ independent fair signs being zero modulo three. We may average over all $2^d$ signs, since reversal preserves the event. The sign of each nonzero coefficient is absorbed by the sign in its coordinate.
+
+If $P_k$ is the probability, conditioning on the last step gives
+\[
+   P_0=1,\qquad P_{k+1}=(1-P_k)/2,\qquad
+   P_k=\frac{1+2(-1/2)^k}{3}.
+\]
+Only $P_1$ vanishes. Thus the nowhere-zero differences are exactly the $2d$ single-coordinate changes. The formula also gives a distance from an intersection count alone.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}\toprule
+Different coordinates $k$ &0&1&2&3&4&5&6&7&8&9&10\\\midrule
+Overlap $512P_k$&512&0&256&128&192&160&176&168&172&170&171\\\bottomrule
+\end{tabular}
+\end{center}
+\lead{\textbf{A geometry determined by disjointness.} Join two of the 59,049 possible tests when they have no source in common. The resulting graph is the Hamming graph $H(10,3)$. A move changes just one of ten coordinates, to either of its two other values. Every vertex has 20 neighbours.}
+
+
+\startpage{05 \quad ROUTE TWO}{Just 210 counts}
+Keep only the number of common yes answers for every pair of the first 21 tests. Discard every individual answer and all the names. In the model of page 2, the table on page 4 gives a unique distance $k_{ij}$ for each overlap. Let $G_{ij}=10-k_{ij}$. This is a different matrix from the original intersection matrix.
+
+For each test word put one 1 among three positions per coordinate and zeros elsewhere. Let $Z$ be the resulting $21\times30$ binary matrix. Then
+\[
+    G=ZZ^\TT,\qquad \det G=9{,}788{,}159{,}070 .
+\]
+The determinant comes directly from the 210 counts and the known diagonal. Thus $Z$ has rank 21. All rows of $Z$ lie in the space $W$ in which the sums of the ten groups of three coordinates are equal. Its dimension is $30-9=21$, so they span $W$.
+
+\topic{Test every possible column}
+The matrix $Z^\TT G^{-1}Z$ is the orthogonal projector onto $W$. Subtract the mean in each group of three and add the overall mean. This gives, for any two columns $z,z'$ of $Z$,
+\[
+        30 z^\TT G^{-1}z'=
+        \begin{cases}
+        21 & \text{the same position},\\
+        -9 & \text{different positions on one axis},\\
+         1 & \text{different axes}.
+        \end{cases}
+\]
+In particular no two columns coincide. Among all $2^{21}=2{,}097{,}152$ binary vectors $z$, exactly 30 satisfy $10z^\TT\operatorname{adj}(G)z=7\det G$. These must be the 30 columns in any solution. Negative mutual products group them uniquely into ten triples. We check that the triples each sum to the all-ones vector and that the reconstructed $Z$ reproduces $G$. All comparisons use integers.
+
+\topic{What is unique}
+The 21 words are determined up to permutations of the ten axes and independent permutations of their three symbols. Replacing each $w_i$ by $a_i w_i+b_i$ with $a_i=\pm1$ just relabels signs and translates the member separately on each sign direction. Hence the multiset of 1,536 binary row profiles is determined. Individual rows with the same profile are indistinguishable. Here the 21 tests give 1,528 distinct profiles. There is no claim that 21 tests are necessary for every method.
+
+\startpage{06 \quad A SEPARATE INTERVAL}{Ten measurements for a new column}
+The first ten distinct one-third tests are the prime tests at
+\[
+109,\ 541,\ 811,\ 829,\ 1279,\ 1999,\ 2251,\ 3331,\ 4051,\ 4159 .
+\]
+Mark their positions among the 21 tests. These prime values are listed for reproduction and are never used by the inverse calculation.
+
+\topic{A finite check before validation}
+Enumerate the 59,049 possible words. For each word compute its ten overlaps with the marked references. The first nine give 58,860 distinct signatures. With all ten there are 59,049. This proves injectivity for this choice and catalogue. It leaves open whether fewer differently chosen references suffice.
+
+Use ten overlaps each to recover five more words. This requires 50 more counts beyond the original 210. The resulting row profiles are now all distinct.
+\begin{center}
+\begin{tabular}{lrrrrrr}\toprule
+Tests&21&22&23&24&25&26\\\midrule
+Distinct profiles&1,528&1,530&1,533&1,535&1,535&1,536\\\bottomrule
+\end{tabular}
+\end{center}
+The 26 bits identify a source inside the catalogue. To attach its original name we need a separate correspondence. We use the observed 26-bit profiles to check that alignment. They are withheld during the recovery of the words from counts.
+
+\topic{The check on primes above twenty million}
+The first 26 distinct columns were selected in prime order through 12,421. The size choices followed exploration. The validation interval $(20{,}000{,}000,21{,}000{,}000]$ was recorded in \code{plan.md} before inspecting it for this study. The underlying census already existed. This is a local holdout, with a known model and an earlier catalogue.
+\begin{center}\small
+\begin{tabular}{lr}\toprule
+Primes in interval&59,336\\
+Exactly 512 yes answers&6,444\\
+Distinct such columns&623\\
+Previously observed among the first 26&1\\
+New columns exactly reconstructed&622 of 622\\
+Binary entries checked&955,392\\\bottomrule
+\end{tabular}
+\end{center}
+For each new column the inverse function received ten intersection counts, each a statistic of the true column. It decoded the complete column. The 955,392 entries are dependent. This is an exact reconstruction test. It requires measurements of the new column. In 622 controls we independently chose a random member in each triple. None produced a valid ten-count signature.
+
+
+\startpage{07 \quad THE COUNTEREXAMPLE}{Keep every pair. Change the whole.}
+Call the 21 tests $T_0,\ldots,T_{20}$, in the order of \code{data/intersections.csv}. Use the canonical ordering produced by \code{recover.py}. Number the 512 sign directions from zero, taking the first sign positive and the other nine in lexicographic order with $+1$ before $-1$. For each direction list the members $0,1,2$.
+
+\topic{Six small edits}
+Change only the selection made by $T_0$ on the following six directions. All indices here start at zero. The illustration on page 1 uses the original catalogue in its original order.
+\begin{center}
+\begin{tabular}{lrrrrrr}\toprule
+Direction&20&68&122&172&300&386\\\midrule
+Original member&0&2&1&1&2&2\\
+Replacement&1&0&0&0&1&0\\\bottomrule
+\end{tabular}
+\end{center}
+Each column still chooses exactly one member on each of the very same triples. Its yes count remains 512. Recounting all pairs shows that \textbf{all 210 pairwise counts are unchanged}. But 69 of the 1,330 three-way counts change. For example,
+\[
+\begin{array}{lcc}
+ &\text{Original}&\text{Edited}\\
+\#(T_0\cap T_1\cap T_3)&60&61\\
+\text{Dimension of the closure}&10&11\\
+\text{Size of the closure}&59{,}049&177{,}147 .
+\end{array}
+\]
+These checks use only the two regenerated binary tables. The edit was found by searching for changes whose contributions to the 20 pair counts involving $T_0$ sum to zero.
+
+\topic{A short diagnosis}
+The 20 unchanged responses already span an affine space of dimension ten. A different word of the original model could agree with $T_0$ on at most 256 of the 512 groups, by page 4. The edited test agrees on 506. It must add a new dimension. Moreover no alternative labelling within the model can reproduce the new table. Page 5 would force the old profile multiset and hence the old three-way counts.
+
+\lead{The counts force the geometry within a class of possible relationships. They do not force the class itself. Repeated composition gives an observable way to test that extra assumption.}
+
+\startpage{08 \quad INTERPRETATION AND REPLAY}{What makes the relationships possible?}
+\topic{Three levels to separate}
+\textbf{The observation.} A yes means that the prime divides some term. Restricting to one-third responses is a deliberate choice. The partition into triples for the 26 selected columns is forced by the incidence data.
+
+\textbf{The operation.} Once a triple is known, any two choices determine a third without naming its members. This operation automatically has the algebra on page 3. Its small closure, the ten directions and the full set of sign profiles are additional facts. Out of $3^{512}$ unrestricted choices on the triples, the generated space contains just $3^{10}$.
+
+\textbf{The representation.} Coordinates, an origin and a particular reference sign are convenient choices. Changing them consistently preserves the decisions. The numerical values of the primes, the original factor names and the order in which the sources were catalogued are outside this reconstruction. The result describes the structure of the questions we asked about numbers.
+
+\topic{Arithmetic verification}
+The observation program uses GS35. For an independent check take the reflected GS14 starts, compute $u_0,u_1$ directly and write $u_j=r_j u_0+s_j u_1$. Starting at $(1,0)$ the coefficient rows advance by $(r,s)\mapsto(-s,r+18s)$ modulo $p$. The map is invertible. Its projective orbit ends at the first subsequent $s=0$. Each $s\ne0$ stores the slope $-r/s$. A source passes exactly when $u_0=0\bmod p$ or $u_1/u_0$ occurs among the slopes. The program checks 995,328 entries across all 648 distinct columns.
+
+Combining two of the first 26 tests gives 325 distinct patterns. Two also occur among the 622 new observations. The second example uses 4,861 and 10,099 to reproduce the answers for 20,699,101. These matches illustrate the operation. We have not tested for statistical enrichment of matches.
+
+\topic{The next experiment}
+Remove the one-third restriction. Ask which additional prime tests must respect the same triples, and which coordinates can still be recovered if no test ever chooses exactly one member everywhere. Compare with a different catalogue using a fixed protocol. A structure persisting under those changes would have a stronger claim to be intrinsic to the arithmetic.
+
+\remark{Use \code{python3 audit.py} for the small inverse calculation and \code{bash replay.sh} for the arithmetic replay. The package includes the GS14 catalogue and GS35 column generator. The checks are local and await independent replication.}
+\end{document}
+

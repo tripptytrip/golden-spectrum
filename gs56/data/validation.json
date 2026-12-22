@@ -1,0 +1,84 @@
+{
+  "5": {
+    "withheld_patterns": 243,
+    "first": {
+      "rectangles_observed": 100,
+      "rectangles_total": 100,
+      "local_possibilities": {
+        "1": 100
+      }
+    },
+    "early": {
+      "rectangles_observed": 100,
+      "rectangles_total": 100,
+      "local_possibilities": {
+        "1": 100
+      }
+    },
+    "example": {
+      "prime": 450811,
+      "groups": [
+        0,
+        1,
+        6,
+        7
+      ],
+      "choices": [
+        2,
+        0,
+        2,
+        0
+      ]
+    }
+  },
+  "6": {
+    "withheld_patterns": 729,
+    "first": {
+      "rectangles_observed": 717,
+      "rectangles_total": 720,
+      "local_possibilities": {
+        "1": 237,
+        "2": 143,
+        "3": 46,
+        "4": 90,
+        "8": 201
+      }
+    },
+    "early": {
+      "rectangles_observed": 720,
+      "rectangles_total": 720,
+      "local_possibilities": {
+        "1": 523,
+        "2": 104,
+        "3": 14,
+        "4": 35,
+        "8": 44
+      }
+    }
+  },
+  "7": {
+    "withheld_patterns": 2187,
+    "first": {
+      "rectangles_observed": 2361,
+      "rectangles_total": 4816,
+      "local_possibilities": {
+        "1": 75,
+        "2": 139,
+        "3": 86,
+        "4": 133,
+        "8": 1928
+      }
+    },
+    "early": {
+      "rectangles_observed": 3743,
+      "rectangles_total": 4816,
+      "local_possibilities": {
+        "1": 267,
+        "2": 341,
+        "3": 188,
+        "4": 345,
+        "8": 2602
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+# Related work and terminology
+
+[Golden Spectrum](README.md) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
+
+This is a targeted comparison with established results. A full search for prior work on the combined theorem remains open.
+
+## The local test
+
+The agreement of the three ways of computing the opposite corner from four seeds is **consistency around the cube**, also called **3D consistency**. This is part of the study of multidimensional consistency of quadrilateral equations. See [V. E. Adler, Quad-equations, §1](https://home.itp.ac.ru/~adler/E/e.pdf#page=358) and [J. Atkinson, Linear quadrilateral lattice equations and multidimensional consistency, §2](https://arxiv.org/pdf/0903.4428#page=2). Atkinson works over the complex numbers with opposite faces carrying the same equation. GS56 begins with individual three-symbol tables on each face.
+
+## The tree
+
+On page 6 the set of surviving binary masks has d + 1 members, with each pair of coordinates missing one combination. This is a **maximum class of VC dimension one**. Joining masks that differ in a single coordinate gives its **one-inclusion graph**. The tree with one edge per coordinate is a known characterization. See [B. I. P. Rubinstein, P. L. Bartlett and J. H. Rubinstein, Lemma 36](https://www.bipr.net/papers/RBR07-JCSS.pdf#page=24). The VC dimension here belongs to the binary masks used to express solutions on the lift. The ternary patterns are a different set.
+
+There are two distinct maxima. Every tree in GS56 attains the binary bound d + 1 before folding. Only the star with its leaves marked retains d independent coefficients after folding. The latter is the maximum that distinguishes the arithmetic family.
+
+## The diagonal and the recovered pattern space
+
+Once the ordinary parallelogram relation holds in consistent names on the lift, the assignments are the standard affine cubes of the **one-step nilspace** on the additive group of the field with three elements. Diagonal restrictions are examples of composing with cube morphisms. See [P. Candela, §1.1](https://arxiv.org/pdf/1601.03693#page=4) and [Propositions 2.1.2–3](https://arxiv.org/pdf/1601.03693#page=8). GS56 starts earlier, with the names and even the equations unknown, and also compares two lifts of the same four groups.
+
+The recovered full words in the chart whose last sign is positive form the **degree-one affine Cartesian evaluation code** on the product of d − 1 copies of {0,1} over the field with three elements. See [H. H. López, C. Rentería-Márquez and R. H. Villarreal, Affine Cartesian codes, §1](https://arxiv.org/pdf/1202.0085#page=1). Substitution of $s_i=1-2x_i$ and $s_d=1$ gives exactly all functions
+
+$$
+u(x)=a_0+\sum_{i=1}^{d-1}a_i x_i \pmod 3.
+$$
+
+The same set in homogeneous sign coordinates is a [degree-one evaluation code on a projective torus](https://arxiv.org/abs/1009.4966), since the only nonzero scalars are 1 and −1.
+
+A nonzero difference with a nonconstant coefficient is nonzero at least once on each pair along that direction. A nonzero constant is nonzero everywhere. A single bit attains the half-distance bound. Thus distinct patterns differ in at least half the groups. This counts group answers, one ternary symbol each.
+
+| Factors | Groups | Independent ternary coefficients | Full patterns | Minimum differing groups |
+|---|---:|---:|---:|---:|
+| 5 | 16 | 5 | 243 | 8 |
+| 6 | 32 | 6 | 729 | 16 |
+| 7 | 64 | 7 | 2,187 | 32 |
+
+[The code check](check_bridge.py) generates all affine words from each set of recovered maps and compares their anonymous sources with the later observations. This reuses the same data.
+
+## What remains to compare
+
+The specific result to investigate for prior work is the passage from anonymous ternary face laws to the marked tree on the antipodal quotient, together with the eight-group criterion forcing the negative star and its recovery from recurrence data. Finding the known tree characterization or the name of the final code alone does not settle that question.

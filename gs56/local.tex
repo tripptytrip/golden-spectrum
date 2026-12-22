@@ -1,0 +1,511 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Local-to-Global Rigidity of Ternary Equations on Folded Cubes},pdfsubject={Recovering structure from prime divisibility relations}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 56}
+\fancyhead[R]{\small\sffamily\color{muted}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\TT}{\mathsf T}
+
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\bb}{\mathbf 1}
+\newcommand{\joint}{\operatorname{joint}}
+\newcommand{\hit}[1]{\colorbox{teal}{\color{white}\sffamily\bfseries\makebox[16pt]{#1}}}
+\newcommand{\nohit}[1]{\colorbox{pale}{\color{muted}\sffamily\makebox[16pt]{#1}}}
+
+\tagline{01 \quad GOLDEN SPECTRUM \quad / \quad MICHAEL (TRIPPTYTRIP) \quad / \quad AI-ASSISTED DRAFT}
+\headline{Local-to-Global Rigidity of Ternary\\Equations on Folded Cubes}
+Each group contains three possible answers. On a square, knowing the answers at three corners determines the fourth. On a cube, three different routes to the far corner give the same answer, whatever the starting choices. How much of the arithmetic follows from that agreement?
+
+\lead{\textbf{The classification.} On a folded cube with $d\ge5$ named directions, every such system, up to renaming the three answers separately in each group, is a tree with $d$ named edges and one of its two colours marked. If the marked colour has $k$ vertices, there are exactly $3^k$ ways to answer everywhere.}
+
+\topic{Seven factors give a useful warning}
+There are $65{,}536$ distinct systems with the directions held fixed. All pass the cube test. The two extreme cases even have the same underlying tree.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Marked vertices & Systems & Full choices per system & Tied groups$^*$\\\midrule
+1&1&3&64\\
+2&672&9&32\\
+3&14,175&27&16\\
+4&35,840&81&8\\
+5&14,175&243&4\\
+6&672&729&2\\
+\textbf{7}&\textbf{1}&\textbf{2,187}&\textbf{1}\\\bottomrule
+\end{tabular}
+\end{center}
+\remark{$^*$ Including the group itself. Two groups are tied if the answer at one always determines the answer at the other by a fixed permutation. The counts describe possibilities, without assigning probabilities.}
+
+\topic{What singles out the last row?}
+If we also know which groups form rectangles under simultaneous flips, we can ask for agreement on eight groups at a time, including the diagonals. That requirement forces precisely the last row. The proof works for every $d\ge5$.
+
+\topic{What the primes gave us}
+At seven factors, only 68 of 336 square rules could initially be read unambiguously from our smaller sample. Two rounds of checking adjacent cubes determined all 336. The inferred return sign was negative. Every one of the 2,187 predicted full choices appeared in a later interval.
+
+\remark{Pages 2--11 give the mathematical results. Pages 12--15 connect them to four-answer data and include the failed first attempt and the corrected cube count. Page 16 completes a prime example. Pages 17--19 give the arithmetic input, the hypothesis and references. Independent review is pending.}
+
+\startpage{02 \quad THE QUESTION}{One answer at every group}
+A prime accepts a source if it divides a term of its recurrence $v_{j+2}=18v_{j+1}-v_j$. Write $n=2^{d-1}$. The $3n$ sources are organised as
+\[
+                [s,u]=[-s,-u],\qquad s_i\in\{-1,1\},\quad u\in\F .
+\]
+A group is the triple above a direction $[s]$. In the ordinary cube $Q_d$ put $s_i=(-1)^{x_i}$ for bits $x_i$. In the folded cube identify $x$ with its complement $\bar x$. We usually display the representative with $x_d=0$ by printing the number $\sum_{i<d}2^{i-1}x_i$. A move flips one bit. The last move in this display complements all $d-1$ visible bits.
+
+\topic{The signed model, derived on page 17}
+The abstract model allows a finite cyclic group, written additively. An answer is positive if
+\[
+                      c+\sum_i a_i s_i+b u=0,\qquad 2c=3b=0.                  \tag{1}
+\]
+The coefficients may vary by test. When $b=0$, whole triples are selected. Otherwise at most one answer in each group is selected. Exactly $n$ positives, one third of the rows, must therefore mean one answer everywhere.
+
+Comparing a sign with its single flip gives $2a_i=bw_i$ for some $w_i\in\F$. Doubling (1) now gives $u=w\cdot s$ since $2u=-u$ modulo three. Conversely all $3^d$ such patterns occur abstractly by working directly over $\F$. Evaluation at the displayed origin and its $d-1$ visible neighbours distinguishes them.
+
+\topic{The weaker assumptions to be tested}
+Keep the folded cube and three unnamed members at each vertex. On each elementary square prescribe a relation in which \emph{every} choice at any three corners gives exactly one fourth answer. Call such a table Latin. It has 27 entries. A section is a choice in every group satisfying all the tables.
+
+Require that on each ordinary three-dimensional coordinate cube every assignment at a corner and its three neighbours extends to all six faces. The three ways of computing the opposite corner must agree. This condition makes sense for $d\ge5$ since these cubes project injectively. We initially impose no rule comparing the signs that adjacent faces assign to an edge.
+
+\lead{We want to know whether this purely local condition already recovers the $3^d$ patterns of (1). Only the folded graph and the tables are given in the classification.}
+
+\startpage{03 \quad A FIRST COUNTEREXAMPLE}{The same small faces, two answers}
+On $Q_d$ use the ordinary parallelogram law
+\[
+                      y_{00}-y_{10}-y_{01}+y_{11}=0\pmod3 .
+\]
+Fix a sign $H$ and identify the answer at the opposite lift by $y(\bar x)=H y(x)$. This gives a well-defined table on every projected square, since changing the whole lift multiplies the equation by $H$.
+
+On displayed squares using the last direction as the second move the law reads
+\[
+                      y_{00}-y_{10}-H y_{01}+H y_{11}=0 .
+\]
+Both choices pass every ordinary cube test. In fact on any coordinate subcube omitting even one direction, choose a lift with that missing bit fixed. It gives consistent local names for all the answers. Both systems then look exactly the same throughout that subcube.
+
+\topic{Where the difference first appears}
+On $Q_d$ the change along each oriented bit flip from zero to one is independent of all other bits. Thus every solution is affine in the bits, or equivalently
+\[
+                        y(x)=c_0+\sum_{i=1}^d c_i(-1)^{x_i}.
+\]
+Complementation fixes the constant and reverses the other $d$ functions. Since two is invertible modulo three, the sign $H=+1$ retains just the constant, giving three sections. The sign $H=-1$ retains all $d$ sign functions, giving exactly the arithmetic family.
+
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Seven directions & Positive return & Negative return\\\midrule
+Entries on each face & 27 & 27\\
+Completions on each lifted cube & 81 & 81\\
+Full choices on the folded graph & 3 & 2,187\\\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{A loop sees what a single patch misses}
+Starting at a group, flip each of the $d$ directions once. The walk returns to the same group on the fold and to the opposite point on the lift. In these examples each face specifies a relative sign along each edge. The product around this walk equals $H$. Renaming answers at a vertex changes the incident signs together, so the product is unchanged.
+
+\remark{The question now becomes whether this single sign accounts for all the freedom. The next calculation shows why a second ingredient is necessary.}
+
+\startpage{04 \quad LOCAL LEMMA}{Exactly 41,472 compatible cubes}
+Name the three members at each vertex by $\F$. Every permutation is $t\mapsto \pm t+c$. A Latin rule for the fourth vertex is affine in each of the three inputs separately. Its slope in one input is affine along each of the others, by subtracting the values at one and zero. It never vanishes. A nonconstant affine map on $\F$ would take the value zero, so that slope is constant. Apply this to all inputs. Thus each square has one equation
+\[
+             \sum_x a_x y_x=b,\qquad a_x=\pm1 .
+\]
+Normalising the first coefficient to one gives $2^3\cdot3=24$ possible laws.
+
+\topic{Comparing the signs on an edge}
+Write $x^i$ for the flip of $i$. On the face in directions $i,j$ define $t_{i\mid j}(x)=-a_x/a_{x^i}$, unchanged on reversing the edge. Two faces at an edge can disagree. In a consistent cube either no edges disagree, or precisely the four edges parallel to one direction disagree.
+
+\textbf{Proof.} Subtract one completion to remove the constants. Use seed values $A,B,C,D$ at vertices $0,1,2,4$. By independently negating variables the lower faces can be put in the form
+\[
+       E=A+B+C,\qquad F=A+uB+D,\qquad G=A+vC+wD
+\]
+at $3,5,6$ respectively. First fix the signs for $A,E,B,C$, then $F,D$, then $G$. The top must be a signed sum of each of $(B,E,F),(C,E,G),(D,F,G)$. Here are all intersections up to negating the top, in seed order.
+\begin{center}\small
+\begin{tabular}{ccccl}\toprule
+$u$&$v$&$w$& Top coefficients & Disagreeing direction\\\midrule
+$+$&$+$&$+$&$(-1,1,1,1)$& none\\
+$+$&$+$&$-$&$(0,1,-1,1)$& bit of $D$\\
+$+$&$-$&$+$&$(0,1,1,-1)$& bit of $C$\\
+$-$&$+$&$+$&$(0,1,1,-1)$& bit of $B$\\\bottomrule
+\end{tabular}
+\end{center}
+To reproduce the table, form $(q+r,p+q+ur,q,r)$ for $p,q,r=\pm1$ from the first triple. Keep it if it is also of the forms $(q+r,q,p+q+vr,wr)$ and $(q+r,uq,vr,p+q+wr)$ with independently chosen signs. Each expression fixes the upper face uniquely. Substitution gives the last column.
+
+There are $2^7$ sign renamings per row after removing the common negation. The $3^4$ choices at the four non-seed vertices with seeds zero set the offsets uniquely. Hence $4\cdot2^7\cdot3^4=41{,}472$. Requiring a common sign on every edge retains only the first 10,368.
+
+\startpage{05 \quad PASSING TO THE ORDINARY CUBE}{How the signs fit together}
+\topic{Extension on the lift}
+Pull all tables back to $Q_d$. Choose the $d+1$ values at the origin and its neighbours freely. Extend by increasing Hamming weight. To reach a new vertex, use any two of its set bits as the last square. Two such pairs sharing a bit give the same value by consistency on their common three-cube. Its other lower faces already hold by induction. Disjoint pairs are linked by overlapping pairs. This proves existence and uniqueness, including every face relation.
+
+The lifted solutions therefore form an affine space of dimension $d+1$. Complementation permutes them. Averaging a solution with its complement gives a descending solution because $2$ has an inverse in $\F$. Subtract it everywhere, using the same renaming on both lifts of each group. This removes every offset.
+
+\topic{Making each direction pair constant}
+The ratio $t_{i\mid j}/t_{i\mid k}$ stays the same under any of the flips $i,j,k$ by page 4. For any other flip $l$, factor the ratio through $t_{i\mid l}$. Both new ratios are unchanged by $l$. Thus it is constant on the entire cube. Put
+\[
+        e_{ij}=t_{i\mid j}(0),\qquad
+        \theta_i(x)=t_{i\mid j}(x)/e_{ij}.
+\]
+The second expression is independent of $j$. Its product around each square is one by cancellation of the four face coefficients. Any two paths to $x$ are related by commuting consecutive flips and cancelling repeated ones. Hence the product $E(x)$ from zero to $x$ is well defined. Complementation preserves the $\theta_i$, so $E(\bar x)/E(x)$ is a constant sign $H$.
+
+\topic{A simultaneous normal form}
+Set $v(x)=E(x)y(x)$ in the homogeneous system. Each face now assigns sign $e_{ij}$ along its $i$ edges and $e_{ji}$ along its $j$ edges. If $T_i$ flips bit $i$, the entire problem is
+\[
+          (T_i-e_{ij})(T_j-e_{ji})v=0\quad(i\ne j),\qquad
+          v(\bar x)=H v(x).
+\]
+The first equations give all lifted solutions. The last selects those that descend. For general systems $H$ depends on the chosen normal form. Page 7 identifies the invariant that survives this choice.
+
+\lead{We used no global agreement of the incident face signs. That stronger assumption would have discarded three of the four rows on page 4.}
+
+\startpage{06 \quad CLASSIFICATION}{Why a tree appears}
+For each subset $\omega$ of the $d$ directions, let $\chi_\omega(x)=(-1)^{\omega\cdot x}$, interpreting the subset as a bit vector. These functions form a basis over $\F$. Distinct ones have inner product zero by pairing opposite values along a differing bit, and their squared norms are $2^d\ne0$. The flip $T_i$ has eigenvalue $\rho_i=(-1)^{\omega_i}$ on this function.
+
+\topic{Exactly one forbidden pattern per pair}
+The masks $\Omega$ of the surviving lifted functions satisfy, for every pair,
+\[
+                         \rho_i=e_{ij}\quad\hbox{or}\quad \rho_j=e_{ji}.
+\]
+There are $d+1$ such masks by page 5. No two coordinates see all four binary pairs.
+
+This is the known tree characterisation of maximum VC-dimension-one classes [3]. We include a proof. On $m$ bits, any family with this last property has at most $m+1$ words. Delete a bit. At most one pair can merge, since two merged pairs differing elsewhere would display all four combinations on the deleted bit and a differing bit. Induct from zero bits. At equality, deleting \emph{any} bit merges precisely one pair.
+
+Join two masks when they differ in one bit. Each bit therefore names exactly one edge. No cycle is possible, since a bit used on a cycle must recur. With $d$ edges on $d+1$ vertices the graph is a tree. Every pair projection has three values, since the two corresponding edges display a change in each bit and at most three values are permitted.
+
+\topic{Every such tree works}
+Conversely, root a tree whose edges have the $d$ distinct names. Assign the empty mask at the root and toggle each edge's bit when crossing it. Projecting onto any subset of bits contracts all other edges. The remaining components have distinct masks because every retained bit occurs on just one edge.
+
+Each pair projection misses exactly one combination. Its two signs are $(-e_{ij},-e_{ji})$, giving equations as on page 5. Each three-bit projection is a tree of four masks. The four characters are independent when evaluated at a cube corner and its three neighbours. At the origin, replace each non-root column by its difference from the parent column, working from the leaves. Each difference has a single nonzero entry $\pm2$ in a distinct neighbour row. Translating the origin just rescales columns.
+
+Consequently any four seeds extend by these characters, so every cube passes. The equations are translation invariant and descend for either choice of $H$ by using one representative per group and the prescribed sign at the other lift.
+
+\startpage{07 \quad CLASSIFICATION CONTINUED}{Which colour survives?}
+Complementation multiplies $\chi_\omega$ by $(-1)^{|\omega|}$. Adjacent tree vertices have opposite parities. Mark the vertices whose sign equals $H$. The descending space consists of arbitrary linear combinations of those $k$ characters. Its size is exactly $3^k$. Every $1\le k\le d$ is possible. Join two centres of opposite colours and attach the desired numbers of leaves to the opposite centres.
+
+\topic{Why this is a classification up to renaming}
+Different choices of descending origin only translate the answers. After removing the offsets any remaining local renaming is a vertex sign. Between two constant forms on the lift its ratio across every $i$ edge must be constant, by comparing face coefficients using any $j\ne i$. Such a function is a common sign times a character $\chi_\eta$. It translates all masks by the same binary word $\eta$ and changes $H$ by $(-1)^{|\eta|}$. The marked vertices stay marked.
+
+Conversely an abstract tree with named edges determines the masks up to a common translation by the path construction. It determines all face coefficients by the missing pairs. The marked side fixes the required return sign in that choice of masks. Multiplication by the translating character gives exactly the required correspondence of representatives on the two folds. This proves both directions of the classification.
+
+\lead{There is only one system with $3^d$ sections. All but one vertex must be marked, so every edge touches the single unmarked vertex. Root the star there. The masks are the empty set and the $d$ singletons. Precisely the singletons survive, giving $w\cdot s$ and $H=-1$ in this convention.}
+
+\topic{Counting with the direction names fixed}
+Put $m=d+1$. For a given split of $m$ labelled vertices into marked and unmarked sets of sizes $k,l$, the number of trees with that bipartition is $k^{l-1}l^{k-1}$. Repeatedly remove the least labelled leaf until one edge remains, logging its neighbour in the list of the neighbour's colour. Each list has length one less than the size of the opposite colour. To decode, choose the least remaining vertex absent from both remaining lists, read from the opposite list and delete that leaf. Occurrences count degree minus one. The list lengths ensure that such a leaf exists and its list of neighbours is available, then the final two vertices are joined.
+
+Choose the marked set, name the edges and forget the vertex labels. An automorphism fixing all edge names fixes each meeting point, then every leaf. Thus
+\[
+     N_{d,k}=\binom{d+1}{k}\frac{k^{d-k}(d+1-k)^{k-1}}{d+1}.
+\]
+The single-list leaf code counts $m^{m-2}$ labelled trees. With both markings the total here is $2m^{m-3}$. The code in \code{trees.py} constructs every tree through $d=7$ by splitting vertices.
+
+\startpage{08 \quad OBSERVABLE CONSEQUENCES}{When must two groups agree?}
+Call two groups tied if all full choices pair their answers by the same permutation. In coordinates centred at a descending solution, each group evaluates a nonzero linear form on the $k$ marked coefficients. Ties are exactly proportional evaluation vectors. Otherwise the two forms have rank two, so all nine ordered answer pairs occur.
+
+\topic{Read the ties from the tree}
+A displacement $t$ of the folded graph is a set of directions, up to complement. It gives a tie if and only if the values $\omega\cdot t$ modulo two are identical on every marked mask. Colour the vertices by these values and, if necessary, reverse both colours to make the marked vertices zero. A tree edge changes value precisely when its name belongs to $t$.
+
+Thus $t$ is exactly the boundary of some subset of unmarked vertices. Conversely the boundary of any such subset works by the path rule. Each unmarked vertex contributes its incident edges, disjoint from the contributions of the other unmarked vertices. All these edge sets are nonempty and together partition the $d$ directions.
+
+\lead{Each group has $2^{d-k}$ tied groups including itself. There are $2^{d-1}$ groups in all. When $k<d$ the closest distinct tied group is at distance equal to the smallest unmarked degree.}
+
+Indeed there are $d+1-k$ independently selectable nonempty stars of edges. Complementation divides their $2^{d+1-k}$ unions by two. Any nontrivial union and its complement both have size at least the smallest degree. Taking a smallest star achieves that distance.
+
+\topic{How far away a failure can hide}
+Use two unmarked vertices joined through a common marked neighbour. Attach marked leaves to give the two unmarked vertices degrees $\lfloor d/2\rfloor$ and $\lceil d/2\rceil$. There are $3^{d-1}$ choices. Tied groups are as far apart as possible in the folded graph. Testing all nearer pairs would see all nine answer pairs every time.
+
+For seven factors, 420 of the 672 systems with $k=6$ have their first ties at distance three. Another 210 have theirs at distance two, and 42 at distance one. These numbers come from enumerating the trees, then evaluating every displacement directly.
+
+\remark{If all group pairs have independently selectable members, then $k=d$ and the arithmetic family follows. This criterion uses information from full choices. The next test uses only the relations on small sets.}
+
+\startpage{09 \quad A STRONGER LOCAL TEST}{What changes on a diagonal?}
+Partition the $d$ directions into three nonempty blocks $A,B,C$. Starting at any lift $x$, allow a whole block to flip at once. Modulo complement there are four groups, a rectangle. Any two blocks can serve as its two moves. Assume that \emph{one} Latin table is supplied on each such quartet of groups, irrespective of how it is reached.
+
+\topic{An eight-group condition}
+Partition into four nonempty blocks. Hold one block fixed and flip the other three independently. For every starting point and every choice of fixed block require the usual cube test. Require also that all 81 completions respect the six diagonal rectangles. To get a diagonal, flip two moving blocks together and use the remaining moving block as the other move. There are three choices of pair and two parallel positions for each.
+
+\lead{\textbf{Theorem.} With these rectangle supports given, the eight-group condition forces the arithmetic system on all rectangles up to independent renaming. Conversely that system passes every test.}
+
+\topic{Step one. A path cannot pass}
+Take three single moving directions and hold the rest fixed. By page 6 their projected tree is either a star or a path. For a path order the edges $i,j,k$. Up to translating all masks, its four functions have masks
+\[
+                     \varnothing,\quad i,\quad ij,\quad ijk .
+\]
+Here concatenation denotes a subset. Restrict to the diagonal moving $i,k$ together and $j$ separately. The four masks become $00,10,11,01$. All four characters occur, so all $3^4=81$ assignments on that rectangle arise among the completions. A Latin table has room for only 27. Renamings cannot remove this contradiction.
+
+Thus every elementary triple projects to a star. Any tree that is not a star contains three consecutive edges of a simple path. Contracting the other edges preserves that path, a contradiction. We have forced the star. Choose its centre as the empty mask. On the lift, after the renamings on pages 5--7, every elementary face now has the ordinary parallelogram law.
+
+\topic{A finite check of the obstruction}
+Of 512 homogeneous compatible cube systems, exactly 128 allow all six diagonal rectangles. Each of the other 384 fails on precisely two. Offsets only rename the entries. The program \code{diagonals.py} determines this by computing the eight vertex forms in four free inputs and testing all possible diagonal normals.
+
+\remark{Elementary cubes alone leave both signs of the star possible. The requirement that different descriptions of the very same rectangle agree settles the sign.}
+
+\startpage{10 \quad THE RETURN SIGN}{Two routes to one rectangle}
+\topic{Step two. Extend the ordinary law to blocks}
+On the lift take any disjoint nonempty $A,B$ leaving $C$ nonempty. We prove the parallelogram law for the moves $A,B$ by induction on $|A|+|B|$. The singleton case holds by page 9. Otherwise split a larger block, say $A=P\cup Q$, into two nonempty parts.
+
+On the cube with moves $P,Q,B$ all six faces obey the ordinary law by the induction hypothesis. Its solutions are affine functions of its three bits. Their restrictions to the diagonal with moves $P\cup Q,B$ fill the ordinary 27 entries, because the two separate slopes on $P,Q$ can have any sum. The diagonal table must contain those entries, so equality follows. This proves the induction for all lifts.
+
+\topic{Step three. Compare the two descriptions}
+Use the same lift at the start. Write $a,b,c,e$ for the values there and after flipping $A,B,A\cup B$ respectively. The route with $A,C$ reaches the complementary lifts of the last two groups in reverse order. The two equations are
+\[
+                        a+e=b+c,\qquad a+Hc=b+He .
+\]
+They describe the same 27 entries. With $H=+1$ their intersection requires $a=b$ and $c=e$, leaving only nine. Thus $H=-1$. Conversely with this sign the laws agree. The functions $w\cdot s$ restrict to affine functions on every such cube, and all its affine functions occur by choosing one coefficient in each of the four nonempty blocks. They also give all 27 entries on every rectangle. This proves the theorem.
+
+\topic{One prime where the answers differ}
+Use the catalogue with factors $191,199,211,229,239$ and direction weights $1,2,4,8,16$. Take $A=\{1\}$, $B=\{2,4\}$, $C=\{8,16\}$ starting at zero. The source IDs in ordinary coordinates are $3x+u+1$ for address $x$ and $u=0,1,2$.
+
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Group & 0 & 1 & 6 & 7\\\midrule
+Member chosen by $450{,}811$ & 2 & 0 & 2 & \textbf{0}\\
+Source ID & 3 & 4 & 21 & 22\\\bottomrule
+\end{tabular}
+\end{center}
+Those are its only four positive sources. With $a=2,b=0,c=2$, route one gives $e=0$. Route two gives $0$ with negative return and $1$ with positive return. This example uses the original member names. Inferring the names from anonymous data requires many observations.
+
+\startpage{11 \quad TWO CHECKS ON THE ASSUMPTIONS}{How much can local checks miss?}
+\topic{How different are the two stars?}
+Compare the two star systems after any independent renaming. The relative slopes on the lift form a real sign function $f$ with $f(\bar x)=-f(x)$. The two face normals agree up to scalar exactly where $f$ is constant on the lifted face. Offsets cannot repair differing normals.
+
+Expand $f$ in real sign characters with coefficients $\hat f(S)$ under the uniform measure. Orthogonality gives $\sum_S\hat f(S)^2=1$ and the empty coefficient vanishes. Average over a uniform two-face, first choosing the free pair $I$ uniformly. Averaging a character over the free bits kills it precisely when $S\cap I\ne\varnothing$. Therefore the expected within-face variance is
+\[
+                  \sum_{S\ne\varnothing}\hat f(S)^2
+                    \Pr(S\cap I\ne\varnothing)\ \ge\ 2/d .
+\]
+Variance is at most one, zero on a constant face. Thus at least $2/d$ of all faces must change. Equality holds for a single-bit character with zero offsets. Each changed normal costs 18 of the original 27 entries, since two independent equations leave nine. The sharp minimum is $n(d-1)/4$ faces, or 16 of 40 at five factors and 1,152 of 5,760 at ten. All $2^{16}$ sign choices were checked in the first case.
+
+\topic{What if the graph itself is unknown?}
+Even the graph need not follow. Identifying points in $Q_7$ differing by the first five bits gives the same order, degree and local cubes, with a five-cycle where the ordinary fold has shortest odd cycle seven.
+
+For a precise variant suppose a connected simple triangle-free graph on $n$ vertices has degree $d$, every two-edge path with distinct ends lies in a unique square, and any three incident edges extend to a cube. Transport a frame of edge names across an edge via opposite edges of squares, retaining the traversed name. The map on incident edges is bijective by reversal. Two successive distinct moves commute on frames, since every third name travels through their common cube. Repetition cancels. Hence the moves give a locally bijective map from $Q_d$ onto the graph. Adjacent fibres have equal size by path lifting, so each has size two.
+
+The involution exchanging partners preserves edges. Cube automorphisms are signed coordinate permutations since the origin and its neighbours determine all further images by squares. Up to changing bit origins, the involution flips $r$ bits, fixes $s$ and swaps $t$ pairs. Its minimum displacement $r$ is at least five. A shorter path would project to a loop, a backtrack, a triangle or a square failing to close on the lift. Squares lift closed by uniqueness.
+
+\remark{With the additional common-edge-sign condition, integrate the edge signs as on page 5 to obtain ordinary laws. The partner acts up to a constant sign. On $1,s_1,\ldots,s_d$ its negative and positive eigenspaces have dimensions $r+t$ and $1+s+t$. Only the all-bit fold with negative return reaches $d$. Direct elimination checks every type through ten factors.}
+
+\startpage{12 \quad THE FOUR-ANSWER FAMILY}{Which four groups can occur?}
+In (1) a four-answer test selects four different groups. Project away $\langle b\rangle$ to test their support. Here is an exact description of the \emph{complete abstract} family. Arrange four representatives as the rows of a sign matrix. Columns count up to simultaneous reversal, giving eight possible types.
+
+\topic{Case one. Some three rows see fewer than four types}
+There must be three types on those rows, since two types allow only two different rows up to reversal. Tie the coordinates of each type with their fixed relative signs. The three rows occupy three corners of a three-block rectangle. Choose orientations by fixing one block throughout. The fourth corner is forced by the parallelogram identity in the projected group. If it is absent, the support is impossible. If present, subtracting the four equations (1) forces the same identity on members since $b$ has order three.
+
+All 27 entries are attainable. Impose the relative signs in the three blocks by integer linear equations. Pack finitely many equations $L_j=0$ into $\sum_j B^j L_j=0$ using $B>\max_{j,s}|L_j(s)|$. Reduction modulo $B$ and division prove equivalence. A prime modulus larger than the absolute bound and larger than four makes this exact on the sign inputs. Combine it with $u=w\cdot s$ modulo three. Coprimality makes the product cyclic. The three free block coefficients give every affine choice on the rectangle.
+
+\topic{Case two. Every three rows see four types}
+A missing type cannot be one row flip from another missing type, since deleting that row would lose a type. Modulo column reversal, each of the four even types is one flip from every odd type. Thus all four types of at least one parity occur. Select such columns. They are mutually orthogonal, with determinant of magnitude 16. All 81 member assignments are possible over $\F$.
+
+To isolate exactly these four directions, express the other columns rationally in terms of the four selected columns and impose the cleared linear equations by the preceding packing method. Reorient selected columns so the first row is positive. Each other row then has two negatives among the four positions by orthogonality. On the selected columns numbered $1,2,3,4$ impose
+\[
+                       s_2+s_3+s_4-3s_1=0\bmod4 .
+\]
+With $s_1=1$ this selects exactly the four patterns with an even number of negatives. Each determines all other signs. Combining this modulus with the large prime and three again gives a cyclic group.
+
+\remark{In particular a fourth group is forced whenever an observed pair is an edge. Flipping that bit preserves the entire projected support, since subtracting the adjacent equations annihilates twice its coefficient.}
+
+\startpage{13 \quad COUNTING AND RECONSTRUCTION}{How to read an anonymous panel}
+A rectangle determines its three coordinate blocks by proportionality of columns. Each partition has $2^{d-3}$ possible internal sign patterns. For the second case let $C_k=\sum_{j=0}^k(-1)^j\binom{k}{j}(8-j)^d$, counting column sequences containing $k$ specified types. The counts of rectangles and unrestricted supports are
+\[
+ R=2^{d-3}\frac{3^d-3\cdot2^d+3}{6},\qquad
+ U=\frac{2^{d-4}}{24}(2C_4-C_8).
+\]
+In the second formula include either entire parity class, multiply by $2^d$ column orientations, then divide by $2^4$ row orientations and $4!$ row orders. The four directions are necessarily distinct by rank.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+$d$ & Rectangles & Unrestricted & Impossible & $27R+81U$ sets\\\midrule
+5&100&120&1,600&12,420\\
+6&720&4,360&30,880&372,600\\
+7&4,816&124,320&506,240&10,199,952\\\bottomrule
+\end{tabular}
+\end{center}
+Checking all distinct sets against a recovered labelling and comparing total size certifies completeness. We accepted the shuffled complete five-factor family and rejected its alteration at one set. The actual prime panels are incomplete.
+
+\topic{How the finite reconstruction worked}
+Start from the row pairs that never appear together. Every true triple forms a triangle there. Repeatedly use a row in only one remaining triangle to force its group. This first idea stalled at six factors through 100 million and at seven through both cutoffs.
+
+For those cases we tried the $n$ most frequent rows in the distinct four-sets. \emph{Every pair} appeared together, certifying one representative per group. Use the four-sets entirely within these representatives. When triples were already known, project all sets to groups instead.
+
+Link each pair in a four-set to its opposite pair. Page 12 shows that if one is an edge so is the other, in the same direction. Discard entire connected components containing two pairs sharing a vertex. The survivors in each panel formed exactly $d$ perfect matchings with no common edge. Every true edge must survive, so the degree count forces this graph. Name a vertex and order its neighbours arbitrarily. Extend to all addresses via the other common neighbour on each square. Check the full adjacency list.
+
+For the remaining rows allow only groups whose representative never appeared with that row. Remove full groups and repeated addresses. Whenever two assigned groups form an edge, the other pair must be translates in that direction. Also exclude hypothetical edges without the matching translate. At seven factors through 100 million the counts assigned were $64,185,192$. All placements were forced given the model.
+
+\startpage{14 \quad THE SEVEN-FACTOR TEST}{From 68 forced squares to 336}
+Use the first five, six and seven factors of $191,199,211,229,239,241,251$. We retained each distinct four-answer set once, shuffled the source names and withheld the primes and original coordinates. The smaller panel goes through 100 million, the larger through 300 million. There was no choice of witnesses to fill missing squares.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}\toprule
+Factors&Groups&Squares&Distinct sets, small / large&\multicolumn{2}{c}{Locally unique}\\
+&&&&Small&Large\\\midrule
+5&16&40&3,138 / 5,070&40&40\\
+6&32&120&5,419 / 10,095&119&120\\
+7&64&336&5,921 / 13,853&68&201\\\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{First route, used for the predictions}
+Try the two star signs of page 3. Give each row an unknown name in $\F$. Require the sum in each triple to vanish and impose the equations from all observations on elementary squares. With positive return the dimension is one, accounting only for a constant name. With negative return it is $d+1$. The $d$-dimensional space of shifts $w\cdot s$ constant within groups is always present. We found a further vector bijective on every triple. Every possible bijective naming therefore differs only by a common scaling and a shift of this kind. The family of sections is unchanged. Check every remaining observation by page 12.
+
+\topic{Second route, checked after the prediction freeze}
+Discard the fitted member names. Order each triple by anonymous row number. On each square start with all 24 Latin laws and keep those containing the observed entries. For each cube consider \emph{all} 41,472 systems of page 4. Discard a face candidate if even one incident cube has no compatible system using it. Update all faces simultaneously.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+Seven factors, smaller panel &\multicolumn{5}{c}{Squares with this many laws}& Cubes fixed\\
+&1&2&3&4&8&out of 280\\\midrule
+Initial&68&74&34&47&113&53\\
+One pass&292&33&8&3&0&270\\
+Two passes&336&0&0&0&0&280\\\bottomrule
+\end{tabular}
+\end{center}
+The product of the list sizes goes from $2^{507}3^{34}$ to $3{,}606{,}947{,}894{,}919{,}168$ to one. These are upper bounds on joint choices. Each deletion is necessary, and the final system exists by checking each cube. Its edge signs agree and their product on the loop $0,1,3,7,15,31,63,0$ is $(-)(-)(-)(-)(+)(-)(+)=-1$.
+
+\remark{Correction to the preliminary calculation. The intermediate product 16 applies only to the stronger 10,368 systems with common edge signs. Both computations reach exactly the same unique result after two passes.}
+
+\startpage{15 \quad VALIDATION AND LIMITS}{What appeared in a later interval?}
+The two cutoffs gave the same predicted family for each catalogue. We saved the three lists and local checksums before opening the one-third responses for $300{,}000{,}000<p\le350{,}000{,}000$. Among 2,551,201 primes in the interval we obtained the following results.
+
+\begin{center}
+\begin{tabular}{rrrrrr}\toprule
+Factors&Occurrences&Predicted&Distinct seen&Missing&Extra\\\midrule
+5&277,111&243&243&0&0\\
+6&276,408&729&729&0&0\\
+7&276,155&2,187&2,187&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{The sets of anonymous patterns agreed in both directions. This predicts the repertoire of possible answers. It leaves open which answer a particular prime will give, how often it occurs, and when the last missing pattern first appears.}
+
+\topic{A separate check from the recurrence}
+The scan uses the reduction on page 17. For each distinct early or later pattern we retained one prime. Starting again from the two initial terms $v_0,v_1$ in each source, put $\lambda=9+4\sqrt5$, $\mu=9-4\sqrt5$ and $z=v_1-\lambda v_0$. Then
+\[
+        (\lambda-\mu)v_j=\bar z\,\lambda^j-z\,\mu^j .
+\]
+For the retained split primes the two roots are distinct. When both components are nonzero, a term vanishes exactly when $z/\bar z$ belongs to the subgroup generated by $\lambda/\mu$ in one component. If its generator has order $h$, this is equivalent to $z^h$ being scalar. With both components zero every term vanishes, and with exactly one zero none does. The scalar test handles both cases.
+
+The second implementation checked primality and all $4{,}373{,}808$ individual source answers for these witnesses. It verifies positive and negative answers for each saved representative. Completeness of the interval scans still uses the forward calculation.
+
+\topic{Scope and reproducibility}
+The three catalogues share factors. Their two early samples are nested. The fallback for recovering the graph was exploratory, as was the all-cube reanalysis. At five factors the smaller panel alone fixes all 100 rectangle laws, including 60 beyond the elementary squares. At seven it covers 2,361 of 4,816 rectangles. We draw no conclusion that arbitrary prime panels fill every rectangle.
+
+Run \code{bash replay.sh} for regeneration, or \code{bash replay.sh --quick} for the saved panels. The plan and prediction freeze are local records. A fresh independent derivation of the four cube types and the marked-tree correspondence would be particularly valuable.
+
+\remark{This classification concerns the incidence rules on triples. The trees used in earlier determinant bounds have a different definition. No equivalence between those two uses of trees has been established.}
+
+\startpage{16 \quad FOLLOW-UP AFTER VALIDATION}{The missing twenty-seventh entry}
+Return to the four groups $0,1,6,7$ on page 10. The scan through 300 million contained 26 distinct four-answer patterns on exactly these groups. The missing case had first three members $2,0,1$. We recorded it separately in \code{rectangle.md} before extending the search.
+
+\begin{center}\renewcommand{\arraystretch}{1.36}
+\begin{tabular}{lccc}\toprule
+First two members $(a,b)$ & $c=0$ & $c=1$ & $c=2$\\\midrule
+$(0,0)$&918,361&11,285,731&9,420,391\\
+$(0,1)$&49,491,991&90,993,691&50,600,881\\
+$(0,2)$&56,840,131&138,306,691&19,068,211\\
+$(1,0)$&84,116,521&53,097,841&7,519,591\\
+$(1,1)$&1,081,981&29,062,801&148,110,481\\
+$(1,2)$&196,527,691&78,703,561&19,079,569\\
+$(2,0)$&28,080,181&\textbf{\color{rust}425,821,969}&450,811\\
+$(2,1)$&91,201,681&62,230,141&31,022,911\\
+$(2,2)$&46,863,991&48,211,831&166,682,251\\\bottomrule
+\end{tabular}
+\end{center}
+\remark{One prime witness for every starting triple. The fourth answer is $e=b+c-a$ modulo three. Each prime accepts exactly the four specified sources in this catalogue.}
+
+\topic{The prediction and the search}
+For the missing entry the rule forces $e=0+1-2=2$ modulo three. Thus we sought the exact set of one-based source IDs $\{3,4,20,24\}$. The search above 300 million found the highlighted prime. In particular the alternative positive return on the second route would give $e=2+1-0=0$ modulo three.
+
+\topic{A direct check, one term at a time}
+For each prime in the table and every source, start the recurrence at $(v_0,v_1)$ modulo the prime. Apply $(a,b)\mapsto(b,18b-a)$ until the starting pair returns. The map is invertible, so this examines an entire period including every zero. The 27 witnesses required $1{,}023{,}857{,}616$ such steps altogether.
+
+At the new prime the period was $5{,}914{,}194$. The first zero indices, counting from zero in the four listed sources, were $381{,}144$, $1{,}343{,}405$, $1{,}593{,}013$ and $2{,}555{,}274$. The other 44 sources had no zero anywhere in the period.
+
+\lead{This completes one observed rectangle. The earlier validation concerned one-third responses on a separate interval. Neither calculation guarantees a prime witness for every abstract four-answer pattern in general.}
+
+\startpage{17 \quad THE ARITHMETIC INPUT}{Why a prime gives a square rule}
+For clarity we give the reduction behind (1). Use distinct odd primes $q_i\equiv \pm1\pmod5$ and choose $\pi_i=t_i+r_i\sqrt5$ of absolute norm $q_i$. A bar denotes conjugation. In each group choose $s_d=+1$. Form $z$ by cubing the product of the chosen $\pi_i$ for $s_i=+1$ and $\bar\pi_i$ for $s_i=-1$, then multiplying by $1,1+\sqrt5,3+\sqrt5$ for members $0,1,2$ respectively.
+
+Put $\ph=(1+\sqrt5)/2$ and $\epsilon=2+\sqrt5=\ph^3$. If $z=t+r\sqrt5$, a source has terms $U(\epsilon^j z)$, where
+\[
+ U(z)=t^2+5tr+5r^2
+      =\tfrac14(\epsilon z^2+\bar\epsilon\,\bar z^2).
+\]
+The characteristic roots $\epsilon^2,\bar\epsilon^2$ have sum 18 and product one. Shifting the start by a power of $\epsilon$ preserves whether a zero occurs modulo a prime, since the recurrence is invertible and periodic. Negation changes no term. Conjugating the start reverses the index by $j\mapsto-j-1$, which also preserves occurrence. These are the equivalences used to reduce the starts.
+
+\topic{Which primes can contribute?}
+Use primitive integral starts as in the code. For odd $p\ne5$ with 5 a nonsquare, the discriminant of $U$ excludes a zero at a primitive pair. At 2 the form has no nonzero zero, and at 5 the norm is a unit and $U\equiv t^2$. At a base prime exactly one conjugate component vanishes, so $U$ is again nonzero. The other primes admit a square root of 5 modulo $p$, with both components of $z$ nonzero.
+
+\topic{Reduction at those remaining primes}
+With one choice of that root put $R=z/\bar z$ and $h=\operatorname{ord}(\epsilon^4)$ in the multiplicative group of the field. Since $\bar\epsilon=-\epsilon^{-1}$, a zero occurs exactly when $\epsilon^{4j+2}R^2=1$ for some $j$. The subgroup of order $h$ is exactly the set of $h$-th roots of unity. Thus the criterion is $(\epsilon^2 R^2)^h=1$. The three member multipliers have ratios $1,-\ph^2,\ph^4$. With $\delta_i=\pi_i/\bar\pi_i$ we obtain
+\[
+           \epsilon^{2h}\prod_i(\delta_i^{6h})^{s_i}(\ph^{4h})^u=1.
+\]
+The first factor squares to one and the member factor cubes to one. This is (1) in multiplicative notation. It proves the restriction on actual patterns, leaving the existence of primes for prescribed patterns as a separate question.
+
+\startpage{18 \quad THE FOUR CONNECTIONS}{What remains a hypothesis?}
+\topic{Two different maxima}
+The local question is consistency around a cube [1,2]. On the ordinary lift, page 6 identifies a maximum class of VC dimension one [3]. Its binary masks give a tree with $d$ uniquely named edges. \emph{All} those trees have the same $d+1$ vertices. The second maximum is different. Only the star with its leaves marked preserves $d$ independent ternary coefficients after the fold.
+
+In the star coordinates the ordinary lifted law is the parallelogram law of the standard one-step nilspace on the additive group $\F$ [4]. A diagonal restriction is a cube morphism. Our problem starts with different namings and unknown equations at different places. The proof on pages 9--10 recovers the common lifted law and the way opposite lifts must be identified.
+
+With $s_d=1$ and $s_i=1-2x_i$ the surviving $w\cdot s$ are exactly
+\[
+             a_0+\sum_{i=1}^{d-1}a_i x_i,\qquad x\in\{0,1\}^{d-1}.
+\]
+This is the degree-one affine Cartesian evaluation code [5], equivalently linear evaluation on the projective torus over $\F$ [6]. Every nonconstant difference is nonzero at least once on each pair along a bit with nonzero coefficient. A single bit attains equality. Thus two different patterns disagree on at least half the groups.
+
+\topic{An arithmetic hypothesis for the whole class}
+\lead{For each fixed admissible catalogue of page 17 with $d\ge5$, suppose we can use every prime. We hypothesise that the four-positive observations suffice to recover the groups, the folded graph and all 27 entries on each three-block rectangle. We also hypothesise that the one-third responses realise every word of the resulting code.}
+The first part asks for enough prime witnesses for recognition. It does not demand that every unrestricted abstract four-set occurs. The second part asks for arithmetic realisation of every full choice. Together they connect the four descriptions above in this particular recurrence. They make no assertion about all primes in arbitrary recurrences.
+
+\topic{Evidence and remaining work}
+Pages 14--16 give finite experiments. GS55, pages 7--10, proves the abstract reconstruction and gives a conditional route to arithmetic witnesses under specified distribution assumptions. We do not claim an unconditional transfer for arbitrary catalogues in this release. A proof could supply a family of prime witnesses spanning the required observations. A counterexample could exhibit an admissible catalogue with a provably forbidden affine word. Absence below a finite cutoff would leave that question open.
+
+\startpage{19 \quad REFERENCES AND REPRODUCTION}{Sources and scope of review}
+\topic{Prior results used for comparison}
+\textbf{[1]} V. E. Adler. \href{https://home.itp.ac.ru/~adler/E/e.pdf\#page=358}{Quad-equations}, section 1. The local criterion compares the three computations at the top of a cube.
+
+\textbf{[2]} J. Atkinson. \href{https://arxiv.org/abs/0903.4428}{Linear quadrilateral lattice equations and multidimensional consistency}, section 2. This treats complex coefficients with matching opposite faces. We begin with individual ternary Latin relations.
+
+\textbf{[3]} B. I. P. Rubinstein, P. L. Bartlett and J. H. Rubinstein. \href{https://www.bipr.net/papers/RBR07-JCSS.pdf\#page=24}{Shifting: One-Inclusion Mistake Bounds and Sample Compression}, Lemma 36. The one-inclusion graph of a maximum VC-dimension-one class is a tree with uniquely labelled edges.
+
+\textbf{[4]} P. Candela. \href{https://arxiv.org/abs/1601.03693}{Notes on nilspaces: algebraic aspects}, section 1.1 and Propositions 2.1.2--3. These give the standard lifted cubes and their behaviour under restrictions.
+
+\textbf{[5]} H. H. L\'opez, C. Renter\'ia-M\'arquez and R. H. Villarreal. \href{https://arxiv.org/abs/1202.0085}{Affine Cartesian codes}, section 1. Take the field of three elements and the grid $\{0,1\}^{d-1}$.
+
+\textbf{[6]} E. Sarmiento, M. Vaz Pinto and R. H. Villarreal. \href{https://arxiv.org/abs/1009.4966}{The minimum distance of parameterized codes on projective tori}. The nonzero elements in our field are exactly the two signs.
+
+\topic{How to check this working paper}
+The \href{https://github.com/tripptytrip/golden-spectrum}{Golden Spectrum repository} contains the papers, study plans, generators, saved observations and checks. In the repository root run \code{python3 check\_bridge.py} to check the code interpretation against the later observations. Run \code{bash verify.sh --quick} to reproduce the reconstructions or \code{bash verify.sh --search} to regenerate the prime panels and repeat the witness searches. All file paths in the earlier pages of this paper refer to the \code{gs56} directory.
+
+The initial plans and checksums document the local sequence of work. They have no independent timestamp. The experiments use related factor lists. Independent readers are particularly invited to examine the normalisation in the cube lemma, the classification modulo renaming, and the quantifiers on diagonal completions.
+
+\lead{\textbf{Research status.} Michael (\href{https://github.com/tripptytrip}{tripptytrip}) directed the project. Rowan is the name used for the OpenAI assistant that contributed to the mathematics, proofs, software, experiments and writing. This is an AI-assisted working paper for independent checking. Peer review and a full priority search are outstanding.}
+\end{document}
+

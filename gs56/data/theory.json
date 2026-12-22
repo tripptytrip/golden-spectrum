@@ -1,0 +1,583 @@
+{
+  "order_three": [
+    12,
+    24
+  ],
+  "cubes": 41472,
+  "five_changes": {
+    "16": 10,
+    "22": 160,
+    "24": 400,
+    "26": 960,
+    "27": 480,
+    "28": 1680,
+    "29": 1920,
+    "30": 1712,
+    "31": 2560,
+    "32": 4320,
+    "33": 4800,
+    "34": 5520,
+    "35": 9024,
+    "36": 4780,
+    "37": 8000,
+    "38": 11280,
+    "39": 4960,
+    "40": 2970
+  },
+  "5": [
+    {
+      "flipped": 5,
+      "unchanged": 0,
+      "swapped_pairs": 0,
+      "sign": -1,
+      "dimension": 5,
+      "sections": 243
+    },
+    {
+      "flipped": 5,
+      "unchanged": 0,
+      "swapped_pairs": 0,
+      "sign": 1,
+      "dimension": 1,
+      "sections": 3
+    }
+  ],
+  "6": [
+    {
+      "flipped": 5,
+      "unchanged": 1,
+      "swapped_pairs": 0,
+      "sign": -1,
+      "dimension": 5,
+      "sections": 243
+    },
+    {
+      "flipped": 5,
+      "unchanged": 1,
+      "swapped_pairs": 0,
+      "sign": 1,
+      "dimension": 2,
+      "sections": 9
+    },
+    {
+      "flipped": 6,
+      "unchanged": 0,
+      "swapped_pairs": 0,
+      "sign": -1,
+      "dimension": 6,
+      "sections": 729
+    },
+    {
+      "flipped": 6,
+      "unchanged": 0,
+      "swapped_pairs": 0,
+      "sign": 1,
+      "dimension": 1,
+      "sections": 3
+    }
+  ],
+  "7": [
+    {
+      "flipped": 5,
+      "unchanged": 2,
+      "swapped_pairs": 0,
+      "sign": -1,
+      "dimension": 5,
+      "sections": 243
+    },
+    {
+      "flipped": 5,
+      "unchanged": 2,
+      "swapped_pairs": 0,
+      "sign": 1,
+      "dimension": 3,
+      "sections": 27
+    },
+    {
+      "flipped": 5,
+      "unchanged": 0,
+      "swapped_pairs": 1,
+      "sign": -1,
+      "dimension": 6,
+      "sections": 729
+    },
+    {
+      "flipped": 5,
+      "unchanged": 0,
+      "swapped_pairs": 1,
+      "sign": 1,
+      "dimension": 2,
+      "sections": 9
+    },
+    {
+      "flipped": 6,
+      "unchanged": 1,
+      "swapped_pairs": 0,
+      "sign": -1,
+      "dimension": 6,
+      "sections": 729
+    },
+    {
+      "flipped": 6,
+      "unchanged": 1,
+      "swapped_pairs": 0,
+      "sign": 1,
+      "dimension": 2,
+      "sections": 9
+    },
+    {
+      "flipped": 7,
+      "unchanged": 0,
+      "swapped_pairs": 0,
+      "sign": -1,
+      "dimension": 7,
+      "sections": 2187
+    },
+    {
+      "flipped": 7,
+      "unchanged": 0,
+      "swapped_pairs": 0,
+      "sign": 1,
+      "dimension": 1,
+      "sections": 3
+    }
+  ],
+  "8": [
+    {
+      "flipped": 5,
+      "unchanged": 3,
+      "swapped_pairs": 0,
+      "sign": -1,
+      "dimension": 5,
+      "sections": 243
+    },
+    {
+      "flipped": 5,
+      "unchanged": 3,
+      "swapped_pairs": 0,
+      "sign": 1,
+      "dimension": 4,
+      "sections": 81
+    },
+    {
+      "flipped": 5,
+      "unchanged": 1,
+      "swapped_pairs": 1,
+      "sign": -1,
+      "dimension": 6,
+      "sections": 729
+    },
+    {
+      "flipped": 5,
+      "unchanged": 1,
+      "swapped_pairs": 1,
+      "sign": 1,
+      "dimension": 3,
+      "sections": 27
+    },
+    {
+      "flipped": 6,
+      "unchanged": 2,
+      "swapped_pairs": 0,
+      "sign": -1,
+      "dimension": 6,
+      "sections": 729
+    },
+    {
+      "flipped": 6,
+      "unchanged": 2,
+      "swapped_pairs": 0,
+      "sign": 1,
+      "dimension": 3,
+      "sections": 27
+    },
+    {
+      "flipped": 6,
+      "unchanged": 0,
+      "swapped_pairs": 1,
+      "sign": -1,
+      "dimension": 7,
+      "sections": 2187
+    },
+    {
+      "flipped": 6,
+      "unchanged": 0,
+      "swapped_pairs": 1,
+      "sign": 1,
+      "dimension": 2,
+      "sections": 9
+    },
+    {
+      "flipped": 7,
+      "unchanged": 1,
+      "swapped_pairs": 0,
+      "sign": -1,
+      "dimension": 7,
+      "sections": 2187
+    },
+    {
+      "flipped": 7,
+      "unchanged": 1,
+      "swapped_pairs": 0,
+      "sign": 1,
+      "dimension": 2,
+      "sections": 9
+    },
+    {
+      "flipped": 8,
+      "unchanged": 0,
+      "swapped_pairs": 0,
+      "sign": -1,
+      "dimension": 8,
+      "sections": 6561
+    },
+    {
+      "flipped": 8,
+      "unchanged": 0,
+      "swapped_pairs": 0,
+      "sign": 1,
+      "dimension": 1,
+      "sections": 3
+    }
+  ],
+  "9": [
+    {
+      "flipped": 5,
+      "unchanged": 4,
+      "swapped_pairs": 0,
+      "sign": -1,
+      "dimension": 5,
+      "sections": 243
+    },
+    {
+      "flipped": 5,
+      "unchanged": 4,
+      "swapped_pairs": 0,
+      "sign": 1,
+      "dimension": 5,
+      "sections": 243
+    },
+    {
+      "flipped": 5,
+      "unchanged": 2,
+      "swapped_pairs": 1,
+      "sign": -1,
+      "dimension": 6,
+      "sections": 729
+    },
+    {
+      "flipped": 5,
+      "unchanged": 2,
+      "swapped_pairs": 1,
+      "sign": 1,
+      "dimension": 4,
+      "sections": 81
+    },
+    {
+      "flipped": 5,
+      "unchanged": 0,
+      "swapped_pairs": 2,
+      "sign": -1,
+      "dimension": 7,
+      "sections": 2187
+    },
+    {
+      "flipped": 5,
+      "unchanged": 0,
+      "swapped_pairs": 2,
+      "sign": 1,
+      "dimension": 3,
+      "sections": 27
+    },
+    {
+      "flipped": 6,
+      "unchanged": 3,
+      "swapped_pairs": 0,
+      "sign": -1,
+      "dimension": 6,
+      "sections": 729
+    },
+    {
+      "flipped": 6,
+      "unchanged": 3,
+      "swapped_pairs": 0,
+      "sign": 1,
+      "dimension": 4,
+      "sections": 81
+    },
+    {
+      "flipped": 6,
+      "unchanged": 1,
+      "swapped_pairs": 1,
+      "sign": -1,
+      "dimension": 7,
+      "sections": 2187
+    },
+    {
+      "flipped": 6,
+      "unchanged": 1,
+      "swapped_pairs": 1,
+      "sign": 1,
+      "dimension": 3,
+      "sections": 27
+    },
+    {
+      "flipped": 7,
+      "unchanged": 2,
+      "swapped_pairs": 0,
+      "sign": -1,
+      "dimension": 7,
+      "sections": 2187
+    },
+    {
+      "flipped": 7,
+      "unchanged": 2,
+      "swapped_pairs": 0,
+      "sign": 1,
+      "dimension": 3,
+      "sections": 27
+    },
+    {
+      "flipped": 7,
+      "unchanged": 0,
+      "swapped_pairs": 1,
+      "sign": -1,
+      "dimension": 8,
+      "sections": 6561
+    },
+    {
+      "flipped": 7,
+      "unchanged": 0,
+      "swapped_pairs": 1,
+      "sign": 1,
+      "dimension": 2,
+      "sections": 9
+    },
+    {
+      "flipped": 8,
+      "unchanged": 1,
+      "swapped_pairs": 0,
+      "sign": -1,
+      "dimension": 8,
+      "sections": 6561
+    },
+    {
+      "flipped": 8,
+      "unchanged": 1,
+      "swapped_pairs": 0,
+      "sign": 1,
+      "dimension": 2,
+      "sections": 9
+    },
+    {
+      "flipped": 9,
+      "unchanged": 0,
+      "swapped_pairs": 0,
+      "sign": -1,
+      "dimension": 9,
+      "sections": 19683
+    },
+    {
+      "flipped": 9,
+      "unchanged": 0,
+      "swapped_pairs": 0,
+      "sign": 1,
+      "dimension": 1,
+      "sections": 3
+    }
+  ],
+  "10": [
+    {
+      "flipped": 5,
+      "unchanged": 5,
+      "swapped_pairs": 0,
+      "sign": -1,
+      "dimension": 5,
+      "sections": 243
+    },
+    {
+      "flipped": 5,
+      "unchanged": 5,
+      "swapped_pairs": 0,
+      "sign": 1,
+      "dimension": 6,
+      "sections": 729
+    },
+    {
+      "flipped": 5,
+      "unchanged": 3,
+      "swapped_pairs": 1,
+      "sign": -1,
+      "dimension": 6,
+      "sections": 729
+    },
+    {
+      "flipped": 5,
+      "unchanged": 3,
+      "swapped_pairs": 1,
+      "sign": 1,
+      "dimension": 5,
+      "sections": 243
+    },
+    {
+      "flipped": 5,
+      "unchanged": 1,
+      "swapped_pairs": 2,
+      "sign": -1,
+      "dimension": 7,
+      "sections": 2187
+    },
+    {
+      "flipped": 5,
+      "unchanged": 1,
+      "swapped_pairs": 2,
+      "sign": 1,
+      "dimension": 4,
+      "sections": 81
+    },
+    {
+      "flipped": 6,
+      "unchanged": 4,
+      "swapped_pairs": 0,
+      "sign": -1,
+      "dimension": 6,
+      "sections": 729
+    },
+    {
+      "flipped": 6,
+      "unchanged": 4,
+      "swapped_pairs": 0,
+      "sign": 1,
+      "dimension": 5,
+      "sections": 243
+    },
+    {
+      "flipped": 6,
+      "unchanged": 2,
+      "swapped_pairs": 1,
+      "sign": -1,
+      "dimension": 7,
+      "sections": 2187
+    },
+    {
+      "flipped": 6,
+      "unchanged": 2,
+      "swapped_pairs": 1,
+      "sign": 1,
+      "dimension": 4,
+      "sections": 81
+    },
+    {
+      "flipped": 6,
+      "unchanged": 0,
+      "swapped_pairs": 2,
+      "sign": -1,
+      "dimension": 8,
+      "sections": 6561
+    },
+    {
+      "flipped": 6,
+      "unchanged": 0,
+      "swapped_pairs": 2,
+      "sign": 1,
+      "dimension": 3,
+      "sections": 27
+    },
+    {
+      "flipped": 7,
+      "unchanged": 3,
+      "swapped_pairs": 0,
+      "sign": -1,
+      "dimension": 7,
+      "sections": 2187
+    },
+    {
+      "flipped": 7,
+      "unchanged": 3,
+      "swapped_pairs": 0,
+      "sign": 1,
+      "dimension": 4,
+      "sections": 81
+    },
+    {
+      "flipped": 7,
+      "unchanged": 1,
+      "swapped_pairs": 1,
+      "sign": -1,
+      "dimension": 8,
+      "sections": 6561
+    },
+    {
+      "flipped": 7,
+      "unchanged": 1,
+      "swapped_pairs": 1,
+      "sign": 1,
+      "dimension": 3,
+      "sections": 27
+    },
+    {
+      "flipped": 8,
+      "unchanged": 2,
+      "swapped_pairs": 0,
+      "sign": -1,
+      "dimension": 8,
+      "sections": 6561
+    },
+    {
+      "flipped": 8,
+      "unchanged": 2,
+      "swapped_pairs": 0,
+      "sign": 1,
+      "dimension": 3,
+      "sections": 27
+    },
+    {
+      "flipped": 8,
+      "unchanged": 0,
+      "swapped_pairs": 1,
+      "sign": -1,
+      "dimension": 9,
+      "sections": 19683
+    },
+    {
+      "flipped": 8,
+      "unchanged": 0,
+      "swapped_pairs": 1,
+      "sign": 1,
+      "dimension": 2,
+      "sections": 9
+    },
+    {
+      "flipped": 9,
+      "unchanged": 1,
+      "swapped_pairs": 0,
+      "sign": -1,
+      "dimension": 9,
+      "sections": 19683
+    },
+    {
+      "flipped": 9,
+      "unchanged": 1,
+      "swapped_pairs": 0,
+      "sign": 1,
+      "dimension": 2,
+      "sections": 9
+    },
+    {
+      "flipped": 10,
+      "unchanged": 0,
+      "swapped_pairs": 0,
+      "sign": -1,
+      "dimension": 10,
+      "sections": 59049
+    },
+    {
+      "flipped": 10,
+      "unchanged": 0,
+      "swapped_pairs": 0,
+      "sign": 1,
+      "dimension": 1,
+      "sections": 3
+    }
+  ]
+}

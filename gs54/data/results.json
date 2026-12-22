@@ -1,0 +1,81 @@
+{
+  "early_primes": 168,
+  "early_distinct": 26,
+  "later_primes": 6444,
+  "later_distinct": 623,
+  "repeats_from_early": 1,
+  "pairwise": {
+    "dimension": 10,
+    "rank": 21,
+    "determinant": 9788159070,
+    "binary_checked": 2097152,
+    "survivors": 30,
+    "directions": 10
+  },
+  "different_row_profiles": {
+    "21": 1528,
+    "22": 1530,
+    "23": 1533,
+    "24": 1535,
+    "25": 1535,
+    "26": 1536
+  },
+  "anonymous_rows": {
+    "candidate_triples": 513,
+    "forced_triples": 512,
+    "rank": 10,
+    "nowhere_zero": 20,
+    "axes": 10,
+    "cuts": 45
+  },
+  "reference_positions_zero_based": [
+    18,
+    20,
+    14,
+    7,
+    4,
+    11,
+    6,
+    9,
+    16,
+    10
+  ],
+  "possible_patterns": 59049,
+  "first_occurrences": [
+    109,
+    541,
+    811,
+    829,
+    1279,
+    1999,
+    2251,
+    3331,
+    4051,
+    4159,
+    4231,
+    4861,
+    5059,
+    5581,
+    5869,
+    6229,
+    7219,
+    7669,
+    8731,
+    8821,
+    8929,
+    9739,
+    10099,
+    10459,
+    11719,
+    12421
+  ],
+  "validation": {
+    "new_patterns": 622,
+    "exact_patterns": 622,
+    "binary_answers": 955392,
+    "errors": 0,
+    "controls": 622,
+    "controls_with_valid_counts": 0,
+    "controls_exact": 0
+  }
+}

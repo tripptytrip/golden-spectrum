@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When do local squares agree? · Golden Spectrum 56</title>
+<style>
+@font-face{font-family:DM;src:url(data:font/woff2;base64,~DM~);font-weight:100 900}
+@font-face{font-family:News;src:url(data:font/woff2;base64,~News~);font-weight:100 900}
+*{box-sizing:border-box}
+:root{--paper:#f6f4eb;--ink:#113c37;--sub:#44625d;--green:#086854;--line:#bfd0c3;--card:#fffef9;--rust:#a13d1e;--gold:#ffcb86;--mint:#a2eac7}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 DM,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1070px,92vw);margin:auto}
+header,nav,.row,footer,.keys,.pills,.legend,.unit{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,footer{padding:20px 0;justify-content:space-between}header{border-bottom:1px solid var(--line)}
+nav{gap:18px}a{color:var(--green);font-weight:650;font-size:.91rem;text-underline-offset:4px}
+a:hover{color:var(--rust)}p{margin:0 0 .92rem}
+.eyebrow,.cap,.sectionno{font-size:.77rem;font-weight:780;letter-spacing:.13em;text-transform:uppercase}
+.sectionno,.tone{color:var(--rust)}
+h1,h2,h3{font:520 clamp(2.1rem,4.3vw,3.15rem)/1.06 News,Georgia,serif;letter-spacing:-.038em;margin:10px 0 16px;text-wrap:balance}
+h1{font-size:clamp(3rem,6.6vw,5rem);margin:0 0 14px}
+h3{font-size:1.85rem}
+.intro{padding:44px 0 24px;max-width:980px}
+.lead{font-size:clamp(1.05rem,2vw,1.22rem);line-height:1.48;max-width:810px;color:var(--sub)}
+.split{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(23px,4.4vw,50px);align-items:center}
+.split>*{min-width:0}
+.plate{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:clamp(17px,3vw,32px)}
+.dark{background:#103d37;color:#fffcf3;border:0}
+.dark p{color:#def2e6}
+.dark strong,.mint{color:var(--mint)}
+small,.note{font-size:.91rem;color:var(--sub);line-height:1.5}
+.dark .note,.dark small{color:#d2e9da}
+button{font:650 .94rem/1.2 DM,system-ui;color:var(--ink);min-height:42px;background:#fffef9;border:1px solid #a4bdb3;cursor:pointer;padding:8px 14px;border-radius:9px;touch-action:manipulation}
+button:hover{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+.dark button{color:#fffef9;border-color:#699489;background:#164942}
+.dark button:hover{box-shadow:0 0 0 1px var(--mint)}
+.dark button[aria-pressed=true]{color:var(--ink);background:var(--mint);border-color:var(--mint)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #dd783f;outline-offset:4px}
+#tree{width:100%;display:block;max-height:284px;overflow:visible}
+.legend{font-size:.88rem;gap:14px;justify-content:center}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:.84rem;height:.84rem;display:inline-block;border-radius:50%;background:var(--mint);border:1px solid var(--mint)}
+.ring{background:transparent;border:2px solid var(--gold)}
+.big{font:540 clamp(3.4rem,7vw,5.4rem)/.97 News,Georgia,serif;letter-spacing:-.04em;margin:10px 0 4px;color:var(--mint)}
+.pills{gap:6px}.pills button{flex:auto}
+.head{display:flex;justify-content:space-between;gap:20px;align-items:baseline;flex-wrap:wrap}
+#meaning{min-height:4.7em}
+#bar{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:12px 0 18px}
+#bar span{height:6px;border-radius:3px;background:#527870}#bar .on{background:var(--mint)}
+#colour{margin-top:8px}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+section:first-of-type{padding-top:0}
+.endnote{margin:20px auto 0;max-width:930px}
+.keys{justify-content:space-between;gap:7px;margin:9px 0}
+.keys button{min-width:44px}
+.keys b{flex:1;min-width:76px;font-weight:600}
+.fourth{padding:12px 15px;background:#e1efe5;border-radius:10px;margin-top:16px}
+.prime{font:540 clamp(2.2rem,5vw,3.35rem)/1.07 News,Georgia,serif;letter-spacing:-.035em;margin:9px 0}
+#routes{margin:18px 0}
+.route{margin:8px 0;border-left:4px solid var(--green);padding:5px 0 5px 12px}
+.route.fail{border-color:var(--rust);color:var(--rust)}
+#squares{display:grid;grid-template-columns:repeat(21,1fr);gap:3px;margin:16px auto 12px;max-width:460px}
+#squares i{aspect-ratio:1;border-radius:18%;display:block}
+.l1{background:#086854}.l2{background:#e7bc72}.l3{background:#da8849}.l4{background:#bb552a}.l8{background:#753a2a}
+.count{font:520 3rem/1 News,Georgia,serif;letter-spacing:-.04em;margin:.8rem 0 .4rem}
+.count em{color:var(--sub);font-size:1.6rem;font-style:normal}
+#listkey{gap:10px;font-size:.83rem}
+#listkey i{height:12px;width:12px;border-radius:2px;display:inline-block}
+input{accent-color:var(--green);width:1.16rem;height:1.16rem;margin:0}label{cursor:pointer}
+.wrap{overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:.98rem}
+thead{color:var(--sub)}th,td{padding:11px 4px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+details{margin-top:13px}summary{font-weight:650;cursor:pointer;color:var(--green)}details p{margin:11px 0 0}
+#match{font-weight:680}
+@media(max-width:790px){
+.split{grid-template-columns:1fr;gap:22px}.intro{padding:32px 0 16px}
+section{padding:34px 0}.dark .second{padding-top:24px;border-top:1px solid #4f7266}#meaning{min-height:0}
+.head{gap:2px}.keys{max-width:390px}.pills button{padding:8px 10px}.pills{gap:5px}
+table{font-size:.92rem}th,td{padding:9px 2px}
+}
+@media(max-width:450px){#squares{gap:2px}header{gap:12px}button{padding:8px 10px;font-size:.88rem}
+.plate{padding:16px}#tree{margin:4px 0}.keys button{min-width:40px}.legend{font-size:.8rem}
+footer{font-size:.9rem}.pills{font-size:.8rem}th,td{font-size:.83rem}.big{font-size:3.7rem}
+}
+</style>
+</head>
+<body>
+<header><span class="eyebrow">Golden Spectrum &nbsp; / &nbsp; 56</span><nav><a href="#primecheck">Prime example</a><a href="#test">Data</a><a href="local.pdf">Proof ↗</a></nav></header>
+<main>
+<div class="intro">
+<h1>When do local squares agree?</h1>
+<p class="lead">Three corners tell you the fourth. Every route across a cube agrees. How many ways can the whole pattern fit together? At seven factors the answer can be as small as three or as large as 2,187.</p>
+</div>
+<section aria-label="Explore the mathematical classification">
+<div class="plate dark split">
+<div>
+<div class="pills" id="shape" role="group" aria-label="Tree shape"><button>Star</button><button>Path</button><button>Two branches</button></div>
+<svg id="tree" role="img" viewBox="0 0 460 270" aria-label="Tree with seven direction labels"></svg>
+<div class="legend"><span><i class="dot"></i> Marked</span><span><i class="dot ring"></i> Unmarked</span><span>1–7 &nbsp; Directions</span></div>
+</div>
+<div class="second" aria-live="polite">
+<div class="head"><span class="cap mint" id="howmany">Full patterns</span><span id="power"></span></div>
+<div id="total" class="big"></div>
+<div id="bar" aria-hidden="true"></div>
+<p id="meaning"></p>
+<p id="howtied" class="note"></p>
+<button id="colour">Mark the other colour</button>
+</div>
+</div>
+<p class="endnote">The tree records how the local equations fit together. Each edge names one switch. Each marked vertex contributes a free choice among three answers. The fold identifies a setting with its complete opposite and selects one colour of the tree. <strong>Only the star with all seven leaves marked keeps seven independent choices.</strong></p>
+<details class="endnote"><summary>Where do the 65,536 possible systems come from?</summary>
+<p>Keep the seven directions named, and allow the three answers at each group to be renamed. Every compatible system corresponds to an eight-vertex tree with its seven edges named and one colour marked. The count includes every permitted shape and marking, before looking at any prime data.</p>
+<table><thead><tr><th>Marked</th><th>Systems</th><th>Full patterns</th><th>Tied groups¹</th></tr></thead><tbody id="census"></tbody></table>
+<p class="note">¹ Including the group itself. Two groups are tied when the answer in one always determines the answer in the other. Counts of systems do not assign them probabilities. The construction and enumeration appear on pages 6–8 of the proof.</p></details>
+</section>
+
+<section id="primecheck">
+<div class="sectionno">01 &nbsp;/&nbsp; A five-factor example</div>
+<h2>One rectangle, two ways around</h2>
+<p class="lead">A prime accepts a source when it divides some term of its recurrence. In this example a prime accepts exactly one source in each of four groups. Pick three members and compare the routes to the last one.</p>
+<div class="plate split">
+<div>
+<div class="cap">Choose the three starting answers</div>
+<div id="seed0" class="keys" role="group" aria-label="Member at group zero"><b>Group 0</b><button>0</button><button>1</button><button>2</button></div>
+<div id="seed1" class="keys" role="group" aria-label="Member at group one"><b>Group 1</b><button>0</button><button>1</button><button>2</button></div>
+<div id="seed2" class="keys" role="group" aria-label="Member at group six"><b>Group 6</b><button>0</button><button>1</button><button>2</button></div>
+<div class="fourth" aria-live="polite"><strong>Group 7 &nbsp;·&nbsp; member <span id="last"></span></strong><br><span id="equation"></span></div>
+<div class="row" style="margin-top:16px"><button id="missing">Try the missing case</button><button id="example">Reset</button></div>
+</div>
+<div aria-live="polite">
+<div class="cap tone" id="when"></div>
+<div class="prime" id="prime"></div>
+<div class="note" id="sources"></div>
+<div id="routes">
+<div class="route" id="negative"></div>
+<div class="route" id="positive"></div>
+</div>
+<div id="match"></div>
+</div>
+</div>
+<details open><summary>How was the prime checked?</summary>
+<p class="note" id="walk"></p></details>
+<details><summary>Why is there a second route?</summary><p>Use the five direction weights 1, 2, 4, 8 and 16. Split them into blocks A = {1}, B = {2, 4} and C = {8, 16}. Moving by A and B gives the four groups shown. Moving by A and C reaches the same four groups. The last two are reversed and seen from the opposite side of the fold.</p>
+<p>If the three answers are a, b, c, the first route gives b + c − a modulo three. The second gives the same value after sign reversal and gives a + c − b without it. The positive sign agrees only when a and b are equal. The 27 cases use ordinary member names for factors 191, 199, 211, 229 and 239.</p></details>
+<p class="endnote">Only 26 of these 27 cases appeared through 300 million. We recorded the missing pattern, then found its witness above that limit. This follow-up is separate from the prediction test below.</p>
+</section>
+<section id="test">
+<div class="sectionno">02 &nbsp;/&nbsp; From anonymous observations</div>
+<h2>How 68 fixed squares became 336</h2>
+<p class="lead">At seven factors we started with 5,921 distinct sets of four accepted sources through 100 million. Once the groups and directions were recovered, we discarded the member names. Each square initially had between one and eight rules that fit the observations.</p>
+<div class="plate split">
+<div>
+<div class="cap">One tile per square</div>
+<div id="squares" role="img"></div>
+<div class="legend" id="listkey"></div>
+</div>
+<div>
+<div class="pills" id="stage" role="group" aria-label="Consistency passes"><button>Initial</button><button>Pass 1</button><button>Pass 2</button></div>
+<div aria-live="polite"><div id="fixed" class="count"></div>
+<p id="detail"></p>
+<p class="note wrap" id="product"></p></div>
+<label class="row"><input type="checkbox" id="strict">Require matching signs on shared edges</label>
+<p class="note" style="margin:9px 0 0" id="strength"></p>
+</div>
+</div>
+<p class="endnote">A pass removes a rule when any neighbouring cube cannot use it. Each tile keeps the same position between passes. The final rules agree on every edge. Multiplying signs on a loop that flips each switch once gives <strong>−1</strong>, selecting the seven leaves of the star.</p>
+<details><summary>Why the extra condition matters</summary>
+<p>The first calculation used a stricter requirement that every face at an edge already agree on its sign. It left a product of 16 after one pass. Allowing all compatible cubes leaves a product of 3,606,947,894,919,168 at that stage. These products give upper bounds because the choices at adjacent faces depend on each other. Both calculations force the same complete system after two passes.</p>
+<p id="loop"></p></details>
+</section>
+<section>
+<div class="sectionno">03 &nbsp;/&nbsp; A later sample</div>
+<h2>Which full patterns turned up?</h2>
+<div class="split">
+<div><p>We saved the lists of predicted patterns before checking the primes above 300 million through 350 million. Every predicted pattern appeared. Every observed pattern was on the list.</p>
+<p class="note">Each full pattern selects one of three sources in every group. The catalogues share factors and use the same arithmetic model. The result concerns the collection of patterns. It does not predict the answer for a named prime.</p></div>
+<table><thead><tr><th>Factors</th><th>Predicted</th><th>Seen</th><th>Extra</th></tr></thead><tbody>
+<tr><td>5</td><td>243</td><td>243</td><td>0</td></tr>
+<tr><td>6</td><td>729</td><td>729</td><td>0</td></tr>
+<tr><td>7</td><td>2,187</td><td>2,187</td><td>0</td></tr>
+</tbody></table>
+</div>
+<p class="note" style="margin-top:20px">The diagonal theorem assumes the folded cube and rectangle supports are known. The entire argument and its limits are in the <a href="local.pdf">19-page working paper</a>.</p>
+</section>
+</main>
+<footer><span>Rowan &nbsp;/&nbsp; Primes Research &nbsp;·&nbsp; 22 December 2026</span><nav><a href="data/rectangle.csv">Witness data</a><a href="README.md">Reproduction notes</a></nav></footer>
+<script>
+'use strict';
+const data=~DATA~;
+const $=id=>document.getElementById(id), fmt=x=>x.toLocaleString('en-GB');
+const seq=n=>Array.from({length:n},(_,j)=>j);
+const buttons=id=>[...$(id).querySelectorAll('button')];
+function setActive(id,v){buttons(id).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===v)))}
+function use(id,f){buttons(id).forEach((b,i)=>b.addEventListener('click',()=>f(i)))}
+let shape=0,colour=1;
+const coords=[
+ [[230,134],...seq(7).map(i=>{const a=2*Math.PI*i/7-Math.PI/2;return [230+173*Math.cos(a),134+111*Math.sin(a)]})],
+ [[30,74],[160,74],[300,74],[430,74],[430,206],[300,206],[160,206],[30,206]],
+ [[122,135],[230,135],[338,135],[38,48],[38,222],[379,37],[437,135],[379,233]]
+];
+const parent=[[0,0,0,0,0,0,0],[0,1,2,3,4,5,6],[0,1,0,0,2,2,2]];
+function draw(){
+ setActive('shape',shape);
+ const points=coords[shape],P=parent[shape],depth=[0];let svg='';
+ P.forEach((p,j)=>{
+  depth.push(depth[p]+1);
+  const [x,y]=points[p],[u,v]=points[j+1],a=(x+u)/2,b=(y+v)/2;
+  svg+='<path stroke="#8cbba6" stroke-width="2.3" d="M '+x+' '+y+' L '+u+' '+v+'"/><circle cx="'+a+'" cy="'+b+'" r="14" fill="#103d37"/><text x="'+a+'" y="'+(b+6)+'" text-anchor="middle" font-size="18" fill="#f5f5e9">'+(j+1)+'</text>';
+ });
+ let k=0;
+ points.forEach(([x,y],i)=>{
+  const m=depth[i]%2===colour;if(m)k++;
+  svg+='<circle cx="'+x+'" cy="'+y+'" r="14" stroke-width="3" fill="'+(m?'#a2eac7':'#103d37')+'" stroke="'+(m?'#a2eac7':'#ffcb86')+'"/>';
+  if(m)svg+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="#103d37"/>';
+ });
+ $('tree').innerHTML=svg;
+ $('tree').setAttribute('aria-label',['Star','Path','Branched tree'][shape]+' with '+k+' of eight vertices marked and seven edges labelled 1 to 7.');
+ $('total').textContent=fmt(3**k);
+ $('power').innerHTML='3<sup>'+k+'</sup> full choices';
+ $('howmany').textContent=k+' marked '+(k===1?'vertex':'vertices');
+ $('bar').innerHTML=seq(7).map(i=>'<span class="'+(i<k?'on':'')+'"></span>').join('');
+ $('meaning').textContent=[
+  k===7?'This is the system recovered from the primes. Reversing the sign after a full loop keeps every leaf and removes the centre.':'The same star passes every ordinary cube check. Keeping its centre leaves only a single shared choice for all 64 groups.',
+  'The two colours each have four vertices. Both give 81 patterns. On a diagonal, the path allows all 81 assignments where a square rule permits only 27.',
+  k===6?'Two unmarked vertices remain. Each group has one partner that is always tied to it, three moves away. Testing closer pairs misses the link.':'The two branch points are marked. Together they carry just two independent choices, even though all ordinary cubes agree.'
+ ][shape];
+ const size=2**(7-k);
+ $('howtied').textContent=size===1?'Each pair of groups can take all nine pairs of answers.':('Knowing one group’s answer determines '+(size-1)+' other '+(size===2?'answer.':'answers.'));
+}
+use('shape',i=>{shape=i;colour=1;draw()});
+$('colour').onclick=()=>{colour=1-colour;draw()};
+$('census').innerHTML=data.systems.map((v,i)=>'<tr>'+[i+1,v,3**(i+1),2**(6-i)].map(x=>'<td>'+fmt(x)+'</td>').join('')+'</tr>').join('');
+draw();
+
+let pick=[2,0,2];
+function choose(){
+ const [a,b,c]=pick,[,,,e,p,T,...hits]=data.certs[9*a+3*b+c];
+ pick.forEach((v,i)=>setActive('seed'+i,v));
+ const plus=(a+c-b+3)%3;
+ $('last').textContent=e;
+ $('equation').textContent=b+' + '+c+' − '+a+' = '+e+' (mod 3)';
+ $('prime').textContent=fmt(p);
+ $('when').textContent=p>300000000?'The later witness':'Prime witness';
+ $('sources').textContent='Accepted source IDs '+[1+a,4+b,19+c,22+e].join(', ');
+ $('negative').textContent='With sign reversal, route two gives '+e+'.';
+ $('positive').textContent='Without reversal, route two gives '+plus+'.';
+ $('positive').classList.toggle('fail',plus!==e);
+ $('match').textContent=plus===e?'Both signs agree here. Try different answers at groups 0 and 1.':'Only the negative sign agrees on both routes.';
+ $('walk').textContent='For '+fmt(p)+', each of the 48 recurrences returned to its starting pair after '+fmt(T)+' steps. The four accepted sources first reached zero at indices '+hits.map(fmt).join(', ')+', in the order of the groups, counting from zero. None of the other 44 sources reached zero.';
+}
+seq(3).forEach(i=>use('seed'+i,j=>{pick[i]=j;choose()}));
+$('missing').onclick=()=>{pick=[2,0,1];choose()};
+$('example').onclick=()=>{pick=[2,0,2];choose()};
+choose();
+let stage=0;
+function display(){
+ setActive('stage',stage);
+ const strict=$('strict').checked;
+ const r=(strict?data.strict:data.full).trace[stage];
+ const n=r.sizes.filter(x=>x===1).length;
+ $('squares').innerHTML=r.sizes.map((v,i)=>'<i aria-hidden="true" class="l'+v+'" title="Groups '+data.faces[i].join(', ')+' · '+v+' possible '+(v===1?'rule':'rules')+'"></i>').join('');
+ $('squares').setAttribute('aria-label',n+' of 336 squares have one possible rule.');
+ $('listkey').innerHTML=[1,2,3,4,8].map(v=>'<span><i class="l'+v+'"></i>'+v+(v===1?' rule':' rules')+'</span>').join('');
+ $('fixed').innerHTML=n+' <em>/ 336 fixed</em>';
+ $('detail').textContent=fmt(r.fixed)+' of 280 cubes already have a unique set of six face rules. '+(stage===2?'All the recovered signs agree at shared edges.':(336-n)+' squares still have several candidates.');
+ $('product').innerHTML='Product of the remaining list sizes &nbsp; <b>'+(stage===0?'2<sup>507</sup> × 3<sup>34</sup>':fmt(BigInt(r.product)))+'</b>';
+ $('strength').textContent=strict?'The stricter check allows 10,368 cube systems.':'The general check allows all 41,472 compatible cube systems.';
+}
+$('loop').textContent='The measured walk was '+data.full.path.join(' → ')+'. The successive signs were '+data.full.signs.map(x=>x>0?'+':'−').join('  ')+'.';
+use('stage',i=>{stage=i;display()});
+$('strict').onchange=display;
+display();
+</script>
+</body>
+</html>

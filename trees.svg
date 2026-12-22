@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="324" viewBox="0 0 1080 324" role="img" aria-labelledby="t desc">
+<title id="t">Three compatible trees for seven directions</title>
+<desc id="desc">A star marked at the centre has three patterns. A path marked on alternating vertices has 81. Mark all seven leaves of a star to get 2,187.</desc>
+<rect width="1080" height="324" rx="20" fill="#0f3935"/>
+<path d="M360 26V298M720 26V298" stroke="#46665f"/>
+<g font-family="DejaVu Sans, sans-serif" text-anchor="middle">
+<text x="180" y="39" fill="#f3f8ed" font-size="19" font-weight="400">Star · centre marked</text>
+<path stroke-width="2.5" stroke="#88b7a3" d="M180.00 133.00L180.00 64.00"/>
+<path stroke-width="2.5" stroke="#88b7a3" d="M180.00 133.00L264.44 89.98"/>
+<path stroke-width="2.5" stroke="#88b7a3" d="M180.00 133.00L285.29 148.35"/>
+<path stroke-width="2.5" stroke="#88b7a3" d="M180.00 133.00L226.86 195.17"/>
+<path stroke-width="2.5" stroke="#88b7a3" d="M180.00 133.00L133.14 195.17"/>
+<path stroke-width="2.5" stroke="#88b7a3" d="M180.00 133.00L74.71 148.35"/>
+<path stroke-width="2.5" stroke="#88b7a3" d="M180.00 133.00L95.56 89.98"/>
+<circle stroke-width="3" cx="180.00" cy="133.00" r="10.5" fill="#a3edc9" stroke="#a3edc9"/>
+<circle stroke-width="3" cx="180.00" cy="64.00" r="10.5" fill="#0f3935" stroke="#ffca88"/>
+<circle stroke-width="3" cx="264.44" cy="89.98" r="10.5" fill="#0f3935" stroke="#ffca88"/>
+<circle stroke-width="3" cx="285.29" cy="148.35" r="10.5" fill="#0f3935" stroke="#ffca88"/>
+<circle stroke-width="3" cx="226.86" cy="195.17" r="10.5" fill="#0f3935" stroke="#ffca88"/>
+<circle stroke-width="3" cx="133.14" cy="195.17" r="10.5" fill="#0f3935" stroke="#ffca88"/>
+<circle stroke-width="3" cx="74.71" cy="148.35" r="10.5" fill="#0f3935" stroke="#ffca88"/>
+<circle stroke-width="3" cx="95.56" cy="89.98" r="10.5" fill="#0f3935" stroke="#ffca88"/>
+<text x="180" y="258" fill="#a3edc9" font-size="29" font-weight="700">3 patterns</text>
+<text x="180" y="290" fill="#e1ede5" font-size="17" font-weight="400">1 independent choice</text>
+<text x="540" y="39" fill="#f3f8ed" font-size="19" font-weight="400">Path · alternating marks</text>
+<path stroke-width="2.5" stroke="#88b7a3" d="M433.00 94.00L504.00 94.00"/>
+<path stroke-width="2.5" stroke="#88b7a3" d="M504.00 94.00L576.00 94.00"/>
+<path stroke-width="2.5" stroke="#88b7a3" d="M576.00 94.00L647.00 94.00"/>
+<path stroke-width="2.5" stroke="#88b7a3" d="M647.00 94.00L647.00 171.00"/>
+<path stroke-width="2.5" stroke="#88b7a3" d="M647.00 171.00L576.00 171.00"/>
+<path stroke-width="2.5" stroke="#88b7a3" d="M576.00 171.00L504.00 171.00"/>
+<path stroke-width="2.5" stroke="#88b7a3" d="M504.00 171.00L433.00 171.00"/>
+<circle stroke-width="3" cx="433.00" cy="94.00" r="10.5" fill="#0f3935" stroke="#ffca88"/>
+<circle stroke-width="3" cx="504.00" cy="94.00" r="10.5" fill="#a3edc9" stroke="#a3edc9"/>
+<circle stroke-width="3" cx="576.00" cy="94.00" r="10.5" fill="#0f3935" stroke="#ffca88"/>
+<circle stroke-width="3" cx="647.00" cy="94.00" r="10.5" fill="#a3edc9" stroke="#a3edc9"/>
+<circle stroke-width="3" cx="647.00" cy="171.00" r="10.5" fill="#0f3935" stroke="#ffca88"/>
+<circle stroke-width="3" cx="576.00" cy="171.00" r="10.5" fill="#a3edc9" stroke="#a3edc9"/>
+<circle stroke-width="3" cx="504.00" cy="171.00" r="10.5" fill="#0f3935" stroke="#ffca88"/>
+<circle stroke-width="3" cx="433.00" cy="171.00" r="10.5" fill="#a3edc9" stroke="#a3edc9"/>
+<text x="540" y="258" fill="#a3edc9" font-size="29" font-weight="700">81 patterns</text>
+<text x="540" y="290" fill="#e1ede5" font-size="17" font-weight="400">4 independent choices</text>
+<text x="900" y="39" fill="#f3f8ed" font-size="19" font-weight="400">Star · leaves marked</text>
+<path stroke-width="2.5" stroke="#88b7a3" d="M900.00 133.00L900.00 64.00"/>
+<path stroke-width="2.5" stroke="#88b7a3" d="M900.00 133.00L984.44 89.98"/>
+<path stroke-width="2.5" stroke="#88b7a3" d="M900.00 133.00L1005.29 148.35"/>
+<path stroke-width="2.5" stroke="#88b7a3" d="M900.00 133.00L946.86 195.17"/>
+<path stroke-width="2.5" stroke="#88b7a3" d="M900.00 133.00L853.14 195.17"/>
+<path stroke-width="2.5" stroke="#88b7a3" d="M900.00 133.00L794.71 148.35"/>
+<path stroke-width="2.5" stroke="#88b7a3" d="M900.00 133.00L815.56 89.98"/>
+<circle stroke-width="3" cx="900.00" cy="133.00" r="10.5" fill="#0f3935" stroke="#ffca88"/>
+<circle stroke-width="3" cx="900.00" cy="64.00" r="10.5" fill="#a3edc9" stroke="#a3edc9"/>
+<circle stroke-width="3" cx="984.44" cy="89.98" r="10.5" fill="#a3edc9" stroke="#a3edc9"/>
+<circle stroke-width="3" cx="1005.29" cy="148.35" r="10.5" fill="#a3edc9" stroke="#a3edc9"/>
+<circle stroke-width="3" cx="946.86" cy="195.17" r="10.5" fill="#a3edc9" stroke="#a3edc9"/>
+<circle stroke-width="3" cx="853.14" cy="195.17" r="10.5" fill="#a3edc9" stroke="#a3edc9"/>
+<circle stroke-width="3" cx="794.71" cy="148.35" r="10.5" fill="#a3edc9" stroke="#a3edc9"/>
+<circle stroke-width="3" cx="815.56" cy="89.98" r="10.5" fill="#a3edc9" stroke="#a3edc9"/>
+<text x="900" y="258" fill="#a3edc9" font-size="29" font-weight="700">2,187 patterns</text>
+<text x="900" y="290" fill="#e1ede5" font-size="17" font-weight="400">7 independent choices</text>
+</g></svg>

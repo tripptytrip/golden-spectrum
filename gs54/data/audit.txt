@@ -1,0 +1,8 @@
+Recovered from 210 off-diagonal counts. {'dimension': 10, 'rank': 21, 'determinant': 9788159070, 'binary_checked': 2097152, 'survivors': 30, 'directions': 10}
+Distinct signatures with nine and ten references: 58860 59049
+622 new patterns, 955392 individual answers, all correct.
+Recovered independently from the 26 anonymous answer columns. {'candidate_triples': 513, 'forced_triples': 512, 'rank': 10, 'nowhere_zero': 20, 'axes': 10, 'cuts': 45}
+Same 512 triples and all 45 unordered axis-pair cuts.
+Control. All 210 pair counts preserved, 69 three-way counts changed.
+T0, T1, T3 change from 60 to 61. Closure sizes 59049 and 177147.
+Both worked examples agree on all 512 triples.

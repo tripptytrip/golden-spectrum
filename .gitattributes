@@ -1,0 +1,14 @@
+* -text
+*.md text eol=lf
+*.py text eol=lf
+*.cpp text eol=lf
+*.cjs text eol=lf
+*.hpp text eol=lf
+*.sh text eol=lf
+*.tex text eol=lf
+*.cff text eol=lf
+*.svg text eol=lf
+*.html text eol=lf
+*.pdf binary
+*.woff2 binary
+*.gz binary

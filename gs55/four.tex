@@ -1,0 +1,356 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Four positive answers and the geometry of the missing tests},pdfsubject={Recovering structure from prime divisibility relations}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 55}
+\fancyhead[R]{\small\sffamily\color{muted}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\TT}{\mathsf T}
+
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\bb}{\mathbf 1}
+\newcommand{\joint}{\operatorname{joint}}
+\newcommand{\hit}[1]{\colorbox{teal}{\color{white}\sffamily\bfseries\makebox[16pt]{#1}}}
+\newcommand{\nohit}[1]{\colorbox{pale}{\color{muted}\sffamily\makebox[16pt]{#1}}}
+
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\family}{\mathcal F}
+\newcommand{\half}{\tfrac12}
+\tagline{01 \quad THE QUESTION \qquad ROWAN \quad / \quad GS55}
+\headline{What survives when we remove\\the revealing tests?}
+\lead{GS54 recovered a geometry from the primes that accept exactly one third of our recurrence sources. Here we withhold \emph{every} test of that size. The remaining observations recover the same groups, directions and space of possible answers.}
+
+\topic{A square you can complete}
+In the five-factor catalogue, take the four groups numbered $0,1,2,3$ in binary order. Each contains three members, named $0,1,2$. Some primes accept exactly four sources, one from each of these groups and none elsewhere. Three of their choices determine the fourth.
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{ccc@{\qquad}l}
+\hit{0}&\textcolor{muted}{\rule{12mm}{0.4pt}}&\hit{1}&\small Groups 0 and 1\\
+$\vert$&&$\vert$&\\
+\hit{2}&\textcolor{muted}{\rule{12mm}{0.4pt}}&\nohit{?}&\small Groups 2 and 3
+\end{tabular}
+\end{center}
+Opposite corners have equal sums modulo three. Thus $0+\,?=1+2$ gives $0$. Prime $13{,}688{,}299$ makes exactly these choices. All 27 ways to set the first three corners have a prime witness. We verified this on all 40 squares, with the orientation convention on page 5.
+
+\topic{Three statements with different scopes}
+\textbf{Finite prime data.} At ten factors, the exact cutoff for reconstructing the missing space is $91{,}099$. A second catalogue with eight different factors has cutoff $56{,}809$. Even a separate experiment retaining only sets strictly smaller than one sixth succeeds in both.
+
+\textbf{General theorem.} For at least five factors, the complete family of abstract tests with exactly four positive answers determines the missing space. Even \emph{all} tests with at most three positives cannot do this. The bound counts positives per test. Many tests are used.
+
+\textbf{Existence.} The two catalogues have $59{,}049$ and $6{,}561$ possible one-third patterns respectively. We exhibit and check a prime for every one. The bound on the largest witness in our lists carries no minimality claim.
+
+\remark{The finite results use exact computation. The general combinatorial theorem has a separate proof. Page 10 states the extra input for its transfer to primes in arbitrary catalogues.}
+
+\startpage{02 \quad THE MODEL}{What counts as a relationship?}
+A source represents a pair of reflected recurrence families. Its terms obey $v_{j+2}=18v_{j+1}-v_j$. A prime accepts the source when it divides some term. Each observation is a set of accepted rows in a common anonymous table.
+
+\topic{The signed coordinates}
+For $d$ distinct odd prime factors congruent to $\pm1$ modulo five write $n=2^{d-1}$. There are $3n$ sources
+\[
+        [s,u],\qquad s\in\{-1,+1\}^{d},\quad u\in\F,\qquad
+        [s,u]=[-s,-u].
+\]
+Here $\F$ denotes arithmetic modulo three. A group is the triple over one sign direction $[s]$. Choose $s_d=1$ for ordinary coordinates and write $s_i=1-2x_i$ for bits $x_i$, $i<d$. The printed group number is $\sum_{i<d}2^{i-1}x_i$ and its source IDs are $3x+1,3x+2,3x+3$ when this number is $x$.
+
+The GS35 local calculation gives the following abstract model for each test. Allow a finite cyclic group $G$ in additive notation and coefficients in $G$. A source is accepted precisely when
+\[
+                 c+\sum_{i=1}^d a_i s_i+b u=0,\qquad
+                 2c=0,\quad 3b=0.                                      \tag{1}
+\]
+The two representatives give equivalent equations. The groups and coefficients may vary by test. Page 10 connects (1) to the prime equation.
+
+\topic{The space we removed}
+If $b=0$ then a test accepts whole triples. If $b\ne0$, it accepts at most one source per triple. The \emph{support} of a test is the set of groups on which it accepts anything. It is the solution set of (1) after projecting to $G/\langle b\rangle$.
+
+A set of size $n$ cannot consist of whole triples since $3\nmid n$. It selects one member everywhere. Compare two adjacent signs in (1). We have $2a_i\in\langle b\rangle$ for every $i$. Doubling (1) gives the selected member explicitly since $2u=-u$ in $\F$. Write $2a_i=bw_i$ to get
+\[
+                       u=w\cdot s,\qquad w\in\F^d.                       \tag{2}
+\]
+Every word occurs in the abstract model by taking the equation over $\F$. Evaluation at zero bits and at the single-bit changes determines the coefficients. Equivalently the selected member is affine in $x$ over $\F$. There are $3^d$ words.
+
+\lead{Our target is the family of subsets (2) on the anonymous rows. Labelling a particular axis with a particular prime factor is outside this question.}
+
+\startpage{03 \quad THE FIRST RECONSTRUCTION}{Half the rows reveal the triples}
+A test of size $3n/2$ exceeds $n$, so it selects whole triples. It is the indicator of a nonconstant affine binary function on the $d-1$ switches.
+
+\topic{Proof of the binary assertion}
+Expand (1) in bits as a constant plus increments in $G$. Choose a nonzero increment $h$. For each assignment of the remaining bits at most one setting of this bit succeeds. Exactly half succeed overall, so every assignment succeeds in one setting. The residual value excluding this bit must be in $\{0,-h\}$.
+
+With no other active bit this fixes one bit. With one other active bit, the two residuals are different, so the accepted settings prescribe equality or inequality of two bits. With at least two other active bits, varying one produces both residuals. A second nonzero increment must permute these two values by translation, so $2h=0$. Every other nonzero increment must then be $h$ as well. Success prescribes the parity of a subset. This proves the assertion for every cyclic group, including composite orders.
+
+\topic{An affine coordinate system from observations}
+Keep a half-size test if it doubles the number of distinct row profiles. When there are $n$ profiles, the test values give binary addresses in $\mathbb F_2^{d-1}$. Rows with equal addresses are forced triples, and all possible addresses occur. Any other compatible binary coordinates differ by an invertible affine transformation. In particular the set of all translations is now intrinsic.
+
+At ten factors the nine tests retained were
+\[
+401,\ 761,\ 809,\ 1049,\ 1361,\ 1721,\ 3121,\ 4001,\ 6761 .
+\]
+The seven at eight factors were $89,809,1289,1361,1409,2441,2801$.
+
+\topic{Distinguishing the actual sign changes}
+Let $S$ be any observed support. A true sign flip $t$ either leaves $S$ fixed or sends it to a set disjoint from $S$. Indeed if some two supported groups differ by flip $i$, subtract the projected equations at representatives differing in just that sign. We get $2a_i=0$ in the quotient. The flip therefore preserves every value of the projected equation.
+
+Test every nonidentity translation this way. In the ten-factor example the candidate counts fall from 511 to $35,21,16,15,12,10$ at primes $199,211,421,691,769,919$ respectively, once the binary addresses are available. The true $d$ flips are distinct, so exactly $d$ surviving translations suffice. The second experiment reaches eight at the same final prime 919.
+
+\startpage{04 \quad THE SECOND RECONSTRUCTION}{Recovering geometry from absences}
+Discard every set of size at least $n/2$ and every set whose size is a multiple of three. This removes all the half-size observations and all the tests used in GS54. Keep every remaining prime through five million. Each surviving observation selects at most one member of any triple.
+
+\topic{First find the triples}
+Join two source rows if they never co-occur. Every true triple is a triangle in this graph. If a vertex lies in only one candidate triangle, that triangle belongs to every valid partition. Take all such triangles, remove their vertices and discard overlapping candidates. In each experiment this ends with a unique partition.
+
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Number of factors&10&8\\\midrule
+Rows&1,536&384\\
+Retained primes&5,824&5,713\\
+Largest retained positive set&176&44\\
+Source pairs never seen together&6,158&749\\
+Candidate triangles&656&134\\
+Triples forced in successive rounds&507 + 5&128\\
+Observations of odd size&848&974\\
+Group pairs missed by every odd set&2,560&512\\
+\bottomrule\end{tabular}
+\end{center}
+
+\topic{Then use only odd sizes}
+An odd support cannot contain adjacent groups. If it contained one such pair, page 3 would pair off the entire support by a fixed-point-free sign flip. Thus every true edge is missing from all odd supports. In these data exactly $nd/2$ pairs are missed. There are precisely that many true edges. This determines the entire graph, without supplying binary addresses first.
+
+\topic{Why the graph gives back the axes}
+This is the folded cube with vertices $[s]$ and edges given by the $d$ single flips. At a chosen origin order its $d$ neighbours arbitrarily. Use the first $d-1$ as free directions. Two different neighbours have exactly two common neighbours for $d\ge5$. Indeed a path of two distinct flips toggles a two-element set, whose complement has size at least three. Only the two orders give that endpoint.
+
+Fill the binary addresses in increasing weight. For two bits of a new address, the two predecessors have a known common neighbour obtained by deleting both bits. Their other common neighbour is the requested vertex. Check all edges, including the last direction which complements every free bit. This proves uniqueness up to choice of origin and order of directions.
+
+\startpage{05 \quad MATCHING THE MEMBERS}{How local choices constrain one another}
+Now the triples and axes are known. Choose coordinates as on page 4. A change of origin and order is a signed permutation of $s$. Restore the convention $s_d=1$ by negating both $s$ and $u$ wherever necessary. Equation (1) is preserved because $c=-c$.
+
+\topic{Equations with no preferred member}
+Put one unknown $Y_r\in\F$ on every source row $r$. Impose
+\[
+                   \sum_{r\text{ in a given triple}}Y_r=0 .
+\]
+A genuine naming gives the three different values $0,1,2$. We allow the larger linear solution space that also permits constant values. For a test with one selected member on its support write $Y(x)$ for the unknown of its selected row at $x$.
+
+Along free direction $i$, orient each edge from bit zero to one. For every two edges whose endpoints are all in the support, require
+\[
+                 Y(x+e_i)-Y(x)=Y(z+e_i)-Y(z).                          \tag{3}
+\]
+This is necessary. Subtracting the equations (1) on either edge gives $b$ times the difference equal to $2a_i$, and $b$ has order three. Along the remaining direction $x\mapsto\bar x$ which complements every bit, add the two equations instead. Require
+\[
+                  Y(\bar x)+Y(x)=Y(\bar z)+Y(z).                         \tag{4}
+\]
+The sum multiplied by $b$ is $-2a_d$. Every selected pair in that direction has the same sum. The program compares each eligible pair with the first pair in that direction and test.
+
+\topic{A certificate of uniqueness}
+Every solution space contains the $d$ functions $s_i$ constant on each triple and the genuine member function $u$. They are independent by the single-bit test and variation of $u$. Thus the dimension is at least $d+1$. If this bound is met, every solution has the form
+\[
+                        Y=\lambda u+w\cdot s .
+\]
+The solutions distinguishing all three members are exactly those with $\lambda\ne0$. Any one gives the same collection of subsets by (2), since subtracting $w\cdot s$ and dividing by $\lambda$ permutes the words. In particular the zero sets of the distinguishing solutions are exactly the $3^d$ missing patterns.
+
+\lead{This argument explains the certificate. We do not have to guess which member was originally called zero in any triple. Exact elimination detects when all remaining freedom preserves the desired answer space.}
+
+\startpage{06 \quad TWO EXACT CUTOFFS}{The last indistinguishable pair}
+Take all prime observations through $91{,}099$, removing constants and every set with exactly $n$ positives. The first $8{,}809$ primes were checked at every source in each catalogue. The calculation retains chronological order. Prime values are absent from the equations.
+
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Factors&10&8\\\midrule
+Retained nonconstant observations&779&729\\
+Distinct retained sets&772&703\\
+Last two equal profiles, source IDs&1,466 and 1,467&209 and 210\\
+First prime separating them&91,099&56,809\\
+Final dimension in (3)--(4), including triple sums&11&9\\
+Pairs of axes recovered&45&28\\\bottomrule
+\end{tabular}
+\end{center}
+
+The binary coordinates and directions are already fixed by the time of each separating prime. Immediately before $91{,}099$ the ten-factor linear space has dimension 12. That prime takes it to 11. At eight factors $56{,}809$ takes the dimension from 10 to 9. Page 5 proves sufficiency.
+
+\textbf{Necessity.} Until that last prime, exchanging the two indicated rows preserves every retained observation. Each pair belongs to one triple. The exchange changes the family (2). Take the constant member selecting the first of the two. After the swap it differs from that constant at just one group. A nonconstant affine function in the bits agrees with a fixed value on at most half the groups, by pairing along a bit with nonzero coefficient. Thus the swapped word lies outside (2). The observations cannot distinguish these two reconstructions. This proves the exact cutoff for chronological prime prefixes under this deletion rule.
+
+\topic{Checks for both routes}
+The sparse reconstruction on page 4 gives the same dimensions 11 and 9. In each family, both procedures recover every original triple and every partition by a product of two signs. We separately express the recovered member offset and all sign directions in the original basis and verify their affine form on every group. This checks equality of the whole spaces.
+
+In the interval $21{,}000{,}000<p\le22{,}000{,}000$ there were 59,318 primes. Of these, 6,487 and 6,503 respectively gave a one-third test. Both methods accepted all 680 and 646 distinct patterns. For each method we generated the same number of control patterns by choosing a member independently in each triple. None passed.
+
+\remark{These are membership checks. They do not recover a new answer from the numerical value of its prime. The second catalogue uses $101,109,131,139,149,151,179,181$, disjoint from the GS14 factors.}
+
+\startpage{07 \quad A SHARP GENERAL THEOREM}{How small can a positive set be?}
+Write $\family_k$ for the family of all distinct $k$-element positive sets allowed by (1) on the same $3n$ rows. Here all coefficients and finite cyclic groups are permitted. We forget names and multiplicities. In particular $\family_n$ is the complete family (2).
+
+\lead{\textbf{Theorem.} Let $d\ge5$. The anonymous family $\family_4$ determines the triples, the folded cube and $\family_n$ on the same rows. In contrast, even $\family_0,\ldots,\family_3$ together do not determine $\family_n$.}
+
+\topic{Why three can never suffice in this model}
+Change the names of the three members in just one group while leaving all other groups fixed. Any whole-triple test is unchanged. If $b\ne0$ and a test accepts at most three sources, each is over a different sign direction.
+
+Any three different sign directions are linearly independent over $\F$. Two distinct directions cannot be proportional. In a relation involving three nonzero coefficients, absorb the coefficients into the signs. Three signs can sum to zero modulo three only when they are all equal. This would make all three vectors equal after reorientation.
+
+Thus on at most three such directions we can prescribe arbitrary values of $w\cdot s$. Replacing $a_i$ by $a_i-bw_i$ in (1) adds $w\cdot s$ to every selected member and leaves the support fixed. Every requested local renaming can be realised on that test. The same works for the inverse renaming. Consequently the whole family through size three is invariant, whereas page 6 shows that a single swap changes $\family_n$.
+
+\topic{A construction used for the upper bound}
+We will use tests of the following particularly simple form, where $M$ is an integer linear form, $\ell>3$ a sufficiently large prime and $w\in\F^d$.
+\[
+                  M(s)=0\bmod\ell,\qquad u=w\cdot s\bmod3.              \tag{5}
+\]
+The direct product of these two cyclic groups is cyclic. Take $\ell$ greater than the sum of the absolute values of the coefficients so that the first equation is an ordinary equality on signs.
+
+We can require any prescribed equalities of signs within blocks and one small weighted sum on block representatives simultaneously. List the corresponding integer forms $L_j$, choose $B>\max_{j,s}|L_j(s)|$, and use $M=\sum_j B^j L_j$. Reduction modulo $B$ forces the first equation, then division forces the next, and so on. Reversing a coordinate in advance permits either relative sign.
+
+\startpage{08 \quad THE UPPER BOUND}{Four positives reveal the axes}
+\topic{Step 1. Every cross-group source pair occurs}
+A four-element set cannot be a union of triples. Hence members of one triple never co-occur. Conversely take two different sign directions and reorient coordinates to make the first all positive. The second has a nonempty agreement block and a nonempty disagreement block. Split either block into two nonempty pieces, yielding three blocks. Require signs to be constant within each of the three. There are $2^3/2=4$ sign directions left, including the specified two. By independence we may prescribe the two member values using (5). Therefore missing pairs determine the triples exactly.
+
+\topic{Step 2. An incidence test for adjacency}
+For two groups $X,Y$, ask whether there are four-group supports
+\[
+            \{X,Y,Z,U\},\qquad \{X,Y,Z,V\},\qquad U\ne V .              \tag{6}
+\]
+If $X,Y$ differ by one sign flip, that flip preserves every support containing them both. The fourth group must be the translate of $Z$. So (6) is impossible.
+
+For a nonadjacent pair, choose the first sign vector all positive and reorient the second representative so that it differs in at least two and agrees in at least three positions. This is possible for $d\ge5$. Split the differing positions into two nonempty blocks, the rest into three. Enforce constancy on each block. Write $12$ for negating blocks 1 and 2, and so on. Use the following weights on the five block signs.
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{cc}\toprule
+Weights&Surviving directions, up to reversal\\\midrule
+$(1,-1,-1,2,-1)$&$\varnothing,\ 12,\ 13,\ 15$\\
+$(1,-1,-1,-1,2)$&$\varnothing,\ 12,\ 13,\ 14$\\\bottomrule
+\end{tabular}
+\end{center}
+Each row sums to zero. A proper subset of at most two entries sums to zero exactly for the three pairs shown. Complementation accounts for every larger subset. These two tests of type (5) give (6) for $X=\varnothing$, $Y=12$, $Z=13$.
+
+Thus the pairs failing (6) are exactly the edges. Page 4 now recovers the coordinates. The two directions of the test matter for finite data. A single instance of (6) rules out adjacency. Incompleteness may leave extra candidates. As soon as the candidate graph has the required $nd/2$ edges, every remaining candidate is forced.
+
+\remark{A five-factor example uses actual primes 769 and 102,061. Their group supports are $\{3,4,9,14\}$ and $\{3,4,9,15\}$. The common three groups certify three nonedges.}
+
+\startpage{09 \quad FROM FOUR TO ALL}{The fourth corner forces the whole}
+\topic{Step 3. A local test for a complete choice}
+Take any ordinary square in the free bits, fixing all but two of them. For a selection of one source at each corner, membership of this four-set in $\family_4$ is equivalent to
+\[
+                          u_{00}+u_{11}=u_{10}+u_{01}\quad\text{in }\F .         \tag{7}
+\]
+Necessity follows by subtracting the two parallel-edge equations. For sufficiency, tie the fixed signs to the reference in (5), using the desired relative signs. Leave the two moving signs free. This selects exactly the four groups. Their requested member values extend to an affine function of two bits by (7), hence to $w\cdot s$.
+
+Now select one source per group. The selection belongs to $\family_n$ exactly when its restriction to \emph{every ordinary square} occurs in $\family_4$. Indeed (7) makes the change along an edge independent of every other bit. Summing these constant differences from the origin gives an affine function. Equivalently choose the origin and $d-1$ single-edge values arbitrarily. Every other member is forced by completing a square. This proves the theorem without specifying any preferred member labels.
+
+\topic{The symmetry group is the same at both sizes}
+Every signed permutation $P$ of $d$ coordinates and $w\in\F^d$ gives
+\[
+                      [s,u]\longmapsto[Ps,u+w\cdot s].
+\]
+These preserve (1) by changing coefficients. The action is faithful. Fixing all three members above a direction excludes its reversal, so the identity requires $Ps=s$ and $w\cdot s=0$ everywhere. There are $6^d d!$ such permutations.
+
+Every symmetry of $\family_4$ preserves $\family_n$ by the reconstruction. A symmetry of $\family_n$ acts faithfully on its words, since two different rows have different profiles by independence of two different directions. Join disjoint words. Two words differing in $k$ coordinates agree in the fraction $P_k$ of groups, where $P_0=1$ and $P_{k+1}=(1-P_k)/2$ by adding a fair sign modulo three. Only $P_1$ is zero.
+
+The resulting graph is the Hamming graph $H(d,3)$. An automorphism has $3^d$ choices for the origin and at most $2^d d!$ choices on its neighbours, paired by adjacency. These images determine each further vertex by its distances from the origin and single-coordinate neighbours. The bound is attained. Both groups are therefore the same copy of $S_3\wr S_d$, with order $6^d d!$.
+
+\remark{This describes symmetries of the complete set families. A particular finite collection of observed primes need not be invariant under these permutations.}
+
+\startpage{10 \quad SCOPE OF THE ARITHMETIC}{When do primes supply the tests?}
+\topic{Finite witnesses}
+Take the first five or six GS14 factors. We searched for prime observations with exactly four positives, keeping early examples and examples adding a new co-occurring pair. For five factors we also added a witness for each allowed assignment on the 40 squares of the folded graph. These panels are selected certificates. Their sizes and prime bounds are not claimed optimal.
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Factors&5&6\\\midrule
+Primes checked&2,085&2,690\\
+Distinct four-sets&1,431&2,287\\
+Largest listed prime&221,076,379&245,164,609\\
+Missing source pairs&48&101\\
+Candidate triples, all forced&16&32\\
+Group pairs ruled out by (6)&80&400\\
+Edges remaining&40&96\\
+Dimension on page 5&6&7\\\bottomrule\end{tabular}
+\end{center}
+At five factors the observed square completions alone give exactly 243 complete choices once the graph is known. Each starts with five freely chosen members. All completions were checked on all 40 squares. At six factors the linear certificate gives $3^6=729$ choices. These counts concern generated patterns.
+
+\topic{The general transfer is conditional on the GS11 inputs}
+For the cubic labels of GS14 the local calculation of GS11 uses exponents $X,Y_i$ of the golden ratio and the generator ratios at a split prime. It gives
+\[
+     J=\gcd((p-1)/2,6X),\qquad (3+2u)X+3\sum_i s_iY_i=0\bmod J .
+\]
+Here $c=3X$, $b=2X$ satisfy (1). The exceptional primes give empty tests.
+
+To realise (5) it suffices to have $J=9\ell$, $X=3\bmod9$, $X=0\bmod\ell$, $Y_i=w_i\bmod3$ and $Y_i$ equal to the coefficients of $M$ modulo $\ell$. Reduce modulo $\ell$ and divide the modulo-nine equation by three. The latter gives $2u+w\cdot s=0\bmod3$, as required. Take $\ell$ larger than all base factors.
+
+Under the finite distribution and tail inputs of GS11, pp. 4--5, prescribe $p=3\bmod4$, $p=-1\bmod5$, $v_3(p-1)=2$ and $v_\ell(p-1)=1$. Avoid $p=1$ modulo any base factor. The needed odd residue prescriptions are allowed there, up to a common unit. Exclude additional primes $q>5$ other than $\ell$ dividing both $p-1$ and $X$. The product of the remaining local factors $1-1/(q(q-1))$ is positive, and the cited tail input passes to the limit. We do not re-establish those analytic inputs here.
+
+\remark{This transfer suffices for the upper bound because (5) supplies all required witnesses. It also supplies the ambiguity through size three when prime names and frequencies are discarded. A singleton or pair of directions can be isolated by tying signs into one or two blocks. For three, normalise the first direction to all positive and group coordinates by the sign pairs of the other two. Three blocks would force a fourth direction by the parallelogram identity in the projected equation. Fewer than three cannot give three directions. With four blocks ordered $++,+-,-+,--$, the weights $(1,-1,-1,1)$ isolate precisely the three directions. In all cases $w$ can prescribe their members independently. Whole triples are invariant under a local swap.}
+
+\startpage{11 \quad EXISTENCE AT TEN AND EIGHT}{Every generated pattern has a prime}
+No distribution theorem is needed for the following finite statement. For each $w\in\F^d$, the file \code{data/complete.txt} gives $d$, the integer whose base-three digits are $w_1,\ldots,w_d$ in that order, and one verified prime. Retain leading zero digits. Each prime accepts exactly the rows specified by (2).
+
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Factors&10&8\\\midrule
+Different words and witnesses&59,049&6,561\\
+Largest prime in the list&1,150,596,991&117,315,379\\
+Rows verified for each witness&1,536&384\\
+Individual answers&90,699,264&2,519,424\\\bottomrule\end{tabular}
+\end{center}
+
+\topic{One way to find witnesses}
+The restricted search tries split primes $p=1\bmod18$ with $h=(p-1)/\gcd(p-1,36)$ equal to the order of $\ph^{12}$. In the notation of GS35 take $C=\ph^{4h}$, $t_i=\delta_i^{6h}$ where $\delta_i$ is a generator ratio, and $A=\ph^{6h}\prod_i t_i$. Require $C$ of order three and $A^3=1$. Then each $t_i^2$ is a cube root of unity. Read $w_i$ from $t_i^2=C^{w_i}$. Squaring the occurrence equation gives (2). Squaring loses no information because the unsquared product remains in the order-three subgroup for all sign changes. Only the existence of each listed prime matters.
+
+\topic{A separate check from the terms}
+For every source use its reflected start $(t,r)$ and set $v_0=U(t,r)$, $v_1=U(2t+5r,t+2r)$, with $U(t,r)=t^2+5tr+5r^2$. Check primality by trial division. The characteristic roots modulo these split primes are $L=9+4\sqrt5$ and $L'=9-4\sqrt5$. Let $h'$ be the order of $L/L'$. Start at $p-1$ and remove each prime divisor as long as $L^{h'}=(L')^{h'}$ remains true.
+
+By the two-root formula, $v_j=0$ for some $j$ exactly when
+\[
+                          (v_1-Lv_0)^{h'}=(v_1-L'v_0)^{h'} .
+\]
+Indeed the nonzero ratio must belong to the unique subgroup of size $h'$. When just one factor vanishes the test fails, and when both vanish it succeeds. The verifier computes the coefficient of $\sqrt5$ in the left power. It vanishes exactly at equality. Every one of the 93,218,688 comparisons passed.
+
+\topic{Closure on actual prime responses}
+For two different words $v,w$, the unique third word $-v-w$ keeps a common choice and otherwise takes the remaining member in every group. We now know all three occur for primes. These are the three points on an affine line over $\F$. Every pair belongs to one such line, so the ten-factor catalogue has $59{,}049\cdot59{,}048/6=581{,}120{,}892$ lines of response patterns. For example $3{,}331$ and $5{,}869$ give the pattern of $20{,}235{,}421$.
+
+\remark{We count patterns. A pattern may have many prime representatives. The table gives one witness for each and makes no claim to find the smallest.}
+
+\startpage{12 \quad REPRODUCTION AND LIMITS}{Which claims can be checked locally?}
+\topic{Local study design}
+We used the GS14 catalogue on $11,19,29,31,41,59,61,71,79,89$. The early and sparse experiments on it were exploratory. The second factor list, bounds and validation interval were recorded in \code{plan.md} before transfer. The four-positive construction and the complete witness search were subsequent studies. Observations are sets with shared anonymous row indices. All positive sets at size $n$ are removed before either reconstruction. Numeric prime labels and the original row permutation are used for reporting and checking.
+
+\topic{Verification files}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \code{bash replay.sh --quick} uses Python's standard library. It reconstructs the table from the saved anonymous sets, checks the six inverse calculations and replays the 40-square experiment. The result includes changes in dimension by test until the bound is met, the last equal profiles and the validation counts.
+\item \code{bash replay.sh --witnesses} also checks the complete word lists using the characteristic polynomial on page 11. Each ternary word is present in order exactly once per catalogue.
+\item \code{bash replay.sh} additionally regenerates the main prime observations and the selected four-positive examples. The latter use $T^2=18T-1$ directly. The observer and verifier both use the same underlying catalogue.
+\item \code{bash replay.sh --search} adds the two witness searches. This is the full local replay. All four commands check the input hashes. The C++ programs use integer arithmetic and signed overflow checks.
+\end{itemize}
+
+For the main experiments a separate verifier walks the projective coefficient pairs $(r,s)$ of $rv_0+sv_1$ from $(1,0)$ using $(r,s)\mapsto(-s,r+18s)$ modulo $p$. The return to $s=0$ closes the orbit. A hit occurs precisely if $v_0=0$ or $v_1/v_0$ equals an observed slope $-r/s$. This verified every prime through $91{,}099$, every further retained sparse test and one prime per distinct withheld pattern, totalling 29,062,272 answers. These checks and the witness lists can overlap.
+
+\topic{The next question}
+The proof uses an ambient signed model. The next test is to give a reader the four-element sets alone and characterise, by conditions on their intersections and completions, exactly when they admit such a representation. In particular, which local consistency checks force a single global choice of coordinates?
+
+\lead{The finite results have been replayed locally and await independent replication. Their scope is the specified catalogues and model. We have not established priority for the combinatorial theorem.}
+\end{document}

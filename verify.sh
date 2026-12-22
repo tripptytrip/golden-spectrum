@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+unset PYTHONOPTIMIZE
+mode=${1:---quick}
+case "$mode" in
+  --quick|--full|--search) ;;
+  *) echo 'Usage: bash verify.sh [--quick | --full | --search]' >&2; exit 2 ;;
+esac
+for study in gs54 gs55 gs56; do
+  echo "Checking $study"
+  (cd "$study" && sha256sum --check --quiet SHA256SUMS)
+  if [[ "$mode" == --quick ]]; then
+    bash "$study/replay.sh" --quick
+  elif [[ "$mode" == --search && "$study" == gs55 ]]; then
+    bash "$study/replay.sh" --search
+  else
+    bash "$study/replay.sh"
+  fi
+done
+python3 check_bridge.py
+echo "Golden Spectrum $mode checks passed."
