@@ -10,14 +10,14 @@ The first release left arithmetic realisation across catalogues open. Once the r
 
 ## A precise version
 
-Fix $d\geq 5$ distinct odd primes $q_i\equiv\pm1\pmod5$. For each choose an integral generator $\pi_i=t_i+r_i\sqrt5$ with $|t_i^2-5r_i^2|=q_i$. Use the cubic catalogue construction on [page 17](gs56/local.pdf#page=17), including the three member multipliers and primitive reflected starts. The $q_i$ define the catalogue. A separate prime $p$ tests every source for divisibility of some term of its recurrence $v_{j+2}=18v_{j+1}-v_j$.
+Choose d distinct odd primes, with d ≥ 5. Each prime qᵢ must satisfy qᵢ ≡ ±1 (mod 5). For each, choose an integral generator πᵢ = tᵢ + rᵢ√5 with |tᵢ² − 5rᵢ²| = qᵢ. Use the cubic catalogue construction on [page 17](gs56/local.pdf#page=17), including the three member multipliers and primitive reflected starts. The primes qᵢ define the catalogue. A separate prime p selects a source when p divides at least one term. The recurrence takes consecutive terms a and b to the next term 18b − a.
 
-Each of the $n=2^{d-1}$ groups is a sign vector up to overall reversal. It contains three sources. In the arithmetic coordinates the labels satisfy $[s,u]=[-s,-u]$ with $u$ taken modulo three. Define $P_k$ to be the family of distinct sets of exactly $k$ sources accepted by a prime, over **all** testing primes. Forget the testing prime and multiplicity, keeping common anonymous row identities.
+There are n = 2⁽ᵈ⁻¹⁾ groups. Each group is a sign vector up to overall reversal. It contains three sources. In the arithmetic coordinates the labels satisfy [s, u] = [−s, −u] with u taken modulo three. Define Pₖ to be the family of distinct sets of exactly k sources accepted by a prime, over **all** testing primes. Forget the testing prime and multiplicity, keeping common anonymous row identities.
 
 We propose both statements for each fixed catalogue.
 
-1. **Recovery from four answers.** The family $P_4$ identifies the partition into triples and the folded cube up to their natural symmetries. For every partition of the directions into three nonempty blocks, fix the relative signs inside each block and vary whole blocks. On the four resulting groups, all 27 allowed choices occur in $P_4$. In a consistent lift, their four members obey $a+e=b+c\pmod3$.
-2. **Realisation of full patterns.** The family $P_n$ consists of all $3^d$ choices $u=w\cdot s$ for $w\in\mathbb F_3^d$. Every coefficient vector has at least one prime witness. In the chart with the last sign positive these are the evaluations of all affine functions on $\{0,1\}^{d-1}$.
+1. **Recovery from four answers.** The family P₄ identifies the partition into triples and the folded cube up to their natural symmetries. For every partition of the directions into three nonempty blocks, fix the relative signs inside each block and vary whole blocks. On the four resulting groups, all 27 allowed choices occur in P₄. In a consistent lift, their four members obey a + e ≡ b + c (mod 3).
+2. **Realisation of full patterns.** The family Pₙ consists of all 3ᵈ choices u = w · s (mod 3), where w ranges over the d-component vectors with entries 0, 1 or 2. Every coefficient vector has at least one prime witness. With the last sign positive, these are the evaluations of all affine functions of d − 1 binary variables over the field of three elements.
 
 Here identifying the geometry means that any other admissible labelling of the same anonymous family yields the same groups and adjacencies on the rows. A direction need not come with its original prime name. The original question did not ask when a pattern first appears or how often it occurs. GS57 addresses limiting frequencies while leaving first occurrences open.
 
@@ -30,7 +30,7 @@ Here identifying the geometry means that any other admissible labelling of the s
 | Nilspace theory | After the diagonal test, the lifted answers are standard affine cubes on the additive group of order three. Restricting along a diagonal is a cube morphism. | This description applies after coherent names are recovered on the lift. |
 | Coding theory | Opposite lifts must carry opposite answers. This leaves a degree-one affine Cartesian code over the field of three elements. | The code describes the whole set of possible words. It does not assign a given prime to a word. |
 
-Every compatible tree attains the same binary bound of $d+1$ masks. Only the star with all leaves marked keeps $d$ independent ternary coefficients after folding. The diagonal theorem assumes the rectangle supports are known and checks **every** cube completion. An incomplete prime sample need not exhibit every completion.
+Every compatible tree attains the same binary bound of d + 1 masks. Only the star with all leaves marked keeps d independent ternary coefficients after folding. The diagonal theorem assumes the rectangle supports are known and checks **every** cube completion. An incomplete prime sample need not exhibit every completion.
 
 ## What the first release established
 
@@ -43,6 +43,6 @@ Every compatible tree attains the same binary bound of $d+1$ masks. Only the sta
 
 See the [review priorities](PROGRESS.md#priorities-for-review) and the [scope of the checks](VERIFICATION.md#gs57-proof-and-verification).
 
-A catalogue for which an affine word or an allowed rectangle entry is provably impossible would refute the corresponding statement. A proof that even the whole family $P_4$ admits two inequivalent groupings would also refute the first statement. Missing a witness below a chosen numerical bound shows only that the bound or search was insufficient.
+A catalogue for which an affine word or an allowed rectangle entry is provably impossible would refute the corresponding statement. A proof that even the whole family P₄ admits two inequivalent groupings would also refute the first statement. Missing a witness below a chosen numerical bound shows only that the bound or search was insufficient.
 
 For an independent test, choose a disjoint list of admissible factors, record the list, generator convention and cutoff before scanning, reconstruct from the four-answer panel, and freeze the resulting full patterns. Check them on a separate prime interval using recurrence starts. Report any ambiguity, extra response or missing witness separately. The [GS56 plan](gs56/plan.md), [prediction record](gs56/before-later.md) and [checks](gs56/README.md) show the procedure and its exploratory changes.

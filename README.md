@@ -2,7 +2,7 @@
 
 ## GS57 · Do primes attain the maximum?
 
-**Every allowed pattern gets infinitely many prime witnesses.** That is the main claim of our new working paper. For every admissible catalogue with $d \ge 5$ factors, GS57 gives an argument that primes realise all $3^d$ full patterns. Each occurs for a positive proportion of primes. Even the tests that select just four sources recover the entire family.
+**Every allowed pattern gets infinitely many prime witnesses.** That is the main claim of our new working paper. For every admissible catalogue with d ≥ 5 factors, GS57 argues that primes realise all **3ᵈ full patterns**. Each pattern occurs for a positive proportion of primes. Even the tests that select just four sources recover the entire family.
 
 [**Read the 14-page paper**](gs57/maximum.pdf) · [**Download the interactive explorer**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.2.0/explore.html) · [Evidence and code](gs57/README.md) · [Progress](PROGRESS.md) · [Latest release](https://github.com/tripptytrip/golden-spectrum/releases/latest)
 
@@ -10,17 +10,21 @@
 
 ### What does one prime tell us?
 
-A **source** is a sequence satisfying $v_{j+2}=18v_{j+1}-v_j$. A prime selects the source if it divides any term. In a catalogue of $d$ factors the sources fall into $2^{d-1}$ groups of three. A **full pattern** picks one member in every group.
+A **source** is a sequence of numbers. If two consecutive terms are *a* and *b*, the next is **18b − a**. A prime selects a source if it divides any term.
+
+With five factors, the 48 sources form 16 groups of three. Each additional factor doubles the number of groups. A **full pattern** picks one member in every group.
 
 Here are two actual primes in a five-factor catalogue. The first selects just four sources. The second makes exactly those choices and continues across the other twelve groups. A dash means the prime misses the whole group. Zero is a member name.
 
 ![Prime 101,346,499 selects members 2, 0, 0 and 1 only. Prime 514,711 repeats those four choices across all 16 groups.](witnesses.svg)
 
-The first four groups form a square. Opposite corners have equal sums modulo three, since $2+1 \equiv 0+0$. On each such square any three choices determine the fourth. The complete collection of four-source tests lets us recover the groups, find the squares and reconstruct **all** full patterns, even after the original names have been erased. [Check the example](gs57/data/example.txt) · [See the reconstruction](gs57/maximum.pdf#page=9)
+The first four groups form a square. Opposite corners have equal sums modulo three. The sums are 2 + 1 and 0 + 0, which both leave a remainder of zero when divided by three. On each such square any three choices determine the fourth. The complete collection of four-source tests lets us recover the groups, find the squares and reconstruct **all** full patterns, even after the original names have been erased. [Check the example](gs57/data/example.txt) · [See the reconstruction](gs57/maximum.pdf#page=9)
 
 ### One pattern gets an extra share
 
-Among primes giving a full pattern, the original all-zero pattern has limiting share $9R/(10R-1)$, where $R=3^d$. Every other individual pattern has limiting share $1/(10R-1)$. At eight factors, that makes the zero pattern **59,049 times as frequent** as any particular alternative in the limit. [Derivation on page 11](gs57/maximum.pdf#page=11)
+Let R = 3ᵈ be the number of full patterns. Among primes that give a full pattern, the limiting share is **9R / (10R − 1)** for the all-zero pattern and **1 / (10R − 1)** for each other pattern.
+
+At eight factors, that makes the zero pattern **59,049 times as frequent** as any particular alternative in the limit. [Derivation on page 11](gs57/maximum.pdf#page=11)
 
 We scanned through 150 million using four disjoint lists of factors. The table compares the observed fraction of full responses selecting member zero everywhere with the proposed limit.
 

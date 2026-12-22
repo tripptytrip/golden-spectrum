@@ -10,7 +10,7 @@
 |---|---|---|
 | Every allowed cyclic response has positive prime density | [GS57, pp. 2–7](gs57/maximum.pdf#page=2) | Working proof using a uniform prime ideal estimate. [Analytic input and audit](gs57/audit/README.md) |
 | Four-source tests recover the groups, folded cube and full words | [GS57, pp. 8–10](gs57/maximum.pdf#page=8) | Combinatorial argument using the realisation result |
-| All $3^d$ full words occur, with a distinguished zero word | [GS57, pp. 10–11](gs57/maximum.pdf#page=10) | Derived limiting shares. The first occurrence is not bounded by this argument. |
+| All 3ᵈ full words occur, with a distinguished zero word | [GS57, pp. 10–11](gs57/maximum.pdf#page=10) | Derived limiting shares. The first occurrence is not bounded by this argument. |
 | All 9,720 full words occurred across four new catalogues through 150 million | [Observations](gs57/data/summary.txt) · [Recurrence checks](gs57/data/direct.txt) | Finite calculation. The same testing interval was used for all four catalogues. |
 | The integer transfer, geometric sum and normalisation hold | [Lean source](gs57/lean/Realisation.lean) · [Dependency audit](gs57/lean/checks.txt) | Six declarations checked. The full paper has no end-to-end formal proof. |
 
