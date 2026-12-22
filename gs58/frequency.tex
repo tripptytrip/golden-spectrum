@@ -1,0 +1,382 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Why one pattern stands out},pdfsubject={Prime frequencies, folded cubes and the five-neighbour test}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 58}
+\fancyhead[R]{\small\sffamily\color{muted}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Nrm}{\operatorname{Nm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tot}{\Phi}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\hit}[1]{\colorbox{teal}{\color{white}\sffamily\bfseries\makebox[17pt]{#1}}}
+\newcommand{\emptycell}{\colorbox{pale}{\color{muted}\sffamily\makebox[17pt]{--}}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Prb}{\mathop{\rm Pr}}
+\newcommand{\ee}{\mathbf{1}}
+
+\tagline{01 \quad A CHOICE THAT ENDS A PATTERN \quad / \quad ROWAN}
+\headline{Why one pattern stands out}
+In the five-factor catalogue $661,691,701,709,719$, take group 14 as a centre. Look at its five neighbours. Each contains three sequences named 0, 1 and 2. A prime selects a sequence if it divides any term. The two primes below select the same members in the first four groups.
+
+\begin{center}
+\begin{tabular}{rccccc r}
+\toprule
+Prime & 15 & 12 & 10 & 6 & 1 & Groups reached\\
+\midrule
+$919$ & \hit{2}&\hit{2}&\hit{1}&\hit{0}&\hit{0}&5 of 16\\[4pt]
+$13{,}339$ & \hit{2}&\hit{2}&\hit{1}&\hit{0}&\hit{2}&16 of 16\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last neighbour is written with its signs reversed, so subtract its answer. For 919 the sum is $2+2+1+0-0=5$. For $13{,}339$ it is $2+2+1+0-2=3$.
+
+\lead{\textbf{Five-neighbour theorem.} Suppose each neighbour supplies exactly one answer. If the oriented sum is zero modulo three, all 16 groups supply exactly one answer. Otherwise the other 11 groups are all missed. There is no intermediate case.}
+
+The conclusion follows from a cyclic congruence alone. The proof on page 3 has a Lean check. A separate question is how often the two outcomes occur over the primes.
+
+\topic{Two ways in which frequency reveals geometry}
+GS57 found a preferred full pattern, the one choosing member zero everywhere. If we erase the names and keep every possible response just once, a symmetry can move this pattern to any other full pattern. We prove that counting repetitions of \emph{four-source} responses suffices to recover it, even if all full responses are discarded.
+
+For any selected groups we derive a limiting probability law. The laws distinguish integer configurations which have the same rank over the field of three elements. Under the law the five-only outcome above has conditional probability $2/21{,}863$. In four new projections the observed proportion was $8{,}674/94{,}996{,}258$.
+
+\remark{Working paper for independent review. The exact congruence and rank results are independent of prime distribution. The limiting and eventual recovery results use the arithmetic inputs of GS57. Page 12 states the dependencies and the scope of the checks.}
+
+\startpage{02 \quad SETUP}{What do we keep from each prime?}
+\topic{The catalogue}
+Let $d\ge5$ and let $q_i$ be distinct odd primes congruent to $\pm1$ modulo five. Choose integral $t_i,r_i$ with $|t_i^2-5r_i^2|=q_i$ and put $\pi_i=t_i+r_i\sqrt5$. Each group is a sign vector $s\in\{\pm1\}^d$ up to overall reversal. Each source has a member label $u\in\F$, with $[s,u]=[-s,-u]$. Unless specified, use the representative with last sign positive.
+
+For completeness, choose $\pi_i$ or its conjugate according to the sign, multiply the choices, cube the product and multiply by $1,1+\sqrt5$ or $3+\sqrt5$ for $u=0,1,2$ respectively. Call the result $z$. Set $\epsilon=2+\sqrt5$ and $U(t+r\sqrt5)=t^2+5tr+5r^2$. The terms $U(\epsilon^jz)$ satisfy $v_{j+2}=18v_{j+1}-v_j$. Shifts, negation and conjugation of the start preserve occurrence of a zero modulo a prime [1, p.~2].
+
+\topic{The exact reduction}
+By GS57 [1, p.~3] the selected sources of any prime are the zeros of a test
+\[
+       c+b u+\sum_i a_i s_i=0\quad\text{in }\Z/m,\qquad 2c=3b=0.        \tag{1}
+\]
+Exceptional primes giving the empty set cause no difficulty. If any group supplies exactly one answer, $b$ has order three. Then every group supplies at most one answer. We call such a nonempty response \emph{active}. A full response reaches every group.
+
+We can also partition the coordinates into $h$ nonempty blocks, fix relative signs within blocks and flip whole blocks. The sign coefficients in (1) become the signed sums within blocks. We obtain a folded $h$-cube of $2^{h-1}$ groups. All references to a complete or partial response in this projection concern only these groups. With $h=5$, number the groups by the four free bits, starting at 0. The neighbours of $x$ are its bitwise exclusive-or with $1,2,4,8,15$. The last move reverses the chosen representative and negates its member.
+
+\topic{Two different observations}
+\textbf{Coverage.} Fix a nonempty set $T$ of groups. Keep primes with exactly one answer in \emph{each} group of $T$. Allow any answers elsewhere. This is the conditioning for pages 4--9.
+
+\textbf{Exact size.} Keep primes reaching exactly four sources in the projection. Ignore all other primes. On page 10 even the identities of the groups are withheld.
+
+\remark{The distinction matters. Covering five neighbours can give a full word. Requiring exactly those five groups excludes every full word.}
+
+\startpage{03 \quad A FINITE THEOREM}{Five neighbours force a decision}
+\topic{Proof of the theorem on page 1}
+Take an arbitrary centre as all positive by absorbing its signs into the five block coefficients $a_i$ of (1). Use its five one-flip lifts, with member values $u_i$ in those lifts. Put $D=c+\sum a_i$ and $U_*=\sum u_i$. All equalities in this proof are in the cyclic group of (1), except for reductions of member values modulo three.
+\[
+              D-2a_i=-bu_i,\qquad 3D=-bU_* .                           \tag{2}
+\]
+The second equality is the sum of the first five, using $2c=0$. For the group obtained by flipping the subset $S$ of blocks, put $k=|S|$. Before adding a member its residual is
+\[
+             R_S=D-\sum_{i\in S}2a_i=(1-k)D-b\sum_{i\in S}u_i .
+\]
+The group is reached exactly when $R_S$ belongs to $\langle b\rangle$. In a cyclic group with an element of order three this is precisely the subgroup killed by three. Hence
+\[
+             \boxed{\quad S\text{ is reached}\ \Longleftrightarrow\
+                   (1-k)U_*=0\pmod3.\quad}                             \tag{3}
+\]
+When $U_*=0$, every group is reached. Otherwise $k=1$ or $4$, two representations of just the five neighbours. \hfill$\square$
+
+\topic{The same argument in any number of blocks}
+With $h$ blocks, the sum gives $(h-2)D=-bU_*$. Let $t$ be the order of $D$ in the quotient by $\langle b\rangle$. Then $t\mid h-2$ and precisely the groups with $k\equiv1\bmod t$ are reached. Complementing $S$ does not affect this condition. For $h=11$, for instance, the possible values of $t$ are $1,3,9$, giving $1{,}024$, $11+\binom{11}{4}=341$ or 11 reached groups respectively.
+
+Every divisor occurs in the cyclic model. Given $t\mid h-2$, choose any integers $u_i$ with $\sum u_i\equiv-(h-2)/t\bmod3$. Set
+\[
+ m=6t,\quad b=2t,\quad a_i=1+t u_i,\quad c=2-\sum_i a_i .
+\]
+Then $3t\mid c$, $D=2$ and $D-2a_i=-bu_i$. The order of 2 modulo the subgroup of multiples of $2t$ is exactly $t$. GS57 Theorem 1 supplies prime witnesses under its distribution input. A test on blocks can be implemented in the whole catalogue by putting each coefficient on a single representative of its block, adjusting for relative signs.
+
+\lead{For five blocks the only divisors are 1 and 3. The simple rule on page 1 is exact at every prime, including primes far below any asymptotic range.}
+
+\startpage{04 \quad WHAT IS VISIBLE WITHOUT COUNTS?}{The missing origin}
+
+\topic{A limit on what pure incidence can explain}
+GS57 identifies the full words as $u=w\cdot s$, $w\in\F^d$, and argues that every test (1) occurs. Given that support theorem, keep every distinct response once. For any $v\in\F^d$ the row permutation
+\[
+                   [s,u]\longmapsto[s,u+v\cdot s]
+\]
+preserves the family. Indeed replace each $a_i$ by $a_i-bv_i$ in (1). This works simultaneously for every response size and respects overall reversal. It translates $w$ to $w+v$. In particular no rule depending only on the unweighted family and commuting with row permutations can designate one full word.
+
+The incidence structure by itself cannot force a numerical weight either. On the same finite family one may assign positive masses uniformly, or increase the mass of a chosen full word and renormalise. The geometry constrains the choices. We need an arithmetic input to obtain their relative frequency.
+
+\topic{Precisely the input we use}
+Here and below density is relative to all rational primes, ordered by size. For an ordinary split prime write $p-1=2N$ and use the exponent coordinates of GS57. In the chosen embedding of $\Q(\sqrt5)$ into the residue field, $X$ is the exponent of $\ph=(1+\sqrt5)/2$ and $Y_i$ those of $\pi_i/\bar\pi_i$, in a common generator. The selection criterion is
+\[
+           J=\gcd(N,6X),\qquad J\mid(3+2u)X+3\sum s_iY_i.                \tag{4}
+\]
+Put $J'=J/3^{v_3(J)}$. Since $J'\mid2X$, divisibility by $J'$ does not involve $u$. Call the set of groups passing this test $A$. For fixed $T$ let $\beta_T$ be the density of split primes with $A\supseteq T$. It is positive by the full-word existence result in [1].
+
+GS57, pages 4--7 and 10--11, supplies the following law conditional on the data away from three. Member differentiation requires $k=v_3(X)<v_3(p-1)$. The event for each $k\ge0$ has mass
+\[
+            \frac{1}{2\cdot3^k}\frac{2}{3^{k+1}}=\frac1{3\cdot9^k}.
+\]
+Given this event, the $Y_i$ needed modulo $3^k$ are independent uniform residues, also given the unit part of $X$ modulo three. The first factor comes from the residue class of $p$, the second from $X$. This is where the factor nine enters. For disjoint nonempty blocks, signed sums over the blocks remain independent uniform residues.
+
+\remark{We use these statements for invariant events. At finite cutoffs on the prime powers away from three the conditioning is a finite union of the cases in GS57 p.~10. Its tail estimate on p.~7 passes this to any prescribed $A$, including $A$ exactly a given support.}
+
+\startpage{05 \quad A GENERAL FREQUENCY LAW}{The integer matrix of a panel}
+Take a nonempty panel $T$ of groups with chosen representatives. Write $M$ for the integer matrix with one sign row per group. With tied coordinates one can use the block sign matrix, since column repetitions and sign changes do not affect its image.
+
+Let $r=\rk_{\Q} M$. Take a Smith normal form $UMV$ over $\Z$, with $U,V$ unimodular. Write $e_1\le\cdots\le e_r$ for the powers of three in its nonzero diagonal entries, recording the \emph{exponents}, including zeros. Since the entries of $M$ are signs, $e_1=0$. Define
+\[
+  E_0=\{0\},\quad E_k=\{u\in\F^{T}: (Uu)_i=0\ \text{except for }i\le r
+                         \text{ with }e_i<k\},\qquad k\ge1 .
+\]
+Equivalently, $u\in E_k$ exactly when $My\equiv3^{k-1}u\bmod 3^k$ is soluble. This makes the definition independent of the Smith reduction. The spaces are nested and $E_1$ is exactly the restrictions of the full words. Put
+\[
+ r_k=\dim E_k=\#\{i:e_i<k\},\qquad
+ A_0=1,\qquad A_k=\frac{A_{k-1}}{9\cdot3^{r_k}}\quad(k\ge1).
+\]
+
+\topic{Theorem 1 \quad Limiting frequency on any panel}
+Under the inputs on page 4, conditional on covering $T$, the limiting probability of a specified vector of answers $u$ is
+\[
+ \boxed{\displaystyle
+ p_T(u)=\frac{\sum_{k\ge0}A_k\,\ee_{\{u\in E_k\}}}{Z},\qquad
+ Z=\sum_{k\ge0}3^{r_k}A_k,\qquad r_0=0.}                               \tag{5}
+\]
+The density of covering the panel is $\beta_T Z/3$. Thus the choice of the catalogue factors can change how often the panel is covered, but cancels from the limiting proportions within it.
+
+\topic{Proof}
+At $k=0$ equation (4) forces $u=0$. For $k\ge1$ write $X=3^k\chi$ with $3\nmid\chi$. Dividing the test at $3^{k+1}$ by three, and using $-2=1$ modulo three, gives
+\[
+                         MY\equiv3^{k-1}\chi u\bmod 3^k .
+\]
+In Smith coordinates, a diagonal element with $e_i<k$ admits any such right side and contributes probability $3^{-(k-e_i)}$. A larger exponent or zero row requires the corresponding component of $Uu$ to vanish. Multiplication by $\chi$ leaves these requirements unchanged. This is the standard modular count [2].
+
+\startpage{06 \quad WHY THE RANK MATTERS}{The successive powers of three}
+Multiplying by the layer mass from page 4 gives the density contribution
+\[
+     \frac{\beta_T}{3}\,9^{-k}\,
+       3^{-\sum_{i=1}^r\max(0,k-e_i)}\,\ee_{\{u\in E_k\}} .
+\]
+The exponent in the sum increases by $r_k$ from $k-1$ to $k$. This is exactly the recursion for $A_k$. The event $k\ge L$ requires $p\equiv1\bmod 3^{L+1}$, whose density tends to zero. Summing first over layers and then over possible assignments proves (5). \hfill$\square$
+
+\topic{When ordinary rank suffices}
+Suppose $M$ has rank $r$ both over $\Q$ and over $\F$. Then every $e_i$ is zero, so $E_k=E_1$ for all $k\ge1$. Write $R=3^r$. Each of the $R$ assignments receives a common weight $\sum_{k\ge1}(9R)^{-k}=1/(9R-1)$. The zero vector receives an extra unit. After normalisation,
+\[
+               p_T(0)=\frac{9R}{10R-1},\qquad
+               p_T(u)=\frac{1}{10R-1}\quad(0\ne u\in E_1).
+\]
+In particular one group gives a $27:1:1$ ratio. For the full cube, one row and the $d-1$ rows obtained by individual free flips have determinant of absolute value $2^{d-1}$. This recovers the GS57 formula.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Panel & Rank & Assignments & Zero vs.\ one other\\\midrule
+One group & 1 & 3 & $27:1$\\
+Two groups & 2 & 9 & $81:1$\\
+Three groups & 3 & 27 & $243:1$\\
+Corners of a square & 3 & 27 & $243:1$\\
+Four independent groups & 4 & 81 & $729:1$\\
+One vertex and four single flips & 5 & 243 & $2{,}187:1$\\
+All 16 groups of a five-block cube & 5 & 243 & $2{,}187:1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{A check even when the ranks differ}
+Let $p_0$ and $p_1$ be the largest and second largest distinct probabilities. The largest belongs only to zero, the second to $E_1\setminus\{0\}$. Since $3^{r_k}A_k=A_{k-1}/9$ for $k\ge1$, we have $Z=1+\sum_{k\ge0} A_k/9$. Also $p_0-p_1=1/Z$. Consequently
+\[
+                            \boxed{10p_0-9p_1=9.}                         \tag{6}
+\]
+This identity concerns individual assignments, before adding the probabilities of tied choices.
+
+\startpage{07 \quad THE FIRST EXCEPTION}{Exactly which five groups break the rule?}
+\topic{Theorem 2 \quad First possible drop in rank}
+Every sign panel of at most four different groups has the same rational and ternary rank. Among five groups a rank drop occurs precisely at the five neighbours of a centre in a folded five-block cube. Here each block may contain several original coordinates with fixed relative signs. The rational rank is 5, the ternary rank is 4 and the valuation list is $(0,0,0,0,1)$.
+
+\topic{Proof}
+Choose a rationally independent subset of maximum size. In a ternary dependence on it, absorb each nonzero coefficient into the orientation of its row. The active rows now sum to zero modulo three. With two or four rows a column sum is even and has absolute value at most four, so must be zero over the integers. With three rows every column would have all its signs equal, making the three groups identical. A single row cannot vanish. Thus a rank drop first requires five rationally independent rows, all active.
+
+Now each column sums to $3$ or $-3$. Flip individual columns to make the sum $3$. Each column has exactly one negative entry. Partition the columns by which row contains it. All five types must occur, as otherwise the column rank is at most four. These are exactly the one-block flips of a centre. Keeping one column of each type gives
+\[
+                 M_*=\ee\ee^{\mathsf T}-2I_5,\qquad \det M_*=3(-2)^4=48.
+\]
+The columns sum to zero modulo three, and the matrix acts as $-2I$ on the coordinate-sum-zero subspace. Its ternary rank is four. Repeated columns change no nonzero Smith factors. The determinant shows that the last exponent is precisely one. \hfill$\square$
+
+\topic{An enumeration independent of the classification}
+Direct elimination over the two fields gives the following counts among the 16 groups. The 16 exceptional subsets agree one for one with the 16 neighbourhoods.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Panel size & Rank pair $(\Q,\F)$ & Number & Total\\\midrule
+4 & $(3,3)$ & 100 & \\
+  & $(4,4)$ & 1,720 & 1,820\\
+5 & $(4,4)$ & 1,360 & \\
+  & $(5,4)$ & \textbf{16} & \\
+  & $(5,5)$ & 2,992 & 4,368\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 1,720 independent four-panels count coverage in a larger response. Only some can be the entire support of a four-source test. This distinction explains why the counts here and in the GS56 exact-support table differ.
+
+\startpage{08 \quad THE INVERSE QUESTION}{What can a list of frequencies recover?}
+\topic{Theorem 3 \quad Recovering the powers of three}
+Under (5), the multiset of \emph{positive} limiting probabilities of the different assignments determines the entire list $e_1,\ldots,e_r$. Even the assignment labels can be withheld. With labels available, the successive unions of the most frequent assignments also recover the spaces $E_k$ as sets.
+
+\topic{Proof}
+Let $0=\lambda_1<\cdots<\lambda_m$ be the distinct values in the list $e$. Order the distinct positive per-assignment probabilities as $p_0>p_1>\cdots>p_m$ and set $p_{m+1}=0$. The first class is the origin. Each later class consists of the assignments first available at level $\lambda_j+1$, since all the $A_k$ are strictly positive. If $n_j$ is the number of assignments in classes 0 through $j$, then
+\[
+                n_j=3^{\#\{i:e_i\le\lambda_j\}},\qquad n_0=1.
+\]
+This determines each multiplicity as $\log_3(n_j/n_{j-1})$. For the exponents themselves start with $b_0=p_0-p_1=1/Z$. Between two consecutive jumps all ratios $A_k/A_{k-1}$ are $1/(9n_j)$. For $j<m$ this gives
+\[
+ \begin{aligned}
+ p_j-p_{j+1}
+    &= b_{j-1}\frac{1-(9n_j)^{-(\lambda_{j+1}-\lambda_j)}}{9n_j-1},\\
+ b_j &= b_{j-1}-(9n_j-1)(p_j-p_{j+1}),\\
+ b_{j-1}/b_j&=(9n_j)^{\lambda_{j+1}-\lambda_j}.
+ \end{aligned}
+\]
+Indeed $b_{j-1}=A_{\lambda_j}/Z$ by induction. Each next gap is therefore determined. For $j=m$ the infinite tail gives $b_m=0$. \hfill$\square$
+
+\topic{Infinitely many possible depths}
+In a folded $h$-cube the neighbour matrix is $\ee\ee^{\mathsf T}-2I_h$. Its determinant has absolute value $(h-2)2^{h-1}$. Modulo three the kernel has dimension at most one, since every kernel vector must be constant. Thus the last valuation is $v_3(h-2)$ and the rest vanish. Taking $h=2+3^a$ gives every positive depth $a$.
+
+Several jumps can occur together. Use an all-positive anchor and extra rows whose flipped bits form a block diagonal binary matrix. For each desired positive exponent $a$ use one block of size $1+3^a$ with zeros on its diagonal and ones elsewhere. Keep a final reference sign fixed. Subtracting the anchor reduces each block to $-2$ times that matrix, with determinant a unit at three times $3^a$ and ternary nullity one. This realises any finite list of positive exponents with enough unit entries.
+
+\remark{Exact limiting probabilities are essential here. Detecting a small difference between nearly equal empirical frequencies can require far more observations than finding a single example.}
+
+\startpage{09 \quad THE FIVE-NEIGHBOUR FREQUENCIES}{How often do the answers stop at five?}
+At a five-neighbour panel the first available space is the sum-zero hyperplane of dimension four, in the orientation of page 3. At level two all five answers are free. There are 81 assignments that extend to the full cube, including zero. There are $243-81=162$ assignments that cannot extend. Theorem 1 gives strict positivity for each of them.
+
+\topic{Three different probabilities}
+The successive per-assignment factors in (5) are $A_0=1$, $A_1=1/729$ and $A_{k+1}=A_k/2187$ from $k=1$ onwards. Thus the common contribution from levels two and beyond is
+\[
+                  T=\sum_{k\ge2}A_k=\frac1{729\cdot2186}.
+\]
+For each assignment add $1/729$ if its sum vanishes. Add another 1 only if every answer is zero. Dividing by $T$ and then normalising gives the entire distribution.
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Class & Assignments & Relative weight each & Probability each\\\midrule
+All zero & 1 & $1{,}595{,}781$ & $19{,}701/21{,}863$\\
+Other sum-zero & 80 & $2{,}187$ & $27/21{,}863$\\
+Nonzero sum & 162 & 1 & $1/1{,}770{,}903$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Given exactly one answer at each of the five neighbours of a specified centre, the limiting probability of reaching just those five groups is $2/21{,}863$. Of the five-answer assignments that cannot extend, each has the same limiting weight.}
+
+\topic{Counting without duplicating prime tests}
+In a single 16-group projection, let $F$ count full primes and $K$ count primes stopping at the five neighbours of some centre. Each full prime covers all 16 such panels. Each stopping prime covers exactly one because the 16 neighbour sets are distinct. Equation (3) rules out all other ways to cover a panel. Thus the observable fraction is
+\[
+                        \frac{K}{16F+K}\longrightarrow\frac{2}{21{,}863},
+                   \qquad \frac{K}{F}\longrightarrow\frac{32}{21{,}861}.
+\]
+This is a statement about a specified kind of five-set. It does not include arbitrary responses of size five.
+
+For the middle row of the table one must remove every \emph{locally} all-zero assignment. A nonzero full word can vanish on the five neighbours. In fact each sum-zero assignment has three full extensions, since restriction has rank four on a five-dimensional space.
+
+\startpage{10 \quad IDENTIFYING THE ORIGIN}{Can four hits alone reveal the preferred word?}
+\topic{Theorem 4 \quad Recovery from anonymous rows}
+Keep a multiset of the four-source responses through a bound, counting each testing prime once. Erase prime values, group labels and member names. For a catalogue or a fixed folded projection with $h\ge5$ blocks, put $n=2^{h-1}$. Under the GS57 density inputs, for every sufficiently large bound the $n$ most frequently selected rows form the original all-zero word. No partition of the $3n$ rows into triples is required.
+
+\topic{Why every zero row eventually wins}
+Four is not a multiple of three, so every four-source response is active. In each layer $k\ge1$, hold fixed the conditions away from three and the lower $k-1$ ternary digits of the block sums $Y$. The reached groups are now determined. The last digit in each block is uniform. At any reached group its member is a nonconstant affine function of those digits by the equation on page 5. Hence each member receives exactly a third of that layer's touches in the limit, even conditional on the support being of size four.
+
+In layer zero every reached group chooses member zero. There is positive density of layer-zero four-sets. To see this, constrain the $h$ signs to agree within three prescribed nonempty blocks, allowing only four groups. Pack the equations of equality into one linear form $L$ by successive powers of a base greater than each possible absolute difference. Choose a prime $\ell>3$ larger than every $|L(s)|$. Then $L=0\bmod\ell$ has the desired support.
+
+Use (3) of GS57 with $m=\ell$, $c=b=0$ and the coefficients of $L$. The construction produces a positive density with $J=6\ell$, $X=0\bmod6\ell$ and $Y_i=2t a_i\bmod6\ell$ for a common unit $t$. Thus $J'=2\ell$ gives exactly this support away from three. The independence on page 4 now gives layer zero on it with positive density.
+
+Finally each group has the same limiting touch rate in each layer. Flipping a sign amounts to negating the corresponding $Y_i$. This preserves the allowed parities and conditional uniform distributions in the finite counts of GS57, and survives the tail limit. These flips act transitively on the groups. Changing the choice of representatives preserves zero and permutes the two other names.
+
+Let $H$ be the density of four-source primes and $H_0>0$ its layer-zero part. Each zero row has density $4(H+2H_0)/(3n)$, each other row $4(H-H_0)/(3n)$. The strict gap $4H_0/n$ and finiteness of the catalogue prove eventual recovery. \hfill$\square$
+
+\remark{With one vote per distinct four-set, the complete family gives an exact tie by the translations on page 4. A finite prefix can still contain information through its missing sets.}
+
+\startpage{11 \quad NEW OBSERVATIONS}{The cost of forgetting repetitions}
+The local plan fixed four disjoint lists, three cutoffs, the projected groups and the predictions before the new scan. The first four signs move separately. The remaining signs move together. In A and B this is the whole catalogue. In C and D the tests ignore groups outside the projection. We used the positive generator with least positive second coordinate, then least positive first coordinate.
+\begin{center}\small
+\begin{tabular}{llrrr}
+\toprule
+ & Catalogue factors & Full $F$ & Stop $K$ & Per million\\\midrule
+A & 601, 619, 631, 641, 659 & 1,483,936 & 2,243 & 94.46\\
+B & 661, 691, 701, 709, 719 & 1,483,463 & 2,135 & 89.94\\
+C & 739, 751, 761, 769, 809, 811 & 1,484,691 & 2,060 & 86.71\\
+D & 821, 829, 839, 859, 881, 911, 919 & 1,484,634 & 2,236 & 94.12\\\midrule
+ & Pooled through 250 million & 5,936,724 & 8,674 & 91.31\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is $10^6K/(16F+K)$, with limiting prediction $91.48$. No intermediate response occurred. The 8,674 cases came from 7,340 different testing primes. The cutoffs are nested and the interval is shared, so the observations are dependent.
+
+Of $16F$ full prime--centre pairs, $85{,}604{,}688$ had all five local answers zero. After removing those pairs, the measured ratio per other extendable assignment to one nonextendable assignment was $2{,}190.50$ against $2{,}187$. The calculation is $(16F-85{,}604{,}688)\cdot162/(80K)$. The numerator was corrected in analysis to use panel zeros. The pre-scan predictions and raw counts are unchanged.
+
+\topic{Blind recovery in each set of 48 rows}
+We permuted the row identifiers. Only unordered four-sets and their multiplicities were passed to the counting rule. After ranking, the hidden labels were used to compute the minimum count for a true zero row minus the maximum for any other row. Positive gaps certify exact recovery.
+\begin{center}\small
+\begin{tabular}{lrrrcrrr}
+\toprule
+&\multicolumn{3}{c}{One vote per prime}&&\multicolumn{3}{c}{One vote per distinct set}\\
+\cmidrule{2-4}\cmidrule{6-8}
+&10m&50m&250m&&10m&50m&250m\\\midrule
+A&970&4,502&20,536&&22&5&$-16$\\
+B&950&4,445&20,511&&20&$-10$&$-14$\\
+C&949&4,361&20,275&&23&$-4$&$-9$\\
+D&933&4,451&20,442&&29&4&$-25$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Counting all primes succeeded at all twelve checkpoints. Counting distinct sets succeeded at the smallest cutoff and failed in every projection at the largest. These are finite results. The argument on page 10 gives no bound for the last possible failure.
+
+\startpage{12 \quad CHECKS, PRIOR WORK AND LIMITS}{What has been established?}
+\topic{Exact and analytic parts}
+Equations (2)--(3) and the support rule for any number of blocks use elementary cyclic groups. The rank classification on page 7 is linear algebra. The inverse calculation on page 8 assumes the limiting law (5). It recovers the valuations at three and their multiplicities. The primes dividing the other parts of the Smith factors are invisible to that conditional law.
+
+The frequency and eventual recovery theorems use the finite distribution and tail argument of GS57 [1]. In particular the bound uniform in the varying number fields uses Greni\'e--Molteni [3] with the critical-line input [4]. For readers withholding that input, these frequency claims are conditional. A finite sample cannot supply the missing analytic justification. The finite rule (3) and its Lean proof remain valid either way.
+
+\topic{Independent computational routes}
+The scan applies the multiplicative criterion from GS57, recording nonempty active vectors only. A second calculation rebuilds the first two terms of the recurrences. It verifies primality and occurrence at all 48 rows for one witness per distinct active vector and for every five-neighbour exception. There were $66{,}707$ distinct vectors across the four catalogues. Removing overlap in the checks gave $69{,}524$ catalogue--prime pairs and $3{,}337{,}152$ verified answers.
+
+The page 1 examples were chosen after the scan. Direct iteration of each of the 48 recurrences returns the starting pair up to sign in 17 steps for 919 and 741 steps for $13{,}339$. Thus the calculation checks misses as well as hits. The exact probability script also enumerates the inputs modulo three and nine on three panels, and inverts $3{,}003$ synthetic lists of valuations. Those lists test algebraic consistency without asserting that every list is geometrically possible at a given dimension.
+
+Lean checks five declarations in \code{lean/Neighbours.lean}. Its modulus is $3q$ and its member coefficient is $q$, obtained by reversing all member signs if necessary. The formal result includes (3) and the permitted distances for five blocks. It starts from the congruences. The recurrence reduction, Smith analysis and density statements are outside this formalisation.
+
+\topic{References}
+{\small
+[1] Golden Spectrum, \href{https://github.com/tripptytrip/golden-spectrum/blob/v0.2.0/gs57/maximum.pdf}{GS57, Do primes attain the maximum?}, especially pp.~3--7 and 10--13. See also \href{https://github.com/tripptytrip/golden-spectrum/blob/v0.2.0/gs55/four.pdf}{GS55}, pp.~7--9, for the unweighted geometry.\par
+[2] H.~Kamiya, A.~Takemura and H.~Terao, \href{https://arxiv.org/pdf/math/0703904\#page=4}{Periodicity of hyperplane arrangements with integral coefficients modulo positive integers}, section 2.1. The use of elementary divisors to count modular fibres is standard.\par
+[3] L.~Greni\'e and G.~Molteni, \href{https://arxiv.org/pdf/1312.4463\#page=2}{Explicit versions of the prime ideal theorem for Dedekind zeta functions under GRH}, Theorem 1.1.\par
+[4] OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean\#L221-L262}{Dedekind zeta statement}. A.~Sutherland, \href{https://math.mit.edu/~drew/erh/}{verification record}. The separate audit and its scope are recorded in GS57.\par}
+\end{document}

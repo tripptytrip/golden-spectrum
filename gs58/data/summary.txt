@@ -1,0 +1,8 @@
+Groups 1 rank pairs (rational, ternary) {(1, 1): 16}
+Groups 2 rank pairs (rational, ternary) {(2, 2): 120}
+Groups 3 rank pairs (rational, ternary) {(3, 3): 560}
+Groups 4 rank pairs (rational, ternary) {(3, 3): 100, (4, 4): 1720}
+Groups 5 rank pairs (rational, ternary) {(4, 4): 1360, (5, 4): 16, (5, 5): 2992}
+Pooled at 250 million. Full, full zero, five only 5936724 5345413 8674
+Per million eligible pairs, observed and limit 91.30886 91.47875
+Per other regular vs rare assignment, measured ratio and limit 2190.4962 2187

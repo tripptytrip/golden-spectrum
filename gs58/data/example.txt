@@ -1,0 +1,4 @@
+919 returns 17 steps, accepted row IDs 3 18 31 38 47
+Answers at groups 15 12 10 6 1 are 2 2 1 0 0
+13339 returns 741 steps, accepted row IDs 0 5 7 9 14 16 18 23 24 29 31 33 38 40 42 47
+Answers at groups 15 12 10 6 1 are 2 2 1 0 2

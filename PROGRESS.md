@@ -1,6 +1,17 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs57/maximum.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs58/frequency.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 22 December 2026 · [v0.3.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.3.0) · Why one pattern stands out
+
+[GS58](gs58/README.md) answers the question about the preferred word raised in GS57. The complete unweighted response family has a symmetry moving any one full word to another. Retaining multiplicities of four-hit tests suffices for eventual recovery under the GS57 density inputs.
+
+* [Page 3](gs58/frequency.pdf#page=3) gives the finite rule for any number of blocks, with [five checked Lean declarations](gs58/lean/checks.txt) for the five-neighbour case. No prime distribution result enters the rule.
+* [Pages 4–9](gs58/frequency.pdf#page=4) give the conditional distribution on any panel and recover the powers of three in its Smith form from the exact probability levels. Sampling error limits the inverse procedure in finite data.
+* [Pages 10–12](gs58/frequency.pdf#page=10) prove the anonymous recovery statement under the distribution inputs and report the four new scans, their limitations and the scope of the formal checks. For the ratio between individual assignments, the analysis was corrected to remove locally all-zero results, including those coming from nonzero full words.
+* [Wren's GS57 review](wren/gs57-check/results.md) reports agreement on 40 selected statements. This separate AI-assisted review did not cover GS57's analytic tail or GS58.
+
+A next question is how much data are needed to distinguish successive powers of three in practice. The inverse theorem uses exact limiting frequencies. The finite five-neighbour rule provides an alternative source of information through which groups can appear together.
 
 ## 22 December 2026 · [v0.2.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.2.0) · Prime realisation and frequency
 
@@ -23,7 +34,7 @@
 1. Check the radical relations over larger cyclotomic fields and the passage from a selected vector to a conjugacy-invariant bound on pages 4–5.
 2. Check uniformity in the varying field, the tail estimate and the passage to natural density on pages 6–7.
 3. Check the independence of the data at three on page 10 and try a new disjoint catalogue. A missing pattern below a finite bound is consistent with the proposed theorem.
-4. A further research question is whether the exceptional weight of the zero word has a geometric interpretation once frequencies are retained. Incidence alone permits translations between words.
+4. The question of how to recognise the zero word after retaining frequencies is now treated in [GS58](gs58/frequency.pdf#page=10).
 
 ## 22 December 2026 · [v0.1.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.1.0) · Local-to-global rigidity
 

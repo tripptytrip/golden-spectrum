@@ -1,0 +1,6 @@
+66707 distinct vectors and 8674 exceptional primes by catalogue
+69524 catalogue-prime pairs after removing overlap
+A 17502 primes, 840096 recurrence answers verified.
+B 17314 primes, 831072 recurrence answers verified.
+C 17269 primes, 828912 recurrence answers verified.
+D 17439 primes, 837072 recurrence answers verified.

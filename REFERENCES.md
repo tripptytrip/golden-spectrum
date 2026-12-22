@@ -1,8 +1,12 @@
 # Related work and terminology
 
-[Golden Spectrum](README.md) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
+[Golden Spectrum](README.md) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
 
 This is a targeted comparison with established results. A full search for prior work on the combined theorem remains open.
+
+## Panel frequencies in GS58
+
+The modular counting step on [GS58 pages 5–6](gs58/frequency.pdf#page=5) uses Smith normal form. [Kamiya, Takemura and Terao, section 2.1](https://arxiv.org/pdf/math/0703904#page=4) give the standard counting argument for integral maps modulo a positive integer. GS58 combines that step with the distribution at three from GS57, derives the relative frequencies of individual assignments and asks which invariants can be reconstructed from them.
 
 ## Prime distribution in GS57
 

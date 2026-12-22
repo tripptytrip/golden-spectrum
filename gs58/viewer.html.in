@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five or sixteen? · Golden Spectrum 58</title>
+<style>
+:root{--ink:#163c3b;--teal:#076159;--rust:#983b13;--light:#eef6f1;--line:#cddbd5;--muted:#445e59;--hot:#ffefdf}
+*{box-sizing:border-box}
+body{background:#f9f8f2;color:var(--ink);font:16px/1.48 system-ui,sans-serif;margin:auto;max-width:1060px;padding:20px clamp(14px,3vw,32px) 36px}
+nav,.row,.options,.score{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+nav,.score{justify-content:space-between}
+nav{padding:0 0 12px;border-bottom:1px solid var(--line)}
+nav span,.tag{font:bold .77rem/1.4 system-ui;text-transform:uppercase;letter-spacing:.12em;color:var(--teal)}
+a{color:var(--teal)}
+h1,h2,h3,#equation,.result{font-weight:400;font-family:Georgia,serif;line-height:1.1}
+h1{font-size:clamp(2.6rem,6vw,4.4rem);margin:22px 0 6px;letter-spacing:-.045em}
+h2{font-size:1.65rem;margin:0 0 6px}
+h3{font-size:1.5rem;margin:12px 0 4px}
+p{margin:7px 0 12px;max-width:76ch}
+p:last-child{margin-bottom:0}
+small,.note,footer,nav a{font-size:.88rem;color:var(--muted)}
+small{display:block}
+button,select{background:white;color:var(--teal);cursor:pointer;font:inherit;border:1px solid #7d9f95;border-radius:6px;padding:7px 12px;min-height:40px}
+button:hover,select:hover{background:var(--light)}
+button:focus-visible,select:focus-visible{outline:3px solid #d36938;outline-offset:3px}
+.options{margin:19px 0 0;gap:8px}
+label{font-size:.9rem;font-weight:600}
+#factors{margin:8px 0 16px}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+section,aside,.summary{background:white;border:1px solid var(--line);padding:clamp(13px,2vw,24px);border-radius:12px;min-width:0}
+#inputs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:17px 0 14px}
+#inputs button{background:var(--light);color:var(--ink);padding:7px 0;font-size:1.7rem;font-weight:600;font-variant-numeric:tabular-nums}
+#inputs button:last-child{background:var(--hot);color:var(--rust);border-color:#cd8c6c}
+#inputs button:hover{box-shadow:0 1px 0 2px var(--teal)}
+#inputs small{font-size:.77rem;color:inherit;font-weight:400}
+#equation{font-size:clamp(1.25rem,3vw,1.85rem);margin:12px 0 16px;font-variant-numeric:tabular-nums}
+.result{font-size:2.1rem;color:var(--rust)}
+.complete .result{color:var(--teal)}
+#result{background:var(--hot);border-radius:7px;padding:15px 16px;margin:16px 0 0}
+.complete #result{background:var(--light)}
+#result p{margin:8px 0 0}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.group{border-radius:6px;color:var(--muted);background:#edf0ec;padding:8px 11px;display:flex;justify-content:space-between;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
+.group strong{font-size:1.35rem}
+.group small{color:inherit}
+.hit{background:#cce8dc;color:#164940}.near{background:var(--teal);color:white}
+.last{background:var(--rust)}.centre{box-shadow:inset 0 0 0 2px var(--ink)}
+#choice{width:100%;max-width:100%;font-size:.95rem;margin:4px 0}
+.summary{margin-top:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid2>div{min-width:0}
+.summary table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}
+td,th{padding:6px 3px;text-align:right;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+.yes{color:var(--teal)}.no{color:var(--rust);font-weight:bold}
+footer{padding:18px 2px}
+@media(max-width:785px){.panels,.grid2{grid-template-columns:1fr}#inputs small{font-size:.7rem}#inputs{gap:4px}.group{padding:6px 7px}.options button{font-size:.9rem;padding:6px 9px}.summary table{font-size:.85rem}}
+</style>
+</head>
+<body>
+<nav><span>Golden Spectrum &nbsp;/&nbsp; 58</span><a href="frequency.pdf">Read the proof (PDF)</a></nav>
+<h1>Five or sixteen?</h1>
+<p>Two primes make the same first four choices. One reaches five groups and stops. The other reaches all sixteen. Try the two examples, then change the answers yourself.</p>
+<div class="options">
+<button id="stop">Prime 919</button><button id="extend">Prime 13,339</button>
+<label for="book">Catalogue</label><select id="book"><option>A</option><option selected>B</option><option>C</option><option>D</option></select>
+<label for="centre">Centre</label><select id="centre"></select>
+<button id="zeros">All zero</button>
+</div>
+<small id="factors"></small>
+<div class="panels" id="box">
+<section>
+<h2>Five neighbours</h2>
+<p class="note">Each button shows the group number above its chosen member. Tap it to cycle through 0, 1 and 2.</p>
+<div id="inputs"></div>
+<div class="tag">Add four and subtract the last</div>
+<div id="equation"></div>
+<p class="note">The fifth flip takes the last sign negative. To write that group with its last sign positive, we reverse every sign and negate its answer.</p>
+<div id="result" aria-live="polite"><div class="result" id="title"></div><p id="why"></p></div>
+</section>
+<aside>
+<h2>Where the prime reaches</h2>
+<p class="note">The outlined group is the centre. Dark cells are its five neighbours. A dash means no member is reached.</p>
+<div id="grid"></div>
+<label for="choice" id="label">Recorded witness</label>
+<select id="choice"></select>
+<p id="evidence" class="note"></p>
+</aside>
+</div>
+<div class="summary grid2">
+<div>
+<div class="tag">Among primes reaching the five</div>
+<h3>How rare is this choice?</h3>
+<p id="prob"></p>
+<p class="note">The proposed law gives the five-only outcome a total of 91.48 cases per million eligible prime–centre pairs. The scan recorded 91.31 per million. The law gives no deadline for the first witness.</p>
+</div>
+<div>
+<div class="tag">A separate test with four hits</div>
+<h3>Which rows are zero?</h3>
+<p class="note">Keep only primes that select exactly four sources. Give each selected row one vote. The gap is the least popular zero row’s count minus the most popular other row’s count. A positive gap recovers all 16 zero rows.</p>
+<table><thead><tr><th>One vote per</th><th>10m</th><th>50m</th><th>250m</th></tr></thead><tbody id="gaps"></tbody></table>
+</div>
+</div>
+<footer>Each source is a recurrence. A prime reaches it if any term is divisible by that prime. The 16 groups are sign vectors up to reversal. The five neighbours flip the centre’s four binary bits one at a time, then flip all four together. All observations are stored in this file. The exact five-or-sixteen rule follows from a finite congruence. The frequency law uses the analytic input discussed on page 12. <a href="README.md">Methods and scope</a></footer>
+<script>
+'use strict';
+const B=/*DATA*/;
+const el=id=>document.getElementById(id), fmt=v=>v.toLocaleString('en-GB');
+let values=[2,2,1,0,0], choices=[], near=[];
+for(let i=0;i<16;i++)el('centre').add(new Option(String(i),i));
+el('centre').value=14;
+for(let j=0;j<5;j++){
+ const btn=document.createElement('button');
+ btn.onclick=()=>{values[j]=(values[j]+1)%3;update()};
+ el('inputs').appendChild(btn);
+}
+function render(){
+ const [p,w,count]=choices[+el('choice').value];
+ el('grid').innerHTML=Array.from(w,(m,i)=>{
+  const c=['group',m==='-'?'':'hit',near.includes(i)?'near':'',near[4]===i?'last':'',i===+el('centre').value?'centre':''].join(' ');
+  return '<div class="'+c+'" aria-label="Group '+i+(m==='-'?', missed':', member '+m)+'"><small>'+i+'</small><strong>'+(m==='-'?'–':m)+'</strong></div>';
+ }).join('');
+ el('evidence').textContent=p?'The first recorded prime for the displayed pattern is '+fmt(p)+'. This pattern appeared '+fmt(count)+(count===1?' time':' times')+' through 250 million.':'No witness for this choice appeared in this catalogue by 250 million. The diagram shows the predicted support.';
+}
+function update(){
+ const z=+el('centre').value, b=B[el('book').value], a=values, key=a.join('');
+ near=[1,2,4,8,15].map(x=>z^x);
+ el('factors').textContent='Factors '+b.factors.join(', ')+(b.factors.length>5?'. The last '+(b.factors.length-4)+' signs move together.':'. All groups are shown.');
+ near.forEach((n,j)=>{
+    const btn=el('inputs').children[j];
+    btn.innerHTML='<small>G'+n+'</small>'+a[j];
+    btn.setAttribute('aria-label','Group '+n+', member '+a[j]+'. Change member.');
+ });
+ const rem=(a[0]+a[1]+a[2]+a[3]-a[4]+3)%3;
+ el('box').classList.toggle('complete',rem===0);
+ el('equation').textContent=a.slice(0,4).join(' + ')+' − '+a[4]+' ≡ '+rem+' (mod 3)';
+ el('title').textContent=rem?'Stops at five':'Reaches all sixteen';
+ el('why').textContent=rem?'A nonzero remainder forces the centre and every other group outside these five to be missed.':'A remainder of zero forces the prime to reach one member in every group. The five answers allow three different completions.';
+ if(!rem){
+    choices=b.full.filter(([p,w])=>near.map(x=>w[x]).join('')===key);
+ }else{
+    const w=Array(16).fill('-');near.forEach((n,j)=>{w[n]=a[j]});
+    const [p,f]=b.stop[z][key]||[0,0];
+    choices=[[p,w.join(''),f]];
+ }
+ el('choice').replaceChildren();
+ choices.forEach(([p,w,f],i)=>el('choice').add(new Option(p?'First prime '+fmt(p):'No witness in scan',i)));
+ el('choice').disabled=choices.length===1;
+ el('label').textContent=rem?'Five-group pattern':'Choose one of three completions';
+ const num=rem?1:key==='00000'?19701:27, den=rem?1770903:21863;
+ el('prob').textContent='For this particular set of five answers the limiting share is '+fmt(num)+' / '+fmt(den)+' ('+(100*num/den).toFixed(6)+'%). '+(rem?'It is one of 162 choices that stop at five.':key==='00000'?'The all-zero choice has an extra contribution from the first power of three.':'It is one of 80 nonzero choices that extend to the whole cube.');
+ el('gaps').innerHTML=['Prime','Distinct set'].map((name,i)=>'<tr><td>'+name+'</td>'+[0,2,4].map(j=>{const gap=b.gaps[j+i];return '<td class="'+(gap>0?'yes':'no')+'">'+fmt(gap)+'</td>'}).join('')+'</tr>').join('');
+ render();
+}
+function sample(last){
+ el('book').value='B';el('centre').value=14;values=[2,2,1,0,last];update();
+}
+el('stop').onclick=()=>sample(0);el('extend').onclick=()=>sample(2);
+el('zeros').onclick=()=>{values=[0,0,0,0,0];update()};
+el('choice').onchange=render;
+el('centre').onchange=el('book').onchange=update;
+update();
+</script>
+</body>
+</html>

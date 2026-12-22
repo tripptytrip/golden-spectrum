@@ -1,0 +1,16 @@
+Five neighbours, multiplicity and per-assignment probability
+1 19701/21863
+80 27/21863
+162 1/1770903
+Direct enumeration of inputs modulo 3 and 9
+square 3 27 assignments, 9 inputs each
+square 9 27 assignments, 81 inputs each
+simplex 3 243 assignments, 1 inputs each
+simplex 9 243 assignments, 1 inputs each
+neighbours 3 81 assignments, 3 inputs each
+neighbours 9 243 assignments, 3 inputs each
+Exact inversions on synthetic Smith lists 3003
+Neighbour panel 5 last valuation 1 middle to bottom 2187
+Neighbour panel 8 last valuation 1 middle to bottom 59049
+Neighbour panel 11 last valuation 2 middle to bottom 847289672325
+Neighbour panel 29 last valuation 3 middle to bottom 26183890704263222059990742871248992873180047

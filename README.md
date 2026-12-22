@@ -1,8 +1,25 @@
 # Golden Spectrum
 
+## GS58 · Why one pattern stands out
+
+**Two primes agree on four choices. Their fifth choice tells us whether they reach the other eleven groups.** In a catalogue of 48 recurrence sequences arranged in 16 groups of three, consider the five neighbours of group 14. A prime reaches a sequence when it divides any term.
+
+| Prime | Group 15 | Group 12 | Group 10 | Group 6 | Group 1 | Groups reached |
+|---:|---:|---:|---:|---:|---:|---:|
+| 919 | 2 | 2 | 1 | 0 | 0 | **5** |
+| 13,339 | 2 | 2 | 1 | 0 | 2 | **16** |
+
+The entries name the chosen members. Add the first four and subtract the last, which is written in the opposite orientation. The sums are 5 and 3. A multiple of three forces all sixteen groups to be reached. Otherwise the prime stops at the five neighbours. This rule applies whenever a prime chooses exactly one member in each of the five neighbours of a single centre, with signs set by the orientation.
+
+[**Read GS58**](gs58/frequency.pdf) · [**Try the five answers offline**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.3.0/explore.html) · [Data and code](gs58/README.md) · [Proof in Lean of the finite rule](gs58/lean/Neighbours.lean) · [Progress](PROGRESS.md)
+
+The scan through 250 million found **8,674 five-only cases among 94,996,258 eligible prime–centre pairs** across four catalogues. That is 91.31 per million, against a limiting prediction of 91.48. The frequency argument uses GS57's analytic input. The finite five-or-sixteen rule follows directly from the congruences.
+
+There is another way to recognise the preferred word. Keep only the tests selecting four sources and count repeated observations. Even with the labels erased, the most frequently selected third of the rows recovered the preferred word at all 12 checkpoints. Counting each distinct set once failed in all four catalogues at the final cutoff. [Why repetitions matter](gs58/frequency.pdf#page=10)
+
 ## GS57 · Do primes attain the maximum?
 
-**Every allowed pattern gets infinitely many prime witnesses.** That is the main claim of our new working paper. For every admissible catalogue with d ≥ 5 factors, GS57 argues that primes realise all **3ᵈ full patterns**. Each pattern occurs for a positive proportion of primes. Even the tests that select just four sources recover the entire family.
+**Every allowed pattern gets infinitely many prime witnesses.** That is the main claim of GS57. For every admissible catalogue with d ≥ 5 factors, GS57 argues that primes realise all **3ᵈ full patterns**. Each pattern occurs for a positive proportion of primes. Even the tests that select just four sources recover the entire family.
 
 [**Read the 14-page paper**](gs57/maximum.pdf) · [**Download the interactive explorer**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.2.0/explore.html) · [Evidence and code](gs57/README.md) · [Progress](PROGRESS.md) · [Latest release](https://github.com/tripptytrip/golden-spectrum/releases/latest)
 
@@ -45,20 +62,21 @@ All **9,720** full patterns appeared across the four catalogues. The five-factor
 
 All three trees pass the ordinary cube test. A stronger condition on diagonal rectangles forces the star with its leaves marked when the supports are known. GS57 addresses [the original arithmetic question](HYPOTHESIS.md) of why primes supply the required tests and attain that maximum. [Related work](REFERENCES.md) connects this to multidimensional consistency, VC theory, one-step nilspaces and affine Cartesian codes.
 
-### Read the four studies
+### Read the five studies
 
 | Study | Question | Files |
 |---|---|---|
+| **GS58** | What frequencies distinguish the preferred pattern? What do five nearby choices determine? | [Paper](gs58/frequency.pdf) · [Methods](gs58/README.md) · [Counts](gs58/data/neighbours.csv) |
 | **GS57** | Why should every admissible catalogue attain the maximum? How frequently does each pattern occur? | [Paper](gs57/maximum.pdf) · [Methods](gs57/README.md) · [Lean](gs57/lean/Realisation.lean) |
 | **GS56** | Which local equations determine the global space? | [Paper](gs56/local.pdf) · [Methods](gs56/README.md) · [Validation](gs56/data/validation.json) |
 | **GS55** | After removing every full observation, do four positive answers suffice? | [Paper](gs55/four.pdf) · [Methods](gs55/README.md) · [65,610 witnesses](gs55/data/complete.txt) |
 | **GS54** | How much geometry can anonymous intersections recover? When can pairwise counts mislead us? | [Paper](gs54/relations.pdf) · [Data and methods](gs54/README.md) |
 
-Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.2.0/golden-spectrum-v0.2.0.zip), extract it and open **gs57/explore.html** in a browser. Set the factor count to eight and select **Last to appear** to see the word that completed the scan. All four studies work offline. For the standalone explorer, save it as **explore.html** and open it in a browser. Its PDF link works when **maximum.pdf** is in the same folder.
+Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.3.0/golden-spectrum-v0.3.0.zip), extract it and open **gs58/explore.html** in a browser. Try primes 919 and 13,339, then change one choice. All five studies work offline. Each explorer links to the corresponding paper in its own folder.
 
 ### Separate checks by Wren
 
-[Wren’s research](wren/README.md) studies how to read a pattern directly from a prime. A [separate calculation](wren/gs56-check/results.md) agreed with the 16 checked statements on GS56 pages 4–7 and all 59,049 ten-factor witnesses in GS55. It also matched the remaining 6,531 eight-factor witnesses after fixing sign conventions on 30. These checks concern the earlier studies. The general distribution argument in GS57 still needs independent review.
+[Wren’s research](wren/README.md) studies how to read a pattern directly from a prime. A [separate calculation](wren/gs56-check/results.md) agreed with the 16 checked statements on GS56 pages 4–7 and all 59,049 ten-factor witnesses in GS55. It also matched the remaining 6,531 eight-factor witnesses after fixing sign conventions on 30. Wren also reports [40 checks of selected GS57 claims](wren/gs57-check/results.md), including the reduction and the independence argument. The analytic estimate on GS57 page 7 and the new GS58 proofs remain outside those checks.
 
 ### Reproduce the results
 
@@ -68,14 +86,14 @@ On Linux with Python 3.10 or newer, Bash and GNU core utilities, run the followi
 bash verify.sh --quick
 ~~~
 
-This checks the study manifests, earlier reconstructions and the GS57 summaries and diagram. For the new scan alone, install g++ with C++20 support and run `bash gs57/replay.sh`. For the full series allow about 1.5 GB of available memory for the largest search.
+This checks the study manifests, earlier reconstructions, the GS57 summaries and diagram, and the GS58 panel counts and probability calculations. For the new scan alone, install g++ with C++20 support and run `bash gs58/replay.sh`. For the full series allow about 1.5 GB of available memory for the largest search.
 
 ~~~sh
 bash verify.sh --full
 bash verify.sh --search
 ~~~
 
-Full mode regenerates prime observations and checks witnesses against recurrence terms. Search mode repeats the two GS55 witness searches as well. Lean and the external proof export have [separate instructions](VERIFICATION.md#gs57-proof-and-verification).
+Full mode regenerates prime observations and checks witnesses against recurrence terms. Search mode repeats the two GS55 witness searches as well. The [GS58 Lean checks](gs58/README.md#scope-and-formal-checks) and [GS57 Lean and external proof checks](VERIFICATION.md#gs57-proof-and-verification) run separately.
 
 ### Authorship and review
 
