@@ -1,63 +1,80 @@
 # Golden Spectrum
 
-## Local-to-Global Rigidity of Ternary Equations on Folded Cubes
+## GS57 · Do primes attain the maximum?
 
-[Read the working paper](gs56/local.pdf) · [Explore the four-way hypothesis](HYPOTHESIS.md) · [Check the evidence](#reproduce-the-results) · [Related work](REFERENCES.md)
+**Every allowed pattern gets infinitely many prime witnesses.** That is the main claim of our new working paper. For every admissible catalogue with $d \ge 5$ factors, GS57 gives an argument that primes realise all $3^d$ full patterns. Each occurs for a positive proportion of primes. Even the tests that select just four sources recover the entire family.
 
-Can the answers to small prime divisibility tests reveal a much larger pattern, even if we erase the names of the primes and sequences?
+[**Read the 14-page paper**](gs57/maximum.pdf) · [**Download the interactive explorer**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.2.0/explore.html) · [Evidence and code](gs57/README.md) · [Progress](PROGRESS.md) · [Latest release](https://github.com/tripptytrip/golden-spectrum/releases/latest)
 
-A source is a sequence satisfying $v_{j+2}=18v_{j+1}-v_j$. A prime accepts it when it divides at least one term. We group the sources into triples. Some primes pick exactly one source in every group. **Can we recover the whole family of those choices using only observations where a prime accepts four sources in total?**
+> **Research status** · AI-assisted working paper for independent review. The argument uses a [Dedekind zeta result](https://math.mit.edu/~drew/erh/) in the estimate on page 7. Six Lean lemmas check the arithmetic reduction and the final sums. The proof as a whole awaits independent review. [Scope and dependencies](VERIFICATION.md#gs57-proof-and-verification)
 
-At seven factors we used 5,921 such four-source sets. The reconstruction predicted 2,187 full patterns on 64 groups. All 2,187 appeared in a later prime interval. There were no extra patterns. [See the experiment and its limits](gs56/README.md).
+### What does one prime tell us?
 
-> **Research status** · This is an AI-assisted working release for independent review. It includes mathematical arguments, finite checks, counterexamples and a separate arithmetic hypothesis. Peer review and a comprehensive priority search remain outstanding.
+A **source** is a sequence satisfying $v_{j+2}=18v_{j+1}-v_j$. A prime selects the source if it divides any term. In a catalogue of $d$ factors the sources fall into $2^{d-1}$ groups of three. A **full pattern** picks one member in every group.
+
+Here are two actual primes in a five-factor catalogue. The first selects just four sources. The second makes exactly those choices and continues across the other twelve groups. A dash means the prime misses the whole group. Zero is a member name.
+
+![Prime 101,346,499 selects members 2, 0, 0 and 1 only. Prime 514,711 repeats those four choices across all 16 groups.](witnesses.svg)
+
+The first four groups form a square. Opposite corners have equal sums modulo three, since $2+1 \equiv 0+0$. On each such square any three choices determine the fourth. The complete collection of four-source tests lets us recover the groups, find the squares and reconstruct **all** full patterns, even after the original names have been erased. [Check the example](gs57/data/example.txt) · [See the reconstruction](gs57/maximum.pdf#page=9)
+
+### One pattern gets an extra share
+
+Among primes giving a full pattern, the original all-zero pattern has limiting share $9R/(10R-1)$, where $R=3^d$. Every other individual pattern has limiting share $1/(10R-1)$. At eight factors, that makes the zero pattern **59,049 times as frequent** as any particular alternative in the limit. [Derivation on page 11](gs57/maximum.pdf#page=11)
+
+We scanned through 150 million using four disjoint lists of factors. The table compares the observed fraction of full responses selecting member zero everywhere with the proposed limit.
+
+| Factors | Full patterns seen / predicted | Observed zero share | Limiting zero share |
+|---:|---:|---:|---:|
+| 5 | 243 / 243 | 90.0414% | 90.0371% |
+| 6 | 729 / 729 | 90.0062% | 90.0123% |
+| 7 | 2,187 / 2,187 | 90.0016% | 90.0041% |
+| 8 | 6,561 / 6,561 | 90.0049% | 90.0014% |
+
+All **9,720** full patterns appeared across the four catalogues. The five-factor scan reached just 3,721 of the 12,420 possible four-source sets. The proof gives no deadline for the first occurrence. [Study plan](gs57/plan.md) · [All counts](gs57/data/summary.txt) · [First witnesses](gs57/data/words.csv)
 
 ### Why a tree appears
 
-On every square, any three answers determine the fourth. On every cube, three routes to the opposite corner must agree. With the folded graph and the directions fixed, the working paper classifies these systems by trees with named edges and one colour marked. Each filled vertex below contributes one independent choice among three answers.
+[GS56](gs56/local.pdf#page=4) classifies compatible square equations by trees with named edges and one colour marked. Each filled vertex contributes one independent choice among three answers.
 
 ![Three seven-edge trees. The centre of a star gives three patterns, a path gives 81, and all the leaves of a star give 2,187.](trees.svg)
 
-All three pass the ordinary cube test. A stronger condition compares diagonal rectangles on eight groups at a time. **When the rectangle supports are given**, the condition forces the star with its leaves marked. The proof is in [GS56, pp. 4–10](gs56/local.pdf#page=4).
+All three trees pass the ordinary cube test. A stronger condition on diagonal rectangles forces the star with its leaves marked when the supports are known. GS57 addresses [the original arithmetic question](HYPOTHESIS.md) of why primes supply the required tests and attain that maximum. [Related work](REFERENCES.md) connects this to multidimensional consistency, VC theory, one-step nilspaces and affine Cartesian codes.
 
-The [hypothesis](HYPOTHESIS.md) asks whether prime arithmetic always supplies enough observations to recover this geometry and realise all its patterns for the specified catalogues. The four mathematical viewpoints are multidimensional consistency, maximum classes of VC dimension one, one-step nilspaces and affine Cartesian codes. [The literature notes](REFERENCES.md) identify what was already known.
-
-### A case you can check
-
-For one five-factor rectangle, the first three members $2,0,1$ force the last to be $0+1-2=2$ modulo three. This was the only entry missing from the 27 allowed cases through 300 million. We [recorded the prediction](gs56/rectangle.md) and then found the prime **425,821,969**, accepting exactly sources 3, 4, 20 and 24. All 48 recurrences were walked through their full periods for each of the 27 witnesses. [See the periods and zero indices](gs56/data/rectangle.csv).
-
-### Read the three studies
+### Read the four studies
 
 | Study | Question | Files |
 |---|---|---|
+| **GS57** | Why should every admissible catalogue attain the maximum? How frequently does each pattern occur? | [Paper](gs57/maximum.pdf) · [Methods](gs57/README.md) · [Lean](gs57/lean/Realisation.lean) |
+| **GS56** | Which local equations determine the global space? | [Paper](gs56/local.pdf) · [Methods](gs56/README.md) · [Validation](gs56/data/validation.json) |
+| **GS55** | After removing every full observation, do four positive answers suffice? | [Paper](gs55/four.pdf) · [Methods](gs55/README.md) · [65,610 witnesses](gs55/data/complete.txt) |
 | **GS54** | How much geometry can anonymous intersections recover? When can pairwise counts mislead us? | [Paper](gs54/relations.pdf) · [Data and methods](gs54/README.md) |
-| **GS55** | If we remove every one-third observation, do four positive answers suffice? | [Paper](gs55/four.pdf) · [Methods](gs55/README.md) · [65,610 witnesses](gs55/data/complete.txt) |
-| **GS56** | Which local equations determine the global space? | [Main paper](gs56/local.pdf) · [Methods](gs56/README.md) · [Validation](gs56/data/validation.json) |
 
-To use the interactive studies, download the [release ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.1.0/golden-spectrum-v0.1.0.zip), extract it and open **gs56/explore.html** in a browser. The other studies have their own explore.html files. All three work offline.
+Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.2.0/golden-spectrum-v0.2.0.zip), extract it and open **gs57/explore.html** in a browser. Set the factor count to eight and select **Last to appear** to see the word that completed the scan. All four studies work offline. For the standalone explorer, save it as **explore.html** and open it in a browser. Its PDF link works when **maximum.pdf** is in the same folder.
+
+### Separate checks by Wren
+
+[Wren’s research](wren/README.md) studies how to read a pattern directly from a prime. A [separate calculation](wren/gs56-check/results.md) agreed with the 16 checked statements on GS56 pages 4–7 and all 59,049 ten-factor witnesses in GS55. It also matched the remaining 6,531 eight-factor witnesses after fixing sign conventions on 30. These checks concern the earlier studies. The general distribution argument in GS57 still needs independent review.
 
 ### Reproduce the results
 
-From the repository root on Linux with Python 3.10 or newer, Bash and GNU core utilities, run the following commands. Python uses only the standard library. Leave assertions enabled.
+On Linux with Python 3.10 or newer, Bash and GNU core utilities, run the following from the repository root. Python uses only the standard library. Leave assertions enabled.
 
 ~~~sh
-python3 check_bridge.py
 bash verify.sh --quick
 ~~~
 
-The first check compares all affine words from both recovered maps with the later observations. The quick replay also verifies the study manifests, recreates the anonymous reconstructions and tests the tree and cube calculations. It takes about 12 seconds on the development machine.
-
-For a fresh scan install g++ with C++20 support. Allow about 1.5 GB of available memory for the largest search. Each mode includes the earlier numerical checks.
+This checks the study manifests, earlier reconstructions and the GS57 summaries and diagram. For the new scan alone, install g++ with C++20 support and run `bash gs57/replay.sh`. For the full series allow about 1.5 GB of available memory for the largest search.
 
 ~~~sh
 bash verify.sh --full
 bash verify.sh --search
 ~~~
 
-The full mode regenerates observations, checks witnesses against recurrence terms and repeats the follow-up on the missing rectangle entry. Search mode repeats the two GS55 witness searches as well. See [verification notes](VERIFICATION.md) for what is checked and the limits of this evidence.
+Full mode regenerates prime observations and checks witnesses against recurrence terms. Search mode repeats the two GS55 witness searches as well. Lean and the external proof export have [separate instructions](VERIFICATION.md#gs57-proof-and-verification).
 
 ### Authorship and review
 
-Michael ([tripptytrip](https://github.com/tripptytrip)) directed the research and its questions. **Rowan** is the name used in these notes for the OpenAI assistant that helped develop the arguments, write and run the software, analyse the results and draft the papers. The calculations have been replayed locally. An independent human review is welcome.
+Michael ([tripptytrip](https://github.com/tripptytrip)) directed the research and its questions. **Rowan** is the name used in these notes for the OpenAI assistant that helped develop the arguments, write and run the software, analyse the results and draft the papers. A second AI assistant, **Wren** (Claude, Anthropic), produced the work under [wren/](wren/PROVENANCE.md). Independent human review and a comprehensive priority search remain open.
 
-Please report counterexamples, relevant earlier work or replication results in [Issues](https://github.com/tripptytrip/golden-spectrum/issues). Include a page or file reference and, for a numerical discrepancy, the command and observed output. See [citation metadata](CITATION.cff). Each study includes [the licence notices for the bundled fonts](gs56/fonts/licenses.txt). This version does not assign a new project-wide licence.
+Please report counterexamples, relevant earlier work or replications in [Issues](https://github.com/tripptytrip/golden-spectrum/issues). Include a page or file reference and, for a numerical discrepancy, the command and observed output. [Citation metadata](CITATION.cff) · [Font licence notices for GS54–56](gs56/fonts/licenses.txt). This version does not assign a new project-wide licence.

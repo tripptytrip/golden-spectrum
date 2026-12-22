@@ -1,0 +1,4 @@
+5 factors. 3964 patterns, 190272 recurrence answers verified.
+6 factors. 729 patterns, 69984 recurrence answers verified.
+7 factors. 2187 patterns, 419904 recurrence answers verified.
+8 factors. 6561 patterns, 2519424 recurrence answers verified.

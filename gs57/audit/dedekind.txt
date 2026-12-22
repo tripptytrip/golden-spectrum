@@ -1,0 +1,50 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+solution.ndjson: OK
+theorem OAI.NumberTheory.ERH.extended_riemann_hypothesis.{u_1} (K : Type u_1) :
+  forall [inst._@.OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures.49907963._hygCtx._hyg.3 :
+      Field K]
+    [inst._@.OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures.49907963._hygCtx._hyg.6 :
+      NumberField K],
+  OAI.NumberTheory.ERH.ExtendedRiemannHypothesis K :=
+  _
+
+def OAI.NumberTheory.ERH.ExtendedRiemannHypothesis.{u_1} (K : Type u_1) :
+  forall [inst._@.OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Chebotarev.681205210._hygCtx._hyg.3 :
+      Field K]
+    [inst._@.OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Chebotarev.681205210._hygCtx._hyg.6 :
+      NumberField K],
+  Sort 0 :=
+  fun [inst._@.OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures.4111312500._hygCtx._hyg.3 :
+      Field K]
+    [inst._@.OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures.4111312500._hygCtx._hyg.6 :
+      NumberField K] =>
+  forall (Z : Complex → Complex),
+  OAI.NumberTheory.ERH.IsDedekindZeta K Z → (forall (s : Complex),
+  LT.lt (OfNat.ofNat 0) (Complex.re s) → LT.lt (Complex.re s) (OfNat.ofNat 1) → Eq (Z s)
+      (OfNat.ofNat 0) →
+  Eq (Complex.re s) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)))
+
+def OAI.NumberTheory.ERH.IsDedekindZeta.{u_1} (K : Type u_1) :
+  forall [inst._@.OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures.2297308712._hygCtx._hyg.3 :
+      Field K]
+    [inst._@.OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures.2297308712._hygCtx._hyg.6 :
+      NumberField K],
+  (Complex → Complex) → Sort 0 :=
+  fun [inst._@.OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures.2297308712._hygCtx._hyg.3 :
+      Field K]
+    [inst._@.OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures.2297308712._hygCtx._hyg.6 :
+      NumberField K] (Z : Complex → Complex) =>
+  And (DifferentiableOn Complex Z (Compl.compl (Singleton.singleton (OfNat.ofNat 1))))
+    (forall (s : Complex),
+    LT.lt (OfNat.ofNat 1) (Complex.re s) → Eq (Z s) (NumberField.dedekindZeta K s))
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 137358 declarations with no errors
+con-leche: accepted 133156 declarations (--verified)
+Both checkers passed on the pinned export.

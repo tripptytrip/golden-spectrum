@@ -1,0 +1,23 @@
+{
+    "export_file_path": "solution.ndjson",
+    "num_threads": 4,
+    "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "pp_declars": [
+        "OAI.NumberTheory.ERH.extended_riemann_hypothesis",
+        "OAI.NumberTheory.ERH.ExtendedRiemannHypothesis",
+        "OAI.NumberTheory.ERH.IsDedekindZeta"
+    ],
+    "pp_to_stdout": true,
+    "pp_options": {
+        "proofs": false,
+        "width": 100
+    },
+    "print_success_message": true
+}

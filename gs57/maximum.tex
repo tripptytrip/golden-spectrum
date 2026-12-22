@@ -1,0 +1,431 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Do primes attain the maximum?},pdfsubject={Realisation and distribution in every admissible catalogue}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 57}
+\fancyhead[R]{\small\sffamily\color{muted}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Nrm}{\operatorname{Nm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tot}{\Phi}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\hit}[1]{\colorbox{teal}{\color{white}\sffamily\bfseries\makebox[17pt]{#1}}}
+\newcommand{\emptycell}{\colorbox{pale}{\color{muted}\sffamily\makebox[17pt]{--}}}
+
+\tagline{01 \quad THE ARITHMETIC QUESTION \quad / \quad ROWAN}
+\headline{Do primes attain the maximum?}
+A catalogue with $d$ factors has $2^{d-1}$ groups of three sources. A prime may divide a term of one source in each group. If we remember only which sources it reaches, how many different complete choices can primes make?
+
+\lead{\textbf{Result.} For every admissible catalogue with $d\ge5$, primes produce exactly $3^d$ different complete choices. Each occurs for a positive proportion of all primes. The primes reaching just four sources determine this entire family on the same anonymous rows.}
+
+\topic{Two primes in one five-factor catalogue}
+Use factors $269,271,281,311,331$. In group $x$, sign $i$ is negative exactly when bit $i-1$ of $x$ is set. The entries below are member names. A dash means that the prime misses all three. The first prime misses groups 8--15 too. The second repeats through group 15. We use the generator convention on page 12.
+
+\begin{center}
+\begin{tabular}{rcccccccc}
+\toprule
+Testing prime & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\\midrule
+$101{,}346{,}499$ & \hit{2}&\hit{0}&\hit{0}&\hit{1}&\emptycell&\emptycell&\emptycell&\emptycell\\[3pt]
+$514{,}711$ & \hit{2}&\hit{0}&\hit{0}&\hit{1}&\hit{2}&\hit{0}&\hit{0}&\hit{1}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row singles out a square. Its opposite corner sums are equal modulo three, since $2+1=0+0$ in $\F$. The second row is the full choice $u=s_1+s_2$. Every permitted square assignment appears in a four-answer row, and every consistent full choice has its own prime witnesses. Page 14 verifies both rows and works through two more primes.
+
+\topic{The stronger statement}
+Every response allowed by a single finite cyclic congruence of the form on page 2 occurs, including every prescribed miss. Page 3 embeds that congruence into the recurrence. Pages 4--7 show there are enough primes with exactly the required arithmetic. Pages 8--10 recover the geometry. Pages 10--12 derive and test the unequal frequencies.
+
+\remark{Status on 22 December 2026. A research proof for independent review. The infinite-prime argument uses the Dedekind zeta zero theorem [1] through a uniform prime ideal estimate [2]. Page 13 identifies this dependency and the limits of the formal checks. The public GS54--56 release precedes this work.}
+
+\startpage{02 \quad DEFINITIONS AND STATEMENT}{Which answers are possible?}
+Fix $d\ge5$ distinct odd primes $q_i\equiv\pm1\bmod5$. Choose any $\pi_i=t_i+r_i\sqrt5$ with integer coefficients and absolute norm $q_i$. Write
+\[
+ K=\Q(\sqrt5),\qquad \ph=(1+\sqrt5)/2,\qquad \epsilon=\ph^3=2+\sqrt5,\qquad
+ \delta_i=\pi_i/\bar\pi_i .
+\]
+Bars denote conjugation. Write $\pi_i^{(+)}=\pi_i$ and $\pi_i^{(-)}=\bar\pi_i$. A source $[s,u]$ has $s\in\{1,-1\}^d$, $u\in\F$, with $[s,u]=[-s,-u]$. Take the representative with $s_d=1$ when naming the three members of a group. Put $n=2^{d-1}$ and set
+\[
+ z=\left(\prod_i\pi_i^{(s_i)}\right)^3 h_u,\qquad
+ (h_0,h_1,h_2)=(1,1+\sqrt5,3+\sqrt5).
+\]
+The terms are $v_j=U(\epsilon^jz)$, $j\ge0$, where
+\[
+ U(t+r\sqrt5)=t^2+5tr+5r^2=\tfrac14(\epsilon z'^2+\bar\epsilon\,\bar z'^2),
+ \qquad z'=t+r\sqrt5 .
+\]
+The roots $\epsilon^2,\bar\epsilon^2$ give $v_{j+2}=18v_{j+1}-v_j$. Integral shifts, negation and conjugation preserve the existence of a zero modulo $p$. Indeed conjugation reverses $j$ to $-j-1$ and the state map is invertible on a finite set. Also $h_2=-\epsilon\bar h_1$. This accounts for the identification above and for reflected starts.
+
+\topic{Theorem 1 \quad Exact realisation}
+Let $S(p)$ be all sources where $p$ divides some term. With integers $m\ge1$, $c,b,a_1,\ldots,a_d$ satisfying $m\mid 2c$ and $m\mid 3b$, define
+\[
+ S(m,c,b,a)=\{[s,u]\mid c+bu+\textstyle\sum_i a_i s_i\equiv0\pmod m\}. \tag{1}
+\]
+The two constraints make this independent of representative. Then
+\[
+                  \{S(p)\mid p\text{ prime}\}=\{S(m,c,b,a)\mid\text{as above}\}.
+\]
+For each such set the proportion of primes $p\le x$ with precisely that response tends to a strictly positive limit. We call this limit its density. The assertion is about the set. The modulus occurring at its prime witnesses can differ from $m$.
+
+\topic{Consequences for the published question}
+Write $\PP_j$ for the distinct $S(p)$ of size $j$. Then $\PP_n$ is exactly the set of choices $u=w\cdot s$, $w\in\F^d$. The anonymous family $\PP_4$ determines the triples, the folded cube and $\PP_n$. The support is the same for all admissible factors after identification of their coordinates. Its distribution is a separate question.
+
+\startpage{03 \quad THE ARITHMETIC REDUCTION}{Why a factor of six suffices}
+\topic{From a prime to one congruence}
+At 2, the product of the $\pi_i^{(s_i)}$ has coefficients of opposite parity. Modulo 2, the two possible products $1,\sqrt5$ are units. Multiplication by any $h_u$ therefore leaves a nonzero pair. Here $U$ has no nontrivial zero. At 5 the norm is a unit and $U\equiv t^2$. At $q_i$ exactly one conjugate component vanishes, since the norm of $\pi_i$ has absolute value $q_i$ and the factors are distinct. The other component contributes a nonzero summand to $4U$. At inert odd primes the discriminant 5 excludes a zero because the norm is nonzero modulo $p$. These primes all give the empty set, obtained in (1) with $m=2,c=1,b=a_i=0$.
+
+For a remaining prime $p$, choose one square root of 5 in $\mathbb F_p$. Write $p-1=2N$ and use a generator $g$ to express $\ph=g^X,\ \delta_i=g^{Y_i}$ in this field. The exponents are coordinates for the proof. A zero occurs precisely when
+\[
+              \epsilon^{4j+2}(z/\bar z)^2=1
+\]
+for some $j$, since $\bar\epsilon=-\epsilon^{-1}$. The member ratios are $1,-\ph^2,\ph^4$. Equating exponents modulo $2N$ and dividing by two gives a linear congruence with $j$-coefficient $6X$. Solvability is exactly
+\[
+        J=\gcd(N,6X),\qquad J\mid(3+2u)X+3\sum_i s_iY_i.                \tag{2}
+\]
+This has form (1) with $c=3X,b=2X$ and $a_i=3Y_i$. Changing generator scales all exponents by a unit. Exchanging the root sends $(X,Y)$ to $(N-X,-Y)$. Both changes preserve the test.
+
+\topic{From a prescribed congruence back to primes}
+Fix (1) and put $D=6m$. Consider the following conditions, with $t$ a unit modulo $D$.
+\[
+ \begin{gathered}
+ N=Dn',\qquad \gcd(n',6X)=1,\\
+ X\equiv6t(c-b),\qquad Y_i\equiv2t a_i\pmod D .                     \tag{3}
+ \end{gathered}
+\]
+We have $m\mid X$ and hence $J=D$. Subtracting $6t(c+bu+\sum s_i a_i)$ from the expression in (2) leaves $6t(1+u)(2c-3b)$ modulo $D$, which vanishes. Cancellation gives (1) for every source at once.
+
+\lead{The factor six does two jobs. It puts the constant and the member term into one exponent $X$, and it makes every prescribed $Y_i$ even. That parity matters in the next step.}
+
+\startpage{04 \quad FINITE FIELD EXTENSIONS}{What can be prescribed together?}
+\topic{Lemma 1 \quad The only restrictions over a sufficiently large cyclotomic field}
+Let $D$ be even. Let $F$ be a cyclotomic field containing $K$, the $2D$-th roots of unity and $\sqrt{\Nrm(\pi_i)}$ for each signed norm $\Nrm(\pi_i)=\pm q_i$. Put
+\[
+ E=F(\ph^{1/D},\delta_1^{1/D},\ldots,\delta_d^{1/D}).
+\]
+Then $E/\Q$ is Galois. An automorphism over $F$ multiplies the displayed radicals by powers of a fixed primitive $D$-th root $\zeta_D$. The possible vectors of powers form exactly
+\[
+                 H=(\Z/D)\ \times\ (2\Z/D)^d .                         \tag{4}
+\]
+Here $2\Z/D$ denotes the even residues. The conclusion persists after any cyclotomic enlargement of $F$.
+
+\topic{Proof}
+Conjugation on $K$ sends $\ph$ to $-1/\ph$ and each $\delta_i$ to its inverse. Since $\mu_{2D}\subset F$, all conjugates of the radicals lie in $E$. The vector map embeds $\Gal(E/F)$ in $(\Z/D)^{d+1}$. A character with coefficients $b,e_i$ vanishes on the image in additive notation exactly when
+\[
+                 \alpha=\ph^b\prod_i\delta_i^{e_i}\in F^{\times D}.
+\]
+Indeed the corresponding product of radicals is then in $F$, and conversely. This is the elementary pairing in Kummer theory.
+
+Suppose this holds. The positive real $D$-th root $r$ of $|\alpha|$ belongs to $F$ because $\mu_{2D}\subset F$. Every automorphism over $K$ sends $r$ to a real root of the same equation, since the cyclotomic Galois group commutes with complex conjugation. Hence $r^2\in K$ and $(r^2)^{D/2}=|\alpha|$. At the prime ideal $(\pi_i)$ the valuation of $\delta_i$ is one, and all other factors have valuation zero. Thus $D/2$ divides each $e_i$. Removing the corresponding powers leaves a unit, so $D/2$ divides $b$ as well.
+
+Here $\ph$ generates the positive units in the chosen embedding. A unit $1<v<\ph$ would have integral trace $v+v^{-1}$ strictly between $2$ and $\sqrt5$, or $v-v^{-1}$ strictly between $0$ and $1$. Scaling by powers of $\ph$ proves the assertion.
+
+Write $\alpha=\beta^{D/2}$ by dividing the exponents by $D/2$. Then $\beta$ is a square in $F$, since every element of $\mu_{D/2}$ is a square there. Each $\delta_i=(\pi_i/\sqrt{\Nrm(\pi_i)})^2$. But $\ph$ cannot be a square in $F$. Its real square root would have a real conjugate squaring to a negative number. Hence $D\mid b$. These conditions also suffice. Their annihilator is (4), by finite character duality. \hfill$\square$
+
+\startpage{05 \quad COUNTING THE FINITE CONDITIONS}{Choosing a compatible residue class}
+Use the natural-density form of Chebotarev [4]. In a finite Galois extension the density of an invariant set of Frobenius elements is its fraction of the group. Fix a cyclotomic action $\sigma$ corresponding to a split prime with $D\mid p-1$. It fixes $K$ and $\mu_D$. All its lifts to $E$ act on our radicals by exponents forming one translate of (4), with each vector occurring once.
+
+To see what these exponents measure, reduce at a prime of $E$ above $p$, omitting ramified primes and the finitely many primes at which a factor is not a unit. On a radical $\gamma^{1/D}$ the Frobenius multiplier reduces to $\gamma^{(p-1)/D}$. The reduction of $\zeta_D$ is a primitive root of order $D$ in $\mathbb F_p$. Thus the vector equals $(X,Y)$ modulo $D$ up to a common unit. The parity of the $i$-th $Y$ is fixed by the action on $\sqrt{\delta_i}=\pi_i/\sqrt{\Nrm(\pi_i)}$.
+
+\topic{Conjugacy and the choice of coordinates}
+The prime above $p$ determines the embedding of $K$ and the primitive root. Changing it can only scale all exponents by a common unit and possibly exchange the two roots as on page 3. For an invariant event one can therefore count group elements. For a lower bound one can count a specified vector and include all its conjugates. In (3), $D\mid N$ makes the exchange just overall negation modulo $D$.
+
+\topic{One choice which works for every test}
+Let $D=6m$. Specify a unit $A$ modulo $L$ by taking the product of the coprime moduli below. Here $v_r$ denotes the exponent of a prime $r$.
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Place & Modulus & Residue of $A$\\\midrule
+$2$ & $2^{v_2(D)+2}$ & $1+2^{v_2(D)+1}$\\
+odd $r\mid D$ & $r^{v_r(D)+1}$ & $1+r^{v_r(D)}$\\
+$r\in\{5,q_1,\ldots,q_d\}$ with $r\nmid D$ & $r$ & $4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Then $F=\Q(\mu_L)$ contains the required square roots by the quadratic Gauss sum formula and $4\mid L$. Every prime in this class splits in $K$. It is $1\bmod4$ and a square modulo every $q_i$, including when $q_i\mid D$. Quadratic reciprocity makes every $\Nrm(\pi_i)$ a square modulo $p$. Thus every even $Y$ is available. Also $D\mid N$ and $\gcd(N/D,L)=1$.
+
+Let $\tot$ denote Euler's totient. Take the vector in (3) with $t=1$. The finite conditions so far have density at least $1/(\tot(L)D(D/2)^d)$. Only one issue remains. A prime outside $L$ could divide both $N/D$ and $X$.
+
+\startpage{06 \quad THE REMAINING PRIMES}{Removing unwanted common divisors}
+Call $\ell\nmid L$ bad for a split prime $p$ if $\ell\mid p-1$ and $\ell\mid X$. Both conditions are invariant, since then $\ell$ is odd and divides $N$. For primes in our residue class, excluding all such $\ell$ gives the coprimality in (3).
+
+\topic{A finite list has an exact cost}
+For any finite list of primes outside $L$, enlarge $F$ by their roots of unity. Given the residue $A$ modulo $L$, the extra cyclotomic residues are independent uniform units by the Chinese remainder theorem. Fix these residues. Let $T$ be the sublist on which the residue is one. Use Lemma 1 with
+\[
+                      D'=D\prod_{\ell\in T}\ell .
+\]
+The enlarged field contains $\mu_{2D'}$. Taking compatible powers of the radicals and of $\zeta_{D'}$ recovers the old vector modulo $D$. In (4) the extra $X\bmod\ell$ are independent uniform residues even after fixing the old vector. The extra $Y$ coordinates are unrestricted at odd $\ell$ and can be summed out. The elements counted on page 5 thus retain the fraction
+\[
+                        \prod_{\ell\ {\rm listed}}
+                        \left(1-\frac{1}{\ell(\ell-1)}\right).            \tag{5}
+\]
+This computation uses only finite extensions. To retain a positive density after imposing every condition we must also control the primes beyond each finite list.
+
+\topic{The fields for the tail}
+For $\ell>5$ let $M_\ell=K(\mu_\ell,\ph^{1/\ell})$. An unramified split prime $p$ with $p\ne\ell$ splits completely in $M_\ell$ exactly when the two bad conditions hold. Indeed the polynomial $T^\ell-\ph$ then splits over the residue field, and $\bar\ph=-1/\ph$ has the same property. The field is Galois over $\Q$ since $\ell$ is odd.
+
+Its degree is $n_\ell=2\ell(\ell-1)$. The fields $K$ and $\Q(\mu_\ell)$ are disjoint by ramification at 5. A real $\ell$-th root in their compositum would be fixed over $K$ by uniqueness of the real root and commutation with complex conjugation. This contradicts primitivity of the unit $\ph$. Adjoining the radical thus gives degree $\ell$, since the group embeds in $\mu_\ell$ and is nontrivial.
+
+Finally $\log|\Delta_{M_\ell}|/n_\ell\ll\log\ell$. The cyclotomic base lies in $\Q(\mu_{5\ell})$ and has root discriminant at most $5\ell$ by the discriminant tower formula. The relative discriminant divides the polynomial discriminant, a unit times $\ell^\ell$. These bounds are uniform in $\ell$.
+
+\startpage{07 \quad THE ANALYTIC STEP}{Passing from a finite list to all primes}
+\topic{Lemma 2 \quad The upper density of split primes with some bad $\ell>y$ tends to zero}
+Write $\pi(x)$ for the prime counting function. The uniform estimate of Greni\'e and Molteni [2], using the Dedekind zeta input [1] discussed on page 13, gives for $5<\ell\le x$
+\[
+ \psi_{M_\ell}(x)\le x+O(n_\ell\sqrt x\log^2 x).
+\]
+Here $\psi$ sums $\log\Nrm(\mathfrak p)$ over prime ideal powers of norm at most $x$. Here we take $T=x$ in Theorem 1.1 of [2] for $x\ge5$ and use the discriminant bound on page 6. Each completely split $p>\sqrt x$ contributes at least $n_\ell(\log x)/2$. Adding the smaller primes gives
+\[
+ \pi_{\rm split}(x,M_\ell)\ll\frac{x}{n_\ell\log x}+\sqrt x\log x.
+\]
+For $y<\ell\le\sqrt x/\log^5 x$, summation gives $O(\pi(x)/y)+o(\pi(x))$.
+
+For $\sqrt x/\log^5 x<\ell\le\sqrt x\log^2 x$, count all primes $p\equiv1\bmod\ell$. Brun--Titchmarsh [5] bounds each count by $O(x/(\ell\log x))$. The reciprocal sum over these $\ell$ is $O(\log\log x/\log x)$ by the Chebyshev bound on each of $O(\log\log x)$ dyadic intervals.
+
+For larger $\ell$, a bad prime forces $\ph$ to have order at most $H=\sqrt x/\log^2 x$ modulo a prime over $p$. Thus $p$ divides
+\[
+                     \prod_{1\le j\le H}|\Nrm_{K/\Q}(\ph^j-1)|.
+\]
+This nonzero integer has logarithm $O(H^2)$, so has $o(\pi(x))$ distinct prime factors. Dividing by $\pi(x)$ and then letting $y\to\infty$ proves the lemma. \hfill$\square$
+
+\topic{Conclusion of Theorem 1}
+For a fixed response, test (2) first at the primes $r\le y$, with $y>5$. Cap $v_r(p-1)$ at $h$ by discarding primes exceeding the cap. The cost in upper density is at most $\sum_{r\le y}1/\tot(r^{h+1})$. At fixed caps, cyclotomic data and the finite radical vectors of pages 4--5 determine all the tests. One may partition by the exact valuations and take $D$ to be the product of the known powers dividing $p-1$, enlarging the cyclotomic field to read the next digits. Hence these events have densities.
+
+A factor of $J$ omitted beyond $y$ forces complete splitting in the corresponding $M_\ell$. Lemma 2 applies also without the restriction $\ell\nmid L$ once $y$ exceeds all primes in $L$. Letting $h$ and then $y$ tend to infinity proves existence of the density. By (3)--(5) and Lemma 2 it is at least
+\[
+ \boxed{\displaystyle
+ \frac{1}{\tot(L)D(D/2)^d}\prod_{\ell\nmid L}
+       \left(1-\frac1{\ell(\ell-1)}\right)>0 .}                            \tag{6}
+\]
+The product converges to a positive number by summability. \hfill$\square$
+
+\startpage{08 \quad THE FULL PATTERNS}{Why the count is exactly $3^d$}
+\topic{The upper bound uses just one prime}
+In (1), $b$ has order one or three modulo $m$. If it has order one, every accepted group gives all three members. This cannot give $n=2^{d-1}$ sources. In the remaining case each group contributes at most one member. A response of size $n$ therefore gives a function $u(s)$ on all signs with $u(-s)=-u(s)$.
+
+Subtract the equations for $s$ and the vector with its $i$-th sign reversed. Taking $s_i=1$ shows that $2a_i$ belongs to the subgroup generated by $b$. Write $2a_i=bw_i$ with $w_i$ unique modulo three. Now double the original equation. Since $2c=0$ and $2b=-b$ in this group, we obtain
+\[
+             b\left(-u+\sum_i w_i s_i\right)=0,\qquad
+             u=w\cdot s\quad\text{in }\F .
+\]
+All $w$ give distinct words. Differences from flipping one free sign detect its coefficient, and the value at the all-positive group then determines the remaining coefficient.
+
+\topic{The lower bound uses a whole family of primes}
+Take $m=3,c=0,b=-1,a=w$. This single congruence chooses precisely the requested word. In (3) we may take
+\[
+                D=18,\qquad X\equiv 6,\qquad Y_i\equiv 2w_i\pmod{18}.
+\]
+Equation (6) gives positive density for each word. For this special case one can even use the same cyclotomic class for every $w$. It ensures that the sign contributions may take all the required values. The remaining common divisor condition is the same throughout.
+
+\topic{How this selects the maximum in GS56}
+In the chart $s_d=1$ put $s_i=1-2x_i$ for $i<d$. The words become the evaluations of all affine functions of $d-1$ binary variables over $\F$. The value at one vertex and the $d-1$ adjacent values determine the word, and all $3^d$ such prescriptions occur.
+
+GS56 classified the compatible local square systems under its bijectivity and cube consistency assumptions. In that classification all the trees attain the binary bound of $d+1$ masks. After identifying opposite signs, only the star with every leaf marked admits $d$ free ternary coefficients. The direct arithmetic count attains precisely that second maximum.
+
+\lead{The original upper bound left room for a catalogue to miss some words. Formula (6) rules out even a single missing word for any admissible choice of the factors.}
+
+\startpage{09 \quad THE FOUR-ANSWER PATTERNS}{Recovering the geometry without names}
+Here is a self-contained version of the GS55 reconstruction. By Theorem 1 we may work with (1) throughout. A response of size four necessarily has $b$ of order three and meets four different groups. Its support on groups is given by the equation $c+\sum a_i s_i=0$ in the quotient by $\langle b\rangle$.
+
+\topic{Constructing supports}
+We may impose several homogeneous integer equations $L_j(s)=0$ on signs, along with $u=w\cdot s$. Choose $B>\max_{j,s}|L_j(s)|$ and form $M=\sum_{j\ge0}B^j L_j$ for the finite list starting at zero. Reducing modulo $B$ and dividing repeatedly recovers each equation from $M=0$. Use a prime larger than 3 and all $|M(s)|$ for this equation. Combine it with the member condition modulo three by the Chinese remainder theorem. This is (1).
+
+Fix relative signs within three nonempty blocks of coordinates. The resulting four groups form a rectangle. Orient them by holding one block fixed. Opposite pairs of sign vectors have equal sums, so their chosen members satisfy
+\[
+                              u_{00}+u_{11}=u_{10}+u_{01}.               \tag{7}
+\]
+This follows by adding and subtracting the four congruences and using the order of $b$. Conversely, any three distinct sign directions are independent over $\F$. In a three-term dependence with nonzero coefficients one could absorb all coefficients into the signs. Three signs sum to zero modulo three only when all agree, forcing identical directions. Pairs are independent as well. Thus one can interpolate $w$ on any three corners. The construction gives exactly the four groups and all $27$ allowed assignments.
+
+\topic{Recovering triples and edges}
+Any two distinct groups lie in such a rectangle. Make the first all positive by coordinate reversals and split the agreement or disagreement block of the pair to give three nonempty blocks. Arbitrary members can be prescribed on the pair. Thus two different rows belong to the same triple precisely when no four-set contains them both.
+
+For groups $X,Y$, look for supports $\{X,Y,Z,U\}$ and $\{X,Y,Z,V\}$ with $U\ne V$. If $X,Y$ differ by a single flip $i$, the quotient equation gives $2a_i=0$ there. Flipping $i$ preserves the support and pairs $Z$ with its unique fourth group. For a nonedge, orient the difference to have at least two positions and its complement at least three. Split these into two and three blocks respectively. Require constancy within each block and a zero weighted sum on representatives. The following two choices give the required supports, writing $12$ for reversing blocks 1 and 2.
+\[
+\begin{aligned}
+ (1,-1,-1,2,-1)&\quad\longrightarrow\quad \varnothing,12,13,15,\\
+ (1,-1,-1,-1,2)&\quad\longrightarrow\quad \varnothing,12,13,14.
+\end{aligned}
+\]
+Each row sums to zero and its only zero pairs are those shown. Complements exhaust the other cases. This proves the adjacency criterion for $d\ge5$.
+
+\startpage{10 \quad FROM INCIDENCE TO FREQUENCY}{What does the geometry leave out?}
+\topic{Completing the reconstruction}
+The graph just found is the cube modulo overall reversal. In a four-cycle every flip occurs an even number of times. A net reversal would need at least $d>4$ flips. Thus the opposite edges of each four-cycle have the same direction. Conversely the squares with other directions translate any edge to every other edge of its direction. Closing the opposite-edge relation therefore recovers the $d$ directions. An origin and their ordering give coordinates by following paths, with overall reversal identified.
+
+Choose one direction as the last sign and use the remaining $d-1$ directions for ordinary squares. Select one row per group. Its restriction to each ordinary square belongs to $\PP_4$ exactly when (7) holds there. That condition makes the change along each free bit independent of all other bits. Summation along a path from the origin gives an affine function. Page 8 identifies these functions with $\PP_n$. All tests in this reconstruction use the incidence data alone.
+
+\lead{The anonymous sets tell us which full words can occur. They also admit translations $u\mapsto u+w\cdot s$ that permute the words transitively. Retaining the frequency of occurrence will single out one of them.}
+
+\topic{Separating the part at three}
+Return to the actual member names. Let $B$ be the density among all rational primes of split primes passing (2) on every sign at the prime powers in $J$ away from 3. These tests are independent of $u$, since $J/3^{v_3(J)}$ divides $2X$. Page 7 gives existence by truncation. Page 8 gives $B>0$, since every full response qualifies.
+
+For clarity, fix any finite conditions of this kind with bounded valuations, together with $3^{k+1}\mid p-1$. The latter has probability $1/\tot(3^{k+1})$ independently of the other cyclotomic data. Splitting uses only the residue modulo 5. Over each fixed choice of residues, apply Lemma 1 with $D$ the product of $3^{k+1}$ and the actual prime powers of $p-1$ being read away from 3, including the power of two. Take the cyclotomic field large enough to read the required residues and all signs of $\sqrt{\Nrm(\pi_i)}$.
+
+The parity restrictions on $Y$ depend only on residues at 2 and the $q_i$, none of which is 3. Under the Chinese remainder theorem, the uniform vector of (4) translated by those parities has independent, unrestricted coordinates $X,Y_i$ modulo $3^{k+1}$, even conditional on the data away from 3. This counts invariant events as on page 5. Passing to the limits on page 7 preserves this factorisation. Thus the same $B$ multiplies every layer below.
+
+\startpage{11 \quad A DISTRIBUTION THEOREM}{One pattern receives an extra share}
+\topic{Theorem 2 \quad Conditional on a full response}
+Put $R=3^d$. For a prime chosen uniformly up to $x$ among those reaching exactly one third of the catalogue, the limiting probabilities as $x\to\infty$ are
+\[
+ \boxed{\displaystyle
+  \Pr(w=0\mid\text{full})=\frac{9R}{10R-1},\qquad
+  \Pr(w=w_*\mid\text{full})=\frac{1}{10R-1}\quad(w_*\ne0).}
+\]
+The zero word chooses the original member with multiplier 1 everywhere. The other words all have the same limiting frequency, regardless of the number of nonzero coefficients.
+
+\topic{Proof}
+Put $\nu=v_3(p-1)$. To distinguish the members we need $k=v_3(X)<\nu$, since otherwise $J\mid 2X$. This condition at a given $k\ge0$ has mass, relative to the event counted by $B$,
+\[
+                   \frac1{\tot(3^{k+1})}\frac2{3^{k+1}}=3^{-2k-1}.
+\]
+In that case the 3-part of $J$ is $3^{k+1}$. When $k=0$, (2) reduces at 3 to $2uX=0$, so the entire mass $B/3$ goes to the zero word.
+
+For $k\ge1$, write $X=3^k\chi$ with $\chi$ a unit at 3. For (2) to be soluble in $u$ at every sign, $3^{k-1}$ must divide $\sum_i s_iY_i$ everywhere. Comparing opposite values of each sign shows this is equivalent to $3^{k-1}\mid Y_i$ for every $i$. After division by $3^k$ the remaining equation gives exactly
+\[
+                       w_i=\chi^{-1}(Y_i/3^{k-1})\pmod3 .
+\]
+For a specified word, each $Y_i$ must therefore lie in a single class modulo $3^k$. The joint probability is $3^{-kd}$ by page 10. The density missed by truncating at $k<K_0$ is at most $1/\tot(3^{K_0+1})$ since any later layer requires $3^{K_0+1}\mid p-1$.
+
+Every word receives the common density
+\[
+          M=\frac B3\sum_{k\ge1}3^{-(d+2)k}=\frac{B}{3(9R-1)} .
+\]
+The zero word receives $B/3+M$. Dividing these contributions by the total $B/3+RM$ proves the formulas. \hfill$\square$
+
+\lead{For eight factors, the zero word is $59{,}049$ times as frequent in the limit as any particular other word. Taken together, the other $6{,}560$ words still account for almost one full response in ten.}
+
+\startpage{12 \quad FRESH CATALOGUES}{What appeared by 150 million?}
+Before the new scan we recorded the proposed law, the cutoffs and the first 26 eligible factors above 251 in four successive blocks in \code{plan.md}. The plan has a local checksum and no external timestamp. We used the positive generator of least positive second coordinate, breaking ties by the first coordinate. The same interval of testing primes was used in all four cases.
+
+\begin{center}\small
+\begin{tabular}{rll}
+\toprule
+$d$ & Catalogue factors & Last first witness\\\midrule
+5 & $269,271,281,311,331$ & $1{,}674{,}559$\\
+6 & $349,359,379,389,401,409$ & $5{,}651{,}011$\\
+7 & $419,421,431,439,449,461,479$ & $30{,}004{,}399$\\
+8 & $491,499,509,521,541,569,571,599$ & $97{,}434{,}559$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is the largest among the first primes for the $3^d$ words. The first three counts below are distinct full words through the indicated bounds. The last three columns count primes, with the range taken over individual nonzero words at 150 million.
+
+\begin{center}\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$d$ & 10 million & 50 million & 150 million & $3^d$ & Full & Zero & Others each\\\midrule
+5 & 243 & 243 & 243 & 243 & 915,691 & 824,501 & 300--426\\
+6 & 729 & 729 & 729 & 729 & 914,417 & 823,032 & 89--161\\
+7 & 2,096 & 2,187 & 2,187 & 2,187 & 914,179 & 822,776 & 24--67\\
+8 & 4,328 & 6,507 & 6,561 & 6,561 & 912,904 & 821,658 & 3--31\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{lrrrr}
+\toprule
+Share of zero among full responses & $d=5$ & $d=6$ & $d=7$ & $d=8$\\\midrule
+Observed at 150 million & 90.0414\% & 90.0062\% & 90.0016\% & 90.0049\%\\
+Limiting value from Theorem 2 & 90.0371\% & 90.0123\% & 90.0041\% & 90.0014\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{The smaller sets take longer}
+For $d=5$ we recorded $3{,}721$ of the $12{,}420$ four-sets classified in GS56. The scan reached all 100 rectangle supports, with $2{,}312$ assignments. Only 38 had all 27. It also saw $1{,}409$ assignments on all 120 unrestricted supports, with none complete. The count $100\cdot27+120\cdot81$ uses GS56's classification. Theorem 1 transfers the whole family to primes.
+
+\topic{Checking every answer in the recorded witnesses}
+The forward scan uses the multiplicative order version of page 3 from GS56. At five factors it also records all distinct four-sets. A separate computation reconstructed the first two terms of every recurrence. For one prime per distinct full word and four-set it verified primality and every yes and no answer. All $3{,}199{,}584$ comparisons agreed. Both computations use the same mathematical recurrence. The data provide a finite check and give no universal cutoff.
+
+\startpage{13 \quad DEPENDENCIES AND REVIEW}{What has been verified?}
+\topic{The analytic input}
+Page 7 needs the prime ideal bound uniform in the varying field $M_\ell$. Greni\'e--Molteni [2] supply it under the critical-line property of the field's Dedekind zeta function. We invoke the recent result [1]. For readers withholding that result, Theorems 1 and 2 are conditional on this zero statement for the specific fields on page 6. The finite congruence construction and the upper bound on words are independent of that input.
+
+The formal statement in [1] quantifies over functions holomorphic off $1$ that agree with the Dedekind Dirichlet series on $\Re s>1$. It places their zeros in $0<\Re s<1$ on $\Re s=1/2$. The classical continuation [3] provides such a function by assigning any value at $1$. The Euler product excludes zeros to the right. For $t\ne0$, the inequality $3+4\cos v+\cos(2v)\ge0$ in the Euler product gives
+\[
+ |\zeta_M(\sigma)^3\zeta_M(\sigma+it)^4\zeta_M(\sigma+2it)|\ge1
+ \qquad(\sigma>1).
+\]
+A zero at $1+it$ would overcome the order-three pole as $\sigma\downarrow1$. This explains the connection to the classical hypothesis used in [2].
+
+\topic{Formal and computational scope}
+We replayed the pinned MIT solution export [1] with Nanoda and Con-Leche in verified mode. Both passed. The export location, checksum procedure, two printed definitions and axiom policy are recorded in \code{audit/}. Kernel acceptance checks the formal statement. Applying that statement here requires the mathematical identification above.
+
+Lean separately checked the integer implication (3) to (1), including $J=D$, and the geometric sum and normalisation on page 11. The six declarations in \code{lean/Realisation.lean} use only standard Lean axioms. The finite extension argument, distribution estimates, passage to densities and incidence proof are written mathematics. GS57 has no end-to-end formal verification.
+
+\topic{References and prior work}
+{\small
+[1] OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean\#L221-L262}{Dedekind zeta zero theorem, pinned statement}, December 2026. A.~Sutherland, \href{https://math.mit.edu/~drew/erh/}{verification record and proof export}.\par
+[2] L.~Greni\'e and G.~Molteni, \href{https://arxiv.org/pdf/1312.4463\#page=2}{Explicit versions of the prime ideal theorem for Dedekind zeta functions under GRH}, Theorem 1.1.\par
+[3] K.~Kedlaya, \href{https://kskedlaya.org/math204c-spr15/dedekind-zeta.pdf}{Dedekind zeta functions}, Theorem 1.\quad
+[4] \href{https://encyclopediaofmath.org/wiki/Chebotarev_density_theorem}{Chebotarev density theorem}, Encyclopedia of Mathematics.\par
+[5] Montgomery--Vaughan, Brun--Titchmarsh inequality, as stated in \href{https://math.dartmouth.edu/~carlp/aks240817.pdf\#page=36}{Lenstra--Pomerance, section 11}.\par
+Related background on distribution of indices in groups of residues is given by O.~J\"arviniemi and A.~Perucca, \href{https://arxiv.org/pdf/2202.11329\#page=8}{Unified treatment of Artin-type problems}, Theorem 4.1. The earlier local density argument is in GS11. The \href{https://github.com/tripptytrip/golden-spectrum/blob/v0.1.0/HYPOTHESIS.md}{published hypothesis} and GS55--56 specify the two questions proved here.\par}
+
+\startpage{14 \quad WORKED EXAMPLE}{A prime for the construction on page 8}
+For the catalogue on page 1 the five generator pairs $(t_i,r_i)$ are
+\[
+                     (17,2),\ (7,8),\ (19,4),\ (3,8),\ (24,7).
+\]
+Take $w=(1,1,0,0,0)$. We give a witness for (3) with $D=18$ and $a_i\equiv w_i\bmod3$. Compare this with a second witness for $-w$. These examples were chosen after the scan. The particular large residue class on page 5 is only a sufficient way of producing (3).
+
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$p$ & $n'=(p-1)/36$ & $C=\ph^{4n'}$, as a pair modulo $p$ & word\\\midrule
+$36{,}937{,}981$ & $5\cdot205{,}211$ & $(18{,}468{,}990,\ 34{,}005{,}900)$ & $w$\\
+$3{,}983{,}869$ & $7\cdot15{,}809$ & $(1{,}991{,}934,\ 2{,}595{,}764)$ & $-w$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{A check with powers alone}
+Let $v$ be the word in the chosen row. Multiplying pairs in $\mathbb F_p[T]/(T^2-5)$ verifies
+\[
+ \ph^{6n'}=1,\qquad C\ne1,\qquad
+ \ph^{12n'/r}\ne1\quad(r\text{ prime},\ r\mid n'),\qquad
+ \delta_i^{6n'}=C^{-v_i}.
+\]
+Both components of $C$ in the split algebra have order three, as they are reciprocal. The same reciprocal property applies to $\ph^{12n'/r}$. Thus $\ph^{12}=\epsilon^4$ has order $n'$ in either component, giving $J=N/n'=18$ by (2). Since $\gcd(n',6)=1$, also $\gcd(n',6X)=1$.
+
+The first equality forces $6\mid X$, and $C\ne1$ excludes $9\mid X$. Thus $X\equiv6t\bmod18$ with $t=1$ or $-1$. From the last equality
+\[
+       6Y_i\equiv-4Xv_i\pmod{36},\qquad Y_i\equiv2t v_i\pmod6 .
+\]
+So $Y_i$ is even. Taking $a_i\equiv tY_i/2\bmod9$ gives $a_i\equiv v_i\bmod3$ and the required lift in (3). The negative exponent in $C^{-v_i}$ matters. The member shift multiplies the sign contribution to give one. Inverting it reverses the selected word.
+
+\topic{A second check by iterating the recurrence}
+The script \code{example.py} starts from the two actual terms of each of the 48 sources. It runs $v_{j+2}=18v_{j+1}-v_j$ modulo the four primes on pages 1 and 14, verifying that each final pair is the starting pair up to simultaneous sign. This certifies all misses as well as hits. The $146{,}020{,}800$ iterations reproduce both words and the two rows on page 1. The transcript is in \code{data/example.txt}.
+\end{document}

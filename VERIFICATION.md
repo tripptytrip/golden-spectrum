@@ -1,8 +1,21 @@
 # Verification and limits
 
-[Golden Spectrum](README.md) · [Hypothesis](HYPOTHESIS.md) · [Study plans for GS54](gs54/plan.md), [GS55](gs55/plan.md) and [GS56](gs56/plan.md)
+[Golden Spectrum](README.md) · [Progress](PROGRESS.md) · [Hypothesis](HYPOTHESIS.md) · Study plans for [GS54](gs54/plan.md), [GS55](gs55/plan.md), [GS56](gs56/plan.md) and [GS57](gs57/plan.md)
 
-The three folders are self-contained computational studies. The release includes source, saved observations, checksums, working papers and offline demonstrations. The older study numbers refer to the same research programme. The computational inputs used here are included. The local arithmetic reduction is given on [page 17 of GS56](gs56/local.pdf#page=17). The additional distribution and tail assumptions cited on [page 10 of GS55](gs55/four.pdf#page=10) are outside this release and are unnecessary for the finite checks.
+The four folders include source, saved observations, checksums, papers and offline demonstrations. The finite checks require no prime distribution theorem. [GS56, page 17](gs56/local.pdf#page=17) gives the local reduction. GS57 addresses the arithmetic existence question raised on [page 10 of GS55](gs55/four.pdf#page=10).
+
+## GS57 proof and verification
+
+* **Main claim.** [Theorem 1](gs57/maximum.pdf#page=2) gives a positive density for each admissible cyclic response. The [analytic step](gs57/maximum.pdf#page=7) uses a uniform bound under the critical-line assertion for the Dedekind zeta functions of the fields on page 6. For readers withholding the external result, this is an explicit condition on both theorems.
+* **External proof export.** The [audit instructions and record](gs57/audit/README.md) distinguish the source theorem, MIT checks and local replays. Nanoda and Con-Leche accepted the pinned external solution. [Page 13](gs57/maximum.pdf#page=13) explains the mathematical identification of the statement used. The optional replay downloads about 174 MiB.
+* **Local Lean proofs.** The [six declarations](gs57/lean/Realisation.lean) cover divisibility, the exact modulus, simultaneous transfer, the geometric sum and normalisation. They take the necessary arithmetic or distribution inputs as hypotheses. There is no formal proof of the global existence argument here. See [the setup](gs57/README.md#formal-checks) and [Lean output](gs57/lean/checks.txt).
+* **Finite scan.** The [recorded cutoffs](gs57/data/summary.txt) show the number of words seen at 10, 50 and 150 million. Across four disjoint factor lists, one witness for each of 9,720 full patterns and 3,721 four-sets gave [3,199,584 checked answers](gs57/data/direct.txt). Every catalogue uses the same interval of testing primes. The [four examples](gs57/data/example.txt) received 146,020,800 additional direct recurrence steps. Each final pair returned to its starting state up to sign.
+
+Run `bash gs57/replay.sh --summary` to check saved frequencies and support restrictions with Python. Run `bash gs57/replay.sh --quick` to add the C++ recurrence witness checks and the four direct walks. Run `bash gs57/replay.sh` to regenerate the scan from scratch. The Lean and external export replays are separate from all three.
+
+## Separate work by Wren
+
+The [GS56 enumeration and GS55 witness comparisons](wren/gs56-check/results.md) were conducted separately from the GS57 experiments. The [scope and provenance](wren/PROVENANCE.md) describe their inputs and limits. The root verification script covers GS54–57. Instructions for Wren’s separate checks are in [wren/](wren/README.md).
 
 ## Which results are being compared?
 
@@ -11,6 +24,7 @@ The three folders are self-contained computational studies. The release includes
 | GS54 | Reconstruction on anonymous rows and from 210 pair counts, 622 further cases and a six-change control | The pair-count result uses the specified model. In the control all pair counts survive while the dimension changes. |
 | GS55 | Two catalogues, two reconstruction procedures, two cutoffs, smaller four-source panels and witnesses for 65,610 words | Completeness at eight and ten factors is a finite result for those catalogues. The proof for arbitrary factors uses an abstract model. |
 | GS56 | Reconstruction at two cutoffs, a later interval, all 27 witnesses on one rectangle, and exhaustive small examples for the mathematical claims | The two cutoffs are nested, the factor lists overlap, and the forward calculation is shared. The inferred geometry uses assumptions explained in the paper. |
+| GS57 | Four new catalogues, the full word frequencies, four-sets at five factors and the worked examples | The observed data are finite. See the analytic and formal qualifications above. |
 
 The GS56 fit uses the distinct four-positive sets once each. The later interval contains primes strictly above 300,000,000 through 350,000,000. Summing the pattern counts is a count across three different catalogues. A prime can contribute to more than one catalogue.
 
@@ -25,15 +39,16 @@ The [saved predictions](gs56/fitted/) precede the later sample in the local work
 ## How to inspect the checks
 
 1. Run `python3 check_bridge.py` to use each fitted group map to enumerate the affine code. It compares the resulting anonymous sets in both directions with the later sets and checks the minimum distances. It uses existing maps, so this tests their interpretation.
-2. Run `bash verify.sh --quick` for reconstruction from saved panels, the general and stricter cube counts, the small tree census, the diagonal obstruction and the synthetic controls. The general cube enumeration permits 41,472 systems. Requiring matching signs at each edge permits 10,368. Both reach the same final system in GS56. The intermediate products count independent list choices and only upper-bound joint solutions.
+2. Run `bash verify.sh --quick` for reconstruction from saved panels, the general and stricter cube counts, the small tree census, the diagonal obstruction and the synthetic controls. The general cube enumeration permits 41,472 systems. Requiring matching signs at each edge permits 10,368. Both reach the same final system in GS56. The intermediate products count independent list choices and only upper-bound joint solutions. The same command rechecks the GS57 summaries and runs [the diagram check](check_witnesses.py).
 3. Run `bash verify.sh --full` to regenerate the prime observations and verify the supplied witnesses. Tests based on the actual recurrence provide a second computational route. For example, [GS56 direct checks](gs56/data/direct.txt) cover 4,373,808 source answers for one representative per distinct early or later pattern. They do not independently certify that the forward scan missed no primes.
 4. Run `bash verify.sh --search` for the most extensive replay. It also repeats the GS55 searches through 275,000,000 and 1,150,596,991. The individual study scripts use temporary directories. A failed comparison stops the run with a nonzero status.
 
-The release manifests cover the files in each study. They were refreshed for the public documentation and GS56 paper. The original plan, input and prediction checksums remain unchanged. File hashes detect changes relative to a copy of the manifest. They do not establish when a prediction was made.
+The release manifests cover the files in each study. They were refreshed for the public documentation and replay scripts, and for the GS56 public edition. The original plan, input and prediction checksums remain unchanged. File hashes detect changes relative to a copy of the manifest. They do not establish when a prediction was made.
 
 ## Priorities for independent review
 
-* Reconstruct the 24 ternary laws and all compatible six-face systems directly from the definitions on page 4. Check the cases where adjacent faces disagree about an edge sign.
+* Review [the GS57 distribution argument](PROGRESS.md#priorities-for-review), particularly the conditioning and the tail bound.
+* Reconstruct the 24 ternary laws and all compatible six-face systems directly from the definitions on page 4 of GS56. Check the cases where adjacent faces disagree about an edge sign.
 * Check the quotient by local renaming on pages 5–7, particularly the dependence of the return sign on the mask convention.
 * Check that the diagonal proof on pages 9–10 uses all completions, all four-block partitions and one table per physical quartet.
 * Choose fresh, disjoint admissible base factors and generate the observations independently from the starting pairs. Include any failures of identifiability and all patterns absent at the chosen bound.
@@ -41,4 +56,4 @@ The release manifests cover the files in each study. They were refreshed for the
 
 ## Rebuilding the reading material
 
-Run `python3 build.py` in the desired study folder for its standalone HTML. The optional `node browser.cjs` checks require Playwright Core and Chrome. The PDFs are built with two passes of pdfLaTeX on [relations.tex](gs54/relations.tex), [four.tex](gs55/four.tex) and [local.tex](gs56/local.tex), respectively. Build in a separate copy when comparing the published hashes, since toolchain differences can change PDF bytes.
+Run `python3 build.py` in the desired study folder for its standalone HTML. For GS54–56 the optional `node browser.cjs` checks require Playwright Core and Chrome. The PDFs are built with two passes of pdfLaTeX on [relations.tex](gs54/relations.tex), [four.tex](gs55/four.tex), [local.tex](gs56/local.tex) and [maximum.tex](gs57/maximum.tex), respectively. Run `python3 check_witnesses.py --build` in the repository root to regenerate the GS57 diagram. Build in a separate copy when comparing the published hashes, since toolchain differences can change PDF bytes.

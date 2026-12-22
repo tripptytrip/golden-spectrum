@@ -8,10 +8,12 @@ case "$mode" in
   --quick|--full|--search) ;;
   *) echo 'Usage: bash verify.sh [--quick | --full | --search]' >&2; exit 2 ;;
 esac
-for study in gs54 gs55 gs56; do
+for study in gs54 gs55 gs56 gs57; do
   echo "Checking $study"
   (cd "$study" && sha256sum --check --quiet SHA256SUMS)
-  if [[ "$mode" == --quick ]]; then
+  if [[ "$mode" == --quick && "$study" == gs57 ]]; then
+    bash "$study/replay.sh" --summary
+  elif [[ "$mode" == --quick ]]; then
     bash "$study/replay.sh" --quick
   elif [[ "$mode" == --search && "$study" == gs55 ]]; then
     bash "$study/replay.sh" --search
@@ -20,4 +22,5 @@ for study in gs54 gs55 gs56; do
   fi
 done
 python3 check_bridge.py
+python3 check_witnesses.py
 echo "Golden Spectrum $mode checks passed."

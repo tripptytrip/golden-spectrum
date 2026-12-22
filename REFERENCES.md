@@ -1,8 +1,14 @@
 # Related work and terminology
 
-[Golden Spectrum](README.md) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
+[Golden Spectrum](README.md) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
 
 This is a targeted comparison with established results. A full search for prior work on the combined theorem remains open.
+
+## Prime distribution in GS57
+
+The arithmetic question asks for simultaneous divisibility decisions, including every prescribed miss. The proposed argument on [pages 3–7](gs57/maximum.pdf#page=3) combines a lift from modulus $m$ to $6m$, a Kummer calculation in the golden ratio field and finite Chebotarev counts. For context on related index problems see [Järviniemi and Perucca, Theorem 4.1](https://arxiv.org/pdf/2202.11329#page=8).
+
+The only varying-field estimate in GS57 uses [Grenié and Molteni, Theorem 1.1](https://arxiv.org/pdf/1312.4463#page=2) under the Dedekind zeta zero hypothesis. The paper invokes the [pinned formal statement](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean#L221-L262). [Sutherland’s verification record](https://math.mit.edu/~drew/erh/) documents the external formal checks. [GS57, page 13](gs57/maximum.pdf#page=13) explains how the authors apply it to the analytic estimate. The [local audit](gs57/audit/README.md) covers the proof export separately.
 
 ## The local test
 

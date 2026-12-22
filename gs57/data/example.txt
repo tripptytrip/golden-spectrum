@@ -1,0 +1,6 @@
+p 36937981 h 1026055 shift 18468990 34005900 coefficients 1 1 0 0 0
+p 3983869 h 110663 shift 1991934 2595764 coefficients -1 -1 0 0 0
+p 36937981 steps per source 1026055 accepted zero-based rows 2 3 6 10 14 15 18 22 26 27 30 34 38 39 42 46
+p 3983869 steps per source 110663 accepted zero-based rows 1 3 6 11 13 15 18 23 25 27 30 35 37 39 42 47
+p 514711 steps per source 28595 accepted zero-based rows 2 3 6 10 14 15 18 22 26 27 30 34 38 39 42 46
+p 101346499 steps per source 1876787 accepted zero-based rows 2 3 6 10

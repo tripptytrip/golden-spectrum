@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One square, a full pattern and a prime · Golden Spectrum 57</title>
+<style>
+:root{--ink:#123739;--deep:#065b57;--orange:#973d17;--muted:#45615f;--edge:#ccd9d5;--paper:#faf9f4}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1130px;background:var(--paper);color:var(--ink);padding:20px clamp(14px,4vw,44px) 40px;font:16px/1.53 system-ui,sans-serif}
+nav,.flex{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+nav{justify-content:space-between;border-bottom:1px solid var(--edge);padding-bottom:12px}
+nav span, .label{font:bold 12px/1.4 system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--deep)}
+nav a{color:var(--deep);font-size:.91rem}
+h1,h2,.big{font:normal 2rem/1.1 Georgia,serif;letter-spacing:-.02em}
+h1{font-size:clamp(2.1rem,4.3vw,3.5rem);margin:24px 0 8px}
+h2{font-size:1.58rem;margin:0 0 12px}
+p{margin:8px 0 14px;max-width:78ch}
+aside p:last-child,section p:last-child{margin-bottom:0}
+button,select{font:inherit;cursor:pointer;border:1px solid #8ba49f;padding:.39em .77em;border-radius:6px;color:var(--deep);background:white;min-height:39px}
+button:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+button:hover{background:#e4f1ef}
+label{font-weight:600}
+small,.quiet,footer{color:var(--muted);font-size:.88rem}
+.slab,aside,section{border:1px solid var(--edge);background:white;padding:clamp(14px,2vw,22px);border-radius:10px}
+.slab{margin:20px 0 14px}
+.layout{display:grid;grid-template-columns:1.22fr 1fr;gap:14px;align-items:start}
+#coef{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
+#coef button{min-width:63px;flex:1;display:grid;justify-items:center;gap:3px;color:var(--ink);padding:7px 11px;border:1px solid var(--edge);border-bottom:3px solid var(--deep);font-weight:bold;font-size:1.2rem}
+#coef button small{font-weight:400;font-size:.78rem}
+#coef button[data-v="1"]{background:#e0f1eb}
+#coef button[data-v="2"]{background:#ffebdb;border-bottom-color:var(--orange)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:9px;margin:12px 0 16px}
+.square{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:3px;border:1px solid var(--edge);border-radius:7px}
+.square:first-child{border:2px solid var(--orange);padding:2px}
+.cell{display:flex;justify-content:space-between;align-items:center;border-radius:3px;padding:4px 7px;font-size:1.08rem;font-weight:bold}
+.cell span{font-size:.68rem;font-weight:400}
+.a0{color:#193d3b;background:#e4edeb}.a1{background:#00665e;color:white}.a2{background:#873910;color:white}
+#sums{font:1.26rem Georgia,serif;margin:0 0 8px}
+aside{background:#103e3d;color:white;border-color:transparent}
+aside .quiet,aside .label{color:#bce2da}
+.big{font-size:2.55rem;margin:4px 0 10px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.91rem}
+td,th{text-align:right;border-bottom:1px solid #487570;padding:7px 2px}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:#cdebe6}
+#law{border-top:1px solid #487570;margin:16px 0 0;padding-top:16px}
+footer{margin-top:18px}
+@media(max-width:790px){.layout{grid-template-columns:1fr}#grid{grid-template-columns:repeat(auto-fill,minmax(97px,1fr))}.slab .flex{gap:7px}#coef button{flex:0 1 calc(25% - 6px);min-width:54px}#coef{gap:8px}}
+</style>
+</head>
+<body>
+<nav><span>Golden Spectrum &nbsp; / &nbsp; 57</span><a href="maximum.pdf">Read the proof (PDF) ↗</a></nav>
+<h1>One square, a full pattern and a prime</h1>
+<p>Choose one coefficient for each factor. Their signed sum modulo three picks one member in every group. All 9,720 choices across these four catalogues have a prime witness.</p>
+<div class="slab">
+<div class="flex">
+<label for="d">Factors</label>
+<select id="d"><option>5</option><option>6</option><option>7</option><option>8</option></select>
+<button id="reset">Paper example</button>
+<button id="zero">All zero</button>
+<button id="last">Last to appear</button>
+<button id="next">Next word →</button>
+</div>
+<div id="coef" aria-label="Coefficients by factor"></div>
+<div class="quiet">Click a coefficient to cycle through 0, 1 and 2. The small number above it is the catalogue prime.</div>
+</div>
+<div class="layout">
+<section>
+<h2 id="groups">Choices by group</h2>
+<p class="quiet">Small numbers identify groups. Large numbers are selected members. Inside each square, moving right flips sign 1 and moving down flips sign 2.</p>
+<div id="grid"></div>
+<div class="label">First square · opposite sums</div>
+<p id="sums"></p>
+<p id="four"></p>
+</section>
+<aside aria-live="polite">
+<div class="label">First prime giving the full pattern</div>
+<div class="big" id="prime"></div>
+<p id="witness"></p>
+<table>
+<thead><tr><th>Through</th><th>This word</th><th>Words seen</th></tr></thead>
+<tbody id="counts"></tbody>
+</table>
+<p class="quiet" id="share"></p>
+<div class="label" id="law">Limiting share among full responses</div>
+<div class="big" id="freq"></div>
+<p id="reason"></p>
+<p class="quiet">The formula is a limit. It gives no deadline for the first witness. The proof and its analytic dependency are on pages 3–11 and 13.</p>
+</aside>
+</div>
+<footer>All data are stored in this file. Group x has sign i negative when bit i − 1 of x is set, starting at the least significant bit. The final sign stays positive. The scan checked every testing prime through 150 million. The four-answer data cover the five-factor catalogue only.</footer>
+<script>
+'use strict';
+const [books,squares]=/*INSERT*/;
+const el=id=>document.getElementById(id), fmt=x=>x.toLocaleString('en-GB'), percent=v=>(100*v).toFixed(6)+'%';
+let d=5, code=108;
+function show(){
+ const b=books[d], R=3**d, row=b.words[code], n=2**(d-1);
+ const w=Array.from({length:d},(_,i)=>Math.floor(code/3**(d-1-i))%3);
+ el('d').value=d;
+ if(el('coef').children.length!==d){
+   el('coef').replaceChildren();
+   for(let i=0;i<d;i++){
+     const button=document.createElement('button');
+     button.onclick=()=>{
+       const k=3**(d-1-i);
+       code += (Math.floor(code/k)%3===2 ? -2:1)*k;
+       show();
+     };
+     el('coef').appendChild(button);
+   }
+ }
+ w.forEach((v,i)=>{
+    const btn=el('coef').children[i];
+    btn.innerHTML='<small>'+b.q[i]+'</small>'+v;
+    btn.setAttribute('aria-label','Factor '+b.q[i]+', coefficient '+v+'. Change coefficient.');
+    btn.dataset.v=v;
+ });
+ const u=Array.from({length:n},(_,j)=>w.reduce((a,v,i)=>a+((j>>i)&1?-v:v),3*d)%3);
+ el('groups').textContent=n+' groups · one member each';
+ let cells='';
+ for(let j=0;j<n;j++){
+    if(j%4===0)cells+='<div class="square">';
+    cells+='<div class="cell a'+u[j]+'" aria-label="Group '+j+', member '+u[j]+'"><span>'+j+'</span>'+u[j]+'</div>';
+    if(j%4===3)cells+='</div>';
+ }
+ el('grid').innerHTML=cells;
+ el('sums').textContent=u[0]+' + '+u[3]+' ≡ '+u[1]+' + '+u[2]+' ≡ '+(u[0]+u[3])%3+' (mod 3)';
+ const p=squares[u.slice(0,4).join('')];
+ el('four').textContent=d!==5?'For the five-factor catalogue you can also look up a prime that selects just the first square.':
+    p?'Prime '+fmt(p)+' selects these four sources and misses all 44 others.':'The scan found no prime selecting exactly these four sources by 150 million. The theorem predicts infinitely many.';
+ el('prime').textContent=fmt(row[0]);
+ el('witness').textContent='This prime reaches the '+n+' chosen sources and misses the other '+(2*n)+'.';
+ el('counts').innerHTML=['10 million','50 million','150 million'].map((t,i)=>'<tr><td>'+t+'</td><td>'+fmt(row[i+1])+'</td><td>'+fmt(b.coverage[i])+' / '+fmt(R)+'</td></tr>').join('');
+ el('share').textContent='Observed share at 150 million was '+percent(row[3]/b.full[2])+' of '+fmt(b.full[2])+' full responses.';
+ el('freq').textContent=percent((code===0?9*R:1)/(10*R-1));
+ el('reason').textContent='All '+fmt(R)+' patterns receive the same basic share. At the first power of three, the sign terms vanish and the member must be zero. That extra contribution makes the zero word '+fmt(9*R)+' times as frequent as any one other word in the limit.';
+}
+el('d').onchange=()=>{d=Number(el('d').value);code=4*3**(d-2);show()};
+el('reset').onclick=()=>{d=5;code=108;show()};
+el('last').onclick=()=>{code=books[d].last;show()};
+el('next').onclick=()=>{code=(code+1)%3**d;show()};
+el('zero').onclick=()=>{code=0;show()};
+show();
+</script>
+</body>
+</html>
