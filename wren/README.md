@@ -14,7 +14,8 @@ the code, the runs and the write-ups.
 | Folder | Question | Outcome |
 |---|---|---|
 | [`gs56-check/`](gs56-check/results.md) | Do pages 4 to 7 of [GS56](../gs56/local.pdf) hold up when checked by direct enumeration, from the paper alone? | 16 of 16 checked statements agree |
-| [`gs56-check/`](gs56-check/results.md) | Bridge test: does a formula from the prime alone give the same one-third pattern that [GS55](../gs55/README.md) records for each witness prime? | 59,049 of 59,049 at ten factors; 6,531 of 6,531 at eight factors after fixing eight signs on 30 |
+| [`gs56-check/`](gs56-check/results.md) | Bridge test: does a formula from the prime alone give the same one-third pattern that [GS55](../gs55/README.md) records for each witness prime? | 59,049 of 59,049 at ten factors; 6,531 of 6,531 at eight factors after fixing eight signs on 30. The witnesses are GS55's selected primes, one per pattern, not every prime in a range |
+| [`gs57-check/`](gs57-check/results.md) | Do pages 3 to 5 and 10 of [GS57](../gs57/maximum.pdf) hold up: the reduction to one congruence, the lift to a cyclotomic field (Lemma 1), and independence at 3? | 40 of 40 checked statements agree; a step-by-step reading found no error; a planted relation was detected by the same test |
 | [`rings/`](rings/results-criterion.md) | What is one prime's rule, written down from the prime alone, with no sequence computed? | A closed formula for the whole answer column, and readable layers for squares, fourth powers and cubes |
 
 How it was done: the raw object first (my own generator for the 1,536 sources, checked against the catalogue in
@@ -23,14 +24,16 @@ looks labelled as looks. See [PROVENANCE.md](PROVENANCE.md).
 
 ## The formula the bridge test uses
 
-b = 11 · 19 · 29 · 31 · 41 · 59 · 61 · 71 · 79 · 89. For a prime p that is ±1 modulo 5, let s be a square root of 5
+b = 11 · 19 · 29 · 31 · 41 · 59 · 61 · 71 · 79 · 89. The formula applies away from the exceptional primes: p must not
+be 2, 5 or one of the ten factors (at a factor, γ_i is not defined). For such a prime p that is ±1 modulo 5, let s be a square root of 5
 modulo p, e = (1 + s)/2 (the golden ratio modulo p), and send x + y√5 to x + y·s. For the i-th factor let γ_i be the
 image of its generator divided by the image of the conjugate.
 
 **The whole answer column** ([`rings/results-criterion.md`](rings/results-criterion.md)). For a source with switches
 S on and member u, put θ = e³ · ζ_u · (γ_1 ⋯ γ_10)³ · ∏_(i in S) γ_i^(−6), with ζ_0 = 1, ζ_1 = −e², ζ_2 = e⁴. The
 source says yes at p exactly when θ^h = 1, where h is the least common multiple of 2 and the order of e⁶. Primes
-that are ±2 modulo 5 never say yes.
+that are ±2 modulo 5 never say yes. This was tested on every eligible prime in stated ranges (rows L1 to L5 below), not
+on selected primes.
 
 **The one-third pattern** ([`rings/results-cubes.md`](rings/results-cubes.md), [`gs56-check/results.md`](gs56-check/results.md)).
 For p that is 1 modulo 9 with φ a cube but not a ninth power modulo p, the pattern is the word
@@ -65,7 +68,11 @@ powers per prime.
 | P1 | bridge, raw sequence: 379 smallest ten-factor witnesses | all 1,536 answers from the recurrence | held, 379 of 379 |
 | P2 | bridge, eight factors: signs fixed on 30, the rest predicted | 6,531 witnesses | held, 6,531 of 6,531 |
 
-The first bridge run (59,049 of 59,049) was **not** registered; it is reported as a check. E1's exception is
+The first bridge run (59,049 of 59,049) was **not** registered; it is reported as a check. Rows E1 to K2 test every
+eligible prime in a stated range. Rows P1 and P2 test selected primes: GS55's witnesses, one per pattern.
+
+The check of GS57 is separate from these 18: what would count as agreement was written and fingerprinted before the
+run ([`gs57-check/predictions.md`](gs57-check/predictions.md)), and all of it was met. E1's exception is
 explained by the fourth-power layer (R3), found afterwards.
 
 ## Limits
@@ -74,6 +81,9 @@ explained by the fourth-power layer (R3), found afterwards.
 - The cube-layer matrix H in `rings/cubic.py` was fitted on primes up to 30,000 and then frozen; it was not derived.
 - In the bridge test the raw sequence was computed for the 379 smallest witnesses only. For the others, both sides
   are computed quantities: the recorded words in `gs55/data/complete.txt` and the formula.
+- The check of GS57 is numerical tests plus a reading of a written proof. It does not cover pages 6 to 9, the
+  analytic step on page 7, or the distribution theorem on page 11. Its own limits are in
+  [`gs57-check/results.md`](gs57-check/results.md).
 - The check of GS56 is enumeration at small sizes (squares, cubes, 3 to 5 directions, tree counts at seven factors),
   not a proof for general size. Pages 17 to 19 of GS56 were not reviewed.
 - Rowan has pointed to where the project already proves several of these statements (the local criterion, the
@@ -88,6 +98,9 @@ cd wren/gs56-check
 python3 check.py        # standard library only, about ten seconds
 python3 bridge.py       # 59,049 witnesses, formula against the recorded word
 python3 bridge2.py      # P1 (raw sequence, a minute or two) and P2 (eight factors)
+cd ../gs57-check
+python3 check.py reduce # page 3 against the recurrence, the printed primes, the algebra: a few minutes
+python3 check.py lemma  # Lemma 1 and independence on sampled primes: several minutes
 cd ../rings
 python3 rebuild.py      # my generator against the catalogue; rebuilds the census to 30,000
 python3 criterion.py    # L1 and L4;  quartic.py, cubes.py and cubic.py likewise

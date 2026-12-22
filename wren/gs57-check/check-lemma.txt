@@ -1,0 +1,28 @@
+V4 to V6. Pages 4 and 5: the residue class of the table, the fixed parity, and no other restriction (Lemma 1)
+  [ok] class of page 5, factors (269, 271, 281, 311, 331), D = 6 (L = 759,134,579,212,440; primes up to 6.37e+21): V4 every stated property holds: exceptions 0 in 120,000 primes
+  [ok]    V5 every Y_i is even: exceptions 0
+  [ok]    V6 every allowed vector equally likely, no relation: n = 120,000, |H| = 1,458: largest character value 7.5 (limit 42.6); every vector occurs: True (least count 46, mean 82.3); chi-square +1.77 standard deviations
+  [ok] class of page 5, factors (269, 271, 281, 311, 331), D = 12 (L = 1,518,269,158,424,880; primes up to 1.27e+22): V4 every stated property holds: exceptions 0 in 120,000 primes
+  [ok]    V5 every Y_i is even: exceptions 0
+  [ok]    V6 every allowed vector equally likely, no relation: n = 120,000, |H| = 93,312: largest character value 14.1 (limit 50.9)
+  [ok] class of page 5, factors (269, 271, 281, 311, 331), D = 18 (L = 2,277,403,737,637,320; primes up to 1.91e+22): V4 every stated property holds: exceptions 0 in 120,000 primes
+  [ok]    V5 every Y_i is even: exceptions 0
+  [ok]    V6 every allowed vector equally likely, no relation: n = 120,000, |H| = 1,062,882: largest character value 14.2 (limit 55.8)
+  [ok] class of page 5, factors (11, 19), D = 66 (L = 827,640; primes up to 6.94e+12): V4 every stated property holds: exceptions 0 in 120,000 primes
+  [ok]    V5 every Y_i is even: exceptions 0
+  [ok]    V6 every allowed vector equally likely, no relation: n = 120,000, |H| = 71,874: largest character value 11.8 (limit 50.4)
+  [ok] class of page 5, factors (11, 19), D = 30 (L = 376,200; primes up to 3.16e+12): V4 every stated property holds: exceptions 0 in 160,000 primes
+  [ok]    V5 every Y_i is even: exceptions 0
+  [ok]    V6 every allowed vector equally likely, no relation: n = 160,000, |H| = 6,750: largest character value 8.8 (limit 45.6); every vector occurs: True (least count 8, mean 23.7); chi-square +0.24 standard deviations
+V5 to V7. All split primes with D dividing p - 1: parity fixed by the norms, the rest unrestricted; page 10: the part at 3
+  [ok] factors (269, 271, 281, 311, 331), D = 6: V5 Y_i is odd exactly when Nm(pi_i) is a non-square modulo p: exceptions 0 in 120,000 primes
+  [ok]    V6 with the parity removed, every allowed vector equally likely, no relation: n = 120,000, |H| = 1,458: largest character value 8.7 (limit 42.6); every vector occurs: True (least count 54, mean 82.3); chi-square +1.11 standard deviations
+  [ok] factors (11, 19), D = 18: V5 Y_i is odd exactly when Nm(pi_i) is a non-square modulo p: exceptions 0 in 160,000 primes
+  [ok]    V6 with the parity removed, every allowed vector equally likely, no relation: n = 160,000, |H| = 1,458: largest character value 6.9 (limit 42.6); every vector occurs: True (least count 74, mean 109.7); chi-square -0.55 standard deviations
+  [ok]    V7 page 10: the coordinates modulo 9 are uniform inside each of the 8 classes of (X modulo 2, parity pattern): primes and chi-square deviation per class: 20,010: +0.86; 19,917: -1.10; 19,938: +0.12; 19,937: -0.48; 19,867: +0.71; 20,057: -2.14; 20,223: -0.77; 20,051: +1.38
+  [ok] factors (11, 19), D = 54: V5 Y_i is odd exactly when Nm(pi_i) is a non-square modulo p: exceptions 0 in 160,000 primes
+  [ok]    V6 with the parity removed, every allowed vector equally likely, no relation: n = 160,000, |H| = 39,366: largest character value 8.5 (limit 49.2)
+Control: a planted relation must be detected
+  [ok] with a sixth coordinate phi^2 * delta_1 the test fails, as it must: n = 120,000, |H| = 4,374: largest character value 120000.0 (limit 44.8); every vector occurs: False (least count 0, mean 27.4); chi-square +2569.34 standard deviations
+
+23 of 23 checked statements agree with the note

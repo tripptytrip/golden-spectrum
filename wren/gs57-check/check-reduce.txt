@@ -1,0 +1,22 @@
+V1. Page 3: the test (2) against the recurrence itself, every prime below 40,000
+  [ok] generators of the note's catalogue equal the pairs printed on page 14: [(17, 2), (7, 8), (19, 4), (3, 8), (24, 7)]
+  [ok] factors (269, 271, 281, 311, 331): answers from the recurrence equal test (2) on all 48 sources: 4203 of 4203 primes, 201,744 answers
+  [ok]    primes 2, 5, the factors and inert primes reach no source: 2119 of 2119
+  [ok]    walking the ratios agrees with running the recurrence term by term (primes below 1,500 and the factors): 239 of 239; sources with both starting terms zero: 0
+  [ok]    V7 first part, page 10: J with its power of 3 removed divides 2X: 2084 of 2084 split primes
+  [ok] factors (11, 19, 29, 31, 41): answers from the recurrence equal test (2) on all 48 sources: 4203 of 4203 primes, 201,744 answers
+  [ok]    primes 2, 5, the factors and inert primes reach no source: 2119 of 2119
+  [ok]    walking the ratios agrees with running the recurrence term by term (primes below 1,500 and the factors): 239 of 239; sources with both starting terms zero: 0
+  [ok]    V7 first part, page 10: J with its power of 3 removed divides 2X: 2084 of 2084 split primes
+V2. Pages 1 and 14: the printed primes (note's catalogue)
+  [ok] 514,711: one member in every group, the row 2 0 0 1 repeating (u = s1 + s2); recurrence equals test (2): 2 0 0 1 2 0 0 1 2 0 0 1 2 0 0 1
+  [ok] 101,346,499: reaches exactly groups 0 to 3 with members 2 0 0 1; recurrence equals test (2): 2 0 0 1 - - - - - - - - - - - -
+  [ok] 36,937,981: the full choice u = w.s with w = [1, 1, 0, 0, 0]; recurrence equals test (2): 2 0 0 1 2 0 0 1 2 0 0 1 2 0 0 1
+  [ok]    page 14 power identities (phi^(6n') = 1, C as printed and not 1, phi^(12n'/r) not 1, delta_i^(6n') = C^(-w_i)); J = 18: J = 18
+  [ok] 3,983,869: the full choice u = w.s with w = [-1, -1, 0, 0, 0]; recurrence equals test (2): 1 0 0 2 1 0 0 2 1 0 0 2 1 0 0 2
+  [ok]    page 14 power identities (phi^(6n') = 1, C as printed and not 1, phi^(12n'/r) not 1, delta_i^(6n') = C^(-w_i)); J = 18: J = 18
+V3. Page 3: conditions (3) turn test (2) into the prescribed congruence (1)
+  [ok] m divides X and J = D under (3): 5,880 cases, exceptions 0
+  [ok] test (2) with J = D holds exactly when (1) holds, for every source: 282,240 source tests, exceptions 0
+
+17 of 17 checked statements agree with the note

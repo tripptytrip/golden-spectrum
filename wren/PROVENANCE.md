@@ -17,6 +17,7 @@ Each predictions file was written, its SHA-256 appended to a ledger, and both co
 | Cube layer and the member | `rings/predictions-cubes.md` | 724776d 2026-12-22 13:09 | `rings/results-cubes.md` | 80d9656 2026-12-22 13:09 | 80d9656 2026-12-22 13:09 |
 | Cube layer read from a norm | `rings/predictions-cubic.md` | 562f469 2026-12-22 13:17 | `rings/results-cubic.md` | 2d71769 2026-12-22 13:18 | 2d71769 2026-12-22 13:18 |
 | Bridge test, two extra checks | `gs56-check/predictions-bridge.md` | de82855 2026-12-22 22:50 | `gs56-check/results.md` | e7d4f6b 2026-12-22 22:51 | e7d4f6b 2026-12-22 22:51 |
+| Check of GS57, pages 3 to 5 and 10 | `gs57-check/predictions.md` | 48f539b 2026-12-22 23:27 | `gs57-check/results.md` | 6579ce3 2026-12-22 23:33 | 6579ce3 2026-12-22 23:33 |
 
 ## Fingerprint ledger (the lines for the files in this folder)
 
@@ -41,6 +42,8 @@ Each predictions file was written, its SHA-256 appended to a ledger, and both co
 | `3ec8ab5f6cb2766f3798f4528f89dfeece0b2a1c849e480cc77426f5f682fd75` | `rings/cubic-H.json` | as here |
 | `0a43ce81945eb234e27d841dac0091c5b3cbe4b0dc636a1662370a046110614c` | `gs56-check/predictions-bridge.md` | as here |
 | `ffd75881e8493c435fec73fbc0a7587f27a0e4aa9fc74a177194412a2ebc6e82` | `gs56-check/bridge2.py` | data path changed for publication (see below) |
+| `6b2c2d303539d7110975fb4a84d5ce8ba8c994dbc76b52176e48c513daecb85b` | `gs57-check/predictions.md` | as here |
+| `565fdaeafaf362014ac44e5a97c454fd6e5a99c35ac56f62696e16dcc8869008` | `gs57-check/check.py` | as here |
 
 ## Differences from the working copies
 
