@@ -1,0 +1,48 @@
+split primes below 600,000: 24,503
+V0 criterion against the recurrence itself: 5136 of 5136 (prime, member count) cases agree on all 16 groups []: held
+== catalogue A, 5 switches (24,494 split primes)
+   2 members: covering  2473; informative   269; yield 0.01098; yield per member tested 0.00549; scan length to decode: 12689
+   3 members: covering  5379; informative   557; yield 0.02274; yield per member tested 0.00758; scan length to decode: 3331
+   4 members: covering  1427; informative   306; yield 0.01249; yield per member tested 0.00312
+   5 members: covering  5594; informative   222; yield 0.00906; yield per member tested 0.00181; scan length to decode: 7451
+   6 members: covering  1105; informative   209; yield 0.00853; yield per member tested 0.00142
+   7 members: covering  1800; informative    33; yield 0.00135; yield per member tested 0.00019; scan length to decode: 62819
+== catalogue A, 9 switches (24,494 split primes)
+   2 members: covering  2469; informative   286; yield 0.01168; yield per member tested 0.00584; scan length to decode: 8849
+   3 members: covering  5352; informative   559; yield 0.02282; yield per member tested 0.00761; scan length to decode: 4861
+   4 members: covering  1423; informative   322; yield 0.01315; yield per member tested 0.00329
+   5 members: covering  5550; informative   220; yield 0.00898; yield per member tested 0.00180; scan length to decode: 17351
+   6 members: covering  1106; informative   221; yield 0.00902; yield per member tested 0.00150
+   7 members: covering  1805; informative    37; yield 0.00151; yield per member tested 0.00022; scan length to decode: 136711
+== catalogue B, 5 switches (24,494 split primes)
+   2 members: covering  2453; informative   258; yield 0.01053; yield per member tested 0.00527; scan length to decode: 8161
+   3 members: covering  5382; informative   553; yield 0.02258; yield per member tested 0.00753; scan length to decode: 3331
+   4 members: covering  1424; informative   309; yield 0.01262; yield per member tested 0.00315
+   5 members: covering  5584; informative   209; yield 0.00853; yield per member tested 0.00171; scan length to decode: 4651
+   6 members: covering  1097; informative   206; yield 0.00841; yield per member tested 0.00140
+   7 members: covering  1815; informative    36; yield 0.00147; yield per member tested 0.00021; scan length to decode: 62819
+== catalogue B, 9 switches (24,494 split primes)
+   2 members: covering  2473; informative   288; yield 0.01176; yield per member tested 0.00588; scan length to decode: 8161
+   3 members: covering  5359; informative   550; yield 0.02245; yield per member tested 0.00748; scan length to decode: 4861
+   4 members: covering  1425; informative   322; yield 0.01315; yield per member tested 0.00329
+   5 members: covering  5542; informative   210; yield 0.00857; yield per member tested 0.00171; scan length to decode: 17351
+   6 members: covering  1097; informative   210; yield 0.00857; yield per member tested 0.00143
+   7 members: covering  1808; informative    33; yield 0.00135; yield per member tested 0.00019; scan length to decode: 119659
+== catalogue C, 5 switches (24,494 split primes)
+   2 members: covering  2465; informative   273; yield 0.01115; yield per member tested 0.00557; scan length to decode: 4001
+   3 members: covering  5325; informative   550; yield 0.02245; yield per member tested 0.00748; scan length to decode: 1999
+   4 members: covering  1422; informative   304; yield 0.01241; yield per member tested 0.00310
+   5 members: covering  5578; informative   226; yield 0.00923; yield per member tested 0.00185; scan length to decode: 4651
+   6 members: covering  1093; informative   202; yield 0.00825; yield per member tested 0.00137
+   7 members: covering  1811; informative    39; yield 0.00159; yield per member tested 0.00023; scan length to decode: 85751
+== catalogue C, 9 switches (24,494 split primes)
+   2 members: covering  2471; informative   287; yield 0.01172; yield per member tested 0.00586; scan length to decode: 14561
+   3 members: covering  5356; informative   550; yield 0.02245; yield per member tested 0.00748; scan length to decode: 6229
+   4 members: covering  1430; informative   328; yield 0.01339; yield per member tested 0.00335
+   5 members: covering  5515; informative   216; yield 0.00882; yield per member tested 0.00176; scan length to decode: 14051
+   6 members: covering  1108; informative   221; yield 0.00902; yield per member tested 0.00150
+   7 members: covering  1814; informative    37; yield 0.00151; yield per member tested 0.00022; scan length to decode: 114661
+
+T1 three has the highest yield in 6 of 6 settings: held
+T2 pooled informative primes {2: 1661, 3: 3319, 4: 1891, 5: 1303, 6: 1269, 7: 215}; ratios to three: five 0.393 (0.35 to 0.51), seven 0.065 (0.055 to 0.105), two 0.500 (0.3 to 0.7): held
+T3 three has the shortest scan length in 6 of 6 settings; shortest by setting: [(('A', 5), 3), (('A', 9), 3), (('B', 5), 3), (('B', 9), 3), (('C', 5), 3), (('C', 9), 3)]: held

@@ -24,6 +24,7 @@ Each predictions file was written, its SHA-256 appended to a ledger, and both co
 | Folding, first check | `folds/predictions.md` | c9f56cb 2026-12-23 10:21 | `folds/results.md` | fa1f75e 2026-12-23 10:22 | fa1f75e 2026-12-23 10:22 |
 | Folding: do folds save measurements? | `folds/predictions-saving.md` | 86d5b6c 2026-12-23 10:31 | `folds/results-saving.md` | 6e95c8a 2026-12-23 10:32 | 6e95c8a 2026-12-23 10:32 |
 | Why three members? Two, three and five compared | `members/predictions.md` | 650ab2d 2026-12-23 10:58 | `members/results.md` | dc10790 2026-12-23 11:00 | dc10790 2026-12-23 11:00 |
+| Is three the best number of members? | `members/predictions-best.md` | 346b463 2026-12-23 11:07 | `members/results-best.md` | b50baa8 2026-12-23 11:08 | b50baa8 2026-12-23 11:08 |
 
 ## Fingerprint ledger (the lines for the files in this folder)
 
@@ -65,6 +66,8 @@ Each predictions file was written, its SHA-256 appended to a ledger, and both co
 | `e1321338cb5b65c56b958a6ae755fb3b7687bf6b52f6898250eb628af5211cc0` | `folds/saving.py` | as here |
 | `0c8c6aa009429995762e64f9efdd5fcf3aa8c1ece0799a8b9aa27a3d67021903` | `members/predictions.md` | as here |
 | `815de809d891220c60b7a771af0bf2f7fcae322f0c9ad7bb274ab14b757bd3b0` | `members/members.py` | as here |
+| `ffa73613127742c0d03eba3fc20ea33f7f5f937cb0174bebb34632a7e432c04a` | `members/predictions-best.md` | as here |
+| `0adab29f0cefeae07da7e2d22684fb2698a2f391b0af076441044afa1bbf7b2b` | `members/best.py` | as here |
 
 ## Differences from the working copies
 
