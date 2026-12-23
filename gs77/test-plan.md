@@ -1,0 +1,9 @@
+# GS77 · Checks after first development
+
+The original printed panel has been seen. On it, 200 rounds using stochastic replay with seeds 17, 49 and 83 preferred 8 to 1 but opened with 3, 4 and 3 respectively. Matching the final 70 replay rounds to the deterministic choices used at deployment gave three openings with 8 and 322 reports each. The following checks are specified after observing that result. Retain the stochastic version in the outputs.
+
+Keep the method fixed for these checks. Train each calibration archive separately. No optimal labels or clean table supplied. For fresh panels generate 48 new ten-column tables with minimum distance four, 12 each of size six through nine, omitting column ten. Exclude all fingerprints previously used in GS76 and its 192-panel supplement. Seed 770812. Use a single fit with seed 17 per fresh archive. Compare first-question optimality, realised total reports, optimal continuation cost and greedy information gain. Examine any unresolved ties using GS76. Compare separately with the cases with a unique optimum hidden in a 42-input tie in the GS76 supplement.
+
+For the original, repeat with shuffled and reversed columns and with the seven clean records all excluded. Compare training directly on a partial archive with completing the archive from the fitted prototypes under the one-error model. Keep the withheld records for testing. Check random subsamples including all single deletions. Report separately instances where the assumed model allows multiple fits and where optimisation fails. Pin the learned weights or decisions for independent replay, since floating point training may vary.
+
+The archive and query objectives are explicit assumptions. Test identification limits using complete and partial histories. This is a local log, not external preregistration.

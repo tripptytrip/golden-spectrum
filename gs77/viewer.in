@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which relationships matter? · GS77</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:system-ui,sans-serif;color:#123637;background:#f5f4ee;--teal:#006d68;--rust:#a24023;--line:#c8d5ce;--mint:#e3f3ee;--peach:#f8e6da}
+body{margin:0;padding:0 18px 30px}
+main,header,footer{max-width:1070px;margin:auto}
+header,footer{padding:22px 0 15px;display:flex;justify-content:space-between;border-bottom:1px solid #9ab7ae;align-items:center;gap:12px}
+footer{margin-top:26px;border:0;align-items:flex-start}
+p{line-height:1.5;margin:.55em 0}
+small,.meta,footer{font-size:.84rem;line-height:1.5;color:#45635f}
+a{color:#00625c;text-underline-offset:3px}
+.tag,.meta{font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.105em;color:var(--teal)}
+.rust{color:var(--rust)}
+h1,h2{font-weight:500;letter-spacing:-.035em;font-family:Georgia,serif;margin:0;line-height:1.08}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);margin:25px 0 12px}
+h2{font-size:clamp(1.6rem,3.2vw,2.1rem);margin:8px 0 14px}
+.lead{max-width:770px;font-size:1.09rem}
+nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+nav{margin:22px 0 14px}
+button,select{border:1px solid #a6bdb4;background:#fffeff;color:#133b39;font:inherit;cursor:pointer;font-size:.93rem;font-weight:600;min-height:38px;border-radius:7px;padding:7px 13px}
+button:hover,select:hover{border-color:#005c57}
+button[aria-pressed=true]{color:white;background:#075d57;border-color:#075d57}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d58127;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+
+.box{background:#fffefa;border-radius:15px;padding:20px;border:1px solid var(--line);min-width:0}
+[hidden]{display:none!important}
+h3{font-size:1.05rem;margin:5px 0 7px}
+
+.lead{max-width:870px}
+.box{box-shadow:0 2px 0 #172d2810}
+#summary{padding:0 0 12px;max-width:950px;min-height:3.9em;font-size:1rem}
+#comparison{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.metric{background:#eeeee9;padding:12px;border-radius:9px;min-width:0}
+.metric span{display:block;font-size:.85rem}
+.metric b{font-size:2.1rem;letter-spacing:-.045em;line-height:1.2}
+.metric.good{background:var(--mint);color:#005e55}
+#bars{display:flex;flex-flow:column;gap:6px;margin:17px 0}
+.bar{display:grid;grid-template-columns:2rem 1fr 2.9rem;gap:5px;align-items:center;font-size:.9rem}
+.track{border-radius:4px;background:#eeeae2;overflow:hidden;height:11px}
+.fill{height:100%;border-radius:4px;background:#b96137}
+.bar.best{font-weight:700;color:#005e55}
+.bar.best .fill{background:var(--teal)}
+.name{font-weight:700}
+#strip{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0 10px}
+.card{border-radius:6px;padding:6px 8px;background:#e6efed;text-align:center;font-size:.86rem}
+.card b{display:block}
+.card.next{border:1px dashed var(--teal);color:var(--teal);background:#fff}
+button.main{background:var(--teal);border-color:var(--teal);color:white}
+button:disabled{opacity:.48;cursor:default}
+select{max-width:100%;font-variant-numeric:tabular-nums;margin-top:5px;width:100%}
+#situation{padding:10px 12px;background:var(--mint);border-radius:8px;min-height:3.6rem;line-height:1.4;display:flex;align-items:center;margin:12px 0}
+table{border-collapse:collapse;width:100%;table-layout:fixed;line-height:1;text-align:center;font-variant-numeric:tabular-nums;margin-top:12px}
+td,th{height:27px;font-size:.88rem}
+thead th{font-size:.8rem;color:#395a56}
+tr.off{color:#738582}
+td.asked{background:var(--mint)}
+td.different{background:#ffdfc7}
+tr.off td.different,tr.off td.asked{background:transparent}
+td.flip{outline:2px solid #a34818;outline-offset:-2px}
+th:last-child,td:last-child{width:48px;font-weight:650}
+#path{font-size:.93rem}
+#detail{margin-top:16px}
+.grid{grid-template-columns:.9fr 1.1fr}
+footer{flex-wrap:wrap}
+@media(max-width:780px){.grid{grid-template-columns:minmax(0,1fr)}body{padding:0 11px 22px}.box{padding:15px}h1{font-size:2.35rem}header{padding-top:14px}nav{gap:5px;margin-top:14px}nav button{padding:6px 9px;font-size:.87rem}#summary{min-height:0}#bars{display:none}#bars+small{display:none}#comparison{margin:8px 0}.metric b{font-size:1.8rem}.metric{padding:8px}td,th{font-size:.79rem}#path button{padding:6px 10px}header small{max-width:110px;text-align:right}}
+</style>
+<header><div class="tag">Golden Spectrum &nbsp; / &nbsp; 77</div><small>23 December 2026</small></header>
+<main>
+<h1>Why ask question 8?</h1>
+<p class="lead">Questions 1 and 8 looked identical on all 42 measures. A network learned from 70 anonymous reports. Follow the questions it chose, then change the rules to see which relationships it relies on.</p>
+<nav aria-label="Experiment" id="modes"></nav>
+<div id="summary" aria-live="polite"></div>
+<div class="grid">
+<section class="box">
+<div class="meta">Exact cost · 70 cases</div>
+<h2 id="verdict"></h2>
+<div id="comparison"></div>
+<p>Each total assumes the best possible decisions after that opening. Lower is better. A missing tenth answer has already been paid for.</p>
+<div id="bars"></div>
+<small>Extra requests compared with the best opening. Each bar starts at the optimum. A dot marks an optimal choice.</small>
+</section>
+<section class="box" id="path">
+<div class="meta">Fitted network · Seed 17</div>
+<h2 id="policy"></h2>
+<label for="report">Pick a report to play through the network</label><select id="report"></select>
+<div id="strip"></div>
+<div class="row"><button class="main" id="step">Ask next</button><button id="finish">Finish</button><button id="reset">Restart</button></div>
+<div id="situation" role="status"></div>
+<table aria-label="Inferred patterns and remaining reports"><thead><tr><th scope="col">ID</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>Left</th></tr></thead><tbody id="grid"></tbody></table>
+<p><small>Letters name the seven recovered patterns for display. Green cells match a paid answer. Peach cells use the one allowed error. The last column counts compatible reports.</small></p>
+</section>
+</div>
+<section class="box" id="detail">
+<div class="meta">Read the relationship</div>
+<h2 id="rule"></h2>
+<p id="explain"></p>
+<div class="meta" style="margin-top:20px">What did the network know?</div>
+<p>Each pattern generated a clean report and nine ways to change one answer. We removed all labels before fitting. A competitive network grouped the reports. A second network practised asking questions until all remaining reports belonged to one group. We supplied the error model, stopping rule and equal costs. An independent search calculated the minimum totals above.</p>
+<p>Each scenario uses a separate fit. The first four use identical observations. Delaying a route means one more answer is required before stopping on those three questions in any order. The fifth changes an underlying answer and generates a new archive.</p>
+<p>On 48 new synthetic panels fitted separately the policy chose an optimal opening on all 48 and matched the total optimum on 41. These numbers count diagnostic questions only. Calibration and computation cost extra.</p>
+</section>
+</main>
+<footer><span>Research pilot · Runs locally with saved decisions</span><a href="https://github.com/tripptytrip/golden-spectrum/tree/v0.22.0/gs77">Paper, weights and checks on GitHub ↗</a></footer>
+<script>
+const data=@@DATA@@;
+const $=id=>document.getElementById(id);
+const labels=['Original','Delay 8 · 2 · 7','Delay 8 · 5 · 7','Delay both','Change one bit'];
+const summary=[
+'Answer “no” to 8, 2 and 7. Seven reports remain, all from condition A. Starting with 1 always takes at least four answers.',
+'Require a fourth answer on the first route. The network changes its second question. The answers “no, yes, no” on 8, 5 and 7 identify A just as early.',
+'Delay only the substitute route. The original sequence still works and the network returns to 8, 2 and 7.',
+'Require a fourth answer on both routes. The six-request advantage disappears. Six questions are now equally good openings, including 1 and 8.',
+'Change only answer 7 of pattern A. The two complete archives have 62 reports in common, yet the better opening in our pair reverses. The network chooses another equally good opener.'];
+let active=0,d,idx,step;
+const nameOf=i=>'ABCDEFG'[i];
+function show(k){
+ active=k;d=data[k];
+ $('modes').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(k===i)));
+ $('summary').textContent=summary[k];
+ const same=k===0||k===2;
+ $('rule').textContent=same?'Answer 8 tells us whether 2 and 7 differ.':k===4?'Changing A breaks the parity rule.':k===1?'Another route reaches the same conclusion.':'Two early finishes explain the difference.';
+ $('explain').textContent=same?'In the seven recovered patterns, 8 is yes exactly when 2 and 7 disagree. Among the 70 anonymous reports, 49 show an even number of yes answers on these three questions and 21 show an odd number. A single error can change this parity in only three of the ten reports per pattern. The split is as strong as it could be.':k===4?'The even and odd counts on 8, 2 and 7 change from 49 and 21 to 45 and 25. One report instead of seven now gives three no answers. Try the new shortest path with questions 6, 1 and 7.':k===1?'Only A gives the answers no, yes, no on 8, 5 and 7. Every other pattern differs in at least two of those places. One error cannot bridge that distance. This route works even though the three answers have no shared parity.':'The network now needs at least four answers. All 70 reports are still identifiable. With either route available, seven reports can finish after just three answers. Reordering the rest of the decisions brings the net saving to six.';
+ const best=Math.min(...d.opt),diff=d.opt[0]-d.opt[7];
+ $('verdict').textContent=diff===0?'The two openings tie.':'Question '+(diff>0?8:1)+' saves '+Math.abs(diff)+'.';
+ $('comparison').innerHTML=[0,7].map(i=>'<div class="metric '+(d.opt[i]===best?'good':'')+'"><span>Start with '+(i+1)+'</span><b>'+d.opt[i]+'</b><span>requests</span></div>').join('');
+ $('bars').innerHTML=d.opt.map((c,i)=>'<div class="bar '+(c===best?'best':'')+'"><span class="name">Q'+(i+1)+'</span><div class="track"><div class="fill" style="width:'+(c===best?3:100*(c-best)/Math.max(1,Math.max(...d.opt)-best))+'%"></div></div><span>'+(c===best?'● 0':'+'+(c-best))+'</span></div>').join('');
+ $('policy').textContent='It opens with '+d.first+' · '+d.cost+' total';
+ $('report').innerHTML=d.paths.map((r,i)=>'<option value="'+i+'">'+String(i+1).padStart(2,'0')+' / 70　'+r.w+(i===d.default?'　★':'')+'</option>').join('');
+ select(d.default);
+}
+function select(i){idx=i;step=0;$('report').value=String(i);render()}
+function render(){
+ let r=d.paths[idx],qs=r.path.slice(0,step),pool=d.paths.filter(t=>qs.every(q=>t.w[q-1]===r.w[q-1]));
+ let counts=d.words.map((w,i)=>pool.filter(t=>t.y===i).length);
+ let n=counts.filter(Boolean).length,done=step===r.path.length;
+ $('strip').innerHTML=qs.map(q=>'<span class="card">Q'+q+'<b>'+(r.w[q-1]==='1'?'Yes':'No')+'</b></span>').join('')+(done?'':'<span class="card next">Q'+r.path[step]+'<b>?</b></span>');
+ $('situation').textContent=done?'Identified '+nameOf(r.y)+' in '+step+' answers. '+pool.length+' compatible report'+(pool.length===1?'':'s')+'.':pool.length+' reports across '+n+' conditions. Ask question '+r.path[step]+' next.';
+ $('grid').innerHTML=d.words.map((w,i)=>'<tr class="'+(counts[i]?'':'off')+'"><th scope="row">'+nameOf(i)+'</th>'+[...w].map((v,j)=>'<td class="'+(qs.includes(j+1)?(r.w[j]===v?'asked':'different'):'')+(active===4&&i===0&&j===6?' flip':'')+'">'+v+'</td>').join('')+'<td>'+counts[i]+'</td></tr>').join('');
+ $('step').disabled=$('finish').disabled=done;$('reset').disabled=step===0;
+ return {left:pool.length,n,done,correct:counts[r.y]>0};
+}
+labels.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>show(i);$('modes').appendChild(b)});
+$('step').onclick=()=>{step++;render()};$('finish').onclick=()=>{step=d.paths[idx].path.length;render()};$('reset').onclick=()=>select(idx);
+$('report').onchange=e=>select(Number(e.target.value));show(0);
+</script>
+</html>

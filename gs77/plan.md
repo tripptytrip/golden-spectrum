@@ -1,0 +1,9 @@
+# GS77 · Can an anonymous report history replace the 42 inputs?
+
+Rowan, 23 December 2026. Local research record before fitting. The GS76 answer and its ambiguity are known. We have examined its exact branches and the anonymous archive, including the neighbourhoods of the 70 words. No external timestamp or claim of blinded discovery on this case.
+
+Start with random11 after the first request, question 10, gives a marked gap. The reader sees nine binary columns in a historical calibration set, stripped of all row names, ideal words, flip locations, test order metadata and costs. The current case has no further answers. Assume a complete sweep, containing each valid clean and single-flip pattern once per state, as in GS76. Count the gap as already paid. Contrast with having only the current gap and with incomplete histories.
+
+Train a competitive reconstruction network to infer anonymous conditions. Train a neural policy from its own cost of reaching agreement in the inferred groups. Try one-hot encodings of the observed transcript and a small nonlinear network. Training must have no access to the 42 inputs, external optimal decision rule or cost labels. For the decision objective we supply the cost per question, what counts as identifying a state and the allowed reports. Document what the network must be given. Preserve negative results.
+
+Evaluate questions 1 and 8, all alternatives and actual paths with the weights frozen. Keep the 322 and 328 optimal continuation costs distinct from achieved costs. Check arbitrary renamings and answer reversals. Evaluate fresh generated tables separately. Distinguish fitting each new archive from applying fixed weights across new archives. Use the original truth only in scoring. Compare greedy information gain and an independent exact decision search. Ask what can and cannot be identified in principle, with reference to the known minimum size of a binary perfect bitrade.

@@ -1,0 +1,332 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Which relationships matter?},pdfsubject={Recovering conditions and choosing questions from anonymous reports}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 77}
+\fancyhead[R]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_p}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+
+\tagline{01 \quad A QUESTION LEFT OPEN BY GS76}
+\headline{Which relationships matter?}
+
+Two questions agreed on all 42 measures in our previous study. Both divided the 70 possible reports into groups of 31 and 39. Yet one of them saved six requests over the full set of cases. What could a learner find in the reports themselves?
+
+\lead{We removed the condition labels, the original table and the locations of the errors. A pair of networks recovered seven patterns and learned to start with question 8. When we delayed its quickest route to a diagnosis, it found a second route. Delaying both removed the entire advantage of 8 over 1.}
+
+\topic{The observation we allowed}
+
+Imagine seven possible conditions, each with a distinctive set of yes and no answers. One requested answer was missing and is marked as such. Of the other nine answers, at most one can be wrong. A historical calibration exercise has recorded each permitted nine-bit report exactly once, in anonymous form.
+
+The present case begins with the same missing tenth answer. The aim is to name the correct group with as few further questions as possible. All 70 cases count equally. We can ask each remaining question once. Each request costs one. The missing answer has already been paid for.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+How to continue & Total requests & Per case\\
+\midrule
+Greedy information gain &334&4.771\\
+Open with 1, then continue optimally &328&4.686\\
+Open with 8, then continue optimally &322&4.600\\
+Trained policy, each of three final fits &\textbf{322}&\textbf{4.600}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{What the history contributes}
+
+The current gap by itself tells us nothing about the choice. Interchanging the names 1 and 8 in a possible world leaves that observation unchanged and moves the uniquely optimal opening. A method using only the gap cannot be right in both worlds. The historical records give the questions stable identities through their relationships to the other answers.
+
+On 48 new synthetic panels fitted separately, the method chose an optimal first question on all 48 and achieved the entire optimum on 41. Two of the more difficult selected tests on page 5 show why the first result has limits.
+
+\remark{AI-assisted working paper for independent review. The starting case was known. Pages 2--3 explain the learned behaviour, page 4 describes the fitting procedure and pages 5--8 examine generalisation and ambiguity. All costs omit calibration and training.}
+
+\startpage{02 \quad THE RELATIONSHIP IN THE REPORTS}{Three answers can be enough}
+
+The labels A through G below are for the reader. We assigned them after matching the recovered patterns to the withheld table. The two right columns show the answers we would get from each undamaged pattern on two different routes.
+
+\begin{center}
+\begin{tabular}{clcc}
+\toprule
+ & Questions 1 to 9 & Read 8, 2, 7 & Read 8, 5, 7\\
+\midrule
+A & \texttt{100111001} & \textbf{000} & \textbf{010}\\
+B & \texttt{110000011} & 110 & 100\\
+C & \texttt{011101011} & 110 & 100\\
+D & \texttt{000110111} & 101 & 111\\
+E & \texttt{111100101} & 011 & 001\\
+F & \texttt{001000110} & 101 & 101\\
+G & \texttt{111001100} & 011 & 001\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{On either route, every other condition differs from A in at least two places. One wrong answer cannot make any of them look like A. The three answers identify A even though the particular error, if any, is still unknown.}
+
+\topic{A parity rule we can read before clustering}
+
+On the first route, answer 8 is yes exactly when answers 2 and 7 differ. The sum of those three bits is always even on the underlying patterns. In symbols,
+\[
+                         x_8=x_2\mathbin{\oplus} x_7 .
+\]
+To detect this from anonymous reports, choose a triple and count reports of even and odd parity. Each pattern contributes ten reports. Its clean report and the six errors outside the triple preserve parity. The other three reverse it. If $e$ clean patterns have even parity and $o$ have odd parity, the observed difference is
+\[
+               N_{\rm even}-N_{\rm odd}=4(e-o).
+\]
+Only one of the 84 triples attains absolute difference 28. Its split is 49 even to 21 odd, forcing all seven patterns to be even. No single bit or pair has constant parity either, as the corresponding multipliers 8 and 6 show.
+
+\topic{A second way to recognise the same condition}
+
+On the first route seven reports give 000. Each clean pattern projecting to 000 contributes seven, and parity excludes any neighbour one step away. Exactly one pattern projects to 000. On the second route seven reports give 010, but the overall split is 25 even to 45 odd. Here the local separation of A suffices without any parity shared by all seven patterns. The parity calculation is a subsequent explanation. The network trained without it.
+
+\startpage{03 \quad INTERVENE ON THE STOPPING RULE}{Where the six requests go}
+
+Compare the two openings with the frozen weights for seed 17. After each opening, restrict the 70 reports to the observed answer. Each branch cost counts further requests over all reports reaching that branch. Indented rows break down the cost after a no.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Branch & Open with 1 & Open with 8\\
+\midrule
+Initial request on 70 cases &70&70\\
+Yes, 39 cases &146&146\\
+No, 31 cases &112&106\\
+\quad Next question after no &4&2\\
+\quad No then yes, 19 cases &51&51\\
+\quad No then no, 12 cases &30&24\\
+\midrule
+Total including the opening &328&322\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Thus $112=31+51+30$ and $106=31+51+24$. The two groups of twelve contain different reports. After two negative answers to 8 and 2 the network asks 7. Seven reports finish immediately. Five require twelve more requests between them. The other opening never finishes in three answers.
+
+\topic{Can another policy recover the saving?}
+
+Scan every set of at most three questions. Only four answer patterns leave one condition. In increasing question order they are 259 giving 110, 278 giving 000, 578 giving 100, and 579 giving 100. The first and last occur once each. Only the middle two involve question 8.
+
+We imposed one more paid answer before stopping on a chosen triple, in any order. All observations stayed unchanged. We optimised exactly again, and separately retrained from scratch. The last column gives the openings of the three retrained policies.
+
+\begin{center}
+\begin{tabular}{lrrrl}
+\toprule
+Stops delayed & Start 1 & Start 8 & Best & Learned openings\\
+\midrule
+None &328&322&322&8, 8, 8\\
+Only 278 &328&322&322&8, 8, 8 via 857\\
+Only 578 &328&322&322&8, 8, 8 via 827\\
+Both &328&328&328&4, 4, 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Every optimal policy needs one of the two early stops. Otherwise it would still cost 322 when both were delayed. Each route alone suffices. All twelve fits in the table matched the corresponding optimum.}
+
+\remark{The test identifies a necessary behaviour of optimal policies. It does not locate a parity calculation inside a particular hidden unit.}
+
+\startpage{04 \quad WHAT THE LEARNER SEES}{Two learning problems}
+
+\topic{1. Which reports describe the same condition?}
+
+The calibration file contains sorted nine-bit strings. We supply the assumption that distinct patterns have disjoint sets of reports within one bit change. Under a complete sweep the number of patterns is the archive size divided by ten.
+
+A competitive network represents each group by one binary weight vector. With entries coded as $-1$ and $+1$, the largest dot product selects the nearest vector in Hamming distance. The winning vector reconstructs the input. In each round we update every coordinate of each vector by majority vote among its assigned reports, leaving an exact tie unchanged. This is binary modes clustering.
+
+We use up to 64 initialisations, spreading starting vectors using squared distances, and retain the lowest total reconstruction error. For $N$ distinct reports and $K$ units this is at least $N-K$ since at most $K$ reports can match exactly. We also check the maximum error and the disjointness of the fitted neighbourhoods. A failed check stops the fit.
+
+\topic{2. Which question saves future requests?}
+
+A second network receives two bits per question. They encode a paid no, a paid yes or neither. Its 48 hidden units use the hyperbolic tangent. Nine outputs score the available questions and a mask excludes repeats. A separate check stops the process once all remaining reports have the same inferred group.
+
+Training replays every attainable unfinished transcript. There are 4,779 on the original panel. For a transcript $s$, let $m(s)$ count its reports and let $s_{jv}$ add the answer $v$ to question $j$. For the current policy $\pi$ compute its total cost backwards, with zero cost on finished or empty branches,
+\[
+ Q_\pi(s,j)=C_\pi(s_{j0})+C_\pi(s_{j1}),\qquad
+ C_\pi(s)=m(s)+\sum_j\pi(j\mid s)Q_\pi(s,j).
+\]
+The update favours actions with smaller $Q_\pi(s,j)/m(s)$ using a softmax over negative costs. This is policy improvement with a complete model of the observed possibilities. It supplies a substantial planning calculation. A separate optimal decision solver is used for scoring.
+
+\topic{A development failure we kept}
+
+Using probabilistic choices throughout all 200 training rounds ranked 8 above 1 in three runs, but the deployed maximum-score choice was 3, 4 and 3. Each cost 328. After seeing this failure we evaluated maximum-score decisions during the final 70 rounds, splitting exact score ties equally in training. All three then chose 8. We fixed that procedure before the new panels.
+
+\remark{The answer key, error locations, 42 features and optimal costs are absent from the fitting directory. The current transcript alone has no panel identity at the start. Each separately trained set of weights carries that information.}
+
+\startpage{05 \quad BEYOND THE DEVELOPMENT CASE}{Do the choices hold up?}
+
+We generated 48 further binary tables with ten columns and pairwise row distances at least four. Removing column ten leaves disjoint one-error neighbourhoods. We excluded fingerprints used earlier in GS76. Each new archive received a fresh fit with seed 17. We reused the procedure and learned new weights from each panel's anonymous calibration records.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Patterns & Panels & Optimal totals hit & Optimum & Learned & Information\\
+\midrule
+6 &12&12&3,128&3,128&3,219\\
+7 &12&12&3,879&3,879&3,993\\
+8 &12&9&4,681&4,686&4,816\\
+9 &12&8&5,502&5,511&5,703\\
+\midrule
+All &48&41&17,190&17,204&17,731\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All 3,600 reports were identified correctly. The learned policy used 14 requests above the optimum and 527 fewer than greedy information gain. It beat that baseline on 43 panels and tied on five. The baseline minimises the expected entropy of the condition after one answer and breaks ties by column number.
+
+Every learned opening attained the lowest possible cost with optimal continuation. Ten panels had a unique best opener. Across the 48 panels, 140 of the 432 possible opening choices were optimal. In the 24 panels without an exact parity triple the learned choices attained the full optimum 19 times. On the other 24 they did so 22 times.
+
+\topic{Return to all the old ambiguities}
+
+In a separate GS76 supplement, 192 tables had 69,120 candidate pairs over all possible opening gaps. Of 1,248 ties on the 42 features, 238 concealed a cost difference. We first specified a test of the eleven containing a unique optimum, then expanded to all 238. The 205 archives come from 103 panels. Several comparisons share the same data.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Status of the cheaper member & Pairs & Ranked correctly\\
+\midrule
+Only optimal opening &11&11\\
+One of several optimal openings &132&130\\
+Both openings suboptimal &95&71\\
+\midrule
+All unequal-cost ties &238&212\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The lower-numbered member won 123 times. The cheaper member belonged to more parity triples in 74 cases and fewer in 19. In 145 that count tied. The network got 125 of those right. Across all nine options it opened optimally in 196 of 205 archives, including 9 of the 11 unique-best challenges. The other two ranked the right member above its partner but chose a third question.
+
+\startpage{06 \quad HOW MUCH HISTORY IS ENOUGH?}{A sharp boundary at 63 reports}
+
+Return to the original seven patterns on page 2. Suppose we know the number of patterns and the one-error model, but we receive just a subset of the complete archive. Each report is distinct. We seek the underlying nine-bit patterns up to a permutation of their names.
+
+\lead{Every choice of 63 reports determines the original patterns. Some sets of 62 leave the better of questions 1 and 8 undecidable, even when both candidate tables must come from ten columns at minimum distance four.}
+
+\topic{Why 63 suffice}
+
+Write $B(x)$ for the ten words at distance at most one from $x$, and $H$ for the union of the seven original balls. For every nine-bit word $x$ outside the seven centres we can count how much of $B(x)$ is in $H$. The entire calculation takes $505\times10$ membership checks. Here is the distribution, verified in \code{evidence.py}.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$|B(x)\cap H|$ &0&2&4&6\\
+Number of possible new centres &231&234&39&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Any alternative with $r\ge2$ new centres covers at most
+\[
+                    10(7-r)+6r\le62
+\]
+original reports. With one new centre, six balls stay fixed. Two distinct radius-one balls have at most two common words. At distance one the two centres themselves are shared, at distance two the two intermediate words are shared, and at greater distance there is no overlap. The new ball can therefore cover at most two of the ten reports lost by removing the seventh ball. Again the total is at most 62.
+
+\topic{Why 62 can fail}
+
+Change only bit 7 of A, from \texttt{100111001} to \texttt{100111101}. Both tables extend to distance at least four with the same tenth column, \texttt{0111001} in A to G order. The archives share exactly 62 reports. With optimal follow-ups the comparison is reversed.
+
+\begin{center}
+\begin{tabular}{lrrl}
+\toprule
+Archive & Start 1 & Start 8 & Best openings\\
+\midrule
+Original &328&322&8\\
+Changed &323&329&1, 3, 4, 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Given the complete changed archive, the three final fits ranked 1 above 8 and selected 6, 6 and 4, each costing 323. One of the earlier probabilistic fits misranked this pair. The changed case was chosen to exhibit a reversal. The 63 guarantee concerns identifiability on this particular panel, irrespective of whether training finds the answer.
+
+\startpage{07 \quad WHAT EVEN A COMPLETE ARCHIVE CAN HIDE}{The binary identification limit}
+
+Consider $K$ distinct centres in $d$ bits with disjoint radius-one balls. We observe the full union, without labels. Two different explanations, after common centres are removed, are a \emph{1-perfect bitrade}. Every radius-one ball meets both remaining sets once each or meets neither. The following is the binary minimum-size result in archive language. We give an elementary proof to make the assumptions explicit.
+
+\lead{In even dimension the complete archive determines its centres. In odd dimension $d=2m+1$, uniqueness holds for $K<2^m$. At $K=2^m$ ambiguity is possible. Thus nine bits suffice for every such archive with at most fifteen patterns.}
+
+\topic{The lower bound}
+
+For a function on the binary cube let $A$ sum its values over the $d$ immediate neighbours. If $f$ is the indicator of a centre set, $(I+A)f$ is precisely the archive indicator since the balls are disjoint. A difference $h$ of two explanations satisfies $(I+A)h=0$.
+
+Use coordinates $z_i=(-1)^{x_i}$. The products $\prod_{i\in S} z_i$ form an orthogonal basis, by cancellation in any one differing coordinate. Flipping one coordinate changes the sign for exactly $|S|$ of the $d$ possible flips. The eigenvalue of $I+A$ on each such product is $d+1-2|S|$. It never vanishes for even $d$. For odd $d$ only the terms of degree $m+1$ survive in $h$.
+
+Multiply $h$ by $\prod_i z_i$. This keeps its support and replaces each product by the complementary one of degree $m$. If the polynomial is nonzero, fix a nonzero degree-$m$ monomial. For every assignment outside its $m$ coordinates, its coefficient stays nonzero because no larger monomial occurs. At least one assignment inside then gives a nonzero value. The support has at least $2^{d-m}=2^{m+1}$ words and at most $2K$. This proves the claim.
+
+\topic{The first ambiguity}
+
+For $b=0,1$, take all $2^m$ patterns
+\[
+             (u_1,u_1,\ldots,u_m,u_m, b\oplus u_1\oplus\cdots\oplus u_m).
+\]
+Different patterns within a set differ in at least three places. Both archives are exactly the words with at most one unequal pair. With equal pairs either final bit is allowed, and with one unequal pair the final bit selects which way to repair it. For $m\ge1$ the all-zero report and its first-bit flip belong together for $b=0$ and apart for $b=1$. Repeating the last bit as a missing column gives distance at least four.
+
+\remark{Prior result and terminology. See A. Valyuzhenich, \href{https://arxiv.org/pdf/2102.11142\#page=16}{Minimum supports of eigenfunctions of graphs, a survey}, section 5.3, discussing the binary results of Etzion and Vardy and of Solov'eva. The complete-archive bound is established coding theory.}
+
+\startpage{08 \quad IDENTIFIABILITY AND TRAINING}{When the network misses a solution}
+
+\topic{Leave out every clean example}
+
+Remove all seven ideal reports. The 63 remaining records each have exactly one wrong answer. We still apply the original model, with seven groups and at most one error. Each of three fits recovered all seven underlying patterns. Training the policy on the 63 records alone selected 8 every time. The three costs on all 70 cases were 323, 322 and 322. All seven unseen cases were identified correctly by each fit, even when the stopping test used just the observed records.
+
+By generating the full neighbourhoods of the inferred patterns before policy training, all three reached 322. This last step uses the stipulated error model. Twelve further fits after shuffling the question names and reversing selected yes and no conventions all mapped back to question 8 and attained 322.
+
+\topic{Distinguish a failed fit from a lack of evidence}
+
+For each subsample we asked a separate exact search whether two sets of seven disjoint balls could cover the observations. It branches on a remaining report and tries all ten possible centres that could explain it. We also ran the competitive network with seven units and seed 17. Each line after the first uses 100 random subsets. The first checks every single deletion.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Reports & Samples & Unique & Recovered if unique & Ambiguous & Recovered if ambiguous\\
+\midrule
+69&70&70&70&0&0\\
+63&100&100&100&0&0\\
+56&100&100&100&0&0\\
+49&100&100&100&0&0\\
+42&100&96&94&4&0\\
+35&100&72&67&28&1\\
+28&100&44&32&56&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For 28 observations, twelve unique samples defeated the fit. Among the 56 ambiguous samples, eight happened to recover the original, twelve fitted another valid table and 36 failed the model checks. A successful fit alone cannot certify uniqueness.
+
+\topic{What the evidence supports}
+
+A learner with a specified observation model and an explicit cost can discover choices that rely on relationships omitted by a fixed summary. The full archive also permits direct exact optimisation. On these small tables that calculation is a simple alternative to neural training. The experiments establish no advantage in computation, no validation on field measurements and no guarantee for other error processes.
+
+\remark{Reproduce with \code{bash replay.sh -{}-quick} in the GS77 folder. Omit the flag for the sample and archive checks, or use \code{-{}-train} to repeat training. The accompanying \code{explore.html} plays all five policies for seed 17.}
+\end{document}

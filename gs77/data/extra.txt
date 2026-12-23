@@ -1,0 +1,6 @@
+Panels 103 all pairs right 81 archives 205 repeated fits 11
+Correct pair 212 of 238 network ties 0 always left 123
+unique best correct 11 wrong 0
+among best correct 130 wrong 2
+neither best correct 71 wrong 24
+Optimal opening 196 entire cost optimal 177 of 205

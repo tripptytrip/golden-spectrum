@@ -1,6 +1,15 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs76/network.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs77/discovery.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 23 December 2026 · [v0.22.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.22.0) · Which relationships matter?
+
+[GS77](gs77/README.md) starts with the two questions that tied on all 42 measures in GS76. From an archive with the condition labels erased, a competitive network reconstructed the patterns and a neural policy learned to ask question 8. The procedure includes exhaustive replay of its current choices.
+
+* [Two different triples](gs77/discovery.pdf#page=3) allow the same early diagnosis. Requiring another answer on both raises the optimum from 322 to 328 requests. Retraining with either intervention alone recovers the optimum of 322.
+* At nine bits, [any 63 of the 70 original reports](gs77/discovery.pdf#page=6) identify this panel. One changed bit gives a second explanation sharing 62 reports with the opposite preference between 1 and 8.
+* Of the [238 earlier pairs](gs77/data/pairs.csv) with equal inputs and unequal costs, the fitted networks ordered 212 correctly. All 11 pairs containing the unique optimum were ordered correctly. Twice the policy preferred a third option.
+* In [48 separate fits on fresh panels](gs77/data/scores.csv), the policy identified all 3,600 reports with 14 questions above the exact minimum of 17,190. The open problem is to transfer a single policy to new archives with less calibration.
 
 ## 23 December 2026 · [v0.21.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.21.0) · Which measurement should we ask for next?
 

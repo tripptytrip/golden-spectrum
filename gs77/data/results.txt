@@ -1,0 +1,56 @@
+soft 17 first 3 prefers 8 over 1 1 totals 328 328 328 328 337 328 334 322 344
+soft 49 first 4 prefers 8 over 1 1 totals 328 328 328 328 337 328 334 323 344
+soft 83 first 3 prefers 8 over 1 1 totals 328 328 328 328 337 328 334 322 345
+greedy 17 first 8 prefers 8 over 1 1 totals 328 328 328 328 337 328 334 322 350
+Exact with forced opener 328 328 328 328 337 328 334 322 344 information 334
+Opening 1 0 reports 31 additional cost 112 next 4 children [('0', 12, 30), ('1', 19, 51)]
+Opening 1 1 reports 39 additional cost 146 next 6 children [('0', 20, 56), ('1', 19, 51)]
+Opening 8 0 reports 31 additional cost 106 next 2 children [('0', 12, 24), ('1', 19, 51)]
+Opening 8 1 reports 39 additional cost 146 next 4 children [('0', 19, 51), ('1', 20, 56)]
+Path lengths [(3, 7), (4, 36), (5, 5), (6, 22)]
+greedy 49 first 8 prefers 8 over 1 1 totals 328 328 328 328 337 328 334 322 344
+greedy 83 first 8 prefers 8 over 1 1 totals 328 328 328 328 337 328 334 322 344
+Direct partial stop 17 whole cost 323 missing seven correct 7 empty branches 0
+Direct partial stop 49 whole cost 322 missing seven correct 7 empty branches 0
+Direct partial stop 83 whole cost 322 missing seven correct 7 empty branches 0
+original-soft 3 fits
+  records 210 first optimal 0 achieved optimum 0 right in designated pair 3 of 3
+  questions optimal 966 optimal after first 984 actual 984 information 1002
+  vs information W/D/L 3 0 0
+  excess [(6, 3)] 42-ties 3 unequal costs 3 ordered 3
+original-greedy 3 fits
+  records 210 first optimal 3 achieved optimum 3 right in designated pair 3 of 3
+  questions optimal 966 optimal after first 966 actual 966 information 1002
+  vs information W/D/L 3 0 0
+  excess [(0, 3)] 42-ties 3 unequal costs 3 ordered 3
+fresh 48 fits
+  records 3600 first optimal 48 achieved optimum 41 right in designated pair 0 of 0
+  questions optimal 17190 optimal after first 17190 actual 17204 information 17731
+  vs information W/D/L 43 5 0
+  excess [(0, 41), (1, 3), (2, 3), (5, 1)] 42-ties 39 unequal costs 7 ordered 7
+supplement 11 fits
+  records 850 first optimal 9 achieved optimum 8 right in designated pair 11 of 11
+  questions optimal 4089 optimal after first 4099 actual 4105 information 4263
+  vs information W/D/L 11 0 0
+  excess [(0, 8), (5, 2), (6, 1)] 42-ties 13 unequal costs 12 ordered 12
+shuffle 12 fits
+  records 840 first optimal 12 achieved optimum 12 right in designated pair 12 of 12
+  questions optimal 3864 optimal after first 3864 actual 3864 information 4020
+  vs information W/D/L 12 0 0
+  excess [(0, 12)] 42-ties 12 unequal costs 12 ordered 12
+withheld-partial 3 fits
+  records 210 first optimal 3 achieved optimum 2 right in designated pair 3 of 3
+  questions optimal 966 optimal after first 966 actual 967 information 1002
+  vs information W/D/L 3 0 0
+  excess [(0, 2), (1, 1)] 42-ties 3 unequal costs 3 ordered 3
+withheld-restored 3 fits
+  records 210 first optimal 3 achieved optimum 3 right in designated pair 3 of 3
+  questions optimal 966 optimal after first 966 actual 966 information 1002
+  vs information W/D/L 3 0 0
+  excess [(0, 3)] 42-ties 3 unequal costs 3 ordered 3
+Fresh optimum multiplicities [(1, 10), (2, 15), (3, 7), (4, 7), (5, 5), (6, 3), (8, 1)]
+fresh 6 patterns 12 fits 12 first 12 exact 3128 3128 3219
+fresh 7 patterns 12 fits 12 first 12 exact 3879 3879 3993
+fresh 8 patterns 12 fits 12 first 9 exact 4681 4686 4816
+fresh 9 patterns 12 fits 12 first 8 exact 5502 5511 5703
+Recovered every pattern set. Verified every diagnosis under the completed model.

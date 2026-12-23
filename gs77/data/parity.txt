@@ -1,0 +1,17 @@
+Exact checks of size at most three [((2, 7, 8), 28)]
+827 centres 000 110 110 101 011 101 011
+ reports 000 to 111 7 5 5 14 5 14 14 6 even 49
+857 centres 010 100 100 111 001 101 001
+ reports 000 to 111 5 15 7 4 15 12 4 8 even 25
+Exact checks of size at most three []
+827 centres 001 110 110 101 011 101 011
+ reports 000 to 111 1 11 4 15 4 15 14 6 even 45
+857 centres 011 100 100 111 001 101 001
+ reports 000 to 111 4 16 1 10 15 12 3 9 even 29
+scores.csv number of parity triples [(0, 24), (1, 10), (2, 9), (3, 3), (4, 2)]
+ parity available False 24 first optimal 24 full optimum 19
+ parity available True 24 first optimal 24 full optimum 22
+pairs.csv number of parity triples [(0, 77), (1, 49), (2, 36), (3, 30), (4, 12), (5, 1)]
+ cheaper belongs to more triples 74 network correct 71
+ cheaper belongs to as many triples 145 network correct 125
+ cheaper belongs to fewer triples 19 network correct 16

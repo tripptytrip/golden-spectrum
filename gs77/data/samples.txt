@@ -1,0 +1,7 @@
+69 reports | forced recovered, failed | ambiguous recovered, other, failed 70 0 0 0 0
+63 reports | forced recovered, failed | ambiguous recovered, other, failed 100 0 0 0 0
+56 reports | forced recovered, failed | ambiguous recovered, other, failed 100 0 0 0 0
+49 reports | forced recovered, failed | ambiguous recovered, other, failed 100 0 0 0 0
+42 reports | forced recovered, failed | ambiguous recovered, other, failed 94 2 0 0 4
+35 reports | forced recovered, failed | ambiguous recovered, other, failed 67 5 1 11 16
+28 reports | forced recovered, failed | ambiguous recovered, other, failed 32 12 8 12 36

@@ -1,0 +1,33 @@
+Outsider overlap with archive [(0, 231), (2, 234), (4, 39), (6, 1)]
+Alternative differs at A7. Shared 62 original only 000111001 100011001 100101001 100110001 100111000 100111011 101111001 110111001 other only 000111101 100011101 100101101 100110101 100111100 100111111 101111101 110111101
+Equal archive 3 bits 2 per side 8 reports
+Equal archive 5 bits 4 per side 24 reports
+Equal archive 7 bits 8 per side 64 reports
+Equal archive 9 bits 16 per side 160 reports
+Equal archive 11 bits 32 per side 384 reports
+Equal archive 13 bits 64 per side 896 reports
+Original pure transcripts through depth three [('259', '110', 1, '111001100'), ('278', '000', 7, '100111001'), ('578', '100', 7, '100111001'), ('579', '100', 1, '100111001')]
+Unavailable early stops [] optima 328 328 328 328 337 328 334 322 344
+  17 first 8 requests 322 three-answer paths before surcharge [('827', 7)] preferred in pair 8
+  49 first 8 requests 322 three-answer paths before surcharge [('827', 7)] preferred in pair 8
+  83 first 8 requests 322 three-answer paths before surcharge [('827', 7)] preferred in pair 8
+Unavailable early stops ['278'] optima 328 334 328 328 337 328 334 322 344
+  17 first 8 requests 322 three-answer paths before surcharge [('857', 7)] preferred in pair 8
+  49 first 8 requests 322 three-answer paths before surcharge [('857', 7)] preferred in pair 8
+  83 first 8 requests 322 three-answer paths before surcharge [('857', 7)] preferred in pair 8
+Unavailable early stops ['578'] optima 328 328 328 328 344 328 334 322 344
+  17 first 8 requests 322 three-answer paths before surcharge [('827', 7)] preferred in pair 8
+  49 first 8 requests 322 three-answer paths before surcharge [('827', 7)] preferred in pair 8
+  83 first 8 requests 322 three-answer paths before surcharge [('827', 7)] preferred in pair 8
+Unavailable early stops ['278', '578'] optima 328 334 328 328 344 328 340 328 344
+  17 first 4 requests 328 three-answer paths before surcharge [] preferred in pair 1
+  49 first 4 requests 328 three-answer paths before surcharge [] preferred in pair 1
+  83 first 6 requests 328 three-answer paths before surcharge [] preferred in pair 1
+Alternative pure transcripts through depth three [('167', '010', 7, '011101011'), ('178', '000', 1, '011101011'), ('259', '110', 1, '111001100'), ('278', '000', 1, '100111101'), ('279', '000', 1, '001000110'), ('347', '000', 7, '110000011'), ('357', '110', 1, '011101011'), ('379', '000', 1, '110000011'), ('457', '010', 1, '110000011'), ('479', '100', 1, '011101011'), ('578', '100', 1, '100111101'), ('789', '000', 1, '111001100')]
+Alternative optima 323 335 323 323 344 323 348 329 345
+  soft 17 first 4 requests 323 preferred in pair 1
+  soft 49 first 4 requests 323 preferred in pair 1
+  soft 83 first 4 requests 323 preferred in pair 8
+  greedy 17 first 6 requests 323 preferred in pair 1
+  greedy 49 first 6 requests 323 preferred in pair 1
+  greedy 83 first 4 requests 323 preferred in pair 1
