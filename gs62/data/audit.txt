@@ -1,0 +1,9 @@
+Orientation identity checked. Absolute determinant ratio truncated to six decimals 9.543095
+Depth 0 determinant sign and ternary rank (1, 400)
+Depth 1 determinant sign and ternary rank (-1, 399)
+Depth 100 determinant sign and ternary rank (-1, 399)
+Depth 512 determinant sign and ternary rank (-1, 399)
+Depth 831 determinant sign and ternary rank (-1, 399)
+Depth 832 determinant sign and ternary rank (1, 399)
+Depth 833 determinant sign and ternary rank (1, 399)
+All eight earlier orientations at 832 passed the direct calculation.

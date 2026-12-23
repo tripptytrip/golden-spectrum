@@ -1,8 +1,12 @@
 # Related work and terminology
 
-[Golden Spectrum](README.md) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
+[Golden Spectrum](README.md) · [GS62 paper](gs62/through.pdf) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
 
 This is a targeted comparison with established results. A full search for prior work on the combined theorem remains open.
+
+## The common groups in GS62
+
+[GS62](gs62/through.pdf) changes the row and column signs before converting the perturbed Paley matrix to bits. The determinant ratio follows from the rank-one determinant identity. The [digit search](gs62/through.pdf#page=6) uses the cofactor and rounding approach credited under GS60 below. The [recovery calculation](gs62/through.pdf#page=8) combines the GS59 reference theorem with fraction-free elimination and a Schur complement. The exact witnesses and the bounds on extensions can be checked without the search or an asymptotic result.
 
 ## The finite exclusion in GS61
 

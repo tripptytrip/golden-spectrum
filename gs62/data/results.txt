@@ -1,0 +1,3 @@
+All 401 directions agree on all 1205 groups after sign and order alignment
+panel 0 rank 401 positive exponents [832]
+panel 1 rank 401 positive exponents [833]

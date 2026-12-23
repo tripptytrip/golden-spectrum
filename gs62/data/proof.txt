@@ -1,0 +1,36 @@
+Primitive cofactor scale verified. W has full rank modulo two and three.
+Depth 832 digits at the seven positions 4 8 10 5 7 9 13
+Signed minors (1, 2, 4, 8) minimum folded distance 120
+Depth 833 digits at the seven positions 6 7 5 0 13 11 12
+Signed minors (1, 2, 4, 8) minimum folded distance 165
+All 834 powers from 0 through 833 verified by dot products.
+Positive orientations 410 negative 424
+Fixed groups 397 other groups 3336
+Weight patterns after first bounds 23
+Maximum absolute determinant as fraction of 3^834, truncated to six decimals
+6 6 6 9   1.111303
+4 6 7 8   1.025609
+3 6 6 9   0.965394
+3 6 7 8   0.965349
+2 5 8 9   0.965172
+4 5 6 8   0.951256
+2 4 8 9   0.950915
+4 5 6 7   0.902619
+3 6 6 6   0.888245
+2 4 7 8   0.887950
+1 5 7 9   0.884807
+3 5 6 7   0.882515
+3 4 6 8   0.876785
+3 3 6 9   0.871055
+1 4 7 9   0.870832
+2 3 7 8   0.827940
+2 4 5 8   0.813538
+1 5 6 8   0.804443
+2 5 6 7   0.804443
+1 4 6 8   0.802105
+2 4 6 7   0.801633
+3 4 5 7   0.784784
+4 4 5 6   0.778504
+The global Hadamard bound at 401 switches is 841.
+At these 397 fixed groups, depth is at most 834.
+For weight sum at most 18, the full rank maximum is 833.

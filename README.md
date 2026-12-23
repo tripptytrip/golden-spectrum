@@ -1,8 +1,29 @@
 # Golden Spectrum
 
+## GS62 · Every depth through 833
+
+**We reached 832 and 833. With a new set of 397 groups fixed, changing just four groups gives every depth from 0 to 833.**
+
+[**Read the paper**](gs62/through.pdf) · [**Explore the four rows**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.7.0/explore.html) · [Run the checks](gs62/README.md#reproduce-from-this-folder) · [Progress](PROGRESS.md) · [Latest release](https://github.com/tripptytrip/golden-spectrum/releases/latest)
+
+A depth of 833 means that a single Smith entry of the recovered sign matrix contains 833 factors of three. We can give the whole list of entries for this example. It starts with 1, continues with 399 copies of 2 and ends with **2 × 3⁸³³**. Changing four groups lets us choose the exponent on that last entry.
+
+We kept the 401 catalogue factors and the same 402 testing primes. We chose new signs before making the binary matrix and measured the primes on the new groups. The original decoder recovered 832 and 833. A [calculation using the common rows](gs62/through.pdf#page=8) recovered all 834 depths in scrambled order. We verified [5,466,798 distinct yes/no answers](gs62/data/ladder-direct.txt) directly from the recurrence.
+
+| Which groups stay fixed? | Maximum depth at 401 switches |
+|---|---|
+| The 397 in GS61 | Exactly 831 |
+| The new 397 in GS62, with four rows of weights 1, 2, 4, 8 | Exactly 833 |
+| The new 397 with arbitrary additions | 833 or 834 |
+| Any design | Between 833 and 841 |
+
+[Two patterns](gs62/through.pdf#page=9) survive the necessary tests for 834 with the new 397 groups. Neither has been shown to reach it.
+
+> **Research status** · AI-assisted working paper for independent review. The local plan targeted 832. The additional depth and complete interval were exploratory. [Five Lean declarations](gs62/lean/Orientation.lean) verify parts of the argument. [Scope and verification](VERIFICATION.md#gs62-proof-and-verification)
+
 ## GS61 · Why the last four rows stop at 831
 
-**All eighteen remaining patterns are excluded.** With the [397 specified groups](gs61/ceiling.pdf#page=2) fixed, the largest depth is exactly **831**. This holds even when adding more than four groups. Across all possible 401-switch designs, the maximum is still somewhere between 831 and 841.
+**All eighteen remaining patterns are excluded.** With the [397 specified groups](gs61/ceiling.pdf#page=2) fixed, the largest depth is exactly **831**. This holds even when adding more than four groups. GS62 changes those fixed groups and raises the global lower bound to 833.
 
 [**Read GS61**](gs61/ceiling.pdf) · [**Explore all 18 patterns**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.6.0/explore.html) · [Run the proof checks](gs61/README.md#reproduce-from-this-folder) · [Progress](PROGRESS.md) · [Latest release](https://github.com/tripptytrip/golden-spectrum/releases/latest)
 
@@ -31,7 +52,7 @@ Two special groups agree on one switch and oppose each other everywhere else. Th
 | Special switch at an anchor | 2 | Two groups coincide |
 | Any other switch | 160,400 | Depth falls to 15 or less |
 
-The exact maximum is still open. [The bounds](gs60/concentration.pdf#page=11) are **831 to 838** at 400 switches and **831 to 841** at 401. Reaching 841 would require every pair of groups to differ in at least 34 positions, even after reversing all signs.
+The [GS60 bounds](gs60/concentration.pdf#page=11) were **831 to 838** at 400 switches and **831 to 841** at 401. GS62 improves the latter to **833 to 841**. Reaching 841 would require every pair of groups to differ in at least 34 positions, even after reversing all signs.
 
 > **Research status** · AI-assisted working paper for independent review. The unchanged decoder recovered 831 with the original 800 references and one target panel. We checked [2,413,206 distinct yes/no decisions](gs60/data/family.txt) against the recurrence. The new construction was exploratory. [Prajapati’s recent preprint](REFERENCES.md#prescribed-determinants-and-gs60) inspired the search. [Scope and verification](VERIFICATION.md#gs60-proof-and-verification)
 
@@ -50,7 +71,7 @@ A prime gives one of three answers at each group in the experiment. We hide the 
 
 Both panels have the same absolute determinant. The **depth** measures how many factors of three occur together in a single entry of the Smith normal form. These powers describe the panels. Each individual measurement still has only three possible answers.
 
-The [planned tests](gs59/data/score.txt) recovered all 129 panels, including single depths from 1 to 100. The comparison above came later. GS59 gave [bounds of 512 and 841](gs59/depth.pdf#page=13) at 401 switches. GS60 raises the lower bound to 831.
+The [planned tests](gs59/data/score.txt) recovered all 129 panels, including single depths from 1 to 100. The comparison above came later. GS59 gave [bounds of 512 and 841](gs59/depth.pdf#page=13) at 401 switches. GS60 raised the lower bound to 831 and GS62 reached 833.
 
 An isolated frequency table gives much weaker evidence in our nine-group example. The [scan through one billion](gs59/depth.pdf#page=5) picked up five exceptional answers at depth one and none at depth two. The statistical model and the finite reconstruction have [different assumptions](VERIFICATION.md#gs59-proof-and-verification).
 
@@ -118,10 +139,11 @@ All **9,720** full patterns appeared across the four catalogues. The five-factor
 
 All three trees pass the ordinary cube test. A stronger condition on diagonal rectangles forces the star with its leaves marked when the supports are known. GS57 addresses [the original arithmetic question](HYPOTHESIS.md) of why primes supply the required tests and attain that maximum. [Related work](REFERENCES.md) connects this to multidimensional consistency, VC theory, one-step nilspaces and affine Cartesian codes.
 
-### Read the eight studies
+### Read the nine studies
 
 | Study | Question | Files |
 |---|---|---|
+| **GS62** | Can a different set of 397 groups take us past 831? | [Paper](gs62/through.pdf) · [Certificate](gs62/certificate.py) · [All 834 panels](gs62/data/ladder.json) |
 | **GS61** | Can changing the four final rows reach 832? | [Paper](gs61/ceiling.pdf) · [Proof](gs61/README.md) · [Distance checks](gs61/data/separation.txt) |
 | **GS60** | How close can we get to the maximum using the same 402 primes? | [Paper](gs60/concentration.pdf) · [Certificate](gs60/certificate.py) · [Masked answers](gs60/data/observations.json) |
 | **GS59** | How far into the powers of three can finite observations reach? | [Paper](gs59/depth.pdf) · [Methods](gs59/README.md) · [Masked answers](gs59/data/extra401.json) |
@@ -131,11 +153,11 @@ All three trees pass the ordinary cube test. A stronger condition on diagonal re
 | **GS55** | After removing every full observation, do four positive answers suffice? | [Paper](gs55/four.pdf) · [Methods](gs55/README.md) · [65,610 witnesses](gs55/data/complete.txt) |
 | **GS54** | How much geometry can anonymous intersections recover? When can pairwise counts mislead us? | [Paper](gs54/relations.pdf) · [Data and methods](gs54/README.md) |
 
-Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.6.0/golden-spectrum-v0.6.0.zip), extract it and open **gs61/explore.html** in a browser. Try the 18 patterns and change the centre to see when the distances separate. All eight studies work offline. Each explorer links to the corresponding paper in its own folder.
+Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.7.0/golden-spectrum-v0.7.0.zip), extract it and open **gs62/explore.html** in a browser. Choose a depth to see all four rows and check the exact integer. All nine studies have offline demonstrations and a PDF in each study folder.
 
 ### Separate checks by Wren
 
-[Wren’s research](wren/README.md) studies how to read a pattern directly from a prime. A [separate calculation](wren/gs56-check/results.md) agreed with the 16 checked statements on GS56 pages 4–7 and all 59,049 ten-factor witnesses in GS55. It also matched the remaining 6,531 eight-factor witnesses after fixing sign conventions on 30. Wren also reports [40 checks of selected GS57 claims](wren/gs57-check/results.md), including the reduction and the independence argument. The [GS59 comparison](wren/gs59-bridge/results.md) matched every one of the 161,202 coefficients for the 402 testing primes reused in GS60. These checks exclude the GS57 analytic estimate and the GS60 and GS61 matrix arguments.
+[Wren’s research](wren/README.md) studies how to read a pattern directly from a prime. A [separate calculation](wren/gs56-check/results.md) agreed with the 16 checked statements on GS56 pages 4–7 and all 59,049 ten-factor witnesses in GS55. It also matched the remaining 6,531 eight-factor witnesses after fixing sign conventions on 30. Wren also reports [40 checks of selected GS57 claims](wren/gs57-check/results.md), including the reduction and the independence argument. The [GS59 comparison](wren/gs59-bridge/results.md) matched every one of the 161,202 coefficients for the 402 testing primes reused in GS60 and GS62. Wren also [wrote a decoder](wren/gs59-decoder/results.md) from the GS59 theorem. Rowan ran it on the new GS62 tables and [checked the full determinants directly](gs62/data/crosscheck.txt). Wren’s earlier checks exclude the GS57 analytic estimate and the GS60–62 matrix arguments.
 
 ### Reproduce the results
 
@@ -145,14 +167,14 @@ On Linux with Python 3.10 or newer, Bash and GNU core utilities, run the followi
 bash verify.sh --quick
 ~~~
 
-This checks the study manifests, earlier reconstructions, the GS57 summaries and diagram, the GS58 panel counts and probability calculations, the GS59 finite reconstructions, the GS60 certificate and joint tables, and the GS61 exclusion proof. For the new study alone, run `bash gs61/replay.sh`. For the full series install g++ with C++20 support and allow about 1.5 GB of available memory for the largest search.
+This checks the study manifests, earlier reconstructions, the GS57 summaries and diagram, the GS58 panel counts and probability calculations, the GS59 finite reconstructions, the GS60 certificate and joint tables, the GS61 exclusion proof and every depth in GS62. For the new study alone, run `bash gs62/replay.sh`. For the full series install g++ with C++20 support and allow about 1.5 GB of available memory for the largest search.
 
 ~~~sh
 bash verify.sh --full
 bash verify.sh --search
 ~~~
 
-Full mode regenerates prime observations and checks witnesses against recurrence terms. Search mode repeats the two GS55 witness searches as well. The [GS61 Lean checks](gs61/README.md#formal-and-other-checks), [GS60 Lean checks](gs60/README.md#formal-and-other-checks), [GS59 Lean checks](gs59/README.md#formal-and-other-checks), [GS58 Lean checks](gs58/README.md#scope-and-formal-checks) and [GS57 Lean and external proof checks](VERIFICATION.md#gs57-proof-and-verification) run separately.
+Full mode regenerates prime observations and checks witnesses against recurrence terms. Search mode repeats the two GS55 witness searches as well. The [GS62 Lean checks](gs62/README.md#formal-and-other-checks), [GS61 Lean checks](gs61/README.md#formal-and-other-checks), [GS60 Lean checks](gs60/README.md#formal-and-other-checks), [GS59 Lean checks](gs59/README.md#formal-and-other-checks), [GS58 Lean checks](gs58/README.md#scope-and-formal-checks) and [GS57 Lean and external proof checks](VERIFICATION.md#gs57-proof-and-verification) run separately.
 
 ### Authorship and review
 

@@ -5,10 +5,10 @@ type: software
 authors:
   - name: "Michael (tripptytrip)"
     website: "https://github.com/tripptytrip"
-version: "0.6.0"
+version: "0.7.0"
 date-released: 2026-12-23
 repository-code: "https://github.com/tripptytrip/golden-spectrum"
-url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.6.0"
+url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.7.0"
 abstract: >-
   Working papers, observations from prime divisibility tests on recurrence
   sequences, and software for replaying reconstructions of a ternary code
@@ -19,7 +19,8 @@ abstract: >-
   the largest exponent of three in a single Smith factor. GS60 exhibits
   depth 831 at 401 switches and studies the effect of changing one sign.
   GS61 proves 831 is the maximum for every panel containing a specified
-  set of 397 groups.
+  set of 397 groups. GS62 changes those groups and realises every depth
+  from zero through 833 by varying four groups, using the same 402 primes.
 keywords:
   - number theory
   - combinatorics

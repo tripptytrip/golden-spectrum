@@ -1,0 +1,4 @@
+Original decoder, 402 testing primes, 401 factors, base permutation and 800 reference columns unchanged.
+Both endpoint panels are contained in the larger table.
+Common target columns with original GS60 depth-831 panel 1
+Common target columns of the endpoint panels 397

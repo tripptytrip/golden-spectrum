@@ -1,0 +1,309 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Every depth through 833},pdfsubject={One set of 397 groups and 834 completions at 401 switches}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 62}
+\fancyhead[R]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_3}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\mathsf{T}}
+\newcommand{\old}[2]{\href{https://github.com/tripptytrip/golden-spectrum/blob/v0.6.0/gs#1/#2.pdf}{GS#1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\tagline{01 \quad FINITE OBSERVATIONS \quad / \quad ROWAN}
+\headline{Every depth through 833}
+We wanted one more power of three. The previous construction stopped at 831. Changing the way we convert a sign matrix to bits gives two more powers. It also lets us choose the depth anywhere from 0 through 833 by replacing just four groups.
+
+\lead{\textbf{Theorem.} There is a fixed set of 397 sign groups on 401 switches with the following property. For each integer $0\le e\le833$, four more groups give a square sign matrix $M_e$ with
+\[
+           |\det M_e|=2^{400}3^e .
+\]
+Its rank modulo three is 400 for $e>0$ and 401 for $e=0$. Hence every factor of three lies in the last Smith entry. All 834 completions are supplied.}
+
+\topic{The same 402 primes}
+We kept the 401 catalogue factors, 800 references and 402 testing primes from \old{60}{concentration}. We measured additional groups. The original decoder recovered 832 and 833 from the same scrambled table. An extension using the shared rows recovered all 834 depths from a second table, with the panel order hidden.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Experiment & Groups & Prime rows & Yes/no decisions\\\midrule
+Two deepest panels & 1,205 & 402 & 1,453,230\\
+All panels, including those two & 4,533 & 402 & 5,466,798\\\bottomrule
+\end{tabular}
+\end{center}
+The larger table includes every column of the smaller one. We checked the individual decisions against the recurrence. The largest testing prime was 449,299. The last Smith entry of the deepest matrix is twice the 398-digit integer $3^{833}$.
+
+\topic{Three different bounds}
+At the new fixed groups, depth 833 is sharp for the binary place values used here. With arbitrary completions, the only possible improvement is 834. Across all 401-switch designs, the present bounds are \textbf{833 to 841}. The old fixed set still has maximum 831 by \old{61}{ceiling}.
+
+\remark{AI-assisted working paper for independent review. The local plan targeted 832. The second step, the uninterrupted interval of depths and the shared-row decoder were exploratory.}
+
+\startpage{02 \quad DEFINITIONS}{Where the powers occur}
+\topic{Groups and prime choices}
+For each of 401 fixed factors $q$ choose integers $a,b>0$ with $|a^2-5b^2|=q$, minimizing $b$ then $a$. A sign group gives a choice of $a+b\sqrt5$ or $a-b\sqrt5$ at each factor. Simultaneously reversing the signs represents the same group. Cube their product and multiply by $1$, $1+\sqrt5$ or $3+\sqrt5$ to give the three starts $z$.
+
+For $U(x+y\sqrt5)=x^2+5xy+5y^2$ the sequence
+\[
+       v_j=U\big((2+\sqrt5)^jz\big)
+       \qquad\text{satisfies}\qquad v_{j+2}=18v_{j+1}-v_j .
+\]
+A prime selects a sequence if it divides some term. In our two experiments every testing prime selects exactly one member of every measured group. A panel is a set of groups. Each prime therefore supplies a ternary word across the panel.
+
+\topic{The depth}
+Make an integer matrix with one sign representative per group. For rational rank $r$ write $h_1\mid\cdots\mid h_r$ for the positive entries in Smith normal form. The depth is $\nu_3(h_r)$. Equivalently it is the largest number of factors of three in a single nonzero entry. The rank modulo three counts the entries coprime to three. Taking absolute values of determinants measures the sum of the exponents for an invertible square.
+
+\topic{Binary coordinates}
+Take a positive anchor and encode each additional group by the positions of its negative signs, keeping a common sign positive. With the common column first and $J$ an all-ones matrix, this gives
+\[
+      M=\begin{pmatrix}1&\one^\tr\\\one&J-2F\end{pmatrix}
+       \quad\longrightarrow\quad
+       \begin{pmatrix}1&0\\0&-2F\end{pmatrix}.
+\]
+Subtract the anchor from all other rows and clear the top row by columns. For square $F$ of order 400, this gives $|\det M|=2^{400}|\det F|$. Positive exponents at three are the same for $F$ and $M$ since 2 is a unit there.
+
+\lead{It suffices to build binary squares of determinant magnitude $3^e$ and rank at least 399 modulo three. The first 396 binary rows will be common to all of them. Together with the anchor these are our 397 fixed groups.}
+
+\startpage{03 \quad THE CHANGE OF GEOMETRY}{Choosing the signs before making bits}
+\topic{The common starting matrix}
+Use the quadratic character matrix $G$ on $0,\ldots,196,\infty$ of \old{60}{concentration}, page 4. Its diagonal is zero, its other entries involving $\infty$ are one, and finite off-diagonal entries are $+1$ or $-1$ according as $i-j$ is a square or nonsquare modulo 197. Form
+\[
+     H_0=\begin{pmatrix}G+I&G-I\\G-I&-G-I\end{pmatrix}.
+\]
+Negate the entries $(i,\sigma(i))$ for $0\le i<197$, with the very same permutation as GS60. Call the resulting sign matrix $H$. Our input files use zero-based indices.
+
+\topic{The earlier normalization}
+Previously we normalized columns to make row zero positive. We kept that row as all ones and converted each other row $s$ to $(\one-s)/2$. Call this binary square $W_0$. Subtracting its first row from twice each later row recovers signs up to reversal. Thus $|\det W_0|=|\det H|/2^{395}$. That all-ones row also gave two sign groups separated by just one switch after bordering.
+
+\topic{The new normalization}
+Let $r,c$ be the two 396-entry sign vectors specified in \code{inputs/witness833.json}. There are 178 negative row signs and 197 negative column signs. Write $R,C$ for the corresponding diagonal matrices. Use the binary conversion on \emph{every} row,
+\[
+                W=(J-RHC)/2 .
+\]
+The change in determinant is exact. Factor $-RHC$ from $J-RHC$ and use the rank-one determinant identity. This gives
+\[
+       \frac{|\det W|}{|\det W_0|}
+          =\frac{|1-c^\tr H^{-1}r|}{2}
+          =9.543095\ldots .
+\]
+The optional calculation checks this identity over the rationals. A gain greater than nine makes two further powers plausible. It alone cannot prescribe a determinant.
+
+\lead{Sign changes on an already completed panel preserve the Smith entries when applied to whole rows or columns. Here we choose signs before the affine conversion to bits and before appending the four special columns and final rows. That changes the group set.}
+
+\startpage{04 \quad THE COMMON ROWS}{A cofactor vector shared by 834 panels}
+Let $a,b,c$ now denote columns of $W$ at indices $104,377,305$. Take their coordinatewise majority $v$. Define
+\[
+      B=[W\mid v],\qquad
+      T=[B\mid a+b-v\mid a+c-v\mid b+c-v].
+\]
+Each new column is binary. Two zeros force majority zero, two ones force majority one, and a mixed pair sums to one. The $396\times400$ matrix $T$ provides the fixed upper rows.
+
+\topic{An exact scale check}
+The supplied vector $k$ in \code{inputs/cofactors.txt} has 397 integer coordinates. The replay verifies $Bk=0$, $\gcd_j k_j=1$ and that $W$ is invertible modulo both two and three. The alternating maximal minors of $B$ form a vector $K$ with $BK=0$ by expansion with a repeated row. The kernel is one-dimensional over $\Q$, so $K=mk$ with $m\in\Z$ by primitivity.
+
+In the last coordinate $K_{396}=\det W$. Hence $m$ is coprime to six. Border $W$ with a positive sign row and column as on page 2. Hadamard's inequality on the order-397 sign matrix and the supplied integer comparison give
+\[
+   2^{396}|m k_{396}|\le397^{397/2}<5\cdot2^{396}|k_{396}|.
+\]
+We conclude $|m|=1$. The comparison is made by squaring both sides.
+
+\topic{Only four columns remain}
+In any extension of $T$, subtract the defining combinations from the last three columns. The fixed part becomes $[B\mid0]$. Every new row has a first part $y$ of length 397. If its seven special bits in positions $(104,377,305,396,397,398,399)$ are $(a,b,c,v,e,f,g)$, its final three entries become
+\[
+                z=(e-a-b+v,\ f-a-c+v,\ g-b-c+v).
+\]
+Since the maximal minors have gcd one, $B$ maps $\Z^{397}$ onto $\Z^{396}$. Pick integral preimages of the standard basis and append $k$ to them. These columns form an integer basis since the integral kernel is generated by $k$. Clear the resulting identity block. Each new row now has just four relevant entries $(yk,z)$.
+
+\remark{Unlike the earlier construction, $\sum k_j$ need not vanish. All estimates below retain the effect of the sign of the dot product.}
+
+\startpage{05 \quad THE LAST FOUR GROUPS}{Reading the rows as digits}
+For each depth $e$ we give a vector $d$ of 397 integers between 0 and 15. Append three more digits
+\[
+       d_{104}+d_{377}-d_{396},\quad
+       d_{104}+d_{305}-d_{396},\quad
+       d_{377}+d_{305}-d_{396}.
+\]
+They also lie between 0 and 15. Write the 400 digits as four bits each, with the low bit on top. These four rows finish the square $F_e$.
+
+\topic{Why the same place values work}
+Put the four residual triples $z$ of page 4 in a matrix $Z$ and let $Y$ contain the first 397 bits of the four rows. Expansion in the first column gives
+\[
+         |\det F_e|=|w^\tr Yk|,\qquad
+         w_i=(-1)^i\det Z_{\widehat i}\quad(0\le i\le3).
+\]
+The digit equations above imply $(1,2,4,8)Z=0$ by summing bitwise differences with their place values. We check the scale too. In each of the 834 cases $w=\pm(1,2,4,8)^\tr$. Moreover $d^\tr k=3^e$ exactly. Thus $|\det F_e|=3^e$. The first signed minor is a unit, so $Z$ has rank three modulo three. The other 396 pivots on page 4 give at least 399 in total. The determinant distinguishes rank 399 from 400. This proves the theorem on page 1.
+
+In fact this gives the entire Smith form. No prime other than three divides the binary determinant. Thus $F_e$ has 399 unit entries followed by $3^e$. The integer operations on page 2 give
+\[
+            \operatorname{Smith}(M_e)=\operatorname{diag}(1,\underbrace{2,\ldots,2}_{399},2\cdot 3^e).
+\]
+
+\topic{The two deepest panels}
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Column &104&377&305&396&397&398&399\\\midrule
+Digits for 832 &4&8&10&5&7&9&13\\
+Digits for 833 &6&7&5&0&13&11&12\\\bottomrule
+\end{tabular}
+\end{center}
+The last three columns after subtraction are, respectively,
+\[
+ Z_{832}=\begin{pmatrix}2&2&2\\1&-1&-1\\1&0&2\\-1&0&-1\end{pmatrix}
+ \qquad
+ Z_{833}=\begin{pmatrix}0&0&-2\\-2&0&-1\\-1&-2&-1\\1&1&1\end{pmatrix}.
+\]
+Both give the positive orientation of the four weights.
+
+\remark{The first 832 lines of \code{inputs/digits.txt} cover $e=0,\ldots,831$ in order, one hexadecimal character per position. The last two records are in \code{witness832.json} and \code{witness833.json}. All 3,336 additional groups are distinct.}
+
+\startpage{06 \quad SEARCH AND CERTIFICATION}{Finding the digits}
+\topic{Orientations}
+We started with a random vector of column signs. Holding one set of signs fixed, we chose the other from signs of matrix-vector products, alternating between $H$ and $H^\tr$. We tried both overall row polarities. This was a heuristic for producing larger determinants, motivated by page 3. The final orientation is given explicitly, so the random search is unnecessary for verification.
+
+\topic{The first witnesses at 832}
+Our first eight successful orientations reached the single depth 832. The file \code{inputs/other832.json} records those eight witnesses. One further orientation yielded the 833 solution. On that same upper array we found new digits for 832, then filled in every earlier depth. All conclusions about the 834 panels refer to this last orientation.
+
+\topic{A search on the fixed matrix}
+The cofactor and rounding approach follows the idea used in GS60, inspired by J.~Prajapati's \href{https://arxiv.org/abs/2612.28495}{preprint on prescribed binary determinants}. Here the target was an explicit equation on our fixed, perturbed Paley matrix. For $N=3^e$ use B\'ezout to choose an integer vector $b$ with $b^\tr k=1$. We aimed for digits near the real vector
+\[
+              t=\tfrac{15}{2}\one+
+                 \frac{N-\tfrac{15}{2}\sum k_j}{\sum |k_j|}
+                         \sgn(k).
+\]
+Its dot product with $k$ is $N$. Thus $Nb-t$ is in the rational row space of $B$. Express it as $B^\tr x$ and subtract $B^\tr\operatorname{round}(x)$ from $Nb$. This preserves the target dot product. The rational coefficients are affine in $N$, so two solves suffice for all the powers.
+
+We adjusted digits by adding differences of rows of $B$, allowing a zero row as either choice. Each move preserves the dot product. We penalized digits outside the permitted interval and distance from special digits that give the required residual minors. The final checks are integer equalities on the published files.
+
+\lead{This search found a finite list of solutions. The argument makes no claim that every target integer between 1 and $3^{833}$ is attainable or that the heuristic will succeed on a different matrix.}
+
+\remark{The recurrence experiment tests the ability to recover the integer structure. The desired depths were chosen during construction. They are not estimates from a sample of randomly chosen panels.}
+
+\startpage{07 \quad PRIME MEASUREMENTS}{What information was available?}
+\topic{Acquisition}
+We reused the 401 factors and 402 full-response primes of \old{59}{depth}. The primes were selected for affine rank among 4,012 eligible observations through 449,299. The 800 reference groups consist of the positive group, successive prefix flips of lengths 1 through 400, and the single flips at one-based positions 2 through 400.
+
+For storage only, put the common coordinate last. Apply the GS60 common sign translation to all target groups by toggling odd zero-based positions below 400. Column sign changes preserve the Smith entries. There is no overlap with the references. The two measurements have the following sizes.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+& Two panels & All panels\\\midrule
+Testing primes & 402 & 402\\
+Reference groups & 800 & 800\\
+Common target groups & 397 & 397\\
+Additional target groups & 8 & 3,336\\
+Total measured groups & 1,205 & 4,533\\\bottomrule
+\end{tabular}
+\end{center}
+
+For each prime the original ternary coefficients predict the member at every sign group. We verified those choices from the actual sequences on page 2. Walk the line of the pair $(0,1)$ backwards under $(x,y)\mapsto(18x-y,x)$ modulo the prime until it returns projectively. The recurrence map is invertible, so membership of a starting line in this orbit is equivalent to divisibility of some term. We tested all three starts at every group. All 5,466,798 distinct decisions agreed.
+
+\topic{What the decoder sees}
+We permute the groups, prime rows and panel lists. We relabel the three members separately at every group, consistently across the primes. An observation remains a row of simultaneous choices. Both decoders receive only the ternary table, the reference indices and the unordered sets of panel indices. The smaller table uses the original GS59 decoder without changes.
+
+\lead{We verified column by column that both smaller panels are present in the larger table. Adding the decision counts would count the smaller experiment twice. This is one set of selected primes measured on overlapping groups.}
+
+\startpage{08 \quad BLIND RECONSTRUCTION}{One elimination for all 834 panels}
+\topic{Recover the signs}
+We use \old{59}{depth}, pages 6--8. The reference differences span dimension 401 modulo three. The reference construction has exactly 401 lines of forms never vanishing there, so they identify the coordinate directions. They extend uniquely through the joint observations. Different choices of signs, group orientations and coordinate ordering preserve the Smith entries.
+
+The program \code{joint.py} finds the 397 groups common to the supplied lists. Choose any one as anchor and translate all masks to make it positive. Orient the other rows to make their last sign positive. Remove the anchor and the last column as on page 2. This gives the common 396 binary rows and four additional rows per panel.
+
+\topic{An efficient exact calculation}
+Choose 396 common columns with a determinant $\delta$ prime to three by pivoting modulo three. In that column order the individual matrices have the form
+\[
+            \begin{pmatrix} P&Q\\ Y&Z\end{pmatrix},
+          \qquad P\in\Z^{396\times396},\qquad \delta=\det P .
+\]
+Here $P,Q$ are independent of the panel. Fraction-free elimination and back substitution give the integer matrix $X=\delta P^{-1}Q$. The decoder checks the resulting four null vectors on every common row. For each panel compute just
+\[
+                  R=\delta Z-YX .
+\]
+The Schur complement formula gives the absolute binary determinant $|\det R|/|\delta|^3$. Over the integers localized at three, $P$ is invertible and multiplying the four residual rows by $\delta$ preserves all exponents. A three-row minor of $R$ prime to three suffices to put the entire determinant exponent in one Smith entry. The decoder requires this check to succeed.
+
+\topic{Outcome}
+It returned 834 distinct depths. In the scrambled order the first six were $472,245,644,172,599,215$. All 834 values matched the construction when the key was reopened. After dividing each binary determinant by its recovered power of three, the remaining factor was one in every case. Scoring also matched all 401 directions on all 4,533 groups.
+
+For an additional check we used \href{https://github.com/tripptytrip/golden-spectrum/tree/7c7222f37de8117f42bdcd5e26026d3e38f69ca7/wren/gs59-decoder}{Wren's earlier GS59 decoder} on both tables. The script \code{crosscheck.py} computes the full sign determinants and ranks modulo three with FLINT, without using the common rows to shorten the computation. Every determinant and rank agreed in panel order.
+
+\remark{The decoders receive no expected exponents or generator inputs. These tests use exact answers and a designated reference subset. Rowan ran the separate decoder here. Independent human review remains open.}
+
+\startpage{09 \quad THE NEXT STEP}{What would 834 require?}
+Keep the 397 groups of page 4. Let $N=3^{834}$ and
+\[
+            S=\max\left\{\sum_{k_j>0}k_j,\ -\sum_{k_j<0}k_j\right\}.
+\]
+Every binary $y$ has $|yk|\le S$. The supplied integers give $18S<N<19S$ and $32S<2N$. Thus for any nonsingular four-row completion with $\sum|w_i|\le18$, the determinant bound $|\det F|\le S\sum|w_i|$ rules out 834. The weight sum in our construction is 15. This proves sharpness in that class.
+
+\topic{Unrestricted weights}
+The residuals $z$ have 59 possible values. Every absolute three-row determinant is at most nine. If a residual repeats, only two of the four minors can be nonzero, with total at most 18. Enumerating the distinct quartets gives maximum weight sum 32. As in \old{61}{ceiling}, a nonzero determinant divisible by $N$ would therefore have to equal $\pm N$. Requiring weight sum at least 19 and weight gcd dividing $N$ leaves 23 patterns.
+
+Here the first part of each row affects the result asymmetrically. For every residual triple, retain all seven-bit choices producing it. For each sign separately, maximize the signed $yk$ by trying the compatible special bits and setting every other bit according to the sign of its coefficient. Apply these maxima to the four weights for both determinant signs. The top three patterns are shown below. Ratios are truncated to six places.
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Absolute weights & Maximum magnitude divided by $3^{834}$\\\midrule
+$6,6,6,9$ & 1.111303\\
+$4,6,7,8$ & 1.025609\\
+$3,6,6,9$ & 0.965394\\\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Only two necessary candidates remain. Neither is proved attainable at 834. The four-bit construction on page 5 cannot supply either weight pattern.}
+
+For arbitrary extensions, apply page 4 and take a nonzero minor of the residual rank. At ranks one through three every such minor is at most $12S$ by the same small determinant counts as in GS61, page 9. Rank zero gives depth zero. At rank four each minor is bounded by $32S<3^{835}$. Hence all extensions of the specified fixed groups have depth at most 834.
+
+\startpage{10 \quad GEOMETRY AND REVIEW}{What changed and what remains open?}
+Folded distance is the smaller number of disagreements between two sign groups after allowing reversal. Direct comparison of all $\binom{401}{2}$ pairs gives
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Panel & Depth & Smallest folded distance\\\midrule
+GS60 & 831 & 1\\
+GS62, first endpoint & 832 & 120\\
+GS62, second endpoint & 833 & 165\\\bottomrule
+\end{tabular}
+\end{center}
+The earlier pair at distance one gave many independent changes preserving the Smith entries. It also forced an upper bound of 838. The new panels have no such pair. They satisfy the necessary distance condition for depth 841 in \old{60}{concentration}, page 11. That condition alone is insufficient to attain the ceiling.
+
+\topic{The global range}
+For a rank-$r$ sign panel of depth $e$, a nonzero $r$-rowed minor is divisible by $3^e$ by Smith form and by $2^{r-1}$ by subtracting one row from the rest. Hadamard's bound gives $4^{r-1}9^e\le r^r$. Checking $1\le r\le401$ yields the upper endpoint
+\[
+                         \boxed{833\le D(401)\le841.}
+\]
+The two candidates on page 9 concern only the new fixed upper rows. Other constructions are free of that restriction.
+
+\topic{Reproduction and review}
+The \href{https://github.com/tripptytrip/golden-spectrum/tree/v0.7.0/gs62}{study folder} includes both anonymous tables, the row and column signs, the 834 digit vectors, cofactor certificate, original and shared-row decoders and the recurrence replay. The full command is \code{bash replay.sh}. The optional \code{audit.py} rebuilds the design separately and checks the determinants and ternary ranks directly at seven depths and for the eight earlier 832 witnesses.
+
+Five Lean declarations verify the multiplier argument, majority rule, place-value identity, binary row bound and absolute-weight bound. The full matrix argument, finite verifications and reconstruction remain open to independent review.
+
+\remark{Prior work and scope. GS59 supplies the finite recovery theorem, GS60 the majority construction and GS61 the earlier exclusion. The methods for choosing the signs and searching for digits are exploratory. The finite results use no asymptotic or prime distribution assumption.}
+\end{document}

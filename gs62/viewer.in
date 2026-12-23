@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four rows, 834 depths · Golden Spectrum 62</title>
+<style>
+:root{--ink:#143a39;--sea:#00695e;--rust:#aa4719;--quiet:#48635e;--line:#c6d5cf;--mint:#dceee6;--paper:#f7f6f0}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif;margin:0}
+main{margin:auto;max-width:950px;padding:20px 28px 40px}nav,footer,.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--ink);padding-bottom:12px;font:700 12px/1.4 system-ui;letter-spacing:.12em;text-transform:uppercase}
+a{color:var(--sea);text-underline-offset:3px}
+h1,h2{font:normal 49px/1.05 Georgia,serif;letter-spacing:-.03em;margin:29px 0 10px}h2{font-size:27px;margin:0}p{margin:6px 0 14px}
+.lead{max-width:74ch;color:var(--quiet);font-size:17px}
+.box{background:#fffefa;border:1px solid var(--line);border-radius:13px;padding:21px;margin:18px 0}
+.label,.mini{font-size:12px;letter-spacing:.1em;line-height:1.5;text-transform:uppercase;font-weight:700;color:var(--sea)}
+input,button{font:inherit;color:inherit;accent-color:var(--sea)}
+button,input[type=number]{padding:6px 11px;border:1px solid #afc5be;border-radius:7px;background:#fff;font-variant-numeric:tabular-nums;text-align:center;min-height:38px}
+button{cursor:pointer;font-size:15px;font-weight:600}
+button:hover{border-color:var(--sea);color:var(--sea)}
+button[aria-pressed=true]{color:white;background:var(--sea);border-color:var(--sea)}
+button:disabled{color:#94a39c;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #cb7335;outline-offset:3px}
+input[type=number]{width:5em;font-weight:bold;padding:5px 2px 5px 7px}
+input[type=range]{width:100%;margin:10px 0 0;cursor:pointer;height:22px}
+.axis{display:flex;justify-content:space-between;color:var(--quiet);font-size:13px;margin-bottom:10px}
+.control,.sets,.focus{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.control label{margin-right:6px;font-weight:600}
+.stat{display:flex;align-items:center;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+.power{font:normal 44px/1.1 Georgia,serif;color:var(--sea)}sup{font-size:60%}
+#check{margin-left:auto;border-radius:6px;background:var(--mint);padding:8px 12px;font-size:14px;font-weight:650;color:#095848}
+#check.bad{background:#ffded0;color:var(--rust)}
+details{margin-top:12px;font-size:15px}summary{cursor:pointer;font-weight:600;color:var(--sea)}
+code,pre{font:13px/1.55 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap;word-break:break-all;display:block;margin:9px 0}
+.hint{color:var(--quiet);font-size:14px}.legend{display:flex;gap:14px;align-items:center;color:var(--quiet);font-size:14px}
+.legend span:before{content:'';width:10px;height:10px;display:inline-block;margin-right:5px;background:#d9e4df;border-radius:2px}
+.legend .on:before{background:var(--sea)}.legend .sel:before{background:var(--rust)}
+#grid{display:block;width:100%;cursor:crosshair}#detail{background:var(--paper);padding:13px;border-radius:9px;margin:9px 0}
+#add{font:600 17px/1.6 ui-monospace,monospace;color:var(--rust)}
+.focus{margin:10px 0 0}.focus button{padding:4px 9px;font-size:14px}.focus button[aria-pressed=true]{background:var(--rust);border-color:var(--rust)}
+footer{border-top:1px solid var(--line);padding-top:15px;color:var(--quiet);font-size:13px}
+section p:last-child{margin-bottom:0}#result{font-size:15px}
+@media(max-width:600px){main{padding:15px 12px 30px}h1{font-size:36px;margin-top:21px}h2{font-size:24px}.lead{font-size:16px}.box{padding:14px}.sets{gap:5px}.sets button{font-size:14px;padding:6px 10px}.stat{gap:9px}#check{margin-left:0}.focus button{padding:4px 8px}.power{font-size:37px}nav{letter-spacing:.06em}#add{font-size:15px}.control{gap:5px}.control label{margin-right:3px}#detail{padding:9px}}
+</style></head>
+<body><main>
+<nav><span>Golden Spectrum &nbsp; / &nbsp; 62</span><a href="https://github.com/tripptytrip/golden-spectrum/releases/download/v0.7.0/through.pdf">Paper ↗</a></nav>
+<h1>Four rows, 834 depths</h1>
+<p class="lead">Keep 397 of the 401 groups fixed. Choose a depth to see the four rows that put exactly that many factors of three in the last Smith entry.</p>
+<noscript>Enable JavaScript for the controls and exact integer calculation.</noscript>
+<section class="box" aria-label="Choose a depth">
+<div class="flex">
+<div class="control"><label for="e">Depth</label><button id="minus" aria-label="Previous depth">−</button><input type="number" id="e" value="833" min="0" max="833" inputmode="numeric"><button id="plus" aria-label="Next depth">+</button></div>
+<div class="sets" aria-label="Examples"><button>0</button><button>512</button><button>831</button><button>832</button><button>833</button></div></div>
+<input type="range" id="slider" min="0" max="833" value="833" aria-label="Depth from zero through 833"><div class="axis"><span>0</span><span>833</span></div>
+<div class="stat" aria-live="polite"><span class="power">3<sup id="power">833</sup></span><span id="result"></span><span id="check"></span></div>
+<details><summary>See the exact integer and the calculation</summary>
+<p>The first 397 columns give digits from 0 to 15. Multiply each digit by its fixed signed cofactor, then sum the 397 products. Your browser compares that integer with the selected power of three.</p>
+<code id="decimal"></code>
+<p class="hint">The last three columns determine the four weights together with columns 104, 377, 305 and 396. The check also recomputes their signed minors, which must give 1, 2, 4, 8 up to a common sign. The sum gives the absolute binary determinant. For the sign matrix multiply by 2<sup>400</sup>.</p>
+</details>
+</section>
+<section class="box">
+<div class="flex"><h2>The four changing rows</h2><div class="legend"><span class="on">1</span><span>0</span><span class="sel">Selected</span></div></div>
+<p class="hint">Read down each column. The row weights are 1, 2, 4 and 8 from top to bottom. Tap a column or enter its number. Column numbering starts at zero.</p>
+<canvas id="grid" aria-label="The four rows of 400 bits, split into blocks. Use the column selector below to read each digit."></canvas>
+<div id="detail"><div class="flex">
+<div class="control"><label for="col">Column</label><button id="back" aria-label="Previous column">−</button><input type="number" id="col" min="0" max="399" value="104" inputmode="numeric"><button id="next" aria-label="Next column">+</button></div>
+<span id="add" aria-live="polite"></span></div>
+<div id="note" class="hint"></div></div>
+<div class="mini">Seven linked columns</div>
+<div class="focus"></div>
+<details><summary>Read or copy the four binary rows</summary><p class="hint">These are the binary rows before translating all target groups by the same signs. Each line has 400 bits. The common positive switch is omitted.</p><pre id="rows"></pre></details>
+</section>
+<section><h2>How the primes enter</h2>
+<p>The same 402 testing primes gave a choice among three sequences at each of 4,533 groups. From the scrambled choices, the reference groups and the panel lists, the decoder recovered every depth shown here. This display uses the construction files. The separate <a href="https://github.com/tripptytrip/golden-spectrum/tree/v0.7.0/gs62">replay</a> checks the prime observations and the recovery.</p>
+<p>With these four weights, 833 is the limit for the new 397 fixed groups. Other weights might reach 834. Across all arrangements of 401 switches, the upper bound remains 841.</p></section>
+<footer><span>Research note 62 · 23 December 2026</span><a href="https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.7.0">Release and data ↗</a></footer>
+</main><script>
+'use strict';
+const data=@@DATA@@;
+const k=data.k.map(BigInt), picks=[104,377,305,396,397,398,399], by=id=>document.getElementById(id);
+const grid=by('grid'),ctx=grid.getContext('2d'),sets=[...document.querySelectorAll('.sets button')];
+let depth=833,col=104,d,layout;
+const buttons=picks.map(j=>{const b=document.createElement('button');b.onclick=()=>select(j);document.querySelector('.focus').append(b);return b});
+function det([a,b,c],[x,y,z],[p,q,r]){return a*(y*r-z*q)-b*(x*r-z*p)+c*(x*q-y*p)}
+function verify(ds,e){
+ const dot=k.reduce((sum,x,j)=>sum+BigInt(ds[j])*x,0n);
+ const z=[0,1,2,3].map(i=>{
+  const [a,b,c,v,t,u,w]=picks.map(j=>(ds[j]>>i)&1);
+  return [t-a-b+v,u-a-c+v,w-b-c+v];
+ });
+ const w=z.map((r,i)=>(-1)**i*det(...z.filter((_,j)=>i!==j)));
+ return {dot,ok:dot===3n**BigInt(e)&&Math.abs(w[0])===1&&w.every((x,i)=>x===w[0]*2**i)};
+}
+function draw(){
+ const W=grid.clientWidth;if(!W)return;
+ const n=W<535?50:100,step=(W-29)/n,h=Math.max(6,Math.min(10,step+1)),pitch=4*h+21,H=pitch*(400/n)+4;
+ layout={n,step,pitch};const scale=window.devicePixelRatio||1;
+ grid.style.height=H+'px';grid.width=Math.ceil(W*scale);grid.height=Math.ceil(H*scale);ctx.scale(scale,scale);
+ ctx.font='11px system-ui';ctx.textAlign='right';ctx.textBaseline='middle';
+ for(let block=0;block<400/n;block++){
+  const top=block*pitch+15;
+  ctx.fillStyle='#48635e';ctx.fillText(String(block*n),22,top-7);
+  for(let j=0;j<n;j++){
+   const idx=block*n+j,x=27+j*step;
+   if(idx===col){ctx.fillStyle='#aa4719';ctx.fillRect(x,top-5,step-0.8,3)}
+   for(let i=0;i<4;i++){
+    const bit=(d[idx]>>i)&1;
+    ctx.fillStyle=idx===col?(bit?'#aa4719':'#f4cdad'):(bit?'#00695e':'#d9e4df');
+    ctx.fillRect(x,top+i*h,step-.7,h-1);
+    if(!j){ctx.fillStyle='#48635e';ctx.fillText(String(2**i),20,top+i*h+h/2)}
+   }
+  }
+ }
+}
+function select(j,update=true){
+ col=Math.min(399,Math.max(0,Math.round(j)));
+ if(update)by('col').value=col;
+ by('back').disabled=col===0;by('next').disabled=col===399;
+ const v=d[col];by('add').textContent=[1,2,4,8].map(w=>w&v).join(' + ')+' = '+v;
+ by('note').textContent=col>=397?['104 + 377 − 396','104 + 305 − 396','377 + 305 − 396'].map(s=>'Derived from the digits at columns '+s+'.')[col-397]:'Digit '+v+' multiplies cofactor '+col+' in the exact sum.';
+ buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',picks[i]===col);b.textContent=picks[i]+' → '+d[picks[i]]});
+ draw();
+}
+function show(e,update=true){
+ depth=Math.min(833,Math.max(0,Math.round(e)));
+ if(update)by('e').value=depth;
+ by('slider').value=depth;by('minus').disabled=depth===0;by('plus').disabled=depth===833;
+ by('power').textContent=depth;
+ sets.forEach(b=>b.setAttribute('aria-pressed',Number(b.textContent)===depth));
+ d=Array.from(data.d[depth],ch=>parseInt(ch,16));
+ const {dot,ok}=verify(d,depth),s=dot.toString();
+ by('check').textContent=ok?'✓ Exact match':'Check failed';by('check').classList.toggle('bad',!ok);
+ by('decimal').textContent=s;
+ by('result').textContent=s.length+(s.length===1?' decimal digit':' decimal digits');
+ by('rows').textContent=[0,1,2,3].map(i=>d.map(x=>(x>>i)&1).join('')).join('\n');
+ select(col);
+}
+function bind(id,fn){
+ const x=by(id);x.oninput=()=>{if(x.value!==''&&x.validity.valid)fn(Number(x.value),false)};
+ x.onchange=x.onblur=()=>fn(x.value===''?(id==='e'?depth:col):Number(x.value));
+}
+bind('e',show);bind('col',select);
+by('slider').oninput=ev=>show(+ev.target.value);
+by('minus').onclick=()=>show(depth-1);by('plus').onclick=()=>show(depth+1);
+by('back').onclick=()=>select(col-1);by('next').onclick=()=>select(col+1);
+sets.forEach(b=>b.onclick=()=>show(+b.textContent));
+grid.onclick=ev=>{
+ const {n,step,pitch}=layout,j=Math.max(0,Math.min(n-1,Math.floor((ev.offsetX-27)/step)));
+ select(Math.floor(ev.offsetY/pitch)*n+j);
+};
+window.addEventListener('resize',draw);show(833);
+</script></body></html>

@@ -1,0 +1,4 @@
+GS59 decoder SHA256 01f2cbc884ec9de04c7d9b7443715fd98cd7c51ab4269b92b214efbf19c83089
+observations.json panels 2 first depths [832, 833]
+ladder.json panels 834 first depths [472, 245, 644, 172, 599, 215]
+All direct sign determinants and ranks agree in panel order.

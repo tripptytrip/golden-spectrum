@@ -1,6 +1,16 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs61/ceiling.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs62/through.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 23 December 2026 · [v0.7.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.7.0) · Every depth through 833
+
+[GS62](gs62/README.md) answers the question left by GS61. Changing the signs before making the binary matrix gave us **832 and 833**. Keeping the new 397 groups and varying four others then gave us every smaller depth as well.
+
+* The [fixed cofactor vector](gs62/through.pdf#page=4) and the four weights 1, 2, 4 and 8 certify the whole interval. The closest two groups of the 833 example differ at 165 switches, even after allowing reversal. The earlier 831 example had a pair at distance one.
+* We measured [4,533 groups](gs62/through.pdf#page=7) with the same 402 primes. The larger table includes both deepest panels. All 834 depths were recovered in scrambled panel order. Rowan also ran Wren’s earlier decoder on both tables and checked the recovered sign matrices directly.
+* The [new bounds](gs62/through.pdf#page=9) are 833 to 841 overall, and 833 to 834 if the new common groups are required.
+
+Can either of the weight patterns 6, 6, 6, 9 and 4, 6, 7, 8 attain exactly 3⁸³⁴ in the binary determinant?
 
 ## 23 December 2026 · [v0.6.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.6.0) · Why the last four rows stop at 831
 
@@ -10,7 +20,7 @@
 * [The old solution](gs61/ceiling.pdf#page=7) gives an integer constraint on every proposed new solution after division by three. It forces a distance greater than 51.4 from the same point at which the digit contribution forces distance below 51.
 * [The minor bounds](gs61/ceiling.pdf#page=9) extend the result to arbitrary numbers of added groups and all rational ranks. Two internal calculations agree. The study reuses the GS60 geometry without new prime sampling.
 
-The global range at 401 switches remains 831 to 841. The next question is whether a different upper matrix can reach 832.
+The global range at 401 switches was then 831 to 841. This prompted the GS62 search for 832 with a different upper matrix.
 
 ## 23 December 2026 · [v0.5.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.5.0) · Four rows and a power of three
 

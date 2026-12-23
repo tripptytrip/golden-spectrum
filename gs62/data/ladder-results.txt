@@ -1,0 +1,2 @@
+All 401 directions agree on all 4533 groups after sign and order alignment
+All 834 panel depths matched, from 0 through 833. Every binary determinant has absolute value equal to the recovered power of three.
