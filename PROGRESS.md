@@ -1,6 +1,16 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs63/structure.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs64/missing.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 23 December 2026 · [v0.9.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.9.0) · The missing corner
+
+[GS64](gs64/README.md) explains the repeated weights at 545, 831 and 833. In the binary construction, the eighth corner of a cube has extrapolated value h = a + b + c − 2v. The weights 1 through 8 occur exactly when h reaches −3 or 18.
+
+* [The rank proof](gs64/missing.pdf#page=4) excludes equal signed coefficients and multiples of four. [The cofactor comparison](gs64/missing.pdf#page=6) shows why h = 18 supplies the largest special contributions in both earlier fixed arrays.
+* The [nine series](gs64/data/panels.txt) contain 7,506 panels at the GS62 fixed groups. The [search](gs64/search.py) regenerated all nine files. The replay verifies integer certificates without running the search.
+* The [one-sign construction](gs64/missing.pdf#page=9) gives paths of arbitrary length as the switch count increases. All 912 legal local quadruples work. The two 401-switch experiments reuse the same 402 testing primes. We checked the [nine series](gs64/data/observed.txt) and the [new paths](gs64/data/observed-paths.txt) against the recurrence separately.
+
+The proof uses the place values 1, 2, 4, 8. The remaining candidate in GS63 uses 4, 6, 7, 8. What replaces the boundary rule for those weights?
 
 ## 23 December 2026 · [v0.8.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.8.0) · Seven switches, eight weights
 

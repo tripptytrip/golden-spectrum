@@ -1,0 +1,347 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={The missing corner},pdfsubject={Why eight local weights recur at different depths}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 64}
+\fancyhead[R]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_3}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\mathsf{T}}
+\newcommand{\old}[2]{\href{https://github.com/tripptytrip/golden-spectrum/blob/v0.8.0/gs#1/#2.pdf}{GS#1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\R}{\mathbb R}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\tagline{01 \quad LOCAL GEOMETRY \quad / \quad ROWAN}
+\headline{The missing corner}
+Why did exactly the same eight weights appear at depths 545, 831 and 833? Seven switches carry digits between 0 and 15. They fit an affine function on seven corners of a cube. Its value at the missing corner explains the repeated weights.
+
+\lead{\textbf{Theorem.} In the full-rank binary construction of \old{62}{through}, the missing value lies between $-3$ and $18$. The eight absolute coefficients are $1,2,3,4,5,6,7,8$ if and only if that value is $-3$ or $18$. Equivalently, these are the only possible eight distinct weights.}
+
+\topic{The test uses four numbers}
+Given the digits $a,b,c,v$ on the first four special switches, calculate
+\[
+                              h=a+b+c-2v.
+\]
+The other three digits and the four weights outside $1,2,4,8$ are already determined. Here are four earlier examples.
+\begin{center}
+\begin{tabular}{@{}lrrrrrl@{}}\toprule
+Depth & $a$ & $b$ & $c$ & $v$ & $h$ & Other absolute weights\\\midrule
+545 & 9 & 7 & 5 & 12 & $-3$ & $3,5,6,7$\\
+831 (GS60) & 9 & 10 & 7 & 4 & 18 & $3,5,6,7$\\
+832 & 4 & 8 & 10 & 5 & 12 & $1,2,3,5$\\
+833 & 6 & 7 & 5 & 0 & 18 & $3,5,6,7$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{What depth can tell us}
+For the two earlier constructions a large $h$ makes the special positions contribute more to the desired positive determinant sum. The top 24 choices in each case have $h=18$. Yet any of the nine possible absolute profiles can occur at every depth from 0 through 833 on the very same 397 groups of GS62. We supply all 7,506 panels.
+
+A separate construction keeps the special columns unchanged and increases depth by one with each single sign change. Its length is arbitrary if we may increase the number of switches.
+
+\remark{AI-assisted working paper for independent review. The one-sign construction and the ordering of the determinant contributions were exploratory. Depth 834 remains open.}
+
+\startpage{02 \quad THE SEVEN COLUMNS}{Where the cube comes from}
+A group is a row of signs, identified with its negative. A panel here has as many rows as columns. Take an all-positive anchor row and keep a common switch positive. Each other row becomes a binary row with a one at each negative sign, omitting the common switch.
+
+The fixed rows have three chosen columns $A,B,C$, a majority column $V$, and three further columns $A+B-V,A+C-V,B+C-V$. These are binary. Restricted to these seven switches the fixed rows have four sign types up to reversal. We use the representatives
+\[
+ P=\begin{pmatrix}
+ +&+&+&+&+&+&+\\
+ +&-&-&-&+&+&-\\
+ -&+&-&-&+&-&+\\
+ -&-&+&-&-&+&+
+ \end{pmatrix}.
+\]
+Keep these four types. Append the four new rows restricted to the same switches. Our local matrix $H$ has eight rows and seven columns.
+
+\topic{Reading a column as a digit}
+In an added column with bits $b_0,b_1,b_2,b_3$, read the digit $b_0+2b_1+4b_2+8b_3$. The binary construction requires the seven digits to be
+\[
+                   a,\ b,\ c,\ v,\ a+b-v,\ a+c-v,\ b+c-v .
+\]
+Each must be in $0,\ldots,15$. The rank condition is $\rk_{\Q}H=7$. We call a quadruple $(a,b,c,v)$ meeting both tests \emph{legal}. These conditions are local. They involve neither a testing prime nor the full panel determinant.
+
+Place $v$ at $000$, with neighbours $a,b,c$ at $100,010,001$. The rule
+\[
+      f(x,y,z)=v+(a-v)x+(b-v)y+(c-v)z
+\]
+then gives the other three observed digits at $110,101,011$. At the remaining corner it gives $f(1,1,1)=h$. The value $h$ is extrapolated. It need not fit into four bits.
+
+\lead{On a fixed binary row the very same expression $A+B+C-2V$ is parity, since majority is the integer part of half the sum. On the four additions we apply the affine rule to their combined digits. That distinction lets the missing value go outside the observed range.}
+
+\startpage{03 \quad THE RELATION}{Four weights are slopes and an offset}
+Define the four signed coefficients
+\[
+            t=(a+b+c-v-15,\ a-v,\ b-v,\ c-v)
+\]
+and $\beta=(1,2,4,8)$. Write $d$ for the seven digits of page 2. Direct multiplication gives
+\[
+       P^\tr t=2d-15\one,\qquad \sum_i t_i=2h-15 .
+\]
+The bottom four signs in column $j$ have weighted sum $15-2d_j$ against $\beta$. Consequently $(t,\beta)$ is an integer relation between the rows of $H$. The entry 1 makes it primitive. It is unique up to common sign by rank seven. We orient it so $\beta$ is positive. A profile means the sorted absolute values of these coefficients.
+
+\topic{What all fourteen orientations tell us}
+Each column of $P$ divides the four fixed types into two parts. Its positive positions form a nonempty proper subset. Reversing the whole column takes the complement and changes the digit to $15-d_j$. The seven columns with both orientations therefore give each nonempty proper subset $D$ of $\{0,1,2,3\}$ exactly once. The digit in that orientation is
+\[
+              d_D=\frac{15-\sum_i t_i}{2}+\sum_{i\in D}t_i
+                         =15-h+\sum_{i\in D}t_i .
+\]
+In particular, $d_D$ lies in $[0,15]$. The omitted all-positive orientation would give $h$.
+
+If the $t_i$ have both signs, choose $D$ to be the positive positions. Then $2d_D-15=\sum |t_i|$, which implies $\sum |t_i|\le15$. Also, complementing the four new bit rows on these seven columns takes $t$ to $-t$ and $h$ to $15-h$. This preserves rank and the absolute profile.
+
+\topic{An example at 833}
+The four digits $(6,7,5,0)$ give $t=(3,6,7,5)$. With the binary weights this uses every integer from 1 through 8. After choosing signs to make the coefficients positive, each of the seven sign columns divides the weights into equal totals of 18. These are the seven possible equal divisions in \old{63}{structure}. The next two pages prove why this choice of weights is forced at the boundary.
+
+\startpage{04 \quad TWO RESTRICTIONS}{Why repeats and multiples of four fail}
+Let $C_D$ be the full eight-entry column in the orientation indexed by $D$. If a collection of these subsets contains no complementary pair, its columns are linearly independent. Indeed they are distinct columns of $H$ up to sign, and all seven columns of $H$ are independent.
+
+\topic{First restriction. The four signed coefficients differ}
+Suppose $t_i=t_j$ for distinct $i,j$. Choose $k$ different from both. The digit formula gives
+\[
+    d_{\{i\}}=d_{\{j\}}, \qquad d_{\{i,k\}}=d_{\{j,k\}} .
+\]
+Equal four-bit digits have identical bit columns, so the lower four signs cancel in both differences. The upper four signs change in the same two positions. We obtain
+\[
+          C_{\{i\}}-C_{\{j\}}=C_{\{i,k\}}-C_{\{j,k\}} .
+\]
+These four columns are distinct up to sign, which contradicts independence. Opposite coefficients may still have equal absolute values.
+
+\topic{Second restriction. No coefficient is divisible by four}
+Fix $i$. For each of the other three indices $j$, form
+\[
+                       u_j=C_{\{i,j\}}-C_{\{j\}} .
+\]
+The six columns used are all distinct up to sign. In particular the three pairs containing $i$ cannot be complementary to one another. The three differences are independent, since each uses two columns appearing in neither of the other differences.
+
+The digit change in each case is exactly $t_i$. If $4\mid t_i$, the two least significant bits cannot change. The top part changes only at $i$. All three differences then lie in the coordinate space supported at $i$ and the two high bits. This space has dimension three.
+
+Every difference also lies in the hyperplane perpendicular to $(t,\beta)$. On the indicated three coordinates the equation has coefficients $(t_i,4,8)$, so it restricts the dimension to two. This contradicts the three independent differences.
+
+\lead{Only linear independence and the place values of binary digits were used. The restrictions apply to every legal local matrix, regardless of its embedding in a larger panel. In particular no $t_i$ can vanish.}
+
+\startpage{05 \quad THE MISSING CORNER THEOREM}{Why the boundary selects 1 through 8}
+By reflection it suffices to treat $h\ge18$. Put $m=h-15\ge3$. From the singleton digits and the total on page 3,
+\[
+             t_i\ge m,\qquad \sum_i t_i=15+2m .
+\]
+Four distinct integers at least $m$ sum to at least $4m+6$. Hence $m\le4$. At $m=4$ none of the entries can equal four. They must start at five or above, giving a sum at least 26 when only 23 is available.
+
+Thus $m=3$ and the required sum is 21. The four smallest eligible integers are
+\[
+                \underbrace{3\quad 5\quad 6\quad 7}_{\text{distinct, at least three, and not divisible by four}} .
+\]
+Their sum is already 21. This forces the entire list. Combining with the four binary place values gives the eight weights exactly once.
+
+\topic{Conversely}
+If all eight absolute coefficients are distinct, the four extra magnitudes avoid $1,2,4,8$. The four smallest remaining positive integers are $3,5,6,7$, so $\sum|t_i|\ge21$. The mixed-sign bound on page 3 rules out both signs occurring together. Reflect if necessary. Then $2h-15=\sum t_i\ge21$, giving $h\ge18$. The argument above forces equality. Undoing reflection gives the two possibilities $18$ and $-3$.
+
+\topic{Why exactly 48 choices attain it}
+The example $(6,7,5,0)$ has rank seven. Its last three residual rows in the notation of page 7 are $(-2,0,-1),(-1,-2,-1),(1,1,1)$, with determinant one. Permuting the four fixed types permutes the seven subset divisions up to column signs. Reorder and reorient columns to restore $P$. Each reorientation complements the corresponding digit, preserving legality. This realises all 24 permutations of the positive coefficients. Reflection gives 24 negative ones. Conversely $t$ determines $h$ and every digit by page 3, so there are no others.
+
+\remark{This argument proves the boundary result without a profile census. It specifies a reason for the weights to recur. It does not assert that a depth singles out the boundary.}
+
+\startpage{06 \quad THE EARLIER RECORDS}{Why the upper end favours the boundary}
+For both the old 831 and new 833 constructions, the binary determinant in absolute value is a weighted digit sum in absolute value, as shown on page 7. Orient the common cofactor vector $k$ as in the supplied files. Both witnesses solve a \emph{positive} sum. The contribution of the four digit positions $a,b,c,v$ is
+\[
+ R=k_a a+k_b b+k_c c+k_v v,\qquad
+ 2R=-k_v h+\sum_{j\in\{a,b,c\}}(2k_j+k_v)d_j .
+\]
+We have $k_v<0$. In either construction the following ratio is less than one.
+\[
+              \rho=\frac{15\sum_{j\in\{a,b,c\}}|2k_j+k_v|}{-k_v}.
+\]
+The error sum can change by at most $\rho(-k_v)$ between two choices. Consequently \emph{every} increase in $h$ by at least one strictly increases $R$, whatever else changes among these four digits. This is an exact integer comparison.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Fixed groups & $\rho$ & Original rank by $R$ & $R/3^e$ for the top 24\\\midrule
+GS60, $e=831$ & 0.375639 & 15 of 912 & 0.293711 to 0.295347\\
+GS62, $e=833$ & 0.515420 & 5 of 912 & 0.309111 to 0.311549\\\bottomrule
+\end{tabular}
+\end{center}
+\remark{Displayed ratios are truncated to six decimals. Higher contributions rank first.}
+
+\topic{Why the parity expression enters}
+Write $W$ for the original binary square, $V$ for majority and $\pi=A+B+C-2V$ for parity. If $k=(k_W,k_v)$ annihilates $[W\mid V]$, then
+\[
+      k_W=\frac{-k_v}{2}\left(e_a+e_b+e_c-W^{-1}\pi\right).
+\]
+Here $e_j$ denotes the standard basis column. The ratio above is precisely 15 times the sum of the absolute values of the three indicated coordinates of $W^{-1}\pi$. This supplies a test that can be applied to other invertible $W$.
+
+\lead{The 24 positive extreme choices leave the least contribution required from all other positions. This concerns the size of the remaining sum. Its exact attainability and how often any search chooses it are separate questions. The 545 example reaches the opposite end.}
+
+\startpage{07 \quad THE FULL PANEL}{How the determinant separates}
+For a square integer matrix the Smith entries are the positive diagonal entries in Smith normal form, ordered by divisibility. Depth is the exponent of three in the last nonzero entry. An invertible square with determinant divisible by $3^e$ exactly and rank at least its order minus one modulo three has depth $e$.
+
+In a sign panel of order $n$, clearing the positive anchor row and common column leaves $-2F$, with $F$ the binary square of order $n-1$. Thus $|\det M|=2^{n-1}|\det F|$. The new factor does not affect depth.
+
+\topic{The only four rows that change}
+Write the first $n-5$ binary rows as
+\[
+             [\,U\mid A+B-V,\ A+C-V,\ B+C-V\,].
+\]
+Here $U$ has $n-4$ columns, including $A,B,C,V$. Write $k$ for its alternating maximal minors up to common sign and assume $\gcd k=1$. In each added binary row let $y$ denote the first $n-4$ bits and let $(a',b',c',v',p',q',r')$ be the seven special bits. Clearing the last three columns leaves
+\[
+             z=(p'-a'-b'+v',\ q'-a'-c'+v',\ r'-b'-c'+v').
+\]
+Stack the four $y$ and $z$ rows as $Y,Z$. Primitivity gives an integral column basis reducing $U$ to $[I\mid0]$ with last column of the basis $k$, by Smith form. Clear those pivots. The remaining square is $[Yk\mid Z]$.
+
+\topic{The scale of the supplied vectors}
+For the two earlier arrays we check $Uk=0$ and $\gcd k=1$ directly. The actual cofactor vector is then $bk$ for an integer $b$, since $U$ has full row rank. Its last entry is $\pm\det W$. For GS62 we check $W$ invertible modulo two and three. Border $W$ by converting it to signs with an anchor and common switch. Hadamard's bound gives
+\[
+   2^{396}|b k_v|\le397^{397/2}<5\cdot 2^{396}|k_v|.
+\]
+Thus $|b|<5$ and $b$ is coprime to six. For GS60 the first binary row is all ones. Keep that row and replace each subsequent row $r$ by $\one^\tr-2r$. The resulting sign matrix gives $2^{395}|b k_v|\le396^{198}<3\cdot2^{395}|k_v|$. Full row rank of $U$ modulo two makes $b$ odd. In both cases $|b|=1$.
+
+\topic{A unit minor}
+The rank of $H$ is $4+\rk Z$, by the same column operations on signs. The first four columns of $P$ have determinant magnitude eight and the lower residual is $-2Z$. The binary digit equations give $\beta^\tr Z=0$, viewing $\beta$ as a column. For a legal choice the four signed three-row minors of $Z$ therefore form $g\beta$ with $g$ a nonzero integer. A seven-row sign minor has magnitude $64\cdot8|g|$ when the row of weight eight is deleted. Hadamard's bound $7^{7/2}<16\cdot64$ forces $|g|=1$.
+
+\lead{The four-row determinant expansion gives $|\det F|=|d^\tr k|$, using the digits on $U$. A unit minor of $Z$ ensures that all factors of three occur together in the final Smith entry.}
+
+\startpage{08 \quad THE ORIGINAL 397 FIXED GROUPS}{All nine profiles at every depth}
+Among the $16^4$ initial digit quadruples, 24,704 have all seven digits in range. Exactly 912 have rank seven. The signed coefficients $t$ give 19 possibilities up to permutation and common sign, each with 48 choices, and just nine profiles after taking absolute values. This finite classification checks all quadruples in \code{corners64.py}.
+
+\topic{A table of exact witnesses}
+Use the very same $U=[W\mid V]$ from \old{62}{through}, with the first three special positions $104,377,305$ from zero, followed by position 396. On each line below, the entire seven-column block is fixed across 834 panels. The four varying groups supply different bits elsewhere.
+\begin{center}
+\begin{tabular}{@{}crlrr@{}}\toprule
+File & $(a,b,c,v)$ & Signed $t$ & $h$ & Depths\\\midrule
+0 & $(4,6,5,3)$ & $-3,1,3,2$ & 9 & $0$ to $833$\\
+1 & $(5,8,6,3)$ & $1,2,5,3$ & 13 & $0$ to $833$\\
+2 & $(2,6,3,1)$ & $-5,1,5,2$ & 9 & $0$ to $833$\\
+3 & $(2,7,4,1)$ & $-3,1,6,3$ & 11 & $0$ to $833$\\
+4 & $(4,7,6,1)$ & $1,3,6,5$ & 15 & $0$ to $833$\\
+5 & $(2,7,3,0)$ & $-3,2,7,3$ & 12 & $0$ to $833$\\
+6 & $(4,8,6,1)$ & $2,3,7,5$ & 16 & $0$ to $833$\\
+7 & $(3,9,5,0)$ & $2,3,9,5$ & 17 & $0$ to $833$\\
+8 & $(6,7,5,0)$ & $3,6,7,5$ & 18 & $0$ to $833$\\\bottomrule
+\end{tabular}
+\end{center}
+Each file stores the 397 digits in hexadecimal, one line for each depth. The verifier repeats the GS62 cofactor scale argument, tests every $d^\tr k=3^e$ exactly and checks all four signed minors. All 30,024 additions are different. In particular there are nine distinct profiles at the largest depth achieved here.
+
+\topic{How we found them}
+Start from a GS62 solution for the required exponent. Aim for an interior point on the same hyperplane with the four specified digits. Round coefficients in the row basis of $U$, then adjust by adding one row and subtracting another, allowing the zero row. Each move preserves $d^\tr k$. A penalty favours digits in range and the desired four positions. The optional search reproduces all nine files on the recorded system. In the eight preliminary GS62 constructions at 832, five different profiles occurred and none used all eight weights.
+
+\remark{This supplies one fixed representative per profile at every depth. We do not claim that all 912 specific quadruples work at every depth for this particular $U$.}
+
+\startpage{09 \quad A CONSTRUCTION FOR ANY LENGTH}{Keeping the seven columns still}
+\textbf{Theorem.} For every $E\ge0$ there is one set of $7+3E$ fixed groups on $11+3E$ switches. For \emph{each} of the 912 legal quadruples it admits a sequence of panels of depths $0,1,\ldots,E$. Each step changes a single sign in one row outside the seven columns. The same three other additions are retained throughout each sequence.
+
+\topic{Build the fixed rows}
+Use $7+3E$ columns in $U$. Name them
+\[
+         A,B,C,V,\ R,S,P_0,\ X_0,Y_0,P_1,\ldots,X_{E-1},Y_{E-1},P_E .
+\]
+A list of letters below denotes a binary row with ones in just those positions. Begin with six rows
+\[
+ (R,A),\ (R,B),\ (R,C),\ (R,A,B,C,V),\ (R,S),\ (S,P_0).
+\]
+For $i=0,\ldots,E-1$ append the following three rows in order.
+\[
+  (P_i,X_i),\quad(P_i,Y_i),\quad
+  (S,X_0,Y_0,\ldots,X_i,Y_i,P_{i+1}).
+\]
+Every row satisfies the majority rule at $V$, so the three final columns in the binary square are defined as on page 7. With the anchor this gives $7+3E$ fixed groups. The anchor and first three rows already realise the four required sign types on the seven switches.
+
+\topic{Read the cofactor vector without large determinants}
+Starting with $R$, each row introduces exactly one new column with a one. Deleting $R$ therefore leaves a triangular matrix with unit diagonal. The cofactor vector is primitive. Orient it so $k_R=1$. The six initial equations give
+\[
+       (k_A,k_B,k_C,k_V)=(-1,-1,-1,2),\qquad k_S=-1,\quad k_{P_0}=1 .
+\]
+If $k_{P_i}=3^i$, the next two rows give $k_{X_i}=k_{Y_i}=-3^i$. The previous negative sum was $-3^i$, beginning with $k_S=-1$. Add those two negative entries. The new sum is $-3^{i+1}$, forcing $k_{P_{i+1}}=3^{i+1}$.
+
+\lead{The four special digits now contribute exactly $-h$ to the determinant sum. Every coefficient is nonzero. We can compensate for this contribution explicitly.}
+
+\startpage{10 \quad ONE SIGN PER STEP}{One more factor of three per step}
+Choose any legal quadruple. Retain its seven digits. Begin all ordinary digits at zero. Set
+\[
+ d_R=\min(15,\max(h,0)),\qquad d_S=\max(-h,0),\qquad
+ d_{P_0}=\max(h-15,0).
+\]
+Their contribution is $d_R-d_S+d_{P_0}=h$, cancelling the contribution $-h$ of the four special positions. The boundary theorem gives $d_S,d_{P_0}\le3$.
+
+\topic{Construct the panel at depth $e$}
+Add one to $d_{P_E}$, also valid when $E=0$. Set $d_{X_i}=2$ for $e\le i<E$ and leave the rest unchanged. All digits fit in four bits. By the cofactor formula,
+\[
+             d^\tr k=-h+h+3^E-2\sum_{i=e}^{E-1}3^i=3^e .
+\]
+The local unit minor proved on page 7 puts all factors of three into the last Smith entry. Equivalently, the full sign panel has Smith entries $1$, then $n-2$ copies of $2$, then $2\cdot3^e$. To see this, the unit minor of $Z$ leaves three unit entries in the residual square and its determinant gives the fourth.
+
+Moving from $e$ to $e+1$ changes $d_{X_e}$ from two to zero. These digits differ only in the bit with weight two. Thus only one sign changes. Neither the seven switches nor the other three added rows change.
+
+\topic{A 20-switch example}
+Take $E=3$ and $(a,b,c,v)=(6,7,5,0)$. The missing value is 18, so the compensation digits are $15,0,3$. The contribution of $P_3$ is 27.
+\begin{center}
+\begin{tabular}{@{}crrrrl@{}}\toprule
+Depth & $X_0$ & $X_1$ & $X_2$ & Sum & Calculation\\\midrule
+0 & 2 & 2 & 2 & 1 & $27-2-6-18$\\
+1 & 0 & 2 & 2 & 3 & $27-6-18$\\
+2 & 0 & 0 & 2 & 9 & $27-18$\\
+3 & 0 & 0 & 0 & 27 & $27$\\\bottomrule
+\end{tabular}
+\end{center}
+At $E=130$ the order is 401. All 912 paths together give 119,472 distinct panels and 118,560 sign changes. These fixed groups differ from those of GS62.
+
+\startpage{11 \quad CHECKS AND INTERPRETATION}{What the repeated weights tell us}
+\topic{Two checks against prime observations}
+We reused the 401 catalogue factors, 402 testing primes and 800 reference groups of GS62. Each prime selects one of three recurrence sequences per measured group. For the exact measurement rule see \old{62}{through}, pages 2 and 7. We regenerated the choices on the unions of the groups used here. The GS59 decoder received the references and the masked answers, without the panel memberships. After allowing sign changes and a permutation of the switches, all 401 recovered columns agreed in each experiment.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Construction & Panels & Measured groups & Yes/no decisions\\\midrule
+GS62 fixed groups & 7,506 & 31,221 & 37,652,526\\
+One sign per step & 119,472 & 13,925 & 16,793,550\\\bottomrule
+\end{tabular}
+\end{center}
+Measured groups include the references. All decisions were checked against the recurrence. These experiments share primes and groups. Depths were designed, and the matrix proof verifies them separately.
+
+\topic{How to check the results}
+\code{bash replay.sh --quick} repeats the local census, ordering comparisons, 7,506 digit sums and the path checks. The full replay also calibrates the two tables and verifies the recurrence decisions. The optional \code{audit.py} uses direct sign determinants and ranks for 36 panels in the first family, eight earlier 832 panels and 27 examples of the one-sign rule.
+
+Ten supporting Lean declarations cover the scalar identities, the final boundary argument, the contribution comparison and the path arithmetic. They leave the rank arguments, full proofs and finite calculations for review. The local plan preceded the new enumeration. The search and its successes give no probability law for naturally chosen panels.
+
+\topic{What remains open}
+The missing value explains the local weights for binary additions of weights $1,2,4,8$. Their maximum depth on the GS62 fixed groups is 833. The candidate at 834 would use $4,6,7,8$, so the binary missing-corner theorem does not decide it. The 24 targets in \old{63}{structure} remain open.
+
+\lead{The value 18 now has two descriptions within the sign geometry. It is both the upper missing value and half the sum of the eight weights at equality. A connection with the multiplier 18 of the original recurrence would need a further argument.}
+\end{document}

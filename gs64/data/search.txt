@@ -1,0 +1,9 @@
+Series 0 checked 834 matches saved digits True
+Series 1 checked 834 matches saved digits True
+Series 2 checked 834 matches saved digits True
+Series 3 checked 834 matches saved digits True
+Series 4 checked 834 matches saved digits True
+Series 5 checked 834 matches saved digits True
+Series 6 checked 834 matches saved digits True
+Series 7 checked 834 matches saved digits True
+Series 8 checked 834 matches saved digits True

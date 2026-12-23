@@ -1,0 +1,6 @@
+Switches 11 fixed groups 7 profiles 9 paths 912 panels 912
+Single sign changes 0 different added groups 248
+Switches 20 fixed groups 16 profiles 9 paths 912 panels 3648
+Single sign changes 2736 different added groups 536
+Switches 401 fixed groups 397 profiles 9 paths 912 panels 119472
+Single sign changes 118560 different added groups 12728

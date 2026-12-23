@@ -1,8 +1,12 @@
 # Related work and terminology
 
-[Golden Spectrum](README.md) · [GS63 paper](gs63/structure.pdf) · [GS62 paper](gs62/through.pdf) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
+[Golden Spectrum](README.md) · [GS64 paper](gs64/missing.pdf) · [GS63 paper](gs63/structure.pdf) · [GS62 paper](gs62/through.pdf) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
 
 This is a targeted comparison with established results. A full search for prior work on the combined theorem remains open.
+
+## The missing corner in GS64
+
+[GS64](gs64/missing.pdf#page=4) uses the rank of seven columns and their four-bit digit values. The boundary proof works independently of the 143-profile classification. The [cofactor comparison](gs64/missing.pdf#page=6) uses the majority and parity columns of the GS60 and GS62 constructions. The optional search uses the GS62 row adjustments. The [single-sign construction](gs64/missing.pdf#page=9) specifies triangular binary rows with a prescribed primitive cofactor vector. We have not established priority for these constructions.
 
 ## Seven balances in GS63
 

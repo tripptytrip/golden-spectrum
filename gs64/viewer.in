@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The missing corner · Golden Spectrum 64</title>
+<style>
+:root{--ink:#103839;--green:#00675f;--pale:#d8eee5;--orange:#a7441c;--gold:#ffe2b4;--line:#d2ddd5;--paper:#f8f8f2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main,header,footer{width:min(1030px,100% - 32px);margin:auto}
+header,footer{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+header,.eyebrow{font-size:.75rem;font-weight:750;text-transform:uppercase;letter-spacing:.12em}
+header span:last-child,.eyebrow{color:var(--orange)}
+h1,h2,p{margin:0}h1{font:normal clamp(2.6rem,5.8vw,4.3rem)/1.05 Georgia,serif;letter-spacing:-.04em;margin:26px 0 12px}
+h2{font:normal 1.8rem/1.2 Georgia,serif;letter-spacing:-.03em;margin:.25em 0 .4em}
+.lead{max-width:800px;font-size:1.06rem}.sub{font-size:.91rem;color:#3b5e58}.weight,.step{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sheet{display:grid;grid-template-columns:1fr 1.06fr;gap:18px;margin:24px 0 18px}
+section{padding:22px;border-radius:16px;background:white;border:1px solid var(--line);min-width:0}
+button,select{color:var(--ink);font-size:.93rem;font-weight:650;font-family:inherit;border-radius:8px;min-height:40px;background:#fff;border:1px solid #a4bab1;cursor:pointer;padding:6px 10px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:hover,select:hover{border-color:var(--green)}button:disabled{cursor:default;opacity:.45}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #cd6422;outline-offset:3px}
+select{width:100%;margin-top:7px}label,.step,.weight{font-weight:620;font-size:.92rem}
+#examples{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:6px 0 17px}
+#mode{min-height:38px;font-size:.85rem;margin:6px 0 8px;color:#4e6862}
+#cube{width:100%;height:auto;max-height:273px;display:block;margin-top:5px}
+#cube text{font:700 19px system-ui,sans-serif;text-anchor:middle;fill:white}
+#cube .symbol{fill:#645945;font:italic 17px Georgia,serif}
+#cube .missing{font-size:21px}
+#formula{text-align:center;font-size:1.09rem;font-weight:680}
+#status{border-radius:9px;background:#edf5f0;padding:11px 14px;margin:12px auto 0;font-size:.91rem}
+#status.edge{background:#fff1d9;color:#763713}
+#e{font-size:1.45rem;font-weight:720;letter-spacing:-.03em;min-width:3ch;text-align:right}
+#slider{width:100%;accent-color:var(--green);cursor:pointer;min-height:27px;display:block}
+.divider{height:1px;background:var(--line);margin:14px 0 12px}
+.digits{display:flex;gap:5px;align-items:center}
+.digits b{display:grid;place-items:center;width:34px;min-height:29px;background:var(--pale);border-radius:5px;font-variant-numeric:tabular-nums}
+#powers b{background:var(--ink);color:white}.weight{margin-top:9px}
+#proof{display:flex;justify-content:space-between;font-size:.91rem;gap:10px;align-items:center}
+#proof strong{color:var(--green)}
+details{margin-top:8px;font-size:.85rem}summary{cursor:pointer;text-decoration:underline}
+#exact{overflow-wrap:anywhere;font:13px/1.5 monospace;background:var(--paper);padding:10px}
+.path{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#steps{display:grid;gap:6px;grid-template-columns:repeat(4,1fr);margin-bottom:16px}
+#equation{font-variant-numeric:tabular-nums;font-weight:650;text-align:center;margin:14px 0 0}
+#flips{display:flex;gap:10px;justify-content:center}
+#flips span{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.9rem}
+#flips b{border-radius:50%;display:grid;place-items:center;background:var(--gold);width:34px;height:34px;font-size:1.28rem}
+#flips b.on{background:var(--green);color:white}
+footer{font-size:.83rem;margin-top:22px;border:0;border-top:1px solid var(--line);flex-wrap:wrap}a{color:var(--green)}
+@media(max-width:800px){.sheet,.path{grid-template-columns:1fr}.sheet{margin-top:16px}.path{gap:15px}section{padding:18px}#cube{max-height:248px}#mode{min-height:0}}
+@media(max-width:440px){main,header,footer{width:calc(100% - 22px)}section{padding:14px}.sheet{gap:12px;margin-bottom:12px}#cube{max-height:218px}.lead{font-size:1rem}button,select{padding:5px;font-size:.85rem}.digits b{width:27px}.weight{font-size:.86rem}.digits{gap:4px}header{font-size:.66rem}#flips{gap:8px}#flips span{gap:4px}#proof{font-size:.82rem}h2{font-size:1.63rem}}
+</style></head>
+<body>
+<header><span>Golden Spectrum</span><span>Study 64 &nbsp; / &nbsp; Geometry</span></header>
+<main>
+<h1>The missing corner</h1>
+<p class="lead">Seven switches give us seven digits. Extend their rule to the eighth corner of the cube. At the two extremes, the eight weights have to be exactly 1 through 8.</p>
+<div class="sheet">
+<section>
+<p class="eyebrow">01 &nbsp; / &nbsp; Local geometry</p>
+<h2>What belongs in the gap?</h2>
+<p class="sub">Each step along a parallel edge adds the same amount. Green digits are present in the panel. The orange value is inferred.</p>
+<svg id="cube" viewBox="0 0 425 285" role="img" aria-label="Seven digits on a cube and the missing corner"></svg>
+<p id="formula"></p><div id="status" role="status"></div>
+</section>
+<section>
+<p class="eyebrow">02 &nbsp; / &nbsp; Exact examples</p>
+<h2>Keep one part fixed</h2>
+<p class="sub">Recall an earlier panel by depth</p>
+<div id="examples"><button>545</button><button>831</button><button>832</button><button>833</button></div>
+<label for="choose">Or choose any of the nine profiles</label>
+<select id="choose"></select>
+<p id="mode"></p>
+<div class="step"><label for="slider">Depth</label><output id="e" for="slider"></output></div>
+<input id="slider" type="range" min="0" max="833" value="833" step="1">
+<div class="weight">Place values<div class="digits" id="powers"><b>1</b><b>2</b><b>4</b><b>8</b></div></div>
+<div class="weight">Other weights<div class="digits" id="other"></div></div>
+<div class="divider"></div>
+<div id="proof"><strong>Exact integer check</strong><span id="result"></span></div>
+<details><summary>Show the full integer</summary><p class="sub">The weighted sum of the 397 digits. The power of three is calculated separately for comparison.</p><div id="exact"></div></details>
+</section>
+</div>
+<section class="path">
+<div><p class="eyebrow">03 &nbsp; / &nbsp; One sign per step</p>
+<h2>Watch one row change</h2>
+<p class="sub">A separate 20-switch example uses the same seven digits as the original 833 panel. Each step changes just one minus sign to a plus in the row of weight two. The total triples.</p></div>
+<div><div id="steps" role="group" aria-label="Choose depth in the 20-switch example"><button>Depth 0</button><button>Depth 1</button><button>Depth 2</button><button>Depth 3</button></div>
+<div id="flips"></div><div id="equation" role="status"></div></div>
+</section>
+</main>
+<footer><span>GS64 · AI-assisted working paper for review</span><a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.9.0/gs64/missing.pdf">Read the proof ↗</a></footer>
+<script>
+'use strict';
+const data=__DATA__;
+const get=id=>document.getElementById(id), K=data.k.map(BigInt), prior=data.prior.map(BigInt);
+const earlier=Array.from(document.querySelectorAll('#examples button'));
+const stepButtons=Array.from(document.querySelectorAll('#steps button'));
+const minus=x=>String(x).replace('-','−');
+const val=x=>Number.parseInt(x,16);
+function describe(line){
+ const [a,b,c,v]=[104,377,305,396].map(j=>val(line[j]));
+ const h=a+b+c-2*v;
+ const t=[a+b+c-v-15,a-v,b-v,c-v];
+ const profile=t.map(Math.abs).sort((x,y)=>x-y);
+ return {a,b,c,v,h,t,profile,points:[v,a,b,a+b-v,c,a+c-v,b+c-v,h]};
+}
+function verify(line,e,k){
+ let total=0n;
+ for(let i=0;i<397;i++)total+=BigInt(val(line[i]))*k[i];
+ return {total,ok:total===3n**BigInt(e)};
+}
+function cube(info){
+ const {a,b,c,v,h,t,profile,points}=info;
+ const xy=points.map((_,i)=>[63+196*(i&1)+108*((i>>1)&1),243-71*((i>>1)&1)-135*((i>>2)&1)]);
+ const labels=['v','a','b','','c','','','h'];
+ let s='';
+ for(let i=0;i<7;i++)for(const bit of [1,2,4]){
+   if(i&bit)continue;
+   const j=i|bit;
+   s+='<line x1="'+xy[i][0]+'" y1="'+xy[i][1]+'" x2="'+xy[j][0]+'" y2="'+xy[j][1]+'" stroke="'+(j===7?'#b4501f':'#77a09a')+'" stroke-width="2.7" '+(j===7?'stroke-dasharray="7,5"':'')+'/>';
+ }
+ xy.forEach(([x,y],i)=>{
+   const end=i===7;
+   const pos=[[-32,8],[0,35],[-32,5],[0,0],[-32,6],[0,0],[0,0],[35,5]][i];
+   s+='<g transform="translate('+x+' '+y+')"><circle r="'+(end?27:21)+'" fill="'+(end?'#a7441c':'#00675f')+'"/><text class="'+(end?'missing':'digit')+'" y="7">'+minus(points[i])+'</text><text class="symbol" x="'+pos[0]+'" y="'+pos[1]+'">'+labels[i]+'</text></g>';
+ });
+ get('cube').innerHTML=s;
+ get('cube').setAttribute('aria-label','Seven digits '+points.slice(0,7).join(', ')+'. Inferred value '+h);
+ get('formula').textContent='h = '+a+' + '+b+' + '+c+' − 2 × '+v+' = '+minus(h);
+ const edge=h===18||h===-3;
+ get('status').classList.toggle('edge',edge);
+ get('status').textContent=(edge?'This is a boundary value. All eight weights appear once. ':'Inside the two boundaries, at least one weight repeats. ')+'The four signed coefficients are '+t.map(minus).join(', ')+'.';
+ get('other').innerHTML=profile.map(x=>'<b>'+x+'</b>').join('');
+}
+const names=data.series.map(a=>describe(a[0]).profile.join(' · '));
+get('choose').innerHTML=names.map((x,i)=>'<option value="'+i+'">1 · 2 · 4 · 8 &nbsp; + &nbsp; '+x+'</option>').join('');
+function show(series,e,archive=false){
+ const line=archive?data.earlier[e]:data.series[series][e];
+ const info=describe(line);
+ if(archive)series=names.indexOf(info.profile.join(' · '));
+ earlier.forEach(b=>b.setAttribute('aria-pressed',archive&&+b.textContent===e));
+ get('choose').value=String(series);get('slider').value=e;get('e').textContent=e;
+ get('mode').textContent=archive?(e===831?'Original GS60 panel. ':'Original GS62 panel. ')+'Move the slider to use the corresponding profile in the nine series.':'All seven digits stay fixed as you change depth. Change profile to keep the same depth.';
+ cube(info);
+ const z=verify(line,e,archive&&e===831?prior:K);
+ get('result').innerHTML=z.ok?'Matches 3<sup>'+e+'</sup>':'Check failed';
+ get('exact').textContent=z.total.toString();
+}
+earlier.forEach(b=>b.onclick=()=>show(0,+b.textContent,true));
+get('choose').onchange=()=>show(+get('choose').value,+get('slider').value);
+get('slider').oninput=()=>show(+get('choose').value,+get('slider').value);
+function step(e){
+ stepButtons.forEach((b,i)=>b.setAttribute('aria-pressed',i===e));
+ get('flips').innerHTML=[0,1,2].map(i=>'<span>X<sub>'+i+'</sub><b class="'+(i<e?'on':'')+'">'+(i<e?'+':'−')+'</b></span>').join('');
+ get('equation').textContent='27'+[2,6,18].slice(e).map(x=>' − '+x).join('')+' = '+3**e;
+}
+stepButtons.forEach((b,i)=>b.onclick=()=>step(i));
+show(8,833);step(0);
+</script></body></html>

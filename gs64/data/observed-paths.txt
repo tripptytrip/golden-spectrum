@@ -1,0 +1,7 @@
+Switches 401 fixed groups 397 profiles 9 paths 912 panels 119472
+Single sign changes 118560 different added groups 12728
+Fixed groups 397 different added groups 12728
+Testing primes 402 observed groups 13925
+SHA256 of concatenated masked answers 88d8918db39e8d3e69591ba1ccee6266b275a208f68d7ad2df833c2ec2538c2e
+Matched all 401 sign columns up to row and column sign and column order.
+401 13925 groups 16793550 recurrence answers checked

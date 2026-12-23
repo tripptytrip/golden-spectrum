@@ -1,0 +1,5 @@
+Fixed groups 397 different added groups 30024
+Testing primes 402 observed groups 31221
+SHA256 of concatenated masked answers 5c4f0e5c0b3336d42e2e1ab0163860fe17fbb5ef93c6f243c4f424a862d001ae
+Matched all 401 sign columns up to row and column sign and column order.
+401 31221 groups 37652526 recurrence answers checked

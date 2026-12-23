@@ -5,10 +5,10 @@ type: software
 authors:
   - name: "Michael (tripptytrip)"
     website: "https://github.com/tripptytrip"
-version: "0.8.0"
+version: "0.9.0"
 date-released: 2026-12-23
 repository-code: "https://github.com/tripptytrip/golden-spectrum"
-url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.8.0"
+url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.9.0"
 abstract: >-
   Working papers, observations from prime divisibility tests on recurrence
   sequences, and software for replaying reconstructions of a ternary code
@@ -23,6 +23,9 @@ abstract: >-
   from zero through 833 by varying four groups, using the same 402 primes.
   GS63 recovers seven special switches in all 834 panels and excludes
   one of two remaining patterns for depth 834 with those fixed groups.
+  GS64 characterises the repeated weights by an extrapolated cube value,
+  realises nine profiles at all 834 depths, and constructs paths of
+  arbitrary length with one sign change for each increase in depth.
 keywords:
   - number theory
   - combinatorics

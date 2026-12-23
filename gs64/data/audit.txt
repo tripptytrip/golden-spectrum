@@ -1,0 +1,6 @@
+GS62 fixed groups. All nine profiles at four depths passed 36 full determinants and ranks.
+All eight earlier 832 constructions passed direct tests.
+One-sign construction at order 11 passed at [0]
+One-sign construction at order 14 passed at [0, 1]
+One-sign construction at order 20 passed at [0, 1, 3]
+One-sign construction at order 401 passed at [0, 65, 130]
