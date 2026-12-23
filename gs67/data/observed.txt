@@ -1,0 +1,27 @@
+658 target groups, pooled rank 401
+cause rank support step residue count (0 for unspecified)
+gap 400 11 0 0 51
+multiplier 400 13 1 2 2
+multiplier 400 14 1 1 2
+multiplier 400 15 2 2 2
+multiplier 400 16 2 1 2
+multiplier 400 17 3 2 2
+multiplier 400 18 3 1 2
+multiplier 400 19 4 2 2
+multiplier 400 20 4 1 2
+multiplier 400 21 5 2 2
+multiplier 400 22 5 1 2
+multiplier 400 23 6 2 2
+multiplier 400 24 6 1 2
+multiplier 400 25 7 2 2
+multiplier 400 26 7 1 2
+multiplier 400 27 8 2 2
+multiplier 400 28 8 1 2
+multiplier 400 29 9 2 2
+multiplier 400 30 9 1 2
+multiplier 400 31 10 2 2
+multiplier 400 32 10 1 2
+neither 401 0 0 0 164
+All 255 classifications match, including 40 multiplier steps and gap residues.
+Reference-assisted recovery matches all 401 sign columns.
+401 1458 groups 1758348 recurrence answers checked

@@ -1,0 +1,14 @@
+Selected training primes 19 811 829 1279 1999 2251 3331 4051 4159
+15139 22020201 20011210 weighted sum mod 3 0 groups 128
+412219 10201110 20011210 weighted sum mod 3 0 groups 128
+562519 01112022 20011210 weighted sum mod 3 0 groups 128
+114484429 -------- 01020122 weighted sum mod 3 1 groups 43
+Blind support and member predictions from 9 full responses and 8 test answers match 128/128.
+Integral lift 31 -1 -11 -13 -25 -20 -7 46
+Index 9 5551669 8146639 30403621 117753211 all 02012000. Probe group 2 gives 2 / 2 / 2 / 1.
+Partial prime reaches 44 groups. It agrees with all three on 15 and differs on 29.
+All 43 member predictions and 85 misses agree. Full count 912904
+Gap two has rank 8. Both 19 and 921601 give 00000000, reaching 128 and 64.
+At fixed H and signed sum 6, (weight, agreement count) and multiplicity [((5, 40), 1), ((6, 44), 8), ((7, 42), 3), ((8, 43), 1)]
+Gap one gives 6561 distinct panel words. Each gap-three panel gives 2187 triples.
+Persistent direction checked through 128 by fours and doubling.

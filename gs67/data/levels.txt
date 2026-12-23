@@ -1,0 +1,13 @@
+External positions P0 through P10 0 45 50 55 60 65 70 75 80 85 90
+Depth 1 classes 3 worst case 1
+Depth 2 classes 5 worst case 2
+Depth 3 classes 7 worst case 2
+Depth 4 classes 9 worst case 3
+Depth 5 classes 11 worst case 3
+Depth 6 classes 13 worst case 3
+Depth 7 classes 15 worst case 3
+Depth 8 classes 17 worst case 4
+Depth 9 classes 19 worst case 4
+Depth 10 classes 21 worst case 4
+Depth 11 classes 23 worst case 4
+Every permitted class distinguished in the predicted worst case to depth 128.

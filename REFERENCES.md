@@ -1,8 +1,12 @@
 # Related work and terminology
 
-[Golden Spectrum](README.md) · [GS66 paper](gs66/gap.pdf) · [GS65 paper](gs65/hierarchy.pdf) · [GS64 paper](gs64/missing.pdf) · [GS63 paper](gs63/structure.pdf) · [GS62 paper](gs62/through.pdf) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
+[Golden Spectrum](README.md) · [GS67 paper](gs67/visible.pdf) · [GS66 paper](gs66/gap.pdf) · [GS65 paper](gs65/hierarchy.pdf) · [GS64 paper](gs64/missing.pdf) · [GS63 paper](gs63/structure.pdf) · [GS62 paper](gs62/through.pdf) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
 
 This is a targeted comparison with established results. A full search for prior work on the combined theorem remains open.
+
+## Prime responses in GS67
+
+[GS67](gs67/visible.pdf) uses the [elementary forward reduction](gs57/maximum.pdf#page=3), the common-parity lattice of signs and the [GS66 determinant formula](gs66/gap.pdf#page=9). The set of agreements is the zero set of the lost linear direction. At higher powers, a cyclic quotient gives nested subgroups. The paper proves a comparison bound for the resulting group queries. [Wren’s separate study](wren/members/results.md) varies the number of members. No priority claim is made.
 
 ## The gap in GS66
 

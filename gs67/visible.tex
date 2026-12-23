@@ -1,0 +1,343 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={What a prime sees at the missing corner},pdfsubject={Rank, support and agreement in ternary responses}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 67}
+\fancyhead[R]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_3}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\mathsf{T}}
+\newcommand{\old}[2]{\href{https://github.com/tripptytrip/golden-spectrum/blob/v0.11.0/gs#1/#2.pdf}{GS#1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\abs}[1]{\left|#1\right|}
+
+\newcommand{\sums}{\mathcal{S}}
+\tagline{01 \quad PRIME OBSERVATIONS \quad / \quad ROWAN}
+\headline{What a prime sees at the missing corner}
+A group contains three sequences, each obeying $v_{j+2}=18v_{j+1}-v_j$. A prime chooses a member if it divides a term of that sequence. Consider eight particular groups among 128. Suppose the prime chooses exactly one member in each of the eight. Can we tell which other groups it will reach?
+
+\lead{\textbf{Yes, for this panel.} Write the eight choices in the orientations on page 5 as $y_1,\ldots,y_8$. Compute
+\[
+       \sigma=y_1-y_2+y_4-y_5+y_7-y_8 \pmod 3.
+\]
+Zero means the prime reaches all 128 groups. Either other result means it reaches exactly the same 43 groups, and the eight answers determine every one of its choices.}
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+Testing prime & Eight answers & $\sigma$ & Groups reached\\\midrule
+$15{,}139$ & \texttt{20011210} & 0 & 128\\
+$412{,}219$ & \texttt{20011210} & 0 & 128\\
+$562{,}519$ & \texttt{20011210} & 0 & 128\\
+$114{,}484{,}429$ & \texttt{01020122} & 1 & 43\\\bottomrule
+\end{tabular}
+\end{center}
+
+The first three primes agree on exactly 43 groups. On each of the other 85, all three choices differ. The fourth prime reaches precisely the set of agreements. It can choose a different member there. The recurrence itself verifies all four rows.
+
+\topic{What the rank loss explains}
+The gap of three in \old{66}{gap} becomes an index of three in the lattice of sign rows. Reducing modulo three gives two pieces of information. A dependence among the rows gives the test above. A direction lost by the columns gives the set of 43. The exact index makes the test decisive. At index nine the very same test can pass for a partial response.
+
+\remark{AI-assisted working paper, 23 December 2026. Theorems about individual prime responses use only the elementary forward reduction of \old{57}{maximum}. Existence for all abstract patterns is a separate question. Eight Lean declarations check parts of the argument. The paper as a whole awaits independent review.}
+
+\startpage{02 \quad FROM A PRIME TO A LINEAR MAP}{Why the choices have three values}
+Use the catalogue of \old{57}{maximum}, pages 2--3. Choose $n\ge5$ distinct odd primes $q_i\equiv\pm1\bmod5$ and elements $\pi_i$ in $\Z[\sqrt5]$ of absolute norm $q_i$. Let $\ph=(1+\sqrt5)/2$ and $\epsilon=\ph^3=2+\sqrt5$. A sign $s_i=\pm1$ selects $\pi_i$ or its conjugate. For $u=0,1,2$ put
+\[
+ x=\Big(\prod_i \pi_i^{(s_i)}\Big)^3h_u,\quad
+ (h_0,h_1,h_2)=(1,1+\sqrt5,3+\sqrt5),\quad
+ v_j=U(\epsilon^jx),\quad U(t+r\sqrt5)=t^2+5tr+5r^2.
+\]
+A group is a sign row up to reversal. Reversal replaces $u$ by $-u$ in $\F$. There are $2^{n-1}$ groups. A prime \emph{covers} a list of groups if it chooses exactly one member in each. A full response covers the entire catalogue.
+
+\topic{The elementary input}
+For each prime there is a finite cyclic additive group $C$ in which a hit is equivalent to
+\[
+               c+bu+\sum_i a_i s_i=0,\qquad 2c=3b=0 .
+\]
+For clarity, $2,5$, the $q_i$ and the inert primes have no hits, as shown in GS57. For the remaining primes put $p-1=2N$. At a chosen square root of 5 let $X,Y_i$ denote the exponents of $\ph,\pi_i/\bar\pi_i$ in a common cyclic coordinate. The identity $4U(x)=\epsilon x^2+\bar\epsilon\bar x^2$ makes a hit equivalent to $\epsilon^{4j+2}(x/\bar x)^2=1$ for some $j$. The ratios of the $h_u$ are $1,-\ph^2,\ph^4$. Dividing the exponent congruence by two and eliminating $j$ gives $C=\Z/\gcd(N,6X)$ and $(c,b,a_i)=(3X,2X,3Y_i)$.
+
+\topic{One hit in a group forces an order}
+Once there is a unique choice anywhere, $b$ has order three. Set $B=\av{b}$ and define the additive map $f(x)=-cx_n-\sum_i a_i x_i$ on integer rows. Since $s_n=\pm1$ and $2c=0$, the chosen label satisfies $f(s)=b u$. There can be no multiple hits in any other group.
+
+\lead{The group at $s$ is reached exactly when $3f(s)=0$. Indeed $B$ is the entire subgroup of $C$ killed by three. This is where the cyclic nature of the prime response matters.}
+
+\startpage{03 \quad THE NEAREST COLUMN}{Which relation becomes visible?}
+Let $w=(1,2,\ldots,n)^\tr$ and let $H$ be a sign matrix with $n-1$ columns, $w^\tr H=0$, and deleted-first-row minor of absolute value $2^{n-2}$. In the missing corner of \old{65}{hierarchy}, the fixed labels $F$ weigh $T+g$ and the free labels $G$ weigh $T-g$, with $T=n(n+1)/4$. We take $g>0$. For the closest column $c_0$ take plus on $F$ and minus on $G$. Then
+\[
+ M=[H\mid c_0],\qquad w^\tr M=2g e_n^\tr,\qquad
+ |\det M|=2^{n-1}g .
+\]
+The last equality follows by replacing the first row by the weighted sum. For any other last column with positive signed sum $2D$, replace $g$ by $D$ throughout. We call the $n$ row groups of $M$ the panel.
+
+\topic{All full responses are linear}
+Sign rows span the lattice $L_0$ of vectors with coordinates all of the same parity. Indeed their differences include every $2e_i$, and the all-ones row supplies the other parity. For a full prime $f(L_0)\subseteq B$. Choose $v_i\in\F$ by $f(2e_i)=2b v_i$. Doubling any sign row and cancelling two in $B$ gives
+\[
+                    u(s)=s v,\qquad y=Mv,\qquad
+                    \sigma=w^\tr y=2D v_n\quad\text{in }\F .
+\]
+Here and below $s$ is a row and $v$ a column. An algebraic full word is any function $s\mapsto s v$. Every such function satisfies the finite congruence model, taking $C=\F$.
+
+\topic{An equivalence with a measurable hypothesis}
+The minor of $H$ is a unit modulo three. Hence the rank of $M$ is $n-1$ if $3\mid D$ and $n$ otherwise. In the first case the single equation $\sigma=0$ describes the entire image. In the second all $3^n$ panel words are possible algebraically.
+
+\lead{With full observations spanning the coefficient space affinely, a relation appears in the centred panel answers if and only if the rank drops. Without that spanning condition, the choice of testing primes may itself introduce relations.}
+
+\startpage{04 \quad THE INDEX-THREE THEOREM}{Why one equation predicts every hit}
+Write $L$ for the integer span of the rows $m_i$ of $M$. The common-parity lattice has index $2^{n-1}$ in $\Z^n$, so $[L_0:L]=D$. First take $D=3$. For any sign row $s$ put
+\[
+              d(s)=3sM^{-1},\qquad \lambda(s)=d(s)_1 .
+\]
+These are integers since $3s\in L$. Modulo three, $d(s)M=0$, so $d(s)=\lambda(s)w^\tr$ there. Define $K=\{[s]:\lambda(s)\equiv0\bmod3\}$. These are exactly the sign rows belonging to $L$, since $sM^{-1}=d(s)/3$.
+
+\topic{The decisive calculation}
+Let a prime cover the panel with answers $y$. Apply $f$ to $3s=\sum_i d(s)_i m_i$. Using $f(m_i)=b y_i$ gives
+\[
+                   3f(s)= b\sum_i d(s)_i y_i
+                         = b\,\lambda(s)\,\sigma .
+\]
+Page 2 now gives the exact support rule
+\[
+       \boxed{\quad [s]\text{ reached}\iff
+                 \sigma=0\ \text{or}\ [s]\in K .\quad}
+\]
+The set $K$ is proper since all sign rows generate $L_0$. On it, $sM^{-1}$ is integral, so the label follows by applying $f$ directly to the integer row combination,
+\[
+                            u(s)=(sM^{-1})y\pmod 3 .
+\]
+
+\topic{Why the same set appears in full words}
+Let $A=6M^{-1}e_1$. Its entries are integral by the cofactor formula since every sign minor of size $n-1$ is divisible by $2^{n-2}$ (subtract its first row from the others). Its final entry is one by $w^\tr M=6e_n^\tr$. Thus $r=A\bmod3$ spans the right kernel and $sA=2\lambda(s)$.
+
+For $\sigma=0$, any one full solution $v$ gives exactly three, $v,v+r,v-r$. These agree on $K$ and take all three values on each group outside $K$. For $\sigma\ne0$ there is just one possible response, with support $K$ and the labels above. \hfill$\square$
+
+\remark{At index three, even the failing words have explicit cyclic models. Lift $y$ to integers and set $x=6M^{-1}y$, integral by the same minor argument. Use $6u\equiv s x\pmod9$. It gives $y$ on the panel since $Mx=6y$. For the fourth prime on page 1 this gives $x=(31,-1,-11,-13,-25,-20,-7,46)^\tr$.}
+
+\startpage{05 \quad THE ORIGINAL EIGHT}{Why exactly 43 groups?}
+Use the first seven balanced columns of \old{65}{hierarchy}, with the eighth column positive on $F=\{3,5,6,7\}$ and negative on $G=\{1,2,4,8\}$. The free labels supply sums up to 15 against the target 18. The gap and index are both three.
+\begin{center}
+\begin{tabular}{@{}cclrc@{}}\toprule
+Weight & Seven balanced signs & Last & Group & Contribution to $\sigma$\\\midrule
+1 & \texttt{+-+--+-} & $-$ & 37 & $+y_1$\\
+2 & \texttt{++---++} & $-$ & 99 & $-y_2$\\
+3 & \texttt{+++++++} & $+$ & 0 & 0\\
+4 & \texttt{+---+--} & $-$ & 17 & $+y_4$\\
+5 & \texttt{-+--++-} & $+$ & 77 & $-y_5$\\
+6 & \texttt{--+-+-+} & $+$ & 43 & 0\\
+7 & \texttt{---+-++} & $+$ & 23 & $+y_7$\\
+8 & \texttt{++++---} & $-$ & 15 & $-y_8$\\\bottomrule
+\end{tabular}
+\end{center}
+For a group number, orient the last sign positive and sum $2^{i-1}$ over the negative signs. For $y_i$, use the row \emph{as printed}, reversing the canonical member when the last sign is minus. Zero contribution does not remove the requirement to cover those two rows.
+
+Direct multiplication gives $MA=6e_1$ for $A=(1,-1,1,-1,-1,1,-1,1)^\tr$. Its signs name group 90. At Hamming distance $h$ from this centre, $sA=8-2h$. Divisibility by three requires $h=1,4,7$. Reversal pairs opposite rows, so
+\[
+             |K|=\tfrac12\left(\binom81+\binom84+\binom87\right)=43 .
+\]
+
+\topic{The same fraction at every later size}
+For each standard GS65 doubling or extension by four, keep the outer pair fixed in each new block of four. Keep the first seven entries of $A$, insert zeros and put $1$ last. On old rows the product is unchanged. On every new row the first seven signs all equal the new last sign, by the construction. Their coefficients sum to $-1$, so the product vanishes. Consequently $MA=6e_1$ persists.
+
+\lead{For every multiple of four $n\ge8$ in this construction the support has size $43\cdot 2^{n-8}$. Its fraction is always $43/128$. The eight active coordinates are the first seven and the last. Other constructions can have other fractions.}
+
+\startpage{06 \quad HIDDEN MEMBER NAMES}{Recovering the prediction from answers}
+We now give the observer the panel positions and simultaneous responses across the catalogue. The switch coordinates, prime values and original member names are hidden. Each group has its own fixed permutation of the three names.
+
+\topic{Finding the support}
+Every permutation of three symbols has the form $u\mapsto a_su+t_s$ with $a_s=\pm1$. Subtract a baseline full response from all others modulo three. Translation disappears. The slopes multiply individual sign rows by $\pm1$, which just changes their orientation.
+
+Assume the centred full responses have rank $n$ across all groups. Restriction to the index-three panel drops the rank to $n-1$. A covering prime is partial precisely when its centred panel vector lies outside this restricted span. In that case take any nonzero linear combination of the full differences that vanishes on the panel and remains nonzero globally. Its zeros give the required set $K$. Indeed it is a nonzero multiple of the lost direction evaluated on all groups. Two distinct full words agreeing on the panel already reveal the same set by comparison.
+
+\topic{Recovering the members too}
+When all groups are present, the only nonzero words in the full difference space with no zero entry are the signed individual coordinates. A sum involving $k\ge2$ coordinates has a zero somewhere. Partition $k$ into pairs and triples, using signs $+,-$ on each pair and $+,+,+$ on each triple after absorbing the coefficients. Reversal preserves a zero.
+
+Choose one word from each opposite pair. This gives the sign matrix in the hidden orientations up to signed permutation of columns. For a reached group $s$, the row $sM^{-1}$ is unchanged by such a common column operation. Apply page 4 to the centred answers, then add back the group's baseline. This works because the full baseline respects every integer row combination on $K$.
+
+\topic{A held-out reconstruction}
+The nine full testing primes were $19,811,829,1279,1999,2251,3331,4051,4159$. They are the first representatives greedily extending the affine span in increasing order in the GS57 table. After shuffling groups and renaming the members, the observer received only eight answers from $114{,}484{,}429$.
+
+\lead{Both calculations identified the same 43 groups. The second also got all 43 names right. The other 120 answers were withheld from the calculations. The example was selected after the search, so this is a reproducibility check.}
+
+\startpage{07 \quad WHAT RANK CANNOT IDENTIFY}{Thirteen panels with the same equation}
+Hold the seven columns on page 5 fixed. Try all sign columns with $w^\tr c=6$. This comparison allows the positive labels to change even if they cease to give a split of the kind required in GS66. The rank is always seven, and the set of full panel responses is always the same 2,187 words.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}\toprule
+Nonzero coordinates of $r$ & Number of columns & Groups of agreement\\\midrule
+5 & 1 & 40\\
+6 & 8 & 44\\
+7 & 3 & 42\\
+8 & 1 & 43\\\bottomrule
+\end{tabular}
+\end{center}
+These counts come from enumerating the $2^8$ sign columns. If $r$ has $k$ nonzero coordinates, let $P_k$ be the fraction of sign rows with $sr=0$. A zero sum becomes nonzero on appending a sign. Each nonzero sum becomes zero in one of two ways. Thus $P_0=1$, $P_{k+1}=(1-P_k)/2$ and
+\[
+                    |K|=2^{n-1}\,\frac{1+2(-1/2)^k}{3}.
+\]
+Within these thirteen panels, even the anonymous count 43 singles out the original. If the sign coordinates are available, the whole set $K$ spans the hyperplane perpendicular to $r$ since it contains the panel. Normalising $r_n=1$ recovers $c=-Hr_{1:n-1}\bmod3$ uniquely as signs.
+
+\topic{Two full-rank controls}
+With minus labels $\{2,3,4,8\}$ we have $D=1$ and $L=L_0$. Every covering response is full, with a unique extension. With minus labels $\{1,2,5,8\}$ we have $D=2$. The ternary matrix is again invertible. Here the primes 19 and $921{,}601$ both give eight zeros. The first hits all 128 groups and the second hits 64.
+
+\lead{An equation in the full responses detects rank loss. A partial prime alone does not. A different index can also give a partial prime, even at full ternary rank.}
+
+\remark{The GS57 table contains representatives of all 6,561 full coefficient words on these factors. For each of the thirteen panels we checked every triple of extensions. Frequencies of individual full words are not used in the comparison.}
+
+\startpage{08 \quad HIGHER POWERS}{What the first equation misses}
+Let $M$ now be any square sign panel with $L_0/L$ cyclic of order $D=3^a$, $a\ge1$. Choose $z$ generating this quotient. Write $s\equiv\lambda(s)z\bmod L$ and $Dz=\sum_i w_i m_i$. For page 3 take $z=2e_n$, since $zM^{-1}=w^\tr/D$ and $w_1=1$. Then $\lambda(s)=D(sM^{-1})_1$ modulo $D$, by evaluating on $z$ and each panel row.
+
+As before $M$ has rank $n-1$ modulo three. Indeed $L_0/3L_0$ identifies with $\F^n$ because the parity index is a power of two, and quotienting by the panel leaves one dimension. The weights are not all divisible by three, since otherwise $(D/3)z\in L$. Thus $\sigma=w^\tr y$ gives the one relation for full words.
+
+\topic{If the test fails}
+We have $Df(z)=b\sigma\ne0$, so $f(z)$ has order $3D$. Modulo $B$ its order is $D$. Exactly the groups in $L$ are reached, with answers $(sM^{-1})y$. This generalises the nonzero case on page 4.
+
+\topic{If the test passes}
+Choose any algebraic full extension $u_0(s)=s v$. The map $f-bu_0$ vanishes on $L$ and is specified by its value $\Delta$ on $z$. Its order divides $3^a$. Order one or three gives the three full extensions in total. Otherwise write its order as $3^{j+1}$ for $1\le j<a$. Since $3^j\Delta=b\delta$ for a nonzero $\delta\in\F$, we obtain
+\[
+ \boxed{\quad [s]\text{ reached}\iff 3^j\mid\lambda(s),\qquad
+   u(s)=u_0(s)+\delta\,\lambda(s)/3^j \pmod3\quad\text{there}.\quad}
+\]
+This follows by asking when $\lambda(s)\Delta$ belongs to $B$. The quotient in the formula is unchanged modulo three by changing the integer lift of $\lambda$.
+
+\lead{With a passing panel word there are at most $3+2(a-1)=2a+1$ different complete records of choices and misses. Rank alone cannot tell which level is present. At $a=1$ every passing response is full.}
+
+\startpage{09 \quad A SECOND THREE}{One more answer at index nine}
+Keep the first seven columns on page 5 and make labels 2 and 4 positive in the last column. This moves six free units across. The index becomes $3+6=9$. The test $\sigma$ still has precisely the same six nonzero terms, and the panel still has rank seven.
+
+Here $A=18M^{-1}e_1=(1,-3,4,-2,-2,4,-3,1)^\tr$. Set $\lambda(s)=sA/2$. Among 128 groups there are 44 with $3\mid\lambda$ and 15 with $9\mid\lambda$. All four primes below give the panel word \texttt{02012000} and pass the test.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+Testing prime & Group 2 & Groups reached & $\sigma$\\\midrule
+$5{,}551{,}669$ & 2 & 128 & 0\\
+$8{,}146{,}639$ & 2 & 128 & 0\\
+$30{,}403{,}621$ & 2 & 128 & 0\\
+$117{,}753{,}211$ & 1 & 44 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+In canonical group 2 only the second sign is negative, so $\lambda=3$. Every full extension agrees there. A different label identifies the partial case and gives $\delta=1-2=-1\bmod3$ in the formula on page 8. Consequently the fourth prime agrees with the three full primes on 15 groups, disagrees on the other 29 it reaches and misses 84. The direct recurrence walk verifies this calculation.
+
+\topic{An algebraic construction of all the alternatives}
+For a passing word, each proposed level $1\le j<a$ and either nonzero $\delta$ gives the finite cyclic test
+\[
+             3^j u\equiv 3^j u_0(s)+\delta\lambda(s)\pmod{3^{j+1}}.
+\]
+The coordinate $\lambda$ is linear modulo $D$ on $L_0$ and extends to integer rows since two is invertible modulo $D$. Explicitly its coefficient at $i$ is $\lambda(2e_i)/2$. This gives a congruence of the kind on page 2. The full alternatives use $u=s v$.
+
+\remark{These constructions prove possibility in the cyclic model. Moving from every prescribed congruence to actual primes would invoke the separate realisation argument of GS57, including its analytic dependencies. The four primes above need no such assumption.}
+
+\startpage{10 \quad OBSERVATION COST}{How many extra groups suffice?}
+Suppose the panel word passes and we know the sign coordinates. Assume for each $h=0,\ldots,a-1$ that a group exists with $\lambda$ divisible by $3^h$ and no higher power. Call this its level. Groups with $\lambda=0\bmod D$ give no further information. Each extra observation asks for one group's chosen member or a miss.
+
+Use $u_0$ as baseline. Regard the three full alternatives as level $j=0$ with adjustments $0,+1,-1$ times $\lambda\bmod3$. For a partial response $j>0$ the two adjustments are those on page 8. Query a group at level $h$.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Result & Meaning\\\midrule
+Miss & $j>h$.\\
+Different member & $j=h$. Divide the difference by $\lambda/3^h\bmod3$ to find the adjustment.\\
+Same member & $j<h$, or the unadjusted full word when $h=0$.\\\bottomrule
+\end{tabularx}
+\end{center}
+Thus all $2a+1$ choices are distinct. Asking at a middle level and continuing on the indicated side finds the entire response in at most
+\[
+                              \left\lceil\log_2(a+1)\right\rceil
+\]
+extra group observations.
+
+\topic{Why this many can be necessary}
+In the finite cyclic model, a level with both signs still possible requires at least one observation. At an informative query the two different-member outcomes can each identify one sign at the queried level. Every lower level remains intact in one branch and every higher level remains intact in another. A query outside the remaining interval cannot do better. With zero questions no intact levels can be resolved. Hence with $q$ questions the number of intact levels that can be resolved is at most $1+2(2^{q-1}-1)=2^q-1$ by induction. This proves optimality, even for adaptive choices.
+
+\lead{At depth eleven, just four additional groups in the worst case identify one of 23 possible records. This concerns a known panel and a passing word. It counts group observations, each of which can require testing three sequences.}
+
+\remark{The lower bound assumes every algebraic alternative is possible. For a particular sample of primes the bound can be smaller. For the example on page 9 one group settled the observed partial case. Two are necessary in the worst case at depth two.}
+
+\startpage{11 \quad EXISTENCE OF THE LEVELS}{An arbitrarily long example}
+The tripling path at gap three in \old{66}{gap}, pages 10--11, supplies all the levels on page 10. Here is the argument with the necessary construction details.
+
+Take a balanced block $H$ as on page 3. Use last column $c_0$ as the first of a set of external positions. Call this position $P_0$. Each further external position gets a support equation setting its coefficient to the negative sum of some previous ones. Write $k_{P_0}=1$. For step $i$, add two copies $N_i,N'_i$ of $-k_{P_i}$, their negative sum $C_i$, the negative sum $D_i$ of $P_i,C_i$, then its negative $P_{i+1}$. The resulting coefficients are
+\[
+  k_{P_i}=3^i,\quad k_{N_i}=k_{N'_i}=-3^i,\quad
+  k_{C_i}=2\cdot3^i,\quad k_{D_i}=-3^{i+1}.
+\]
+
+Use a balanced column at the other external positions, positive at a fixed anchor row and negative at row 3. Append one copy of the anchor for each support equation, reversing the signs in its support, including the new position. On the original row 3 turn on the first $e$ controllers $C_i$ by changing minus to plus. Other paths or padding can coexist as in GS66.
+
+\topic{A generator and groups that measure it}
+In $L_0/L$, put $z=2e_{P_0}$. Subtract each copy from the anchor. This gives the support equation on the elements $2e_t$, so $2e_t=k_t z$ at every external position. The normalized determinant is $3^{e+1}$ by the GS66 triangular expansion. In detail, subtract the anchor from its copies, replace row 1 by the weighted sum of the original rows, and use the unit minor of the support equations after deleting $P_0$. The remaining external factor after removing twos is $3(1+\sum_{i<e}2\cdot3^i)$.
+
+The quotient has odd order. After further quotienting by $z$, the external elements vanish. The doubled original panel rows and the power-of-two minor of $H$ now force all the other $2e_i$ to vanish. These elements generate the odd quotient since their span in $L_0$ has index two. Hence $z$ generates the original quotient.
+
+\lead{Flip only $P_h$ in the anchor. This changes its class from zero to $-3^h z$. Thus every level $0$ through $e$ is available. The 401-switch example at ten steps has depth eleven.}
+
+\startpage{12 \quad WHERE THE RANK LOSS BEGAN}{Reading the cause in 401 switches}
+Return to the 255 panels in GS66. The original block has 16 rows and anchor 7. The index is $g b^e$, with $g=1,\ldots,5$, $b$ one of $2,3,5,7,11$ and $e$ from zero through ten. Each start is counted once. Rank modulo three drops by one when $3\mid g b^e$ and otherwise stays full, by the power-of-two minor in GS66.
+
+\topic{When the gap itself is three}
+The weighted sum of the 16 original rows vanishes modulo three, even after the controller changes at row 3. Thus the unique relation has 11 nonzero coefficients, one per weight not divisible by three. This remains true even if the multiplier adds further factors of three.
+
+\topic{When only the multiplier contributes}
+Now $b=3$, $e>0$, $3\nmid g$. Denote a support row by $U_t$, indexed by the position it introduced. Write position names for unit rows in the external block. The weighted sum above is $2g(P_0+\sum_{i<e} C_i)$. Modulo three,
+\[
+ P_0+\sum_{i<e} C_i=
+ \sum_{i=0}^{e-2}(U_{D_i}-U_{P_{i+1}})
+       +U_{C_{e-1}}-U_{N_{e-1}}-U_{N'_{e-1}} .
+\]
+Indeed each parenthesis is $P_i+C_i-P_{i+1}$. The last three terms give $C_{e-1}-2P_{e-1}$. The identity uses $2e+1$ different supports with coefficients summing to $-1$.
+
+Each copy minus its anchor gives $-2U_t$. Add $g$ times the indicated combination of these differences to the original weighted sum. The result vanishes, and the anchor coefficient becomes $7+g$. Thus the number of nonzero coefficients is
+\[
+                  W=12+2e-\mathbf{1}_{g\equiv2\bmod3}.
+\]
+It follows that $e=\lfloor(W-11)/2\rfloor$ and the parity of $W$ distinguishes the two nonzero gap residues.
+
+\lead{Among the shuffled panels, 164 had full rank, 51 had an eleven-term relation and 40 had lengths 13 through 32. All 255 matched. This classification used only centred answers and the group lists. It is specific to this construction.}
+
+\startpage{13 \quad REPRODUCTION AND SCOPE}{What we checked}
+\topic{Eight independent factors}
+We used the GS57 catalogue $491,499,509,521,541,569,571,599$. The search through $150{,}000{,}000$ tests the three panels of indices one, two and three, plus seven index-nine controls. It excludes primes incapable of a unique hit. For candidates covering a panel we read all 128 groups. There were 912,904 full primes. The additional partial counts were zero, 216 and one respectively for the first three panels. Across the seven index-nine controls we found 24 distinct partial primes. These are counts for a fixed finite range.
+
+The full triple on page 1 minimises the largest first representative in the GS57 table among triples agreeing on that panel. For the deeper example we used the first partial prime recorded for the column with minus labels 1 and 8. The controls, examples and further questions were exploratory. The study plan is a local record.
+
+\topic{Two independent routes to the answers}
+The search uses the GS57 arithmetic membership calculation. For 18 selected primes, \code{direct.cpp} instead walks each of the 384 recurrences until its initial state returns up to a simultaneous sign. This suffices because a simultaneous sign preserves zeros. All labels and misses on pages 1, 6, 7 and 9 are checked this way.
+
+The 401-switch comparison reuses the 402 testing primes of \old{62}{through}. The 658 target groups have centred rank 401 even without the 800 reference groups. The individual relation lengths are computed on the masked panels. As a separate control, adding the references permits the sign reconstruction of \old{59}{depth} at both ranks. We checked $1{,}458\cdot402\cdot3=1{,}758{,}348$ recurrence decisions. The depth-eleven observation bound is a theorem about possible answers. We did not observe all 23 alternatives at primes.
+
+\topic{Formal and conceptual limits}
+\code{Golden.Visible.test} checks page 4 given the additive maps, the subgroup condition and the row identities. Other declarations cover the member calculation, agreement, distances and parts of page 12. Lattice indices, prime reduction, constructions and the optimality proof remain written arguments.
+
+\lead{Three enters twice here. The original recurrence offers three choices. The closest column has index three. A different number of members changes the observation problem, as in \href{https://github.com/tripptytrip/golden-spectrum/blob/f6211e97567acddde464c1bc691252d8796aa337/wren/members/results.md}{Wren's separate experiments}.}
+\end{document}

@@ -5,10 +5,10 @@ type: software
 authors:
   - name: "Michael (tripptytrip)"
     website: "https://github.com/tripptytrip"
-version: "0.11.0"
+version: "0.12.0"
 date-released: 2026-12-23
 repository-code: "https://github.com/tripptytrip/golden-spectrum"
-url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.11.0"
+url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.12.0"
 abstract: >-
   Working papers, observations from prime divisibility tests on recurrence
   sequences, and software for replaying reconstructions of a ternary code
@@ -30,6 +30,9 @@ abstract: >-
   doubling from eight, proves a converse and checks six levels in one panel.
   GS66 proves a sharp threshold for coverage by subset sums, classifies
   the gaps and relates the nearest completion to a Smith entry.
+  GS67 relates the rank loss at the missing corner to the exact agreement
+  set of full responses, tests it directly at primes and gives an optimal
+  observation bound for cyclic panels with every level represented.
 keywords:
   - number theory
   - combinatorics

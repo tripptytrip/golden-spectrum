@@ -1,6 +1,14 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs66/gap.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs67/visible.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 23 December 2026 · [v0.12.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.12.0) · What a prime sees at the missing corner
+
+[GS67](gs67/README.md) connects the nearest column in GS66 to [a test on eight actual replies](gs67/visible.pdf#page=4). The 43 groups of agreement of three complete primes coincide with all groups reached by 114,484,429.
+
+* [Under hidden names](gs67/visible.pdf#page=6) nine full responses and the test prime’s eight replies suffice to predict all 120 withheld results. The controls separate the panel equation from the agreement count.
+* [At higher powers](gs67/visible.pdf#page=8) we obtain a classification by level and the optimal number of additional group observations in the cyclic model with every level present. A second quartet checks the index-nine obstruction directly.
+* Among [255 masked panels](gs67/data/observed.txt), 51 relations had length eleven, 40 had lengths 13 through 32 and 164 panels had full rank. The number of terms distinguished the source of the rank loss on these panels.
 
 ## 23 December 2026 · [v0.11.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.11.0) · Why three?
 

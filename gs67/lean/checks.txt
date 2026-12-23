@@ -1,0 +1,10 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Visible.sum_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Visible.factor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Visible.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Visible.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Visible.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Visible.hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Visible.controller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Visible.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 8 declarations passed the dependency audit.

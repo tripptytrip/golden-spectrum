@@ -1,5 +1,26 @@
 # Golden Spectrum
 
+## GS67 · What a prime sees at the missing corner
+
+**Three primes agree on exactly 43 of 128 groups. A fourth prime reaches precisely those 43.** We can predict the entire set from eight answers once we know the panel.
+
+[**Read the proof**](gs67/visible.pdf#page=4) · [**Explore the four primes**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.12.0/explore.html) · [Reproduce GS67](gs67/README.md#reproduce) · [Progress](PROGRESS.md) · [Latest release](https://github.com/tripptytrip/golden-spectrum/releases/latest)
+
+Each group holds three sequences. A prime chooses a member if it divides a term. Multiply the eight choices in [panel order](gs67/visible.pdf#page=5) by 1 through 8, add, and take the remainder modulo three.
+
+| Prime | Eight choices | Remainder | Groups reached |
+|---:|:---:|---:|---:|
+| 15,139 | 20011210 | 0 | 128 |
+| 412,219 | 20011210 | 0 | 128 |
+| 562,519 | 20011210 | 0 | 128 |
+| 114,484,429 | 01020122 | 1 | 43 |
+
+At the nearest missing corner the sign matrix loses one rank modulo three. One dependence forces the remainder to vanish for a full response. The lost direction specifies the 43 groups. The exact index of three makes the converse work. The [same fraction](gs67/visible.pdf#page=5) persists in both standard GS65 extensions.
+
+**Where the test stops working.** At index nine, [four other primes](gs67/visible.pdf#page=9) give identical answers on the panel. Only three reach every group. One extra answer identifies the partial prime in this example. The [general bound](gs67/visible.pdf#page=10) gives four extra questions in the worst case at depth eleven when all levels are represented.
+
+> **Research status** · AI-assisted working paper for independent review. [Lean](gs67/lean/Visible.lean) checks the central implication from the row and subgroup identities. The [direct recurrence tests](gs67/data/direct.txt) and the individual-prime proof need no theorem about the distribution of primes. The [23 possible records](gs67/data/levels.txt) at depth eleven are a result in the finite model.
+
 ## GS66 · Why three?
 
 **Three is a sharp threshold.** If the gap is at least three, a missing digit must show up in a split of one or two fixed weights. At gaps one and two, even testing every nonconstant split can miss a hole.
@@ -227,10 +248,11 @@ All **9,720** full patterns appeared across the four catalogues. The five-factor
 
 All three trees pass the ordinary cube test. A stronger condition on diagonal rectangles forces the star with its leaves marked when the supports are known. GS57 addresses [the original arithmetic question](HYPOTHESIS.md) of why primes supply the required tests and attain that maximum. [Related work](REFERENCES.md) connects this to multidimensional consistency, VC theory, one-step nilspaces and affine Cartesian codes.
 
-### Read the thirteen studies
+### Read the fourteen studies
 
 | Study | Question | Files |
 |---|---|---|
+| **GS67** | What does the rank loss tell a prime? | [Paper](gs67/visible.pdf) · [Lean](gs67/lean/Visible.lean) · [Prime examples](gs67/data/eight.txt) |
 | **GS66** | Why is three the threshold? | [Paper](gs66/gap.pdf) · [Lean](gs66/lean/Gap.lean) · [Exact counts](gs66/data/checks.txt) |
 | **GS65** | Can the weights double forever? | [Paper](gs65/hierarchy.pdf) · [Sixteen weights](gs65/data/standard16.txt) · [Construction](gs65/doubling.py) |
 | **GS64** | Why do the same weights recur at different depths? | [Paper](gs64/missing.pdf) · [All profiles](gs64/data/panels.txt) · [Single-sign paths](gs64/path.py) |
@@ -245,7 +267,7 @@ All three trees pass the ordinary cube test. A stronger condition on diagonal re
 | **GS55** | After removing every full observation, do four positive answers suffice? | [Paper](gs55/four.pdf) · [Methods](gs55/README.md) · [65,610 witnesses](gs55/data/complete.txt) |
 | **GS54** | How much geometry can anonymous intersections recover? When can pairwise counts mislead us? | [Paper](gs54/relations.pdf) · [Data and methods](gs54/README.md) |
 
-Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.11.0/golden-spectrum-v0.11.0.zip), extract it and open **gs66/explore.html** in a browser. Try the four digit examples and vary the gap and multiplier separately. All thirteen studies have offline demonstrations and a PDF in each study folder.
+Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.12.0/golden-spectrum-v0.12.0.zip), extract it and open **gs67/explore.html** in a browser. Select a group to compare the four answers. Switch to the second example to see where the first test fails. All fourteen studies have offline demonstrations and a PDF in each study folder.
 
 ### Separate checks by Wren
 
@@ -259,14 +281,14 @@ On Linux with Python 3.10 or newer, Bash and GNU core utilities, run the followi
 bash verify.sh --quick
 ~~~
 
-This checks the study manifests, earlier reconstructions, the GS57 summaries and diagram, the GS58 panel counts and probability calculations, the GS59 finite reconstructions, the GS60 certificate and joint tables, the GS61 exclusion proof, every depth in GS62, the GS63 classification and inequality, the GS64 profiles and paths, the GS65 nested balances and the GS66 gap census, examples and panels. For the new study alone, run `bash gs66/replay.sh`. For the full series install g++ with C++20 support and allow about 1.5 GB of available memory for the largest search.
+This checks the study manifests, earlier reconstructions, the GS57 summaries and diagram, the GS58 panel counts and probability calculations, the GS59 finite reconstructions, the GS60 certificate and joint tables, the GS61 exclusion proof, every depth in GS62, the GS63 classification and inequality, the GS64 profiles and paths, the GS65 nested balances, the GS66 gap census and panels, and the GS67 examples and observation bounds. For the new study alone, run `bash gs67/replay.sh` with g++ and C++20, or add `--quick` to check the saved records with Python. For the full series install g++ with C++20 support and allow about 1.5 GB of available memory for the largest search.
 
 ~~~sh
 bash verify.sh --full
 bash verify.sh --search
 ~~~
 
-Full mode regenerates prime observations and checks witnesses against recurrence terms. Search mode repeats the two GS55 witness searches as well. The [GS66 Lean checks](gs66/README.md#reproduce), [GS65 Lean checks](gs65/README.md#reproduce), [GS64 Lean checks](gs64/README.md#additional-checks), [GS63 Lean checks](gs63/README.md#additional-checks), [GS62 Lean checks](gs62/README.md#formal-and-other-checks), [GS61 Lean checks](gs61/README.md#formal-and-other-checks), [GS60 Lean checks](gs60/README.md#formal-and-other-checks), [GS59 Lean checks](gs59/README.md#formal-and-other-checks), [GS58 Lean checks](gs58/README.md#scope-and-formal-checks) and [GS57 Lean and external proof checks](VERIFICATION.md#gs57-proof-and-verification) run separately.
+Full mode regenerates prime observations and checks witnesses against recurrence terms. Search mode repeats the two GS55 witness searches as well. The [GS67 Lean checks](gs67/README.md#reproduce), [GS66 Lean checks](gs66/README.md#reproduce), [GS65 Lean checks](gs65/README.md#reproduce), [GS64 Lean checks](gs64/README.md#additional-checks), [GS63 Lean checks](gs63/README.md#additional-checks), [GS62 Lean checks](gs62/README.md#formal-and-other-checks), [GS61 Lean checks](gs61/README.md#formal-and-other-checks), [GS60 Lean checks](gs60/README.md#formal-and-other-checks), [GS59 Lean checks](gs59/README.md#formal-and-other-checks), [GS58 Lean checks](gs58/README.md#scope-and-formal-checks) and [GS57 Lean and external proof checks](VERIFICATION.md#gs57-proof-and-verification) run separately.
 
 ### Authorship and review
 
