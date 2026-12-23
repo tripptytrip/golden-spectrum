@@ -1,0 +1,3 @@
+Width 1100 groups 2772 useful per panel 32 32 32
+Width 390 groups 2772 useful per panel 32 32 32
+Width 320 groups 2772 useful per panel 32 32 32

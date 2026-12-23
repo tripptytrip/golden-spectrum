@@ -1,0 +1,12 @@
+Identical lower-order histograms 129
+Audit case 1 true 12 of 126 proposed 0 false positives 0 missed 12
+Identical lower-order histograms 385
+Audit case 2 true 16 of 252 proposed 16 false positives 0 missed 0
+Identical lower-order histograms 1585
+Audit case 3 true 32 of 924 proposed 32 false positives 0 missed 0
+Identical lower-order histograms 1585
+Audit case 4 true 32 of 924 proposed 0 false positives 0 missed 32
+Identical lower-order histograms 1585
+Audit case 5 true 32 of 924 proposed 0 false positives 0 missed 32
+Boundary supports disjoint. All single and pair sums agree.
+Order six signed pairs [((27, -37), 2), ((29, -35), 4), ((31, -33), 8), ((33, -31), 12), ((35, -29), 6)]

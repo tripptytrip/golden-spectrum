@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One group out of 924 · Golden Spectrum 79</title>
+<style>
+:root{--ink:#123637;--teal:#00675e;--rust:#a43c19;--line:#bdcfc8;--paper:#fffefa;--mint:#def3eb;--soft:#526865;color:var(--ink);background:#f6f5ef;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{max-width:1060px;margin:auto;padding:16px 22px 32px}header,footer,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:6px 0 12px;border-bottom:1px solid var(--line)}header,.tag,.small,footer{font-size:.8rem;color:var(--soft)}header b,.tag{font-weight:750;letter-spacing:.115em;text-transform:uppercase;color:var(--teal)}
+h1,h2{font:normal clamp(2.2rem,6vw,4.5rem)/1.03 Georgia,serif;letter-spacing:-.045em;margin:23px 0 10px}h2{font-size:1.9rem;margin:7px 0 13px}h3{margin:1.1em 0 .3em;font-size:1rem}p{margin:.55em 0}a{color:var(--teal);text-underline-offset:.22em}.intro{max-width:810px;font-size:1.1rem}
+button,select{background:var(--paper);border:1px solid #94afa6;color:var(--ink);padding:9px 13px;font:600 .91rem/1.35 system-ui;border-radius:8px;min-height:40px;cursor:pointer;max-width:100%}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c58b29;outline-offset:2px}button:hover{border-color:var(--teal);background:#edf6ed}button[aria-pressed=true],button.primary{color:white;background:var(--teal);border-color:var(--teal)}button[disabled]{opacity:.55;cursor:default}
+nav{margin:18px 0}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}.card{border:1px solid var(--line);background:var(--paper);padding:20px;border-radius:16px;min-width:0}
+#groups{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:15px 0}.block{border-radius:10px;background:#e9eeea;text-align:center;padding:5px;display:flex;gap:5px;flex-direction:column;font:700 .74rem/1.5 system-ui;color:var(--soft)}.block button{padding:6px 0;width:100%;font-size:1.1rem;font-variant-numeric:tabular-nums}.info{padding:12px 15px;background:var(--mint);border-radius:11px;margin:12px 0;color:#084b43}.alert{background:#f9e9df;color:#803114}.number{font:600 1.7rem/1 system-ui;letter-spacing:-.03em}.pills{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px 0}.pills div{border-left:3px solid #77a499;padding-left:9px;min-width:0}.pills small{display:block;color:var(--soft)}.bar{background:#e7ece8;border-radius:6px;height:21px;position:relative;margin:7px 0}.bar:after{content:'';position:absolute;left:50%;top:-4px;bottom:-4px;border-left:2px solid var(--ink)}.bar div{height:100%;background:var(--teal);border-radius:5px}.bar.b div{background:#c66436}.metric{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:18px}.metric b{font-size:1.27rem;font-variant-numeric:tabular-nums}.caption{color:var(--soft);font-size:.89rem}#result{margin:20px 0 8px}.audit{margin:16px 0;display:grid;gap:24px;align-items:center;grid-template-columns:1fr 1fr}.audit svg{display:block;width:100%;max-width:470px;margin:auto}.key{display:inline-block;vertical-align:baseline;background:var(--teal);height:.7em;width:.7em;border-radius:2px}.key.grey{background:#d0dad6}.key.active{background:#c35420}details{border-top:1px solid var(--line);padding:14px 1px}summary{cursor:pointer;font-weight:650}footer{border-top:1px solid var(--line);border-bottom:0;padding-top:16px}code{white-space:normal}#question{letter-spacing:.015em}
+@media(max-width:800px){.grid,.audit{grid-template-columns:1fr}.audit{gap:14px}body{padding:12px}.card{padding:16px}}
+@media(max-width:420px){.block{padding:3px}#groups{gap:4px}.block button{font-size:.98rem}.card{padding:13px}.pills small{font-size:.73rem}.pills div{padding-left:6px}.number{font-size:1.4rem}.intro{font-size:1rem}nav.row{gap:5px}button{padding:8px 10px}}
+</style></head><body>
+<header><b>Golden Spectrum &nbsp; / &nbsp; 79</b><span>Diagnostic experiments &nbsp; · &nbsp; 23 Dec 2026</span></header>
+<main>
+<h1>One group out of 924</h1>
+<p class="intro">Two systems agree on every combination of up to five questions. Which six should we read together to tell them apart? Try the network’s choice, then change it yourself.</p>
+<nav class="row" aria-label="Examples"><button id="main">39 conditions</button><button id="left">48 conditions · I</button><button id="right">48 conditions · II</button></nav>
+<section class="grid">
+<div class="card">
+<span class="tag">01 &nbsp; Select a group</span>
+<h2 id="rule">One from each block</h2>
+<p id="method" class="caption"></p>
+<div id="groups"></div>
+<div class="row"><button class="primary" id="network">Network choice</button><button id="random">Random six</button><button id="clear">Clear</button></div>
+<p class="caption" id="manual">Tap a number to remove it or add it. Choose any six, even two from the same block.</p>
+<div class="pills" id="budget"></div>
+<p class="small" id="cost"></p>
+</div>
+<div class="card" aria-live="polite">
+<span class="tag">02 &nbsp; Compare the two archives</span>
+<h2 id="question"></h2>
+<p>How many reports have an even number of yes answers among these six, including zero?</p>
+<div id="counts">
+<div class="metric"><span>System A</span><b id="ca"></b></div><div class="bar"><div id="ba"></div></div>
+<div class="metric"><span>System B</span><b id="cb"></b></div><div class="bar b"><div id="bb"></div></div>
+<p class="small">The vertical marks show half the reports.</p></div>
+<div class="info" id="result"></div>
+<p id="advice" class="caption"></p>
+</div>
+</section>
+<section class="card audit">
+<div><span class="tag">03 &nbsp; Check the choice</span><h2>Where are the 32?</h2>
+<p id="reason"></p>
+<p><b>32 of 924</b> gives a 3.46% chance of success on one uniform random draw.</p>
+<div class="row small"><span><i class="key"></i> Useful</span><span><i class="key grey"></i> Same counts</span><span><i class="key active"></i> Your choice</span></div>
+<p class="small">Each square represents one group in numerical dictionary order. The grid uses 32 saved positions from a separate audit. It is never an input to the learner.</p>
+</div><svg viewBox="0 0 420 220" id="map" role="img" aria-label="All 924 groups, with 32 differences highlighted"></svg>
+</section>
+<details><summary>How did the two neurons learn this?</summary>
+<p>During training, each example named three or four questions. The label said only whether their joint counts differed in two histories. Pooling over pairs, the two fitted filters fire when three times the magnitude of the corrected signed sum exceeds the number of clean patterns. One detects strong agreement and one detects strong disagreement.</p>
+<p>The supplied decoder compares a question with a constant reference and then one representative from each block so far. A match with the reference removes the question. A match with another question places them together. Otherwise a new block begins. The first question in each remaining block makes the proposed group.</p></details>
+<details><summary>When does this fail?</summary>
+<p>For this six-way task the guarantee holds below 48 conditions when the distinct systems have identical counts through order five under the complete calibration model. The two 48-condition tasks have identical single and pair counts, even across tasks. One requires question 1 and excludes 12. The other requires 12 and excludes 1.</p>
+<p>For those tasks the network returns too many blocks. A follow-up uses triple counts to examine subsets of the reports and applies the same weights. It works here. In 256 further trials outside the guarantee it succeeded 243 times, failed once and declined 12 times.</p></details>
+</main>
+<footer><span>Offline replay · Synthetic complete calibration sweeps</span><a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.24.0/gs79/selection.pdf">Paper and proof</a><a href="https://github.com/tripptytrip/golden-spectrum/tree/v0.24.0/gs79">Data and checks</a></footer>
+<script>
+'use strict';
+const D=@@DATA@@;
+const $=id=>document.getElementById(id);
+const range=n=>Array.from({length:n},(_,i)=>i+1);
+function select(v){
+ let q=0, s=[v.n/13], sets=[[0]];
+ function m(i,j){if(i)q++;return v.sums[i*(25-i)/2+j-i-1]/(i?9:11)}
+ for(let j=1;j<=12;j++){
+  let y=m(0,j);s.push(y);let found=false;
+  for(const set of sets){
+   let i=set[0],x=s[i],z=i?m(i,j):y;
+   if(D.weights.some(([a,b,c,e])=>Math.max(a*x+b*y,b*x+a*y)+c*z+e*s[0]>0)){
+    set.push(j);found=true;break
+   }
+  }
+  if(!found)sets.push([j])
+ }
+ return {blocks:sets.slice(1),pairs:q}
+}
+let idx, blocks, chosen, pairs, archived, answer;
+
+const parity=x=>{let bit=0;while(x){x&=x-1;bit^=1}return bit};
+function reports(rows){return rows.flatMap(x=>[x,...range(12).map(j=>x^(1<<(12-j)))])}
+function measure(g){
+ let mask=g.reduce((m,j)=>m|(1<<(12-j)),0);
+ return archived.map(h=>h.reduce((a,r)=>a+1-parity(r&mask),0))
+}
+// Find one rank by counting skipped prefixes. The map never requests a measurement.
+function binom(n,r){
+ if(r>n)return 0;
+ let out=1;for(let i=1;i<=r;i++)out=out*(n-i+1)/i;return out
+}
+function dot(g,active=false){
+ let pos=0,last=0;
+ for(let i=0;i<6;i++){
+  for(let j=last+1;j<g[i];j++)pos+=binom(12-j,5-i);
+  last=g[i]
+ }
+ return '<rect x="'+(pos%42*10+1)+'" y="'+(Math.floor(pos/42)*10+1)+'" rx="1.5" width="8" height="8" fill="'+(active?'#c35420':'#00675e')+'"/>'
+}
+function audit(){
+ $('map').innerHTML='<defs><pattern id="cells" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1" y="1" rx="1.5" width="8" height="8" fill="#d0dad6"/></pattern></defs><rect width="420" height="220" fill="url(#cells)"/>'+D.supports[idx].map(g=>dot(g)).join('')+(chosen.length===6?dot(chosen,true):'')
+}
+function show(){
+ let full=chosen.length===6;
+ document.querySelectorAll('[data-q]').forEach(b=>{
+  let on=chosen.includes(+b.dataset.q);b.setAttribute('aria-pressed',on);b.disabled=full&&!on
+ });
+ $('question').textContent=full?chosen.join(' · '):chosen.length+' of 6 selected';
+ $('counts').hidden=!full;
+ audit();
+ $('result').className='info';
+ if(!full){
+  $('result').textContent='Choose '+(6-chosen.length)+' more. Each group is measured only when six are selected.';
+  $('advice').textContent='One question from each block gives a useful group in this example.';return
+ }
+
+ let [a,b]=measure(chosen),n=archived[0].length;
+ $('ca').textContent=a+' / '+n;$('cb').textContent=b+' / '+n;
+ $('ba').style.width=100*a/n+'%';$('bb').style.width=100*b/n+'%';
+ if(a===b){
+  $('result').className='info alert';$('result').textContent='Same count. These six cannot distinguish A and B.';
+  $('advice').textContent='At least one block is missing. Its unseen bit can flip without changing any of these answers.'
+ }else{
+  $('result').textContent='The counts differ by '+Math.abs(a-b)+'. Only system A has an even majority.';
+  $('advice').textContent=idx?'This example tests selection only. The same single and pair counts also occur in the other 48-condition task.':'One bit now decides the opening. With an even majority choose question 8. Otherwise choose 1 or 5. A separate calculation established the two optimal choices.'
+ }
+}
+function pick(g){chosen=[...g].sort((a,b)=>a-b);show()}
+function setup(k){
+ idx=k;['main','left','right'].forEach((id,i)=>$(id).setAttribute('aria-pressed',i===k));
+ let panel=D.panels[k], fitted=select(panel.v);pairs=fitted.pairs;
+ // For the boundary only, replay the follow-up result in data/retry.csv.
+ blocks=k===0?fitted.blocks:[[2,3],[4,5],[6,7],[8,9],[10,11]];
+ if(k===1)blocks.unshift([1]);if(k===2)blocks.push([12]);
+ answer=blocks.map(g=>g[0]);chosen=[...answer];
+ let omitted=k===2?1:12;
+ $('rule').textContent=k?'Pairs alone leave a tie':'One from each block';
+ $('method').textContent=k?'Pairs return 12 blocks. Replaying the conditional test with 80 triples gives these six blocks and excludes '+omitted+'.':'Two learned filters compare one question at a time. Question 12 matches the constant reference.';
+ $('groups').innerHTML=blocks.concat([[omitted]]).map((g,i)=>'<div class="block">'+(i===6?'Skip':String.fromCharCode(65+i))+g.map(j=>'<button data-q="'+j+'" aria-label="Question '+j+'">'+j+'</button>').join('')+'</div>').join('');
+ $('groups').style.gridTemplateColumns='repeat(7,minmax(0,1fr))';
+ document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{let j=+b.dataset.q;pick(chosen.includes(j)?chosen.filter(x=>x!==j):[...chosen,j])});
+ $('budget').innerHTML=[[12,'single counts'],[pairs,'pair counts'],[1,'six-way count']].map(([n,c])=>'<div><b class="number">'+n+'</b><small>'+c+'</small></div>').join('');
+ $('network').textContent=k?'Replay retry':'Network choice';
+ $('cost').textContent=k?'The retry also reads 80 triple counts. The six-way request is per archive.':'Selection costs per archive. The separate proof of the two possible systems uses all 66 pair counts.';
+ $('reason').textContent='Choose '+(k===2?'12':'1')+' and one question from each pair. Five independent choices give 2 × 2 × 2 × 2 × 2 = 32 groups. All read the same hidden parity.';
+ archived=panel.rows.map(reports);show()
+}
+$('main').onclick=()=>setup(0);$('left').onclick=()=>setup(1);$('right').onclick=()=>setup(2);
+$('network').onclick=()=>pick(answer);$('clear').onclick=()=>pick([]);
+$('random').onclick=()=>{let s=range(12);for(let i=11;i>5;i--){let j=Math.floor(Math.random()*(i+1));[s[i],s[j]]=[s[j],s[i]]}pick(s.slice(0,6))};
+setup(0);
+</script></body></html>

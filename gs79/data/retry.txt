@@ -1,0 +1,8 @@
+GS78 slices (column, sign, blocks) [(5, 1, 6), (9, 1, 4)] reads [9, 35, 40] pick [1, 2, 4, 6] signed [24, -8] exact 1
+boundary slices (column, sign, blocks) [(1, 1, 11), (12, 1, 6)] reads [12, 66, 80] pick [1, 2, 4, 6, 8, 10] signed [48, -16] exact 1
+boundary slices (column, sign, blocks) [(1, 1, 6), (12, 1, 11)] reads [12, 66, 80] pick [2, 4, 6, 8, 10, 12] signed [48, -16] exact 1
+Heavy cohort only. Order, systems, initial calls, hits, final calls, hits, exact, retries, triple reads
+5 64 34 34 54 53 52 30 983
+6 64 56 56 62 62 62 8 337
+7 64 64 64 64 64 64 0 0
+8 64 64 64 64 64 64 0 0

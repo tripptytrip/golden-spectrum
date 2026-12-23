@@ -1,0 +1,345 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={One group out of 924},pdfsubject={Which high-order measurements distinguish two diagnostic systems?}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 79}
+\fancyhead[R]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_p}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+
+\tagline{01 \quad SELECTING EVIDENCE BEFORE READING IT}
+\headline{One group out of 924}
+
+Two systems have twelve yes-or-no questions and 507 historical reports each. All their joint counts through order five agree. In one system the best first question for a new diagnosis is 8. In the other it is 1 or 5. Which six historical answers should we ask to see together?
+
+\lead{Two trained neurons and a supplied grouping procedure found exactly the 32 useful groups. Selection read twelve single counts and 35 pair counts. One six-way measurement then settled the choice. An independent audit checked all 924 groups after selection.}
+
+\topic{A short way to name all 32}
+
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+A & B & C & D & E & F & Leave out\\
+\midrule
+\textbf{1} &\textbf{2} or 3 &\textbf{4} or 5 &\textbf{6} or 7 &\textbf{8} or 9 &\textbf{10} or 11 &12\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Take one question from each block. There are $1\cdot2^5=32$ choices. The network's first representatives are in bold. Count reports with an even number of yes answers among these six questions, including zero.
+
+\begin{center}
+\begin{tabular}{lrrl}
+\toprule
+System & Even & Odd & Optimal opening\\
+\midrule
+A &\textbf{270}&237&8\\
+B &238&\textbf{269}&1 or 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every one of the 32 choices puts A above half and B below. The actual count depends on the group. The diagnostic distinction is one bit. A uniform random choice succeeds with probability $32/924$, about $3.46\%$. Sampling without replacement until the first hit takes $925/33$ draws on average, even with immediate feedback on whether a draw succeeded.
+
+\topic{What the result covers}
+
+For distinct tables of fewer than 48 clean conditions that agree through order five in this calibration model, the same rule finds \emph{all} distinguishing six-way groups. The argument extends to other orders. At 48 conditions two tasks can give identical inputs with disjoint sets of good answers. We prove both claims on pages 3--5.
+
+Selection and certification have different costs. For this example a separate calculation uses all twelve single and 66 pair counts to prove there are exactly two possible tables. It establishes the meaning of the measured bit. Pages 6--7 give the verification.
+
+\remark{AI-assisted working paper for independent review. The example and its construction were known from GS78. Its rows, costs and six-way labels were excluded from fitting. The offline file \code{explore.html} lets the reader choose any six questions.}
+
+\startpage{02 \quad MODEL AND SUPERVISION}{What the two neurons learned}
+
+A clean table consists of $K$ different binary words of length $d$, at pairwise Hamming distance at least three. A calibration sweep records every word and all its single-bit changes once. The $(d+1)K$ reports have no condition labels. For a set $S$ of questions let $m_S$ be the sum of $(-1)^{\sum_{j\in S}x_j}$ over clean words. Its observed counterpart is
+\[
+             R_S=(d+1-2|S|)\,m_S .
+\]
+Exactly $|S|$ changes reverse a word's sign. A full joint table on $S$ is equivalent to the product sums on its subsets, by expanding the zero and one indicators $(1\pm(-1)^{x_j})/2$. Assume $d\ge 2t$ for the desired order $t$. Division by the known factor then works through order $t$.
+
+\topic{Training examples}
+
+We generated 192 pairs of small tables from opposite parity classes on three or four bits with replicated columns, optional constants, arbitrary flips and shared additional rows. We used 6--13 questions. Each sampled group received one binary label saying whether its signed counts differed between the two archives. All smaller counts agreed. We supplied no targets for the individual pairs within a group.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Group size & Labels & Distinguishing & Other\\
+\midrule
+3 &2,820&519&2,301\\
+4 &3,072&291&2,781\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Add a reference question 0 whose clean answer is always zero. Thus $m_0=K$ and $m_{0j}=m_j$. For each ordered pair in a group augmented by 0, a shared unit outputs
+\[
+      \max(0, a\,m_i+b\,m_j+c'\,m_{ij}+eK).
+\]
+A positive maximum over the units and pairs rejects the group. This is a form of \href{https://www.sciencedirect.com/science/article/pii/S0004370296000343}{multiple-instance learning} with the rejection label as the positive class.
+
+\topic{Exhaustive fit}
+
+We allowed integer coefficients from $-4$ to 4, identifying the two orders of the first inputs. Of 3,645 filters, 479 rejected some unsuitable group without rejecting a useful one. None worked alone. Exactly one unordered pair covered all unsuitable groups. Its vectors were $(0,0,-3,-1)$ and $(0,0,3,-1)$. Together they flag an edge precisely when
+\[
+                              3|m_{ij}|>K .
+\]
+The architecture, constant reference, sweep correction and grouping algorithm were supplied. The weights were fitted from group labels. The selector never receives the order or a hidden table as an input.
+
+\startpage{03 \quad WHY THE BLOCKS HAVE TO APPEAR}{A guarantee for small tables}
+
+\lead{\textbf{Theorem.} Let $t\ge3$, $d\ge2t$, $M=2^{t-1}$. Suppose two distinct tables of $K<3M/2$ conditions in the model agree in all observed counts through order $t-1$. From singles and pairs of either table, the frozen network and decoder find exactly all distinguishing $t$-sets. Any one of them separates by the sign of its observed product sum. At most two tables can share these lower-order observations.}
+
+\topic{Why this includes tables without a supplied construction}
+
+The difference of two clean tables, after cancelling identical rows, is a combinatorial $[t-1]$-trade. The minimum-volume classification and the first gap in the possible volumes are established results. See Ghorbani, Kamali, Khosrovshahi and Krotov, \href{https://arxiv.org/pdf/1810.02296#page=6}{Lemma 4} and \href{https://arxiv.org/pdf/1810.02296#page=8}{Lemma 12}. They imply the parity structure below. We include a direct argument to make the hypotheses and the link to the trained coefficients explicit.
+
+\topic{Step 1 \quad Project onto a smallest differing set}
+
+Write $D=A-B$ for the signed integer array of clean row counts. For any such nonzero array with all marginals below order $t$ zero, choose a smallest nonzero marginal, of size $s\ge t$. Each sum along an edge of its binary cube vanishes. Hence its entries are $\lambda(-1)^{\sum x_i}$ for some nonzero integer $\lambda$. The total positive mass of the full array is at least $|\lambda|2^{s-1}$.
+
+Here the positive mass is at most $K<3M/2$. Consequently $s=t$ and $|\lambda|=1$. Fix these $t$ columns and interchange A and B if needed. For each projected word $x$, the side favoured by parity has $1+n_x$ rows there, the other side $n_x$. Thus
+\[
+              \sum_x n_x=K-M=:c < M/2 .
+\]
+
+\topic{Step 2 \quad Determine each outside column}
+
+For an outside bit $z$, put $h(x)=(-1)^{\sum x_i}D(x,z=1)$, summing over all other outside bits. On each square of the $t$-cube the alternating sum of $h$ is zero. Indeed it is, up to sign, a marginal on $z$ and $t-2$ fixed bits. Each first difference of $h$ is therefore constant in all other directions. So $h$ is an integer affine function on the cube.
+
+Whenever $n_x=0$, the value $h(x)$ is the actual outside bit of the unique row there. It is binary on strictly more than three quarters of the cube. Two nonzero slopes would put at least one value outside $\{0,1\}$ on every square in those directions, since the range on that square is at least two. With at most one slope, each value occurs at least half the time. Thus $h$ is constant zero or one, a bit $x_i$, or its complement.
+
+\startpage{04 \quad FROM LABELS TO LOCATIONS}{Why every useful set is found}
+
+\topic{Step 3 \quad Put the outside bits together}
+
+For each projected word $x$, insert one signed row of parity $(-1)^{\sum x_i}$ using the outside bits just determined. Call the resulting array $D_0$. It has zero marginals below order $t$, because each visible bit depends on at most one projected bit. A missing projected bit pairs the two signs.
+
+The difference $D-D_0$ is zero above every $x$ with $n_x=0$. Above each remaining $x$ its positive mass is at most $n_x+1$. Even if the predicted row is absent, subtracting it adds at most one positive contribution. Thus the total positive mass is at most
+\[
+                \sum_{n_x>0}(n_x+1)\le 2c<M .
+\]
+Step 1 forces $D=D_0$. After cancellation, the two tables are precisely the opposite parity classes with repeated or complemented columns and some constant columns. There are $c$ common rows. They may break every apparent equality between repeated columns.
+
+\topic{Step 4 \quad Learn which columns belong together}
+
+Give each projected bit a block consisting of its copies and complements. Put all constants in the block of the reference. On either parity class each projected bit is balanced and each pair of distinct projected bits is independent, since $t\ge3$. The $M$ parity rows therefore contribute $\pm M$ to a within-block product sum and zero between blocks. The $c$ common rows change any sum by at most $c$. Since $2c<M$,
+\[
+    \text{between blocks}\quad |m_{ij}|\le c<K/3
+     \quad\text{and}\quad
+    \text{within a block}\quad |m_{ij}|\ge M-c>K/3 .
+\]
+The learned test gives exact membership. Start with the reference. Compare each incoming column with one representative of each block seen so far. Add it to the first matching block, or start a new one. Induction gives one representative per block. Drop the reference block. The procedure uses at most $d$ singles and $dt$ pair comparisons. It never needs to score the $\binom dt$ possible groups.
+
+\topic{Step 5 \quad One query}
+
+A $t$-set missing a block has identical projections by flipping the missing bit. Taking one per block gives clean sums $\pm M+u$ on the two sides with the \emph{same} $u$, $|u|\le c$. Their signs are opposite and the sweep multiplier is positive. The number of useful groups is the product of the nonconstant block sizes.
+
+Any further compatible table would present the same single and pair counts. The same chosen group would have to give opposite signs for every pair of distinct tables. Three tables cannot do that. This completes the theorem.
+
+\startpage{05 \quad THE GUARANTEE IS SHARP}{What changes at 48 conditions?}
+
+The first example has $t=6$, $M=32$, $c=7$ and $K=39$. For any distinct pair agreeing through order five, the proof works up to and including $K=47$. At $K=48$ a single guaranteed choice from singles and pairs becomes impossible in general, even when the desired order is given.
+
+\topic{Two tasks with indistinguishable inputs}
+
+For any $t\ge3$, use $2t$ columns. Put one free bit $y$ first, then $t-1$ repeated pairs $(u_i,u_i)$, then a constant bit $z=0$. In task I, A and B use the two parity classes of $(y,u_1,\ldots,u_{t-1})$. Add the same $M/2$ rows to both. In these rows $y=0$, $z=1$ and the pairs are $(v_i,1-v_i)$, where $v$ runs through the even parity class on $t-1$ bits. In task II interchange $y$ and $z$ everywhere.
+
+Within each main class, any change of two bits costs at least three positions after repetition. The extra rows differ from one another in at least four positions. An extra row differs from any main row at the last column and at least once in each pair. Thus each table satisfies the distance rule.
+
+\topic{Why even seeing all pairs cannot help}
+
+In task I both endpoint columns have clean signed sum $M/2$. Each has zero product sum with any middle column. On the main rows this uses pairwise independence, and on the extra rows every $v_i$ is balanced. Swapping endpoints leaves all single and pair counts unchanged, including the product of the endpoints. Sweep correction preserves equality.
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+At order six & Required & Excluded & Other five choices\\
+\midrule
+Task I & 1 & 12 & one per pair\\
+Task II & 12 & 1 & one per pair\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These two sets of 32 answers are disjoint. A deterministic rule must fail on one of the tasks. A random rule has worst-case success at most one half across them, since the probabilities assigned to disjoint successes sum to at most one. The comparison is between tasks with identical \emph{pair} views. Within each task the two sides agree through order five.
+
+\topic{An additional observation can help}
+
+In the displayed six-way construction the observed signed sum on questions 1, 2 and 3 is $-112$ in task I and $336$ in task II. This single known triple distinguishes these two specific tasks. A more general retry, which does not assume these column names, is tested on page 9.
+
+\startpage{06 \quad A SEPARATE FINITE PROOF}{Do pairs alone leave just two tables?}
+
+The theorem assumes agreement through order five in the six-way example. For the original GS78 measurements we can do better. Given \emph{all} the single and pair counts, exactly two distance-three tables fit, even before any triples are supplied. The following calculation uses the 78 nonempty sums in the third record of \code{data/low.jsonl}. No six-way answer or parity construction enters the enumeration.
+
+\topic{A small slice of an unknown table}
+
+Write a clean word as a sign vector $v$ of length 13 with $v_0=1$ and $v_i=(-1)^{x_i}$. Form $G=\sum vv^\top$, putting 39 on the diagonal. Its first row and remaining off-diagonal entries follow from the observed signed sums by dividing by 11 and 9 respectively.
+
+The rows with $x_{12}=1$ have total vector
+\[
+ \frac{G_{0,*}-G_{12,*}}2=(7,1,3,3,-7,1,-1,-3,-1,1,-3,-3,-7).
+\]
+There are seven such rows, and each has $x_4=1$. We can test all 1,024 words with these two bits fixed.
+
+\topic{A necessary pair test}
+
+The program verifies positive pivots and an exact inverse for $G$. If proposed columns of $U$ are sign vectors of actual rows, then $G-UU^\top$ is positive semidefinite. Taking Schur complements in the block matrix with diagonal blocks $G,I$ and off-diagonal blocks $U,U^\top$ shows that $I-U^\top G^{-1}U$ must be positive semidefinite too. For one candidate $v$ this requires $a_v=1-v^\top G^{-1}v\ge0$. For two it also requires
+\[
+                     (v^\top G^{-1}w)^2\le a_v a_w .
+\]
+The distance condition still applies. The tests are necessary, so discarding a failed candidate cannot remove a true table.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Filter & Survivors\\
+\midrule
+Individual signs from the seven-row slice &167\\
+Compatible unordered pairs &5,230\\
+Seven mutually compatible rows with the exact total &16\\
+With a positive semidefinite remainder &6\\
+\bottomrule
+\end{tabular}
+\end{center}
+The search adds rows in increasing binary order. It checks the exact target sum and prunes a prefix if the rows left cannot cover a coordinate deficit. For each surviving seven-row set we subtract its outer products and check the remainder by exact symmetric elimination. A zero pivot requires its entire row to vanish.
+
+\startpage{07 \quad FINISHING THE ENUMERATION}{Why the other explanations fail}
+
+Let $H$ be the remaining sum of outer products on the 32 rows with $x_{12}=0$. Call a row regular when it agrees within each pair beginning at $i\in\{2,4,6,8,10\}$. The number of disagreements in pair $i$ is $b_i=(32-H_{i,i+1})/2$. For each of the six remainders the program checks
+\[
+ b_2=b_4=0,\qquad
+ (H_{8,10}-H_{8,11}-H_{9,10}+H_{9,11})/4=b_8=b_{10},
+ \qquad b_6+b_8\le4 .
+\]
+The middle expression is the inner product of the two half-difference columns. Each has entries in $\{0,1,-1\}$. Equality with both squared lengths forces them to coincide. Hence all disagreements in pair 10 occur in pair 8, leaving at most four irregular rows in total.
+
+\topic{The regular rows occupy a connected set}
+
+Place each regular row at the vertex of the five-cube given by its five repeated bits. At most one regular row can occupy a vertex, because only bit 1 could vary. At least 28 of the 32 vertices are occupied. On adjacent occupied vertices, bit 1 must change or the two rows would be at distance two.
+
+Removing fewer than $r$ vertices from an $r$-cube leaves it connected. For $r=1$ this is immediate. Split a larger cube into two halves. If each lost fewer than $r-1$ vertices, both remain connected by induction and some matching edge survives since $2^{r-1}\ge r$. Otherwise one half is intact and every survivor in the other half is adjacent to it.
+
+Consequently bit 1 is the parity of the five-bit vertex, possibly complemented, everywhere on the occupied set. For each sign and every allowable number $r$ of irregular rows, enumerate all subsets of $32-r$ eligible regular rows. Subtract their outer products. Fill the remaining $r\le4$ rows a column at a time, trying all $2^r$ sign columns against the required inner products. Check the full matrix and all distances directly.
+
+\topic{Two completions}
+
+Only one seven-row slice works. In decimal with question 1 the most significant bit, its rows are $351,421,885,1831,2331,2539,3575$. The two regular completions are the two opposite parity classes. The exact enumeration is in \code{certificate.py}. Run \code{live.py} for the final diagnostic costs.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+& Open with 1 & Open with 5 & Open with 8 & Best of the other nine\\
+\midrule
+A &3,962&3,968&\textbf{3,961}&3,965\\
+B &\textbf{3,962}&\textbf{3,962}&3,964&3,965\\
+\bottomrule
+\end{tabular}
+\end{center}
+\remark{Each total counts requests across 507 reports. At a node with multiple possible conditions, pay one per remaining report and minimise the sum of both branch costs. Stop at a single condition. Continuations may use the identified table.}
+
+\startpage{08 \quad TESTS AFTER FREEZING THE WEIGHTS}{Selection, transfer and a complete census}
+
+We saved every proposal before asking for a target-order measurement. A separate reader received the weights and the signed single and pair sums for one side, checked equal on the other. A further replay computed the 47 requested sums lazily from reports and returned only a majority bit for the chosen group. These counts measure the number of aggregate requests. They leave out collecting the archive, computing the aggregates and proving optimality.
+
+\topic{The 39-condition test}
+
+The separate raw histogram audit found 32 differences and 892 equalities. All 32 were predicted and no other group was proposed. Each differing histogram has 32 cells increasing by one and 32 decreasing by one. The signed pairs $(R_A,R_B)$ and their multiplicities were
+\[
+       (27,-37)\times2,\quad (29,-35)\times4,\quad (31,-33)\times8,\quad
+       (33,-31)\times12,\quad (35,-29)\times6 .
+\]
+For example, the first group has seven all-no reports in A and six in B. Flipping answer names can reverse the signs. The two signs always remain opposed in the guaranteed range.
+
+\topic{Transfer tests}
+
+Each entry below counts systems where the first group worked. The comparison at one half replaces $3|m_{ij}|>K$ by $2|m_{ij}|>K$. The first column takes the first $t$ available positions. The last column also recovers every useful group via the partition.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Cohort & First $t$ & No singles & No pairs & Half & Learned\\
+\midrule
+256 renamings of GS78 &8&0&0&256&256\\
+256 new systems, orders 5--8 &11&62&0&246&256\\
+\bottomrule
+\end{tabular}
+\end{center}
+The new systems span 10--22 columns and 16--191 conditions. The generator used repeated bits and fewer than $M/2$ common rows. We checked the selected signed counts on both sides and the whole partition against the generator. The 256 renamings are controls on one example. These trials test group selection. There is no promise of a diagnostic reversal for every system.
+
+\topic{A check without the block generator}
+
+In a follow-up we enumerated all 90,160 distance-three tables on six named questions with four, five or six rows. Group them by their complete singles and pairs. With four rows there are 1,320 groups of two tables and with five there are 6,720. Every other group at these two sizes is a singleton. The network found the entire useful family in all 8,040 ambiguous cases. At six rows the 13,440 tables form 3,360 pairs and 1,120 groups of six. Each six-table group lacks a single triple that separates all its members. The frozen selector offers no successful triple at this boundary.
+
+\startpage{09 \quad LIMITATIONS AND A FOLLOW-UP}{What if pairs leave the wrong blocks?}
+
+GS78 also supplied a five-way case where selection recovered all 16 groups. On its four-way case the decoder returned seven blocks, so it declined to make the requested four-way measurement. That table has 14 conditions. The proved range at order four ends at 11.
+
+\topic{Retry with conditional evidence}
+
+We developed this retry after inspecting that failure and the two examples at 48 conditions. Here the supplied order $t$ is used to check the block count. If the original output has the wrong size, take each question $j$ with largest absolute clean single sum. For its majority sign $\sigma$ (both on a tie), form the product sums on that slice,
+\[
+        m_S^{(j,\sigma)}=\tfrac12(m_S+\sigma\,m_{S\mathbin\triangle\{j\}}),\qquad |S|\le2 .
+\]
+These use at most three observed columns after undoing the sweep correction. Run the same weights on the conditional sums. Keep partitions with exactly $t$ blocks and require a unique surviving partition. The final measurement always uses the original archive.
+
+This recovered all 12 groups in the four-way example using 40 triple counts. In each 48-condition example it recovered all 32 groups using 80 triple counts. These three development cases motivated the method. They are separate from the following trial.
+
+\topic{Testing the retry beyond the guarantee}
+
+For each order from five through eight we drew 64 new matched examples with $M/2\le c<M$ common rows. Every initial call in this trial was successful. A retry can introduce a mistake.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Order & Initial hits & Final hits & Wrong choice & Declined & Exact family\\
+\midrule
+5 &34&53&1&10&52\\
+6 &56&62&0&2&62\\
+7 &64&64&0&0&64\\
+8 &64&64&0&0&64\\
+\midrule
+All &218&243&1&12&242\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In row ID 40 of \code{data/retry.csv} the proposed group $1,2,3,5,9$ gave the same signed sum 10 on both sides. ID 30 had a useful first group and an incorrect full partition. The retry used 1,320 triple requests across 38 attempts.
+
+\lead{The remaining question is how to certify a useful choice outside the guarantee while limiting the number of additional observations. The network has no general certificate for this retry.}
+
+\remark{The reproducibility guide is in \code{README.md}. Ten Lean declarations check local steps of the proof, including the learned comparison and representative selection. The structural proof, enumeration and learning procedure remain subject to independent review.}
+\end{document}

@@ -1,6 +1,14 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs78/transfer.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs79/selection.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 23 December 2026 · [v0.24.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.24.0) · One group out of 924
+
+[GS79](gs79/README.md) fits two neurons to 5,892 whole-group labels at orders three and four. Using singles and pairs, the selector finds exactly the [32 useful groups](gs79/data/groups.csv) of the GS78 six-way example. One majority bit suffices to tell its two systems apart.
+
+* [The general argument](gs79/selection.pdf#page=3) recovers the parity structure from lower-order agreement within the size limit. At the limit there are two tasks with identical pair inputs and disjoint choices. A separate [finite proof](gs79/certificate.py) finds the only two possible clean tables from all single and pair counts in the original example.
+* [New examples](gs79/data/score.txt) and a [complete census](gs79/data/census.txt) test the rule. In 8,040 matched pairs below the limit on six columns, every useful triple was recovered. The follow-up with [conditional measurements](gs79/data/retry.csv) outside the proved range misses one choice and abstains twelve times in 256 cases.
+* Can the reader cheaply certify a choice outside that range, or find the smallest set of extra counts it needs to inspect?
 
 ## 23 December 2026 · [v0.23.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.23.0) · When does a decision need more evidence?
 

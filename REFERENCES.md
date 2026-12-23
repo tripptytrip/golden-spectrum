@@ -1,8 +1,14 @@
 # Related work and terminology
 
-[Golden Spectrum](README.md) · [GS78 paper](gs78/transfer.pdf) · [GS77 paper](gs77/discovery.pdf) · [GS76 paper](gs76/network.pdf) · [GS75 paper](gs75/minimum.pdf) · [GS74 paper](gs74/geometry.pdf) · [GS73 paper](gs73/binary.pdf) · [GS72 paper](gs72/native.pdf) · [GS71 paper](gs71/universal.pdf) · [GS70 paper](gs70/clock.pdf) · [GS69 paper](gs69/balanced.pdf) · [GS68 paper](gs68/directions.pdf) · [GS67 paper](gs67/visible.pdf) · [GS66 paper](gs66/gap.pdf) · [GS65 paper](gs65/hierarchy.pdf) · [GS64 paper](gs64/missing.pdf) · [GS63 paper](gs63/structure.pdf) · [GS62 paper](gs62/through.pdf) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
+[Golden Spectrum](README.md) · [GS79 paper](gs79/selection.pdf) · [GS78 paper](gs78/transfer.pdf) · [GS77 paper](gs77/discovery.pdf) · [GS76 paper](gs76/network.pdf) · [GS75 paper](gs75/minimum.pdf) · [GS74 paper](gs74/geometry.pdf) · [GS73 paper](gs73/binary.pdf) · [GS72 paper](gs72/native.pdf) · [GS71 paper](gs71/universal.pdf) · [GS70 paper](gs70/clock.pdf) · [GS69 paper](gs69/balanced.pdf) · [GS68 paper](gs68/directions.pdf) · [GS67 paper](gs67/visible.pdf) · [GS66 paper](gs66/gap.pdf) · [GS65 paper](gs65/hierarchy.pdf) · [GS64 paper](gs64/missing.pdf) · [GS63 paper](gs63/structure.pdf) · [GS62 paper](gs62/through.pdf) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
 
 This is a targeted comparison with established results. A full search for prior work on the combined theorem remains open.
+
+## Trades and learning from group labels in GS79
+
+Two binary tables with the same counts on all groups of up to a given order define a combinatorial trade after identical rows cancel. The minimum volume, its equality case and a gap in possible volumes are known. See Ghorbani, Kamali, Khosrovshahi and Krotov, *On the volumes and affine types of trades*, [Lemma 4](https://arxiv.org/pdf/1810.02296#page=6) and [Lemma 12](https://arxiv.org/pdf/1810.02296#page=8). The [direct argument in GS79](gs79/selection.pdf#page=3) applies this structure to the two trained neurons, the choice of a separating measurement and the impossibility at the boundary.
+
+Learning from a group label when any one feature vector can trigger it is the [multiple-instance problem](https://www.sciencedirect.com/science/article/pii/S0004370296000343) studied by Dietterich, Lathrop and Lozano-Pérez. GS79 uses rejection of a proposed set as the label triggered by a single incompatible pair. Its reference column, group decoder and sweep correction are given.
 
 ## Learning a decision rule in GS78
 

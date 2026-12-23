@@ -1,0 +1,18 @@
+GS78 4 K 14 blocks [[1], [2], [3], [4], [5], [6, 7, 8], [9]] skip [] pick [1, 2, 3, 4, 5, 6, 9] values [None, None] reads 9 + 33 + queries per side 0
+GS78 5 K 23 blocks [[1], [2, 3], [4, 5], [6, 7], [8, 9]] skip [10] pick [1, 2, 4, 6, 8] values [17, -15] reads 10 + 24 + queries per side 1
+GS78 6 K 39 blocks [[1], [2, 3], [4, 5], [6, 7], [8, 9], [10, 11]] skip [12] pick [1, 2, 4, 6, 8, 10] values [33, -31] reads 12 + 35 + queries per side 1
+boundary 6 K 48 blocks [[1], [2], [3], [4], [5], [6], [7], [8], [9], [10], [11], [12]] skip [] pick [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] values [None, None] reads 12 + 66 + queries per side 0
+boundary 6 K 48 blocks [[1], [2], [3], [4], [5], [6], [7], [8], [9], [10], [11], [12]] skip [] pick [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] values [None, None] reads 12 + 66 + queries per side 0
+Cohort, order, panels one all first noSingles noPairs half queries
+GS78 4 1 0 0 0 0 0 0 0
+GS78 5 1 1 1 0 0 0 0 1
+GS78 6 1 1 1 0 0 0 1 1
+boundary 6 2 0 0 0 0 0 0 0
+rename 6 256 256 256 8 0 0 256 256
+transfer 5 64 64 64 5 14 0 57 64
+transfer 6 64 64 64 1 16 0 62 64
+transfer 7 64 64 64 3 16 0 63 64
+transfer 8 64 64 64 2 16 0 64 64
+Transfer width range 10 22 K range 16 191
+Transfer group counts 6145651 useful 44818
+Random one-pick probabilities on GS78 0.03463203463203463 expected position 28.03030303030303

@@ -1,0 +1,10 @@
+Training panels 192 group labels 5892
+Order 3 target 0 examples 2301
+Order 3 target 1 examples 519
+Order 4 target 0 examples 2781
+Order 4 target 1 examples 291
+Useful units consistent with all positives up to input exchange 479
+Exact one-unit fits 0
+Exact two-unit fits 1
+Minimum L1 8 ties 1
+Weights ((0, 0, -3, -1), (0, 0, 3, -1))

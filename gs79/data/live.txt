@@ -1,0 +1,4 @@
+Predicted even majority 1 opening costs 3962 3965 3968 3978 3968 3970 3968 3961 3966 3979 3968 4148 optimal [8]
+Predicted even majority 0 opening costs 3962 3967 3967 3981 3962 3969 3970 3964 3965 3976 3972 4148 optimal [1, 5]
+Archive A low calls 47 group [1, 2, 4, 6, 8, 10] one bit 1 optimal openings [8]
+Archive B low calls 47 group [1, 2, 4, 6, 8, 10] one bit 0 optimal openings [1, 5]

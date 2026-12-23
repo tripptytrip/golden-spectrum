@@ -1,0 +1,9 @@
+Single-row candidates 167 compatible pairs 5230
+Slice 263 421 885 1919 2331 2539 3575 at most 2 irregular. Regular candidates per parity 30 30
+Slice 351 421 885 1831 2331 2539 3575 at most 0 irregular. Regular candidates per parity 32 32
+Slice 351 421 889 1831 2327 2535 3579 at most 2 irregular. Regular candidates per parity 31 31
+Slice 359 421 885 1823 2331 2539 3575 at most 2 irregular. Regular candidates per parity 30 30
+Slice 383 421 885 1799 2331 2539 3575 at most 2 irregular. Regular candidates per parity 30 30
+Slice 383 421 889 1799 2327 2535 3579 at most 4 irregular. Regular candidates per parity 29 29
+Cliques with correct sums 16 positive semidefinite remainders 6
+Distinct distance-three completions from pairs 2

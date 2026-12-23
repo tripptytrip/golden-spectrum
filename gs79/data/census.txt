@@ -1,0 +1,10 @@
+K 4 tables 36400 fibre sizes [(1, 33760), (2, 1320)]
+Unordered matched pairs 1320 hit 1320 exact 1320 opposite signs 1320
+Ambiguous fibres without any common distinguishing triple 0
+K 5 tables 40320 fibre sizes [(1, 26880), (2, 6720)]
+Unordered matched pairs 6720 hit 6720 exact 6720 opposite signs 6720
+Ambiguous fibres without any common distinguishing triple 0
+K 6 tables 13440 fibre sizes [(2, 3360), (6, 1120)]
+Unordered matched pairs 20160 hit 0 exact 0 opposite signs 0
+Ambiguous fibres without any common distinguishing triple 1120
+Total clean tables 90160
