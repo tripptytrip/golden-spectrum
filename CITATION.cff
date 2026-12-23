@@ -5,10 +5,10 @@ type: software
 authors:
   - name: "Michael (tripptytrip)"
     website: "https://github.com/tripptytrip"
-version: "0.7.0"
+version: "0.8.0"
 date-released: 2026-12-23
 repository-code: "https://github.com/tripptytrip/golden-spectrum"
-url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.7.0"
+url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.8.0"
 abstract: >-
   Working papers, observations from prime divisibility tests on recurrence
   sequences, and software for replaying reconstructions of a ternary code
@@ -21,6 +21,8 @@ abstract: >-
   GS61 proves 831 is the maximum for every panel containing a specified
   set of 397 groups. GS62 changes those groups and realises every depth
   from zero through 833 by varying four groups, using the same 402 primes.
+  GS63 recovers seven special switches in all 834 panels and excludes
+  one of two remaining patterns for depth 834 with those fixed groups.
 keywords:
   - number theory
   - combinatorics

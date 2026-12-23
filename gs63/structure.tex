@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Seven switches, eight weights},pdfsubject={Recognition of the fixed groups and the last candidate for depth 834}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 63}
+\fancyhead[R]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_3}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\mathsf{T}}
+\newcommand{\old}[2]{\href{https://github.com/tripptytrip/golden-spectrum/blob/v0.7.0/gs#1/#2.pdf}{GS#1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\R}{\mathbb R}
+\tagline{01 \quad GOLDEN SPECTRUM \quad / \quad ROWAN}
+\headline{Seven switches, eight weights}
+Take eight weights numbered 1 to 8. How many ways can we put 18 on each side of a balance? Only seven, up to exchanging the two sides.
+\begin{center}
+\begin{tabular}{@{}rccl@{}}\toprule
+& With 8 & & Other side\\\midrule
+1 & $8+7+3$ & $=$ & $6+5+4+2+1$\\
+2 & $8+6+4$ & $=$ & $7+5+3+2+1$\\
+3 & $8+7+2+1$ & $=$ & $6+5+4+3$\\
+4 & $8+6+3+1$ & $=$ & $7+5+4+2$\\
+5 & $8+5+4+1$ & $=$ & $7+6+3+2$\\
+6 & $8+5+3+2$ & $=$ & $7+6+4+1$\\
+7 & $8+4+3+2+1$ & $=$ & $7+6+5$\\\bottomrule
+\end{tabular}
+\end{center}
+
+All seven occur, once each, inside the deepest sign matrix of \old{62}{through}. They are visible even after scrambling the rows and switches. Seven switches divide the rows into four frequent types and four individual exceptions. Give one representative of each type and each exception the right weights and every switch balances.
+
+\lead{\textbf{Main result.} Fix the 397 groups from GS62 on 401 switches. If any four further groups attain depth 834, their seven special switches must give precisely the same seven balances as depth 833. At 833 the four changing rows carry $1,2,4,8$. At 834 they would have to carry $4,6,7,8$.}
+
+\topic{What remains possible}
+The other candidate, $6,6,6,9$, fails an exact quadratic inequality. We reduce the surviving case to 24 explicit target sums. Reaching any one of them is necessary and sufficient. The fixed maximum is still 833 or 834. The unrestricted bounds remain 833 to 841.
+
+The same seven balances occur at depth 545 and in the old 831 construction. This gives a useful warning. The local weights tell us which roles the rows play. The depth depends on how the remaining switches combine.
+
+\remark{AI-assisted working paper for independent review. The plan concerned the two candidates for 834. Recognition and the comparison with cube hyperplanes arose during the study.}
+
+\startpage{02 \quad RECOGNITION}{Why seven switches give four types}
+A sign matrix has entries $+1$ and $-1$. A row type identifies a row with its negative. We count column types in the same way. Rank on this page is over $\R$.
+
+\topic{A sharp threshold}
+\textbf{Lemma.} In rank $r\ge3$ there are at most $2^{r-1}$ column types. If the number of column types exceeds $3\cdot 2^{r-3}$, there are exactly $r$ row types. At equality there are at most $r+1$, and that extra type is possible.
+
+Choose $r$ independent rows. Their restrictions distinguish all column types since all other rows are linear combinations. Include both orientations of each column, yielding a subset $E$ of the sign cube $\{\pm1\}^r$. Each further row is a linear form $f$ with $|f(x)|=1$ for every $x\in E$.
+
+A single nonzero coefficient must be $\pm1$ and repeats a row type. Otherwise pick two nonzero coefficients $a,b$. On every square parallel to their two coordinates the values have the form
+\[
+                         t+a+b,\quad t+a-b,\quad t-a+b,\quad t-a-b .
+\]
+At most three are signs. Indeed, by reversing the two axes we can put any three hits first. Both neighbours of the first value must be its opposite, forcing $a=b=\pm1$, $t=\mp1$ and the fourth value of magnitude three. Counting the disjoint squares proves the strict assertion.
+
+\topic{The borderline case}
+If a further type occurs at equality, every square has three hits. For every setting of the remaining signs $t$ has magnitude one. The same square argument shows that $t$ uses just one further coordinate. Thus $f$ is the sum of three signed coordinates. Its forbidden points are exactly those where these three signed values agree.
+
+The forbidden set determines the triple. Among its points the pairwise products are constant precisely for the three pairs inside the triple. These products also give the relative signs. There is room for just one extra type. Conversely, delete the forbidden points and append that sum as a row. The remaining columns span $\R^r$ since the allowed triples span $\R^3$ and every other sign is free. This proves sharpness.
+
+\lead{At rank four, seven column types exceed the threshold of six. There are exactly four row types. Up to sign, the columns give seven of the eight possible divisions of those four types into two parts.}
+
+\startpage{03 \quad THE FIXED GROUPS}{How to identify the seven switches}
+In GS62 each group is one row of 401 signs, up to reversal. A panel uses 401 groups. There is an all-positive anchor row, and a switch $*$ in which we can orient each row positively. A bit marks a negative sign.
+
+The next 396 rows are fixed. Take the binary square $W$ of \old{62}{through}, page 3, and its columns $a,b,c$ numbered $104,377,305$ from zero. With $v$ their bitwise majority the fixed binary matrix is
+\[
+     T=[\,W\mid v\mid a+b-v\mid a+c-v\mid b+c-v\,].
+\]
+These seven named positions form the distinguished set. On them the anchor and the rows of $T$ have just four types. Choose signs for the four representatives so the omitted column type is all positive. In this order they give
+\[
+ P=\begin{pmatrix}
+ +&+&+&+&+&+&+\\
+ +&-&-&-&+&+&-\\
+ -&+&-&-&+&-&+\\
+ -&-&+&-&-&+&+
+ \end{pmatrix}.
+\]
+The first three columns split the types two against two. The last four split them one against three.
+
+\topic{A gap in the absolute inner products}
+On all 397 fixed rows the exact checks give the following ranges.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Pair of switches & Pairs & Absolute inner product\\\midrule
+At least one outside the seven & 80,179 & 1 to 39\\
+Same part of the seven & 9 & 1 to 3\\
+Between the parts & 12 & 197 to 201\\\bottomrule
+\end{tabular}
+\end{center}
+Four further rows can change each absolute value by at most four. Join two switches when the value exceeds 100. For \emph{every} completion the graph is $K_{3,4}$ together with 394 isolated vertices. This identifies all seven and both parts from one panel. Row and column sign changes and permutations preserve the test.
+
+\remark{The ranges use the actual fixed rows. A general sign matrix need not have this gap. The four fixed type counts in ascending order are $98,99,100,100$.}
+
+\startpage{04 \quad UNIQUENESS}{Could another seven imitate them?}
+Suppose some seven switches have rank at most four after deleting a particular set of four rows. Every pair still has absolute inner product at most $201+4+4=209<397$. Thus all seven column types remain distinct. Their rank must be four, and page 2 forces exactly four row types.
+
+\topic{Every one of the seven needs a neighbour}
+On these four types the seven columns omit just one sign division. A given column has four distinct neighbours obtained by reversing one type. At least three of these neighbours are present. Among them, choose one whose reversed type occurs at most $397/3$ times. The absolute inner product on the remaining rows is at least $397-2(397/3)$. Restoring the four rows leaves
+\[
+                      |\langle C_i,C_j\rangle|\ \ge\ 397/3-4>100 .
+\]
+Each of the seven is incident to an edge. There are exactly seven such vertices in the whole graph. The choice of switches is unique.
+
+The four original types all survive any four deletions. If all four additions are outside their span on the seven switches, every addition must therefore be deleted. This proves uniqueness of the deletion as well. In the panels studied here any three additions are independent modulo that span, as their nonzero minors on page 6 show. In particular the four are distinct up to sign and appear as singletons.
+
+\topic{A test on the prime observations}
+The observations are the scrambled member choices from \old{62}{through}. With just the 800 references and the 401 target groups at depth 833, the GS59 decoder gave the sign panel and the four singleton rows were exactly the additions. No other target groups were retained for this test.
+
+In a second test we calibrated the 401 axes once from the table of 402 testing primes, withholding the panel lists from calibration. We then passed one shuffled sign panel at a time to \code{recognize.py}, including extra sign reversals. The scorer compared with the construction afterwards.
+
+\lead{All 834 panels gave the seven correct switches, the correct division into three and four, and exactly the four added rows. The references are needed for the route from prime observations to a sign panel. Once the panel is known, the geometric test uses only that panel.}
+
+\startpage{05 \quad THE EIGHT WEIGHTS}{A maximum inside a small cube}
+Keep one representative of each fixed type and all four additions on the seven switches. Write $H$ for this $8\times7$ matrix, with the fixed rows $P$ first. If it has rank seven the coefficients of a relation $H^\tr c=0$ are unique up to scale. Take an integer vector with gcd one. Its sorted absolute entries give the \emph{profile}. After reversing rows with negative coefficients, each column partitions those weights into equal totals.
+
+\topic{A finite theorem for any such sign matrix}
+The largest sum of the eight primitive absolute coefficients is 36. Only $(1,2,3,4,5,6,7,8)$ attains it. Here is the exhaustive proof used by \code{profiles.py}.
+
+\begin{enumerate}
+\item The alternating seven-row determinants give a relation. Each is divisible by $2^6$ by row subtraction and has magnitude at most $7^{7/2}<15\cdot2^6$. Every primitive coefficient is therefore at most 14.
+\item Enumerate all $\binom{22}{8}=319{,}770$ sorted tuples in $0,\ldots,14$. Keep gcd one and even total. List the sign vectors orthogonal to each tuple with last sign positive. The tuple occurs exactly when these vectors span dimension seven. Rank seven is equivalent to rank seven modulo 17, by the same minor bound.
+\item Exactly 143 tuples survive. At sums $30,32,34,36$ their counts are respectively $7,4,3,1$. None has larger sum. At 36 there are exactly seven sign vectors, the balances on page 1. Rank requires all seven. The entire local matrix is determined up to signs and permutations.
+\end{enumerate}
+
+\topic{What is already known}
+Orienting the last coordinate positively turns these relations into hyperplanes spanned by vertices of the seven-dimensional cube. Sorting the normal together with the constant allows permutation of all eight homogeneous coordinates. Our count agrees with \href{https://oeis.org/A155745}{OEIS A155745}. See also \href{https://www.sciencedirect.com/science/article/pii/S0024379504004562}{da Silva, \emph{Recursivity and geometry of the hypercube} (2005)}. We use this classification to ask which four weights can play the role of the additions.
+
+\remark{Project each of the seven balances to the four retained rows. Of 70 choices of four, exactly 12 preserve all seven column types up to sign. Only $1,2,4,8$ as additions give the consecutive sums $0$ through $15$. Only $4,6,7,8$ give the largest available sum, 25.}
+
+\startpage{06 \quad THE DETERMINANT}{How weights become digits}
+Depth is the exponent of three in the last nonzero Smith entry of the sign panel. Clearing the anchor and $*$ leaves $-2$ times the $400\times400$ binary matrix $F$. The factor two leaves depth unchanged. Put $B=[W\mid v]$. The supplied primitive $k$ consists, up to sign, of its 397 alternating maximal minors. The proof of scale in \old{62}{through}, page 4, is replayed here. Thus $Bk=0$ and the rows of $B$ give an integer basis of $k^\perp\cap\Z^{397}$.
+
+For an added binary row with first 397 bits $y$ and special bits $(a,b,c,v,e,f,h)$, clear the final three columns against their definitions in $T$. This gives
+\[
+    z=(e-a-b+v,\ f-a-c+v,\ h-b-c+v).
+\]
+The residual square after clearing the 396 unit entries of $B$ is $[Yk\mid Z]$, with rows $(yk,z)$. Put $w_i=(-1)^i\det Z_{\widehat i}$ for indices $i=0,\dots,3$. Then
+\[
+                   |\det F|=\left|\sum_i w_i\,y_i k\right|.
+\]
+The last four alternating cofactors of $H$ divided by 64 give these same weights up to common sign. Indeed the first four columns of $P$ have determinant of magnitude eight. Clearing its last three columns gives $-2Z$ below them. This also identifies the row span of $P$ as the kernel of the three clearing operations on signs.
+
+\topic{Orientations count}
+Set $k_*=-\sum_{j=0}^{396}k_j$. Include the bit at $*$ in each dot product with this coefficient. Complementing a whole row now negates both its dot product and $z$. Reverse rows to make the coefficients in the determinant sum positive, choosing the overall sign for a positive result. The bit at $*$ is then free and must be counted.
+
+For a common divisor $g=\gcd_i w_i$, let $\beta_i=|w_i|/g$. A column has digit $d_j=\sum_i\beta_i b_{ij}$ from its four added bits. The primitive relation is $(t,\beta)$ for the candidates below. On the seven positions it reads
+\[
+                       2d-\big(\textstyle\sum_i\beta_i\big)\one=P^\tr t.
+\]
+The equality follows by writing each added sign as $1-2b_{ij}$.
+
+\startpage{07 \quad THE LAST CANDIDATES}{Why the determinant has only two options}
+Write $N=3^{834}$ and $S=\max(\sum k_j^+,\sum k_j^-)$ on the original 397 coordinates, with positive and negative parts nonnegative. In GS62 the rank-deficient residuals have a nonzero maximal minor of magnitude at most $12S$ whenever their rank is positive. The rank-zero case has depth zero. In full rank $|\det F|\le32S$. The verified inequalities
+\[
+                12S<18S<N<19S,\qquad 32S<2N
+\]
+force $|\det F|=N$ for any improvement. These prior bounds are checked by \code{certificate.py}.
+
+\topic{A short enumeration}
+The 128 possible seven-bit rows give zero and 29 nonzero residuals up to reversal. Every three-row determinant has absolute value at most nine. A zero or a repeated residual up to reversal leaves at most two nonzero weights, hence total at most 18. Try the $\binom{29}{4}=23{,}751$ remaining quadruples. Keep total at least 19 and $g\mid N$. Test both signs and every compatible assignment of the seven bits.
+
+Let $I=(104,377,305,396)$ and $J=\{0,\ldots,396,*\}\setminus I$. The fixed-digit test discards a list if
+\[
+         \Big(\sum_i\beta_i\Big)\sum_{j\in J} k_j^+
+                      +\sum_{j\in I}k_j d_j<N/g .
+\]
+The alternatives below exhaust the lists left. The fixed weights are in the orientation of $P$ up to permutation. The sign in the second row applies to all three ones together.
+\begin{center}
+\begin{tabular}{@{}lclrr@{}}\toprule
+$|w|$ sorted & $g$ & $t$ & Lists & Arrangements\\\midrule
+$4,6,7,8$ & 1 & $-2,1,3,5$ & 24 & 24\\
+$6,6,6,9$ & 3 & $\pm(0,1,1,1)$ & 8 & 16\\\bottomrule
+\end{tabular}
+\end{center}
+A second enumeration starts from the 64 seven-bit rows with first bit zero. All $\binom{64}{4}=635{,}376$ choices give the same surviving lists and multiplicities, with both signs allowed.
+
+\remark{For the first line $Z$ has rank three modulo three. For the second it has rank two. We exclude the entire second line by determinant magnitude and integrality together, without imposing a further rank condition.}
+
+\startpage{08 \quad EXCLUSION}{A single inequality covers eight lists}
+Suppose $|w|$ sorts to $6,6,6,9$. Then $\beta=(2,2,2,3)$ after sorting and the target is $T_0=3^{833}$. Let $x$ be the first 397 digits and $s$ the digit at $*$. Write $x^0$ for the 397 digits of the existing 833 witness. The two equations are
+\[
+           k^\tr x-s\sum k_j=T_0=k^\tr x^0 .
+\]
+The integral row basis on page 6 gives $y\in\Z^{396}$ with
+\[
+               x=x^0+s\one+B^\tr y .
+\]
+This constraint, shared by all eight lists, is the reason a continuous bound on digit size alone can be improved.
+
+\topic{A relaxation with just three narrow intervals}
+Let $D=\{104,377,305\}$. In each of the eight lists, $4\le x_j\le5$ for $j\in D$ and $2x_{396}\ge\sum_{j\in D}x_j-6$. The possibilities for the first four special digits are
+\[
+ (4,4,4,3),\quad (5,5,5,6),\quad
+ (\operatorname{perm}(4,4,5),5),\quad(\operatorname{perm}(4,5,5),4).
+\]
+Since $k_{396}<0$, replacing $x_{396}$ by its lower bound increases the left side. Put $X=(x_0,\ldots,x_{395},s)$ and
+\[
+ f_j=k_j+\tfrac12 k_{396}\,\mathbf{1}_{j\in D}\quad (j<396),\qquad
+ f_*=-\sum k_j,\qquad T_1=T_0+3k_{396}.
+\]
+Thus $f^\tr X\ge T_1$. Let $[\ell_j,u_j]$ be $[4,5]$ on $D$ and $[0,9]$ elsewhere, including $*$. All $X_j$ lie in these intervals.
+
+\topic{How integer information enters}
+Every integer $z$ satisfies $z(z+1)\ge0$ and $z(z-1)\ge0$. In contrast, between two consecutive integers one of these products, after translating $z$, can be negative. We add weighted copies of the two inequalities to the interval constraints. The resulting quadratic has a negative upper bound on the entire real space. This contradicts feasibility at any integer point.
+
+\startpage{09 \quad CERTIFICATE}{Checking the contradiction with integers}
+Take $F_0=10^{10}$ and $R=\sum_{j<396,\ j\notin D}k_j^+$. The input \code{inequality.json} supplies a positive integer $p$, an integer shift $g$, and positive integer arrays $b,r,h$ (keys \code{box}, \code{plus}, \code{minus}). Set $z=y-g$, $q_j=\lceil p f_j/R\rceil$ and $L=\lfloor pT_1/R\rfloor$. For a solution the following expression must be nonnegative, since $X$ is nonnegative and every correction term is nonnegative.
+\[
+\begin{split}
+ G={}& q^\tr X-L+\sum_j b_j (X_j-\ell_j)(u_j-X_j)\\
+     &+\sum_i\big[r_i z_i(z_i+1)+h_i z_i(z_i-1)\big].
+\end{split}
+\]
+Substitute $X=(x^0_{0:396}+s\one+W^\tr(z+g),s)$ where the slice stops before index 396. Write $u=(z,s,1)$ and expand to form the symmetric integer matrix $Q$ with
+\[
+                      u^\tr Q u=-2\big(G+180F_0\big).
+\]
+
+\topic{The exact check}
+The replay builds an integer lower triangular $C$ in order, choosing off-diagonal entries by integer division and diagonal entries by integer square root. With $A=10^{12}Q-CC^\tr$, the computed minimum is
+\[
+             \min_i\left(A_{ii}-\sum_{j\ne i}|A_{ij}|\right)
+                    =9{,}489{,}223{,}498{,}348{,}282>0 .
+\]
+Indeed the division remainders give the off-diagonal entries of $A$ directly. The inequality $2|u_i u_j|\le u_i^2+u_j^2$ makes $A$ positive definite. Hence $Q$ is positive definite. Since $u$ ends in one, $G<-180F_0$. This contradicts $G\ge0$ and excludes all eight lists.
+
+\topic{A different check}
+The optional \code{audit.py} rebuilds $W$ and the quadratic as a sum of products in \emph{unshifted} coordinates $(y,s,1)$. For its symmetric matrix $Q'$ the 399 coefficients of $\det(tI+Q')$ are all positive. A nonpositive eigenvalue would give a nonnegative root. This also proves positivity.
+
+\remark{The weights were found by numerical optimisation. Neither certificate uses an optimisation tolerance. The proof only needs one successful choice of weights.}
+
+\startpage{10 \quad THE OPEN QUESTION}{One alphabet and 24 targets}
+Only $(4,6,7,8)$ remains. Take any permutation $t$ of $(-2,1,3,5)$ and let $u=P^\tr t$. On the seven switches $d=(25\one+u)/2$. The four weights have 16 distinct subset sums,
+\[
+      \mathcal D=\{0,4,6,7,8,10,11,12,13,14,15,17,18,19,21,25\}.
+\]
+For all 24 choices the seven digits belong to $\mathcal D$, and their unique bit columns give exactly the checked arrangements. Define
+\[
+       L_t=\frac{25\sum_{j\in J}|k_j|+
+                    \sum_{i=1}^4 k_{I_i}\,u_i-2\cdot3^{834}}2 ,
+\]
+where $u_i$ here numbers the first four entries from one. The 24 targets are distinct positive integers. The index set $J$ includes $*$.
+
+\lead{\textbf{Equivalence.} At these 397 fixed groups, depth 834 occurs if and only if at least one of the 24 equations
+\[
+                       \sum_{j\in J}|k_j|\,m_j=L_t,\qquad m_j\in\mathcal D
+\]
+has a solution. All 394 coefficients are nonzero and have distinct absolute values.}
+
+\topic{Both directions}
+Centre the digits by sending $d_j$ to $2d_j-25$. The coefficients sum to zero after including $k_*$. For $k_j>0$ set $m_j=25-d_j$, and otherwise set $m_j=d_j$. Complementation preserves the alphabet. The centred contribution is then $25|k_j|-2|k_j|m_j$. Substituting in the determinant equation gives the stated target.
+
+Conversely, reverse this conversion and expand each digit into its four unique bits, including the anchor digit. The seven fixed digits ensure the correct residuals and cofactors. Return each row to positive $*$ orientation. The determinant magnitude is $3^{834}$ for $F$. Since $Z$ has rank three modulo three, the residual square has rank at least three there. All 834 factors of three lie in the last Smith entry, as required.
+
+\remark{The file \code{data/targets.txt} lists every $t$, its seven digits and $L_t$. The reduction gives a finite decision problem. We have no solution or exclusion for these targets.}
+
+\startpage{11 \quad INTERPRETATION AND REPLAY}{What is shared and what varies}
+For the recorded GS62 panels the four changing weights are always $1,2,4,8$. Only two of the 834 panels have the maximum coefficient total of 36. The table includes the earlier 831 construction for comparison.
+\begin{center}
+\begin{tabular}{@{}rlcr@{}}\toprule
+Depth & Fixed coefficients & Changing coefficients & Absolute total\\\midrule
+545 & $-6,-3,-5,-7$ & $1,2,4,8$ & 36\\
+831 (GS60) & $7,5,6,3$ & $1,2,4,8$ & 36\\
+832 & $2,-1,3,5$ & $1,2,4,8$ & 26\\
+833 & $3,6,7,5$ & $1,2,4,8$ & 36\\\bottomrule
+\end{tabular}
+\end{center}
+The old panel has one extra isolated edge of magnitude 393 alongside the twelve edges of magnitudes 195 to 201. Removing isolated edges recovers its seven switches too. The GS61 ceiling of 831 applies to that earlier fixed set only.
+
+The 18 on each side comes from $(1+\cdots+8)/2$. This follows for sign matrices alone. Any deeper connection to the recurrence multiplier 18 would require a separate argument.
+
+\topic{What the replay covers}
+Run \code{bash replay.sh} in the study folder with Python 3.10 or newer on Linux. All main tests use the standard library.
+\begin{itemize}
+\item \code{profiles.py} verifies the 143 profiles, the unique maximum and the 12 ways to retain seven column types.
+\item \code{earlier.py} checks the old panel. \code{trial.py} tests the new correlations and reader. The full replay checks the answers directly against the recurrence $v_{j+2}=18v_{j+1}-v_j$.
+\item \code{corners.py}, \code{quadratic.py} and \code{targets.py} check the two enumerations, the positive definite matrix and the 24 targets. The optional \code{find.py} illustrates how to find the inequality again.
+\item Seven supporting Lean declarations cover a square in the sign cube, the edge estimate, interval and integer inequalities, the relaxation, the digit conversion and one diagonal estimate. They do not formalise the full proof.
+\end{itemize}
+
+\topic{Scope}
+The observations and the particular 397 fixed groups are reused from \old{62}{through}. The cube threshold on page 2 and profile enumeration on page 5 apply independently of that choice. The exclusion and the 24 equations are specific to it. Independent review of the arguments and programs is welcome.
+\end{document}

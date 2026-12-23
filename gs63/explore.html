@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven switches, eight weights · GS63</title>
+<style>
+:root{--ink:#123738;--green:#006960;--rust:#9c401d;--paper:#faf9f4;--soft:#e3f0e9;--line:#d5dcd3;--gold:#fbe4b7}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.52 system-ui,sans-serif}
+main,header,footer{width:min(100% - 36px,1000px);margin:auto}header,footer{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+header{letter-spacing:.12em;text-transform:uppercase;font-size:.76rem;font-weight:750}header span:last-child{color:var(--rust)}
+h1,h2,p{margin:0}h1{font:normal clamp(2.4rem,5.7vw,4.4rem)/1.08 Georgia,serif;letter-spacing:-.045em;margin:29px 0 13px}h2{font:normal 1.7rem/1.2 Georgia,serif;letter-spacing:-.025em}
+.lead{font-size:1.07rem;max-width:800px}.panels{display:grid;grid-template-columns:1.04fr 1fr;gap:20px;margin:25px 0}
+section{padding:22px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.caption{font-size:.91rem;color:#405e58;margin:9px 0 17px}.num{font-size:.69rem;letter-spacing:.15em;text-transform:uppercase;color:var(--rust);font-weight:750;margin-bottom:7px}
+button,select{font:inherit;cursor:pointer;border-radius:8px;border:1px solid #abbdb3;color:inherit;background:#fff;min-height:40px;padding:6px 10px;font-size:.91rem;font-weight:600}
+button:hover,select:hover{border-color:var(--ink)}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #be581c;outline-offset:3px}
+#sets{display:grid;gap:7px}.cut{display:grid;grid-template-columns:1.7em 1fr;gap:4px;align-items:center;padding:4px 6px;min-height:38px;border:1px solid transparent;color:var(--ink)}
+.cut>span:first-child{font-variant-numeric:tabular-nums;font-size:.75rem;color:#48615e}
+.cut[aria-pressed=true]{background:#f4f9f4;border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.cells{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.cells i,.chips i,.digit{display:grid;place-items:center;min-height:29px;border-radius:5px;font:700 15px/1.1 system-ui,sans-serif}
+.east{background:var(--green);color:white}.west{background:var(--gold);color:#663519}.cells i.active{box-shadow:inset 0 -4px #142c32}
+#balance{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative}#balance div{display:grid;place-items:center;padding:11px 2px 13px;border-bottom:4px solid var(--green);border-radius:7px 7px 0 0;background:var(--soft);font-size:.89rem;font-weight:600}
+#balance div:last-child{border-color:var(--rust);background:#fff4dc}#balance b{font:normal 2rem/1.1 Georgia,serif}#balance::after{content:"";position:absolute;bottom:-11px;left:calc(50% - 9px);border:9px solid transparent;border-top:none;border-bottom:12px solid var(--ink)}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:7px}button[aria-pressed=true]:not(.cut){background:var(--ink);color:white;border-color:var(--ink)}
+select{width:100%;margin:8px 0 16px}#status{min-height:77px;font-size:.94rem}.row{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:.9rem;margin:9px 0}.chips{display:flex;gap:5px}.chips i{width:32px;background:var(--soft)}.chips.added i{background:var(--ink);color:white}
+#digits{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:10px 0}.digit{font-size:.83rem;min-height:28px;background:var(--green);color:white}.gap{border:1px dashed #ccd5ce;background:#fafbf9;color:#677873;font-weight:400}
+.rule{border-top:1px solid var(--line);margin:14px 0;padding-top:12px;font-size:.9rem;font-weight:700}#facts{font-size:.88rem}
+.note{border-left:4px solid var(--rust);padding:0 0 0 18px;margin:24px 0 32px;max-width:875px}.note h2{font-size:1.42rem;margin:0 0 6px}
+footer{border:0;border-top:1px solid var(--line);font-size:.8rem;flex-wrap:wrap}a{color:var(--green)}
+@media(max-width:800px){.panels{grid-template-columns:1fr}.caption{margin-bottom:11px}#status{min-height:0}.cells i{min-height:26px}section{padding:17px}}
+@media(max-width:480px){main,header,footer{width:calc(100% - 24px)}section{padding:13px}.panels{gap:13px;margin-top:16px}.cut{padding:3px;grid-template-columns:1.35em 1fr;min-height:35px}.cells{gap:3px}#sets{gap:4px}.lead{font-size:.97rem}header{font-size:.68rem}h1{margin-top:19px}.presets button{padding:4px 2px;font-size:.81rem}#digits{gap:3px}#balance div{font-size:.8rem}.chips i{width:27px}}
+</style>
+</head>
+<body>
+<header><span>Golden Spectrum</span><span>Study 63 &nbsp; / &nbsp; Geometry</span></header>
+<main>
+<h1>Seven switches, eight weights</h1>
+<p class="lead">Inside a panel of 401 switches, seven divide the rows into eight types. Give those types the weights 1 to 8. At depth 833 each of the seven switches divides the weights exactly in half.</p>
+<div class="panels">
+<section>
+<div class="num">01 &nbsp; / &nbsp; The seven balances</div>
+<h2>Each side adds up to 18</h2>
+<p class="caption">Select a switch to see its two sums. The side containing 8 is always green. These are all the possible equal splits.</p>
+<div id="sets" aria-label="Choose a switch"></div>
+<div id="balance" role="status"></div>
+</section>
+<section>
+<div class="num">02 &nbsp; / &nbsp; The four changing rows</div>
+<h2>Which weights change roles?</h2>
+<p class="caption">Of 70 choices, only 12 leave seven distinct divisions of the fixed types. Try them below. An underline marks a changing row.</p>
+<div class="presets"><button id="current">833 · Observed</button><button id="next">834 · Required</button></div>
+<select id="choose" aria-label="Four changing weights"></select>
+<div id="status" role="status"></div>
+<div class="row">Four fixed types<span id="fixed" class="chips"></span></div>
+<div class="row">Four additions<span id="added" class="chips added"></span></div>
+<div class="rule">Available digits from four yes or no choices</div>
+<div id="digits"></div>
+<p id="facts"></p>
+</section>
+</div>
+<div class="note"><h2>Where the pattern stops</h2>
+<p>The weights 1 through 8 appear at depths 545 and 833 and in the older 831 panel. They tell us which local roles are possible. To reach 834 with the same 397 fixed groups, the other 394 switches must also make one of 24 exact sums. Whether any of them can do so is open.</p></div>
+</main>
+<footer><span>GS63 · Working paper for review</span><a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.8.0/gs63/structure.pdf">Read the proof on GitHub ↗</a></footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), weights=[1,2,3,4,5,6,7,8];
+const sum=a=>a.reduce((x,y)=>x+y,0), other=a=>weights.filter(x=>!a.includes(x));
+const subsets=a=>a.reduce((s,x)=>s.concat(s.map(g=>g.concat(x))),[[]]);
+const splits=subsets(weights).filter(x=>x.includes(8)&&sum(x)===18).sort((a,b)=>a.length-b.length||b[1]-a[1]);
+function legal(add){
+ const top=other(add);
+ return new Set(splits.map(c=>top.map(x=>Number(c.includes(x)===c.includes(top[0]))).join(''))).size===7;
+}
+const groups=subsets(weights).filter(x=>x.length===4&&legal(x)).sort((a,b)=>sum(a)-sum(b)||a.join('').localeCompare(b.join('')));
+let active=0;
+el('choose').innerHTML=groups.map((a,i)=>'<option value="'+i+'">Add rows &nbsp; '+a.join(' · ')+'</option>').join('');
+el('sets').innerHTML=splits.map((c,i)=>'<button type="button" class="cut" aria-label="Switch '+(i+1)+'. '+c.join(' plus ')+' equals '+other(c).join(' plus ')+'"><span>0'+(i+1)+'</span><span class="cells">'+weights.map(w=>'<i class="'+(c.includes(w)?'east':'west')+'">'+w+'</i>').join('')+'</span></button>').join('');
+function showSwitch(i){
+ active=i;
+ document.querySelectorAll('.cut').forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
+ el('balance').innerHTML=[splits[i],other(splits[i])].map(c=>'<div>'+c.slice().reverse().join(' + ')+'<b>'+sum(c)+'</b></div>').join('');
+}
+function show(i){
+ const a=groups[i],known=i===0,last=i===groups.length-1;
+ el('choose').value=i;
+ el('current').setAttribute('aria-pressed',known);
+ el('next').setAttribute('aria-pressed',last);
+ el('status').textContent=known?'At 833 the four additions carry the binary place values. Every digit from 0 through 15 occurs as a subset sum.':last?'Required for 834 with these fixed groups. This choice gives the largest total. It is still unknown whether a complete panel exists.':'This division preserves all seven switch types. At 834 the exact weight bounds exclude this choice for the GS62 fixed groups.';
+ const chips=a=>a.map(x=>'<i>'+x+'</i>').join('');
+ el('fixed').innerHTML=chips(other(a)); el('added').innerHTML=chips(a);
+ document.querySelectorAll('.cells i').forEach(e=>e.classList.toggle('active',a.includes(+e.textContent)));
+ const values=new Set(subsets(a).map(sum));
+ el('digits').innerHTML=Array.from({length:26},(_,x)=>'<span class="digit'+(values.has(x)?'':' gap')+'" aria-label="'+x+(values.has(x)?' available':' unavailable')+'">'+x+'</span>').join('');
+ el('facts').textContent=values.size+' distinct sums. The largest is '+sum(a)+'. Dashed boxes are unavailable.';
+}
+el('current').onclick=()=>show(0);
+el('next').onclick=()=>show(groups.length-1);
+el('choose').onchange=e=>show(+e.target.value);
+document.querySelectorAll('.cut').forEach((b,i)=>b.onclick=()=>showSwitch(i));
+show(0);showSwitch(0);
+</script>
+</body>
+</html>

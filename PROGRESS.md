@@ -1,6 +1,16 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs62/through.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs63/structure.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 23 December 2026 · [v0.8.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.8.0) · Seven switches, eight weights
+
+[GS63](gs63/README.md) identifies seven switches in the 833 panel. Their seven equal divisions of the weights 1 to 8 recur at depth 545 and in the older 831 panel.
+
+* [A sharp counting argument](gs63/structure.pdf#page=2) forces four row types on the fixed part. The reader recovered the seven switches and four added rows for every GS62 panel. Only the sign panel is needed after reference calibration.
+* [Two enumerations](gs63/structure.pdf#page=7) of the 834 candidates agree. One [integer inequality](gs63/structure.pdf#page=9) rules out the whole 6, 6, 6, 9 case. A second positivity check uses the characteristic polynomial in different coordinates.
+* Only the 4, 6, 7, 8 case remains for the GS62 fixed groups. It requires the same seven balances and a different choice of four additions. [Page 10](gs63/structure.pdf#page=10) gives an exact equivalence with [24 targets](gs63/data/targets.txt).
+
+The next question is whether any of the 24 totals can be reached with those 394 coefficients and 16 allowed digits. The overall bounds at 401 switches remain 833 to 841.
 
 ## 23 December 2026 · GS62 supplement · Testing linear solvers
 

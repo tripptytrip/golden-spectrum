@@ -1,8 +1,14 @@
 # Related work and terminology
 
-[Golden Spectrum](README.md) · [GS62 paper](gs62/through.pdf) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
+[Golden Spectrum](README.md) · [GS63 paper](gs63/structure.pdf) · [GS62 paper](gs62/through.pdf) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
 
 This is a targeted comparison with established results. A full search for prior work on the combined theorem remains open.
+
+## Seven balances in GS63
+
+[OEIS A155745](https://oeis.org/A155745) gives 143 classes in dimension seven and lists references including [da Silva, *Recursivity and geometry of the hypercube*](https://www.sciencedirect.com/science/article/pii/S0024379504004562), Linear Algebra and its Applications 397 (2005), 223–233. The [GS63 enumeration](gs63/profiles.py) sorts the absolute values of all eight homogeneous coefficients, including the constant. It reproduces that count and checks the largest primitive sum directly. We make no claim of priority for the count or the maximum.
+
+The [application to GS62](gs63/structure.pdf#page=7) distinguishes the four fixed types from the four added rows. The new exclusion uses the elementary inequalities for an integer times its successor or predecessor, together with a certificate of positive definiteness. The search is separate from the exact verification. The fact that a balance totals 18 follows from the signs alone. No identification with the recurrence multiplier has been proved.
 
 ## The common groups in GS62
 

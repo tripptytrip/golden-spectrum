@@ -1,0 +1,3 @@
+Direct determinant magnitude equals the last absolute cofactor
+Checking det(t I + H) in unshifted coordinates
+All 399 coefficients positive. No nonpositive eigenvalue.

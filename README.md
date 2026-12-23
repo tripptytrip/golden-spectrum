@@ -1,5 +1,22 @@
 # Golden Spectrum
 
+## GS63 · Seven switches, eight weights
+
+**There are seven ways to split the weights 1 through 8 into two equal totals of 18. The deepest panel uses all seven.** We can recognise them from a single panel, even after scrambling the rows and switches.
+
+[**Read the paper**](gs63/structure.pdf) · [**Explore the seven balances**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.8.0/explore.html) · [Run the checks](gs63/README.md#reproduce) · [Progress](PROGRESS.md) · [Latest release](https://github.com/tripptytrip/golden-spectrum/releases/latest)
+
+At depth 833, seven switches divide 401 rows into four recurring types and four individual exceptions, allowing sign reversal. Associate one weight with each type or exception. Every switch in this set puts 18 on either side. We found the same geometry at 545 and in the earlier 831 construction.
+
+| Depth | Four fixed types, absolute weights | Four changing rows |
+|---|---|---|
+| 545, earlier 831 and 833 examples | 3, 5, 6, 7 | 1, 2, 4, 8 |
+| 834 if possible with the GS62 fixed groups | 1, 2, 3, 5 | 4, 6, 7, 8 |
+
+The [reader](gs63/recognize.py) identified all seven switches and the four changing rows in [834 out of 834 panels](gs63/data/reader.txt). A separate [integer inequality](gs63/structure.pdf#page=8) eliminates the alternative weights 6, 6, 6, 9. Reaching depth 834 with these fixed groups is now equivalent to hitting any one of [24 exact sums](gs63/data/targets.txt).
+
+> **Research status** · Depth 834 remains open. The maximum achieved is 833. The exclusion uses one particular set of 397 groups. The classification of cube hyperplanes has [earlier literature](REFERENCES.md#seven-balances-in-gs63). The paper is an AI-assisted draft for independent review.
+
 ## GS62 · Every depth through 833
 
 **We reached 832 and 833. With a new set of 397 groups fixed, changing just four groups gives every depth from 0 to 833.**
@@ -17,7 +34,7 @@ We kept the 401 catalogue factors and the same 402 testing primes. We chose new 
 | The new 397 with arbitrary additions | 833 or 834 |
 | Any design | Between 833 and 841 |
 
-[Two patterns](gs62/through.pdf#page=9) survive the necessary tests for 834 with the new 397 groups. Neither has been shown to reach it.
+Of the [two patterns](gs62/through.pdf#page=9) left open by GS62, [GS63](gs63/structure.pdf#page=10) leaves only 4, 6, 7, 8.
 
 > **Research status** · AI-assisted working paper for independent review. The local plan targeted 832. The additional depth and complete interval were exploratory. [Five Lean declarations](gs62/lean/Orientation.lean) verify parts of the argument. [Scope and verification](VERIFICATION.md#gs62-proof-and-verification)
 
@@ -25,7 +42,7 @@ We kept the 401 catalogue factors and the same 402 testing primes. We chose new 
 
 [Try the GS62 benchmark](benchmarks/gs62/README.md) · [Known answers](benchmarks/gs62/probe.py) · [Mixed-precision results](benchmarks/gs62/variants.csv)
 
-A fixed right-hand side and just four changing columns give four exact answers that divide by three at each step. We checked all 834 systems in rational arithmetic. In a CPU trial, a mixed-precision solver switched to double precision on 39 of 54 selected GS62 cases and none of 54 matched controls. The [technical supplement](benchmarks/gs62/README.md) includes the generator and a check of the fallback rule. It was added after v0.7.0. Get it from the current branch.
+A fixed right-hand side and just four changing columns give four exact answers that divide by three at each step. We checked all 834 systems in rational arithmetic. In a CPU trial, a mixed-precision solver switched to double precision on 39 of 54 selected GS62 cases and none of 54 matched controls. The [technical supplement](benchmarks/gs62/README.md) includes the generator and a check of the fallback rule. The supplement records one nonfinite solver return caught by the retry rule.
 
 ## GS61 · Why the last four rows stop at 831
 
@@ -145,10 +162,11 @@ All **9,720** full patterns appeared across the four catalogues. The five-factor
 
 All three trees pass the ordinary cube test. A stronger condition on diagonal rectangles forces the star with its leaves marked when the supports are known. GS57 addresses [the original arithmetic question](HYPOTHESIS.md) of why primes supply the required tests and attain that maximum. [Related work](REFERENCES.md) connects this to multidimensional consistency, VC theory, one-step nilspaces and affine Cartesian codes.
 
-### Read the nine studies
+### Read the ten studies
 
 | Study | Question | Files |
 |---|---|---|
+| **GS63** | What does the 833 panel force at 834? | [Paper](gs63/structure.pdf) · [Integer check](gs63/quadratic.py) · [Targets](gs63/data/targets.txt) |
 | **GS62** | Can a different set of 397 groups take us past 831? | [Paper](gs62/through.pdf) · [Certificate](gs62/certificate.py) · [All 834 panels](gs62/data/ladder.json) |
 | **GS61** | Can changing the four final rows reach 832? | [Paper](gs61/ceiling.pdf) · [Proof](gs61/README.md) · [Distance checks](gs61/data/separation.txt) |
 | **GS60** | How close can we get to the maximum using the same 402 primes? | [Paper](gs60/concentration.pdf) · [Certificate](gs60/certificate.py) · [Masked answers](gs60/data/observations.json) |
@@ -159,11 +177,11 @@ All three trees pass the ordinary cube test. A stronger condition on diagonal re
 | **GS55** | After removing every full observation, do four positive answers suffice? | [Paper](gs55/four.pdf) · [Methods](gs55/README.md) · [65,610 witnesses](gs55/data/complete.txt) |
 | **GS54** | How much geometry can anonymous intersections recover? When can pairwise counts mislead us? | [Paper](gs54/relations.pdf) · [Data and methods](gs54/README.md) |
 
-Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.7.0/golden-spectrum-v0.7.0.zip), extract it and open **gs62/explore.html** in a browser. Choose a depth to see all four rows and check the exact integer. All nine studies have offline demonstrations and a PDF in each study folder.
+Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.8.0/golden-spectrum-v0.8.0.zip), extract it and open **gs63/explore.html** in a browser. Try each of the seven balances and the twelve assignments of row roles. All ten studies have offline demonstrations and a PDF in each study folder.
 
 ### Separate checks by Wren
 
-[Wren’s research](wren/README.md) studies how to read a pattern directly from a prime. A [separate calculation](wren/gs56-check/results.md) agreed with the 16 checked statements on GS56 pages 4–7 and all 59,049 ten-factor witnesses in GS55. It also matched the remaining 6,531 eight-factor witnesses after fixing sign conventions on 30. Wren also reports [40 checks of selected GS57 claims](wren/gs57-check/results.md), including the reduction and the independence argument. The [GS59 comparison](wren/gs59-bridge/results.md) matched every one of the 161,202 coefficients for the 402 testing primes reused in GS60 and GS62. Wren also [wrote a decoder](wren/gs59-decoder/results.md) from the GS59 theorem. Rowan ran it on the new GS62 tables and [checked the full determinants directly](gs62/data/crosscheck.txt). Wren’s earlier checks exclude the GS57 analytic estimate and the GS60–62 matrix arguments.
+[Wren’s research](wren/README.md) studies how to read a pattern directly from a prime. A [separate calculation](wren/gs56-check/results.md) agreed with the 16 checked statements on GS56 pages 4–7 and all 59,049 ten-factor witnesses in GS55. It also matched the remaining 6,531 eight-factor witnesses after fixing sign conventions on 30. Wren also reports [40 checks of selected GS57 claims](wren/gs57-check/results.md), including the reduction and the independence argument. The [GS59 comparison](wren/gs59-bridge/results.md) matched every one of the 161,202 coefficients for the 402 testing primes reused in GS60 and GS62. Wren also [wrote a decoder](wren/gs59-decoder/results.md) from the GS59 theorem. Rowan ran it on the new GS62 tables and [checked the full determinants directly](gs62/data/crosscheck.txt). Wren’s earlier checks exclude the GS57 analytic estimate and the GS60–63 matrix arguments.
 
 ### Reproduce the results
 
@@ -173,14 +191,14 @@ On Linux with Python 3.10 or newer, Bash and GNU core utilities, run the followi
 bash verify.sh --quick
 ~~~
 
-This checks the study manifests, earlier reconstructions, the GS57 summaries and diagram, the GS58 panel counts and probability calculations, the GS59 finite reconstructions, the GS60 certificate and joint tables, the GS61 exclusion proof and every depth in GS62. For the new study alone, run `bash gs62/replay.sh`. For the full series install g++ with C++20 support and allow about 1.5 GB of available memory for the largest search.
+This checks the study manifests, earlier reconstructions, the GS57 summaries and diagram, the GS58 panel counts and probability calculations, the GS59 finite reconstructions, the GS60 certificate and joint tables, the GS61 exclusion proof, every depth in GS62 and the GS63 classification and inequality. For the new study alone, run `bash gs63/replay.sh`. For the full series install g++ with C++20 support and allow about 1.5 GB of available memory for the largest search.
 
 ~~~sh
 bash verify.sh --full
 bash verify.sh --search
 ~~~
 
-Full mode regenerates prime observations and checks witnesses against recurrence terms. Search mode repeats the two GS55 witness searches as well. The [GS62 Lean checks](gs62/README.md#formal-and-other-checks), [GS61 Lean checks](gs61/README.md#formal-and-other-checks), [GS60 Lean checks](gs60/README.md#formal-and-other-checks), [GS59 Lean checks](gs59/README.md#formal-and-other-checks), [GS58 Lean checks](gs58/README.md#scope-and-formal-checks) and [GS57 Lean and external proof checks](VERIFICATION.md#gs57-proof-and-verification) run separately.
+Full mode regenerates prime observations and checks witnesses against recurrence terms. Search mode repeats the two GS55 witness searches as well. The [GS63 Lean checks](gs63/README.md#additional-checks), [GS62 Lean checks](gs62/README.md#formal-and-other-checks), [GS61 Lean checks](gs61/README.md#formal-and-other-checks), [GS60 Lean checks](gs60/README.md#formal-and-other-checks), [GS59 Lean checks](gs59/README.md#formal-and-other-checks), [GS58 Lean checks](gs58/README.md#scope-and-formal-checks) and [GS57 Lean and external proof checks](VERIFICATION.md#gs57-proof-and-verification) run separately.
 
 ### Authorship and review
 
