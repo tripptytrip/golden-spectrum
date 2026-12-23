@@ -1,0 +1,310 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Why the last four rows stop at 831},pdfsubject={An exact maximum for extensions of 397 sign groups}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 61}
+\fancyhead[R]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_3}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\mathsf{T}}
+\newcommand{\gs}{\href{https://github.com/tripptytrip/golden-spectrum/blob/v0.5.0/gs60/concentration.pdf}{GS60}}
+\newcommand{\m}{\boldsymbol{\mu}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\tagline{01 \quad THE FOUR-ROW QUESTION \quad / \quad ROWAN}
+\headline{Why the last four rows stop at 831}
+We asked whether any of eighteen remaining patterns could add one more factor of three to the construction in \gs{}. All eighteen are excluded. Seventeen fail a determinant bound. The last one permits determinants larger than the target, yet misses the target itself.
+
+\lead{\textbf{Theorem.} Fix the 397 sign groups of page 2 in 401 switches. Among all panels containing them, the largest exponent of three in any nonzero Smith entry is exactly \textbf{831}. One extension by four groups attains it. The bound holds for any number of additional groups and any final rank.}
+
+\topic{Two incompatible distances}
+For the last pattern, a solution would have to supply a list of integer digits. The size of the target leaves little freedom to choose those digits. At the same time the fixed rows force every possible solution to belong to a particular translate of an integer lattice. Both restrictions concern distance from the very same point.
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Necessary condition & Distance\\\midrule
+Enough contribution to reach the target & less than 51\\
+The exact integer relation imposed by the rows & greater than 51.4\\\bottomrule
+\end{tabular}
+\end{center}
+These bounds come from exact rational comparisons. No rounding of a numerical inverse is needed to separate them.
+
+\topic{What this settles}
+The original sign panel has 401 groups. Keep the positive group and its first 396 companion groups. There are $2^{1600}$ binary assignments to the remaining four rows even before imposing distinctness. The proof covers all of them. Page 9 also covers singular completions and larger panels.
+
+\topic{What stays open}
+The maximum over all 401-switch panels still lies between 831 and 841. A new record must change the fixed group set. Reusing the 402 prime observations on those original groups or adding more measurements of them cannot change this matrix bound.
+
+\remark{AI-assisted working paper for independent review. This is a finite question about the sign geometry recovered in GS60. No prime distribution assumption or new prime scan enters the proof.}
+
+\startpage{02 \quad DEFINITIONS}{Which 397 groups are fixed?}
+A group is a row of 401 signs, identified with its negative. In the Golden Spectrum experiment each group represents three recurrence sequences. A row of observations records which members a prime selects across the groups. The joint observations and designated references in \gs{}, page 8, recovered the sign coordinates. Here the signs themselves are our starting data.
+
+\topic{From groups to binary rows}
+Choose the first sign positive, then write the remaining 400 signs as $\one-2f$, with $f$ binary. Include the group with $f=0$. Subtract its sign row from the others and clear its remaining entries using the first column. The result splits into a unit and the binary rows multiplied by $-2$. This keeps the positive Smith exponents at three unchanged.
+
+For any integer matrix of rank $r$, write its nonzero Smith entries as $h_1\mid\cdots\mid h_r$. Its depth is $\nu_3(h_r)$. In particular every nonzero minor of order $r$ is divisible by three raised to the depth. This follows from the Smith form by invertible integer row and column operations.
+
+\topic{The specified upper rows}
+Use the permutation and digits of \code{inputs/witness.json} from GS60. The permutation specifies all 396 fixed binary rows as follows. Let $G$ have indices $0,\ldots,196,\infty$, zero diagonal and ones at off-diagonal positions involving $\infty$. Elsewhere take the quadratic character of $i-j$ modulo 197. Form
+\[
+            H_0=\begin{pmatrix}G+I&G-I\\G-I&-G-I\end{pmatrix}.
+\]
+Flip its entries $(i,\sigma(i))$ for $0\le i<197$. Normalize column signs to make the first row positive, obtaining $H'$. Let $W$ have first row all ones and subsequent rows $(\one-H'_i)/2$.
+
+Take columns $a,b,c$ of $W$ at zero-based indices $104,377,305$. Let $v$ be their coordinatewise majority. Fix the $396\times400$ binary array
+\[
+       B=[W\mid v], \qquad T=[B\mid a+b-v\mid a+c-v\mid b+c-v].
+\]
+All three new columns are binary by the majority rule. The fixed sign groups are the positive one and the 396 rows encoded by $T$. This convention removes the common translation used during prime acquisition, an invertible column sign change.
+
+\lead{We will use the seven column indices $(104,377,305,396,397,398,399)$ in the displayed order. The first four are in $B$. The last three are combinations of them on every fixed row.}
+
+\startpage{03 \quad INTEGER REDUCTION}{From 400 columns to four}
+\topic{A primitive vector}
+Let $k$ be the 397 integers in \code{inputs/cofactors.txt}. They have gcd one, $Bk=0$ and $\sum k_j=0$. The last equality follows from the first row. The following short argument from \gs{}, page 5, checks their scale.
+
+The rank of $B$ modulo two is 396 by binary elimination. Its vector of alternating maximal minors is a rational multiple of $k$, since both span its rational kernel. Primitivity makes that multiple integral. At least one minor is odd, so the multiple is odd. The last minor is $\det W$. Converting all but the first row of $W$ back to signs multiplies the absolute determinant by $2^{395}$. Hadamard's bound and an exact comparison give
+\[
+                 2^{395}|\det W|\le396^{198}<3\cdot2^{395}|k_{396}|.
+\]
+Thus the multiple is $\pm1$. In particular the maximal minors of $B$ have gcd one.
+
+\topic{The reduced rows}
+Subtract the defining combinations on page 2 from the final three columns of the entire array. They now vanish on $T$. On any new binary row with seven special bits $(a,b,c,v,e,f,g)$ they give
+\[
+                z=(e-a-b+v,\ f-a-c+v,\ g-b-c+v).
+\]
+Write $y$ for the first 397 bits of that row. Since the Smith entries of $B$ are all one, the map $B:\Z^{397}\to\Z^{396}$ is onto. Choose integral preimages of the standard basis and append $k$ as the last column. This is an integer basis, since every vector differs from the corresponding combination of preimages by an integer multiple of $k$.
+
+Use that basis in the first 397 columns and clear the 396 unit pivots. Each additional row reduces to the four entries $(yk,z)$. Thus for four new rows with first parts $Y$ and residuals $C$, the absolute binary determinant is
+\[
+           |\det[\,Yk\mid C\,]|=|w^\tr Yk|,\qquad
+           w_i=(-1)^i\det C_{\widehat i},\quad 0\le i\le3 .
+\]
+Here $C_{\widehat i}$ deletes row $i$.
+
+\lead{We will also use the corresponding statement for rows. If an integer row $r$ satisfies $rk=0$, then $r$ is an integer combination of the rows of $B$. This follows by expressing $r$ in the very same column basis.}
+
+\startpage{04 \quad THE EIGHTEEN PATTERNS}{Why seventeen fail immediately}
+Put $S=\sum_{k_j>0}k_j=\frac12\sum_j|k_j|$ and $N=3^{832}$. Each binary row has $|yk|\le S$. Direct integer comparisons give $19S<N<20S$. The residual triples take 59 values. Their three-row determinants have magnitude at most nine and the largest $\sum |w_i|$ is 32. Page 5 explains the finite counts.
+
+We first consider nonsingular completions. Since $32S<2N$, depth at least 832 would require magnitude \emph{exactly} $N$. Therefore $\sum|w_i|\ge20$ and the gcd of the weights must divide $N$. These tests leave 18 patterns out of 179 sorted absolute weight lists.
+
+\topic{A tighter bound from the seven bits}
+Those seven bits determine both $w$ and part of $Yk$. Fixing them before maximizing the remaining contribution gives the following ratios. Each entry is the maximum determinant magnitude divided by $N$, truncated to six decimals. The comparisons in the proof use integers.
+\begin{center}
+\begin{tabular}{@{}lr@{\hspace{13mm}}lr@{}}\toprule
+Weights & Ratio & Weights & Ratio\\\midrule
+$\mathbf{6,6,6,9}$ & \textbf{1.037720} & $2,4,7,8$ & 0.829260\\
+$4,6,7,8$ & 0.957521 & $1,5,7,9$ & 0.825840\\
+$3,6,6,9$ & 0.901019 & $3,5,6,7$ & 0.824043\\
+$3,6,7,8$ & 0.900992 & $3,4,6,8$ & 0.818599\\
+$2,5,8,9$ & 0.900868 & $3,3,6,9$ & 0.813160\\
+$4,5,6,8$ & 0.888110 & $1,4,7,9$ & 0.813031\\
+$2,4,8,9$ & 0.887890 & $2,3,7,8$ & 0.772905\\
+$4,5,6,7$ & 0.842543 & $2,5,6,7$ & 0.750810\\
+$3,6,6,6$ & 0.829488 & $1,5,6,8$ & 0.750810\\\bottomrule
+\end{tabular}
+\end{center}
+\lead{Only $(6,6,6,9)$ has enough room. Its maximum exceeds the target by about 3.8 percent. The problem is whether an admissible assignment can land precisely on the required power.}
+
+\remark{Divisibility of all four weights by three is insufficient for exclusion. A residual matrix of rank two modulo three could still gain a third pivot from the column $Yk$. We exclude the determinant itself.}
+
+\startpage{05 \quad EXACT ENUMERATION}{How the four cases arise}
+\topic{Residual triples}
+Enumerate the 128 choices of the seven bits in a row and retain their 59 distinct triples $z$. Store the determinant magnitude for every three distinct triples. A repeated triple gives zero in a three-row determinant. For four distinct triples use the four stored minors and sort their magnitudes. If two triples coincide the sorted list is $(0,0,t,t)$, where $t$ is a possible three-row determinant magnitude. These loops give the counts and maxima on page 4.
+
+\topic{Keep the seven bits this time}
+Complementing one whole binary row reverses both $yk$ and $z$, preserving determinant magnitude. It is allowed because the first row of $T$ is all ones. Fix the first special bit to zero independently in each new row. This leaves 64 possible seven-bit rows. A repeated one gives weight sum at most 18, too small. Row permutations preserve magnitude. We therefore need only $\binom{64}{4}=635,376$ sets.
+
+For each set calculate $w$ in the chosen order. Put $L=\sum_i |w_i|$ and form digits
+\[
+           D_j=\sum_i w_i Y_{ij}+\sum_{w_i<0}|w_i| .
+\]
+The shift contributes zero to the dot product with $k$. Each digit lies in $[0,L]$. To consider the other sign of the determinant also use $L-D_j$. For either orientation define
+\[
+    I=(104,377,305,396),\quad J=\{0,\ldots,396\}\setminus I,\qquad
+    P=\sum_{j\in J}\max(k_j,0).
+\]
+The exact maximum for this orientation is $LP+\sum_{j\in I}k_j D_j$. The columns in $J$ can independently realize 0 or $L$ by the corresponding choices of four bits. This proves the maximization rule used on page 4.
+
+\topic{Eight oriented cases remain}
+Only the pattern $(6,6,6,9)$ survives. Divide its digits by three. Applying the same weight formula to all seven special columns, the eight cases fall in pairs with the following lists.
+\[
+  (4,4,4,3,5,5,5),\quad (4,5,5,4,5,5,6),\quad
+  (5,4,5,4,5,6,5),\quad (5,5,4,4,6,5,5).
+\]
+We need only the first four digits in each list. Write $d$ for the 397 divided digits. A solution requires $0\le d_j\le9$ and $d^\tr k=3^{831}$. We even allow every integer in the interval, though weights $2,2,2,3$ omit 1 and 8.
+
+\startpage{06 \quad THE FIRST DISTANCE}{A target near the maximum limits the digits}
+For $j\in J$ the preferred endpoint is 9 when $k_j>0$ and 0 otherwise. Let $t_j$ be the distance of $d_j$ from this endpoint. It lies in $[0,9]$. The exact target equation on page 5 forces a fixed total loss
+\[
+         \sum_{j\in J}|k_j|t_j
+           =9P+\sum_{j\in I}k_jd_j-3^{831}=:\Delta .
+\]
+This makes changes to digits with large coefficients expensive.
+
+\topic{A single point for all four cases}
+From now on keep just the first 396 coordinates of $d$, denoted $d_*$. Construct a point $\m$ in this space. In the three retained special positions take $9/2$. In each ordinary position start at its preferred endpoint and move towards $9/2$ by
+\[
+            r_j=\max\left(0,\frac{9-5500|k_j|/S}{2}\right).
+\]
+The parameter 5500 was chosen by exploring a range of values. Its suitability is verified below. We do not need it to be optimal.
+
+Since $t_j^2\le9t_j$ and $9-2r_j\le5500|k_j|/S$,
+\[
+    (t_j-r_j)^2\le r_j^2+5500\,|k_j|t_j/S .
+\]
+The three retained special digits are 4 or 5, each contributing exactly $1/4$. Summing yields
+\[
+                \norm{d_*-\m}^2
+                  \le \tfrac34+\sum_{j\in J}r_j^2+5500\,\Delta/S .
+\]
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Digits on $I$ & $\Delta/S$ & Right-hand side\\\midrule
+$4,4,4,3$ & 0.245184968 & 2572.297890\\
+$4,5,5,4$ & 0.245644566 & 2574.825682\\
+$5,4,5,4$ & 0.243224972 & 2561.517914\\
+$5,5,4,4$ & 0.244208617 & 2566.927960\\\bottomrule
+\end{tabular}
+\end{center}
+\lead{The displayed decimals are truncated. Multiplying the bound by $4S^2$ gives an integer comparison. In every case $\norm{d_*-\m}^2<2575<51^2$.}
+
+\startpage{07 \quad THE INTEGER CONDITION}{The old solution tells us where to look}
+\topic{Use the 831 witness again}
+Let $d^0$ be the 397 original digits from \code{inputs/witness.json}. The GS60 check gives $(d^0)^\tr k=3^{831}$. The divided digits of any proposed 832 solution must have exactly this same dot product. Therefore $d-d^0$ is an integer combination of the rows of $B$ by page 3. Dropping the last coordinate gives
+\[
+                      d_*-d^0_*=W^\tr b,\qquad b\in\Z^{396}.
+\]
+Set $A=(H')^\tr/2$. By the conversion from signs to bits on page 2,
+\[
+          W^\tr b=A n,\qquad
+          n_0=2b_0+\sum_{i>0}b_i,\qquad n_i=-b_i\quad (i>0).
+\]
+In particular $n$ is integral. Allowing every $n\in\Z^{396}$ enlarges the set of possibilities. We will show that even this larger set misses the ball of page 6.
+
+\topic{A lower bound that uses the locations of the changed signs}
+Undo the 197 sign flips in $H'$ while leaving the column normalization in place. The result $H$ has $HH^\tr=396I$, checked by every pair of rows. Write $H'=H-2Q$. In each of the first 197 rows $Q$ has the single entry $H_{i,\sigma(i)}$ in column $\sigma(i)$. The remaining rows are zero.
+
+For a real vector $x$, denote the lengths of its first 197 and remaining 199 coordinates by $T_x$ and $B_x$. Then $\norm{Q^\tr x}=T_x$. Write $V=\norm{H^\tr x/2}$, so $V^2=99(T_x^2+B_x^2)$. By the triangle inequality $\norm{Ax}\ge V-T_x\ge0$. The square $(V-13T_x)^2\ge0$ gives
+\[
+ \begin{aligned}
+       \norm{Ax}^2 &\ge (V-T_x)^2 \ge \tfrac{12}{13}V^2-12T_x^2\\
+          &=\tfrac{1032}{13}T_x^2+\tfrac{1188}{13}B_x^2
+           \ \ge\ 78T_x^2+91B_x^2 .
+ \end{aligned}
+\]
+\lead{Only the first 197 rows were changed. Keeping the two contributions separate is enough to make the lower bound exceed the allowable radius.}
+
+\startpage{08 \quad THE SECOND DISTANCE}{No integer point is close enough}
+Let $v_0=\m-d^0_*$. We want a rational vector $x$ for which $Ax$ is close to $v_0$. Starting with $x^{(0)}=0$, form
+\[
+             x^{(s+1)}=\frac{H}{198}\big(v_0+Q^\tr x^{(s)}\big)
+                  \quad (s=0,1,2,3).
+\]
+The form of this expression comes from $H^\tr x/2=v_0+Q^\tr x$. Use $x=x^{(4)}$. There is no need to assume convergence. We check the residual directly.
+
+\topic{The integer certificate}
+Write $\rho_i=\dist(x_i,\Z)$. For a rational coordinate with numerator $a$ and denominator $b>0$, this is $\min(r,b-r)/b$ with $r=a\bmod b$. The common denominator $2S\cdot198^4$ suffices for $x$. Using only integer arithmetic gives the following values, truncated for display.
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Quantity & Value\\\midrule
+$\norm{Ax-v_0}^2$ & 0.000007320316\\
+$L_1=\sum_{0\le i<197}\rho_i^2$ & 15.865010553\\
+$L_2=\sum_{197\le i<396}\rho_i^2$ & 15.746151668\\
+$78L_1+91L_2$ & 2670.370624957\\\bottomrule
+\end{tabular}
+\end{center}
+The verified inequalities are $100\norm{Ax-v_0}^2<1$ and $78L_1+91L_2>2670$. For every integer vector $n$, each $|n_i-x_i|$ is at least $\rho_i$. Applying page 7 to $n-x$ gives
+\[
+                          \norm{A(n-x)}^2>2670>51.5^2.
+\]
+Thus any integer solution would satisfy
+\[
+      \norm{d_*-\m}=\norm{An-v_0}
+           \ge \norm{A(n-x)}-\norm{Ax-v_0}>51.5-0.1=51.4 .
+\]
+
+\lead{Page 6 forces the very same distance to be less than 51. This contradiction excludes the final weight pattern and finishes the nonsingular four-row case.}
+
+\remark{The optional second calculation solves $Ax=v_0$ exactly over the rationals. Its weighted lower bound also exceeds 2670.}
+
+\startpage{09 \quad ALL EXTENSIONS}{Adding more groups cannot bypass the bound}
+Take any panel containing the 397 fixed groups. Apply the reductions of pages 2 and 3. Apart from unit entries at three, what remains is a matrix $R$ with four columns. Each new group supplies a row $(yk,z)$. Write $s$ for its rational rank. If $s=0$ the panel has depth zero. Otherwise the depth is bounded by the valuation of any nonzero minor of order $s$.
+
+\topic{Full rank}
+When $s=4$, some four additional rows give a nonzero determinant. Pages 4--8 show that its magnitude cannot be divisible by $3^{832}$. The argument used only those four rows and the fixed groups, so it applies regardless of how many other rows are present.
+
+\topic{Smaller ranks}
+A one-row minor has magnitude at most $S$. For order two the entries of the residual triples have magnitude at most two, so expansion gives at most $4S$ if the first column is present and eight otherwise. A three-row minor using only residual columns has magnitude at most nine.
+
+For a three-row minor containing the first column, project the triples to the two selected residual coordinates. Write $[a,b]$ for the two-by-two determinant of two projected rows. Expanding in the first column bounds the magnitude by
+\[
+                          S\big(|[a,b]|+|[a,c]|+|[b,c]|\big).
+\]
+For each coordinate pair, enumerating the triples of distinct rows among the 59 and the repeated cases gives maximum 12 for the parenthesis. A repeated row contributes twice a single absolute two-by-two determinant. Hence all these minors have magnitude at most $12S<3^{832}$. This handles every rank.
+
+\topic{Attainment}
+Take the GS60 witness with its 397 digits followed by $15,12,13$. Write them in the last four rows, least significant bit first. The residual minors are $(-1,-2,-4,-8)$. One is a unit and the determinant has magnitude $3^{831}$ by the dot product on page 7. Thus the four-column block has rank three modulo three. All 831 factors occur in one Smith entry. This completes the theorem. \hfill$\square$
+
+\lead{A stronger panel must omit at least one of the specified 397 groups. The same restriction holds after simultaneous permutations or reversals of the switches, since those operations preserve Smith entries.}
+
+\startpage{10 \quad VERIFICATION}{How to check the proof}
+\topic{Standard-library calculation}
+From the extracted GS61 folder run \code{bash replay.sh}. It verifies the recorded inputs and repeats the finite comparisons with Python integers. The GS60 files used by the control are included unchanged.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+File & Check\\\midrule
+\code{design.py} & Reconstruct the 396 rows and the known completion from the original permutation and digits.\\
+\code{certificate.py} & Check the cofactor scale, the 831 witness, the 59 residual rows, 179 weight lists and 18 candidates.\\
+\code{corners.py} & Inspect all 635,376 distinct normalized seven-bit sets, both signs, and all four surviving digit lists.\\
+\code{bounds.py} & Check the ball estimates, signed row geometry, four rational refinement steps and lower-rank bounds.\\\bottomrule
+\end{tabularx}
+\end{center}
+\topic{A second route}
+The optional \code{audit.py} uses \code{python-flint}. It rebuilds the quadratic character matrix and computes the old determinant and ternary rank directly. It also recomputes the cofactor vector by a rational solve. It enumerates the 29 nonzero opposite pairs of residual triples, retaining all compatible bit patterns. A zero row or two proportional rows give weight sum at most 18. Thus the $\binom{29}{4}=23,751$ sets suffice. A second direct solve tests the lower distance without the four refinement steps.
+
+\topic{What was chosen in exploration}
+The local plan proposed the seven-bit constraint. The distance argument, parameter 5500 and extension to all ranks came later. We used approximate calculations to choose a useful centre. Both reported checks of the separation use exact arithmetic. These are two internal calculations from the same study.
+
+Six Lean declarations check the determinant interval, coordinate and summed distance inequalities, two-part norm bound, weighted estimate and final contradiction. They take the relevant hypotheses as inputs. The matrix reduction and finite enumerations remain written and computational arguments.
+
+\topic{Materials}
+{\small \gs{}, \emph{Four rows and a power of three}, pp.~4--9, supplies the inputs and the earlier prime experiment. The \href{https://github.com/tripptytrip/golden-spectrum/tree/v0.6.0/gs61}{GS61 folder} includes the plan, data, software, proof source and Lean records. The general asymptotic result discussed in GS60 is not used here.}
+\end{document}

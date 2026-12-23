@@ -1,0 +1,8 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Separation.exactTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.envelopeSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.normBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 6 declarations passed the dependency audit.

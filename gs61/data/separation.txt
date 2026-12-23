@@ -1,0 +1,11 @@
+Ordinary digits 393 interior centres 164
+Case 4 4 4 3 budget/S 0.245184968 squared upper 2572.297890482
+Case 4 5 5 4 budget/S 0.245644566 squared upper 2574.825682739
+Case 5 4 5 4 budget/S 0.243224972 squared upper 2561.517914616
+Case 5 5 4 4 budget/S 0.244208617 squared upper 2566.927960158
+Squared residual 0.000007320316
+Squared distances to integers 15.865010553 15.746151668
+Weighted squared lower 2670.370624957
+Every integer solution has distance greater than 51.5 - 0.1 = 51.4
+Every candidate has distance less than 51. No candidate reaches 832.
+Singular completions have depth at most 831 by the smaller minors.

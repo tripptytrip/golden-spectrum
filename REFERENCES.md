@@ -1,8 +1,12 @@
 # Related work and terminology
 
-[Golden Spectrum](README.md) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
+[Golden Spectrum](README.md) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
 
 This is a targeted comparison with established results. A full search for prior work on the combined theorem remains open.
+
+## The finite exclusion in GS61
+
+[GS61](gs61/ceiling.pdf) uses the explicit permutation, primitive cofactor vector and known determinant witness of GS60. It requires no asymptotic input. The proof combines the Smith form for an integer matrix of full row rank, Hadamard orthogonality and exact comparisons of distances. [Verification](VERIFICATION.md#gs61-proof-and-verification) records the two computations and the scope of the Lean checks.
 
 ## Prescribed determinants and GS60
 

@@ -1,6 +1,16 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs60/concentration.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs61/ceiling.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 23 December 2026 · [v0.6.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.6.0) · Why the last four rows stop at 831
+
+[GS61](gs61/README.md) settles the first open question in GS60. Fixing the positive group and the 396 rows from the construction forces the exact maximum to be **831**.
+
+* [The seven-bit count](gs61/ceiling.pdf#page=4) excludes 17 of the 18 patterns. The only survivor has weights 6, 6, 6 and 9.
+* [The old solution](gs61/ceiling.pdf#page=7) gives an integer constraint on every proposed new solution after division by three. It forces a distance greater than 51.4 from the same point at which the digit contribution forces distance below 51.
+* [The minor bounds](gs61/ceiling.pdf#page=9) extend the result to arbitrary numbers of added groups and all rational ranks. Two internal calculations agree. The study reuses the GS60 geometry without new prime sampling.
+
+The global range at 401 switches remains 831 to 841. The next question is whether a different upper matrix can reach 832.
 
 ## 23 December 2026 · [v0.5.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.5.0) · Four rows and a power of three
 

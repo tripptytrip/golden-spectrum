@@ -1,0 +1,6 @@
+Direct determinant and rank confirmed at 831.
+Reference vector from a rational solve agrees in all 397 positions.
+Residual rows up to sign 29 sets of four 23751
+Surviving digits [(4, 4, 4, 3, 5, 5, 5), (4, 5, 5, 4, 5, 5, 6), (5, 4, 5, 4, 5, 6, 5), (5, 5, 4, 4, 6, 5, 5)]
+Squared upper below 2575. Exact solution gives squared lower above 2670.
+Optional second calculation passed.

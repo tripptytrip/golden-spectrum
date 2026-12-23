@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why the last four rows stop at 831 · GS61</title>
+<style>
+*{box-sizing:border-box}
+:root{--green:#00695e;--ink:#143a39;--dim:#46635e;--paper:#f7f6f0;--card:#fffefa;--gold:#af491a;--line:#cbdad4;--serif:Georgia,serif}
+body{margin:0;background:var(--paper);font:16px/1.54 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:0 28px 36px}
+nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav,footer{padding:18px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+footer{border-top:1px solid var(--line);border-bottom:0;margin-top:38px}
+a{color:var(--green);text-underline-offset:.16em}
+h1,h2,h3,p{margin:0}
+nav b,.label{font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750}
+.label{color:var(--gold)}
+h1,h2{font:normal clamp(2.25rem,5.6vw,4.1rem)/1.06 var(--serif);letter-spacing:-.04em;margin:.6rem 0 1rem}
+h2{font-size:clamp(1.8rem,3.9vw,2.65rem)}
+h3{font-size:1.05rem}
+header{margin:34px 0}
+header p{font:normal clamp(1.1rem,2.2vw,1.33rem)/1.48 var(--serif);max-width:790px}
+strong{color:var(--green)}
+p+p{margin-top:.8rem}
+.grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:30px;align-items:start;margin:22px 0}
+.card{border-radius:16px;border:1px solid var(--line);background:var(--card);padding:22px;min-width:0}
+.dark{background:#113d3a;color:white;border:0}
+.dark a{color:#d1f2e9}
+.big{font:normal clamp(2.4rem,5vw,3.6rem)/1.1 var(--serif);margin:.7rem 0;color:#ffd38e}
+.muted,.minor{color:var(--dim)}
+.muted{max-width:790px}
+.minor{font-size:.88rem}
+section{padding-top:28px;border-top:1px solid var(--line);margin:28px 0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bd5019;outline-offset:2px}
+#bars{margin:8px -7px}
+.bar{display:grid;width:100%;grid-template-columns:5.6rem 1fr 4.25rem;gap:9px;align-items:center;background:transparent;border:1px solid transparent;border-radius:6px;text-align:left;min-height:32px;font-size:.88rem;padding:3px 6px}
+.bar b{font-weight:600;text-align:right}
+.bar:hover,.bar[aria-pressed=true]{background:#e7f3eb;border-color:#a5c4b9}
+.track{background:#e3ebe6;position:relative;height:12px;border-radius:3px}
+.track:after{position:absolute;content:"";display:block;left:94%;top:-4px;bottom:-4px;border-left:2px solid #263d38}
+.track i{height:100%;display:block;background:#2c8a7f;border-radius:3px}
+.bar:first-child i{background:#c56725}
+aside{position:sticky;top:15px}
+.note{padding:16px 0 0}
+select,#reset{background:white;border:1px solid #8eaaa0;border-radius:7px;font-weight:600;padding:8px 10px;min-height:44px;max-width:100%}
+label{display:block;font-size:.93rem;font-weight:660}
+select{margin:8px 0 18px;width:100%}
+input[type=range]{display:block;width:100%;min-height:44px;accent-color:var(--green);margin:0}
+#slope{color:var(--green);font-weight:730}
+#reset{font-size:.86rem}
+#reset:hover{background:#edf6f1}
+.gauge{position:relative;height:17px;background:#e9ece8;border-radius:4px;margin:7px 0 13px;overflow:hidden}
+.gauge i{position:absolute;top:0;bottom:0}
+#capline{left:0;background:#10786d}
+#minline{right:0;background:#b75626}
+#verdict{font-weight:650;color:var(--green);margin:1.05rem 0 .4rem}
+.overlap #verdict{color:#904417}
+.stat{font:normal 1.52rem/1.35 var(--serif);white-space:nowrap}
+.numbers{margin:10px 0 16px;font-weight:620}
+.numbers small{font-weight:500}
+summary{cursor:pointer;font-weight:600;color:var(--green)}
+details p{margin-top:8px}
+@media(max-width:735px){main{padding:0 16px 26px}.grid{grid-template-columns:1fr;gap:14px}header{margin:25px 0}.card{padding:15px}aside{position:static}.bar{grid-template-columns:4.85rem 1fr 4rem;font-size:.81rem;gap:6px;min-height:39px}nav b,.label{font-size:.66rem}nav,footer{font-size:.8rem}.stat{font-size:1.29rem}}
+</style>
+<main>
+<nav><b>Golden Spectrum &nbsp; / &nbsp; 61</b><a href="ceiling.pdf">Read the paper ↗</a></nav>
+<header><h1>Why the last four rows stop at 831</h1>
+<p>Our prime observations revealed a matrix with a factor of 3⁸³¹ in a single Smith entry. Could four different rows push it one step deeper? <strong>With these 397 groups fixed, the answer is no.</strong> Here is how all 18 possibilities fail.</p></header>
+<section>
+<div class="label">01 &nbsp; / &nbsp; Can the determinant get large enough?</div>
+<h2>Seventeen fall short. One overshoots.</h2>
+<p class="muted">Each pattern lists four weights for combining the new rows. Seven bits in each row set these weights and also limit what that row can contribute. The target is exactly 3⁸³² in the binary matrix. Select a pattern to see how close its largest possible determinant gets.</p>
+<div class="grid">
+<div class="card"><div class="row"><h3>Weight pattern</h3><span class="minor">Black line at 100%</span></div><div id="bars"></div><p class="minor">The bars show the largest absolute determinant divided by the target. The calculation uses integers. Percentages are rounded here.</p></div>
+<aside><div class="card dark" aria-live="polite"><div id="which"></div><div class="big" id="ratio"></div><p id="status"></p><p id="count"></p><p><a href="#distance">Inspect the last pattern ↓</a></p></div>
+<div class="note"><h3>Why exactly 100%?</h3><p class="minor">A nonzero determinant at depth 832 must be divisible by 3⁸³². The upper bound rules out even twice this value. The only possible magnitude left is the target itself.</p></div></aside>
+</div></section>
+<section id="distance">
+<div class="label">02 &nbsp; / &nbsp; The weights 6, 6, 6, 9</div>
+<h2>One point, two incompatible distances</h2>
+<p class="muted">The last pattern leaves four ways to set the special digits. A solution must be close enough to a chosen point to reach the target. It also has to lie on the integer grid imposed by the fixed rows. That grid keeps it too far away.</p>
+<div class="grid">
+<div class="card">
+<label for="case">Seven digits after dividing by three</label>
+<select id="case"></select>
+<div class="row"><label for="slider">Centre parameter</label><output id="slope" for="slider"></output></div>
+<input id="slider" type="range" min="0" max="24" step="1" value="12">
+<div class="row minor"><span>2,500</span><span>8,500</span></div>
+<div class="row" style="margin-top:14px"><button id="reset">Restore the proof</button><span class="minor">Paper uses 5,500</span></div>
+<p class="minor" style="margin-top:14px">Moving the centre changes the strength of the test. If the intervals overlap, that choice of centre leaves the question open.</p>
+</div>
+<div class="card" id="measure" aria-live="polite">
+<div class="row"><span>Target requires at most</span><b class="stat" id="upper"></b></div>
+<div class="gauge"><i id="capline"></i></div>
+<div class="row"><span>Integer grid requires at least</span><b class="stat" id="lower"></b></div>
+<div class="gauge"><i id="minline"></i></div>
+<div class="row minor"><span>49</span><span>Distance from centre</span><span>56</span></div>
+<p id="verdict"></p><p class="minor" id="explain"></p>
+</div></div>
+<details><summary>How do these numbers relate to the proof?</summary><p>The two bars show the allowed intervals within a close-up of distances from 49 to 56. Each endpoint is rounded outwards so the limits are conservative. The paper uses even simpler bounds at 5,500. Every candidate would need distance below 51 and above 51.4 at once. The integer checks cover all four cases.</p></details>
+</section>
+<section><div class="label">03 &nbsp; / &nbsp; The conclusion</div>
+<h2>831 is exact for this set of groups.</h2>
+<p class="muted">The old panel attains 831. Even adding more groups cannot improve it while all 397 fixed groups remain. Across every possible 401-switch design, the maximum still lies between 831 and 841.</p>
+<p><a href="ceiling.pdf#page=9">See why additional groups cannot help</a></p>
+</section>
+<footer><span>GS61 · Working paper for independent review</span><a href="https://github.com/tripptytrip/golden-spectrum/tree/v0.6.0/gs61">Proof and replay ↗</a></footer>
+</main>
+<script>
+'use strict';
+const proof={"patterns":[[[6,6,6,9],10377201,8],[[4,6,7,8],9575213,24],[[3,6,6,9],9010190,24],[[3,6,7,8],9009922,24],[[2,5,8,9],9008684,24],[[4,5,6,8],8881107,72],[[2,4,8,9],8878866,24],[[4,5,6,7],8425437,48],[[3,6,6,6],8294884,120],[[2,4,7,8],8292638,96],[[1,5,7,9],8258395,24],[[3,5,6,7],8240439,192],[[3,4,6,8],8185994,120],[[3,3,6,9],8131550,48],[[1,4,7,9],8130315,48],[[2,3,7,8],7729053,48],[[1,5,6,8],7508106,24],[[2,5,6,7],7508106,24]],"digits":[[4,4,4,3,5,5,5],[4,5,5,4,5,5,6],[5,4,5,4,5,6,5],[5,5,4,4,6,5,5]],"dist":[[2500,51286,[55088,55099,55044,55066]],[2750,51137,[54074,54086,54024,54049]],[3000,50913,[53223,53236,53168,53196]],[3250,50776,[52517,52532,52457,52487]],[3500,50707,[51946,51962,51880,51914]],[3750,50658,[51498,51514,51426,51462]],[4000,50729,[51155,51173,51078,51116]],[4250,50899,[50905,50924,50823,50864]],[4500,51083,[50737,50757,50650,50694]],[4750,51274,[50642,50664,50550,50597]],[5000,51420,[50614,50637,50517,50566]],[5250,51554,[50642,50666,50541,50592]],[5500,51672,[50718,50743,50612,50665]],[5750,51772,[50834,50860,50723,50779]],[6000,51840,[50986,51013,50871,50929]],[6250,51893,[51171,51199,51051,51112]],[6500,51912,[51386,51415,51262,51324]],[6750,51904,[51627,51657,51498,51563]],[7000,51885,[51890,51921,51758,51824]],[7250,51882,[52174,52206,52038,52106]],[7500,51890,[52478,52511,52338,52409]],[7750,51878,[52801,52834,52656,52729]],[8000,51871,[53139,53173,52991,53065]],[8250,51881,[53491,53527,53340,53416]],[8500,51898,[53857,53893,53702,53779]]]};
+const el=id=>document.getElementById(id);
+function choice(i){
+ const [pat,value,count]=proof.patterns[i];
+ el('which').textContent='Weights  '+pat.join(' · ');
+ el('ratio').textContent=(value/1e5).toFixed(4)+'%';
+ el('status').textContent=i?'Even the best assignment falls '+(100-value/1e5).toFixed(4)+'% short. This pattern is excluded.':'The maximum is above the target. Can any assignment hit the exact value? The distance test below decides it.';
+ el('count').textContent=count+' sets of seven-bit rows produce these weights after removing row order and complements.';
+ document.querySelectorAll('.bar').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+}
+proof.patterns.forEach(([pat,r],i)=>{
+ const b=document.createElement('button');b.className='bar';
+ b.innerHTML='<span>'+pat.join(' · ')+'</span><span class="track"><i style="width:'+r*.94/1e5+'%"></i></span><b>'+(r/1e5).toFixed(2)+'%</b>';
+ b.onclick=()=>choice(i);el('bars').appendChild(b);
+});
+proof.digits.forEach((v,i)=>el('case').add(new Option(v.join(' · '),i)));
+function measure(){
+ const [t,l,cs]=proof.dist[+el('slider').value],u=cs[+el('case').value];
+ el('slope').textContent=t.toLocaleString('en-GB');el('slider').setAttribute('aria-valuetext',String(t));
+ el('upper').textContent=(u/1000).toFixed(3);el('lower').textContent=(l/1000).toFixed(3);
+ el('capline').style.width=(u-49000)/70+'%';el('minline').style.width=(56000-l)/70+'%';
+ el('measure').classList.toggle('overlap',l<=u);
+ el('verdict').textContent=l>u?'Impossible · separated by '+((l-u)/1000).toFixed(3):'Intervals overlap at this setting';
+ el('explain').textContent=l>u?'The smallest allowed grid distance exceeds the largest distance the target permits.':'The paper uses a different centre that separates all four cases. Restore it to see the proof.';
+}
+function reset(){el('slider').value=12;el('case').value='1';measure()}
+el('slider').oninput=measure;el('case').onchange=measure;el('reset').onclick=reset;
+choice(0);reset();
+</script></html>

@@ -1,8 +1,16 @@
 # Verification and limits
 
-[Golden Spectrum](README.md) · [Progress](PROGRESS.md) · [Hypothesis](HYPOTHESIS.md) · Study plans for [GS54](gs54/plan.md), [GS55](gs55/plan.md), [GS56](gs56/plan.md), [GS57](gs57/plan.md), [GS58](gs58/plan.md), [GS59](gs59/plan.md) and [GS60](gs60/plan.md)
+[Golden Spectrum](README.md) · [Progress](PROGRESS.md) · [Hypothesis](HYPOTHESIS.md) · Study plans for [GS54](gs54/plan.md), [GS55](gs55/plan.md), [GS56](gs56/plan.md), [GS57](gs57/plan.md), [GS58](gs58/plan.md), [GS59](gs59/plan.md), [GS60](gs60/plan.md) and [GS61](gs61/plan.md)
 
-The seven folders include source, saved observations, checksums, papers and offline demonstrations. The finite checks require no prime distribution theorem. [GS56, page 17](gs56/local.pdf#page=17) gives the local reduction. GS57 addresses the arithmetic existence question raised on [page 10 of GS55](gs55/four.pdf#page=10).
+The eight folders include source, saved observations, checksums, papers and offline demonstrations. The finite checks require no prime distribution theorem. [GS56, page 17](gs56/local.pdf#page=17) gives the local reduction. GS57 addresses the arithmetic existence question raised on [page 10 of GS55](gs55/four.pdf#page=10).
+
+## GS61 proof and verification
+
+* [GS61](gs61/ceiling.pdf) proves an exact maximum for panels containing a particular set of 397 groups. The global maximum is still open. The [control](gs61/data/control.txt) replays GS60’s initial 831 witness and the list of eighteen patterns. No new prime observations are claimed.
+* [The main calculation](gs61/bounds.py) uses the integer certificate and four rational iterations with a checked residual. The [optional second calculation](gs61/audit.py) rebuilds the matrix, treats oppositely signed residuals together and solves the final equations directly over the rationals. They are two internal calculations. The distance argument and choice of centre were exploratory.
+* [Six Lean results](gs61/lean/Separation.lean) check supporting inequalities. The change of integer basis, the combinatorial enumeration and the complete proof have not been formalized.
+
+Run `bash gs61/replay.sh --quick` for the proof checks or `bash gs61/replay.sh` to also compare the regenerated explorer. See the [optional checks](gs61/README.md#formal-and-other-checks).
 
 ## GS60 proof and verification
 
@@ -40,7 +48,7 @@ Run `bash gs57/replay.sh --summary` to check saved frequencies and support restr
 
 ## Separate work by Wren
 
-The [GS56 enumeration and GS55 witness comparisons](wren/gs56-check/results.md) were conducted separately from the GS57 experiments. The [scope and provenance](wren/PROVENANCE.md) describe their inputs and limits. Wren's [GS57 report](wren/gs57-check/results.md) covers 40 selected statements. Its scope excludes the analytic estimate. The [GS59 bridge](wren/gs59-bridge/results.md) checks the recorded prime words and sampled recurrence groups. These are separate from the matrix construction in GS60. The root verification script covers GS54–60. Instructions for Wren’s separate checks are in [wren/](wren/README.md).
+The [GS56 enumeration and GS55 witness comparisons](wren/gs56-check/results.md) were conducted separately from the GS57 experiments. The [scope and provenance](wren/PROVENANCE.md) describe their inputs and limits. Wren's [GS57 report](wren/gs57-check/results.md) covers 40 selected statements. Its scope excludes the analytic estimate. The [GS59 bridge](wren/gs59-bridge/results.md) checks the recorded prime words and sampled recurrence groups. These are separate from the matrix construction in GS60. The root verification script covers GS54–61. Instructions for Wren’s separate checks are in [wren/](wren/README.md).
 
 ## Which results are being compared?
 
@@ -53,6 +61,7 @@ The [GS56 enumeration and GS55 witness comparisons](wren/gs56-check/results.md) 
 | GS58 | Five-neighbour classification, modular enumeration, exact probability inversion, four scans, anonymised four-hit tests and recurrence witnesses | The frequency limits use GS57. Checkpoints share primes, and the local plan has no independent timestamp. |
 | GS59 | Isolated counts, finite reconstruction, a survey of 10,000 panels, small extremal examples and the depth-512 comparison | The histogram benchmark assumes independent draws. The construction uses chosen panels and selected covering primes. |
 | GS60 | A depth-831 witness, anonymous reconstruction, 399 independent choices and every single sign change at the original panel | The finite counts assume exact answers and the given groups. The asymptotic refinement invokes a preprint. |
+| GS61 | Seven-bit comparison, distance bounds and smaller minors | The 397 fixed groups are essential to the conclusion. |
 
 The GS56 fit uses the distinct four-positive sets once each. The later interval contains primes strictly above 300,000,000 through 350,000,000. Summing the pattern counts is a count across three different catalogues. A prime can contribute to more than one catalogue.
 
@@ -75,6 +84,7 @@ The release manifests cover the files in each study. They were refreshed for the
 
 ## Priorities for independent review
 
+* Rebuild the seven-bit count in [GS61](gs61/ceiling.pdf#page=5). Inspect the integral basis argument on page 3, the normalized signs on page 7 and the exact two-distance contradiction on page 8.
 * Verify [the GS60 cofactor certificate](gs60/concentration.pdf#page=5), the four-row determinant expansion, the two-by-two reduction on page 10 and the distance restriction on page 11. Check the [two anonymous endpoint lists](gs60/data/family.json) for all 399 pairs.
 * Rebuild the 401-switch example from the [masked table](gs59/data/extra401.json). Check the 3-adic valuation of the individual Smith entries. Check the rank argument and the ray class construction on pages 6 and 14.
 * Derive the conditional weights in GS58 directly from the finite prime laws in GS57. Check the inversion when the smallest nonzero Smith exponent exceeds one and repeat the anonymous test on a fresh catalogue.
@@ -87,4 +97,4 @@ The release manifests cover the files in each study. They were refreshed for the
 
 ## Rebuilding the reading material
 
-Run `python3 build.py` in the desired study folder for its standalone HTML. For GS54–60 the optional `node browser.cjs` checks require Playwright Core and Chrome. The PDFs are built with two passes of pdfLaTeX on [relations.tex](gs54/relations.tex), [four.tex](gs55/four.tex), [local.tex](gs56/local.tex), [maximum.tex](gs57/maximum.tex), [frequency.tex](gs58/frequency.tex), [depth.tex](gs59/depth.tex) and [concentration.tex](gs60/concentration.tex), respectively. Run `python3 check_witnesses.py --build` in the repository root to regenerate the GS57 diagram. Build in a separate copy when comparing the published hashes, since toolchain differences can change PDF bytes.
+Run `python3 build.py` in the desired study folder for its standalone HTML. For GS54–61 the optional `node browser.cjs` checks require Playwright Core and Chrome. The PDFs are built with two passes of pdfLaTeX on [relations.tex](gs54/relations.tex), [four.tex](gs55/four.tex), [local.tex](gs56/local.tex), [maximum.tex](gs57/maximum.tex), [frequency.tex](gs58/frequency.tex), [depth.tex](gs59/depth.tex), [concentration.tex](gs60/concentration.tex) and [ceiling.tex](gs61/ceiling.tex), respectively. Run `python3 check_witnesses.py --build` in the repository root to regenerate the GS57 diagram. Build in a separate copy when comparing the published hashes, since toolchain differences can change PDF bytes.
