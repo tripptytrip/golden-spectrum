@@ -1,0 +1,14 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Universality.tribonacci_cube' depends on axioms: [propext, Quot.sound]
+'Golden.Universality.change_basis' depends on axioms: [propext, Quot.sound]
+'Golden.Universality.cubic_index' depends on axioms: [propext, Quot.sound]
+'Golden.Universality.index_scale' depends on axioms: [propext, Quot.sound]
+'Golden.Universality.displacement' depends on axioms: [propext, Quot.sound]
+'Golden.Universality.three_steps' depends on axioms: [propext]
+'Golden.Universality.odd_steps' depends on axioms: [propext]
+'Golden.Universality.read_back' depends on axioms: [propext, Quot.sound]
+'Golden.Universality.one_tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Universality.carry_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Universality.carry_mod' depends on axioms: [propext, Quot.sound]
+'Golden.Universality.carry_lift' depends on axioms: [propext, Quot.sound]
+All 12 declarations passed the dependency audit.

@@ -1,6 +1,14 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs70/clock.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs71/universal.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 23 December 2026 · [v0.16.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.16.0) · Seven bases and a sharp measurement count
+
+[GS71](gs71/README.md) asks which relationships survive a change of recurrence and which depend on the observation. The [arithmetic transfer](gs71/universal.pdf#page=4) works for a fixed ratio shared across points. [A counterexample](gs71/universal.pdf#page=12) uses the ordinary plastic trace.
+
+* All 21 mixed pairs in each of two samples agreed on the exact point equations before and after a move. The inferred displacement gave a [new prediction](gs71/data/repeat/prediction.txt) within one tick in all 42 new clocks, exact in 30.
+* A follow-up using the recovered affine coordinates gives [the sharp count](gs71/universal.pdf#page=2). Four directions need nine fixed positions. This recovered [all labels when they varied](gs71/data/probes-report.txt). Constant labels remain ambiguous.
+* The [tribonacci identity](gs71/universal.pdf#page=11) explains the lower threshold on primes and the threefold change of period. The related base reproduced the position and label in all 3,852 recorded comparisons.
 
 ## 23 December 2026 · [GS70A supplement](clock-relations/README.md) · Which relations survive the clocks?
 

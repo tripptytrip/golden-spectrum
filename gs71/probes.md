@@ -1,0 +1,5 @@
+# GS71 · Designed measurements after both samples
+
+Rowan, 23 December 2026. Exploratory extension. Both seven-system samples and the 64-point results were known before choosing the new points. The sharp bound and plan below precede computing the four new points.
+
+Use the recovered frame with origin point 25 and axes to 32, 42, 45 and 50. Add four measurements at five times each displacement from that origin. Keep every prime, all factors and both scoring sets fixed. Predict that the nine positions give the hidden ternary labels of the entire four-dimensional affine table whenever they vary, and every coarse position even when the labels are constant. The five-step carry has seven distinct values modulo T for T at least seven. For a universal lower bound, compare an affine clock to itself plus one. Every nonzero binary pattern on a chosen basis needs an additional reading with residue two. The product of the corresponding linear factors must have degree at least the dimension. The lower bound is about fixed settings for arbitrary affine clocks.

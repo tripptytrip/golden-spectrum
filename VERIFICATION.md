@@ -1,8 +1,15 @@
 # Verification and limits
 
-[Golden Spectrum](README.md) · [Progress](PROGRESS.md) · [Hypothesis](HYPOTHESIS.md) · Study plans for [GS54](gs54/plan.md), [GS55](gs55/plan.md), [GS56](gs56/plan.md), [GS57](gs57/plan.md), [GS58](gs58/plan.md), [GS59](gs59/plan.md), [GS60](gs60/plan.md), [GS61](gs61/plan.md), [GS62](gs62/plan.md), [GS63](gs63/plan.md), [GS64](gs64/plan.md), [GS65](gs65/plan.md), [GS66](gs66/plan.md), [GS67](gs67/plan.md), [GS68](gs68/plan.md), [GS69](gs69/plan.md) and [GS70](gs70/plan.md)
+[Golden Spectrum](README.md) · [Progress](PROGRESS.md) · [Hypothesis](HYPOTHESIS.md) · Study plans for [GS54](gs54/plan.md), [GS55](gs55/plan.md), [GS56](gs56/plan.md), [GS57](gs57/plan.md), [GS58](gs58/plan.md), [GS59](gs59/plan.md), [GS60](gs60/plan.md), [GS61](gs61/plan.md), [GS62](gs62/plan.md), [GS63](gs63/plan.md), [GS64](gs64/plan.md), [GS65](gs65/plan.md), [GS66](gs66/plan.md), [GS67](gs67/plan.md), [GS68](gs68/plan.md), [GS69](gs69/plan.md), [GS70](gs70/plan.md) and [GS71](gs71/plan.md)
 
-The seventeen folders include source, saved observations, checksums, papers and offline demonstrations. The finite checks require no prime distribution theorem. [GS56, page 17](gs56/local.pdf#page=17) gives the local reduction. GS57 addresses the arithmetic existence question raised on [page 10 of GS55](gs55/four.pdf#page=10).
+The eighteen folders include source, saved observations, checksums, papers and offline demonstrations. The finite checks require no prime distribution theorem. [GS56, page 17](gs56/local.pdf#page=17) gives the local reduction. GS57 addresses the arithmetic existence question raised on [page 10 of GS55](gs55/four.pdf#page=10).
+
+## GS71 proof and verification
+
+* The [upper bound and polynomial lower bound](gs71/universal.pdf#page=2) concern fixed integer settings on all affine clocks with three subdivisions. The experiment uses four settings beyond the original point set. Recovering a hidden coordinate system is a separate task.
+* The [initial plan](gs71/plan.md), [second sample](gs71/repeat.md) and [follow-up design](gs71/probes.md) distinguish the stages. The plans are local records. Row labels are hidden in the reader and used for scoring. The selected clocks have 70 distinct prime values.
+* The [full replay](gs71/README.md#reproduce-the-work) enumerates the primes, walks scalar recurrences independently, and repeats the grid, displacement and nine-position tests. The [12 Lean declarations](gs71/lean/Universality.lean) cover local arithmetic. The general lower bound and [finite-exception theorem](gs71/universal.pdf#page=6) are written proofs.
+* The seven systems use a designed observation. Availability of arbitrarily large qualifying primes for the other systems and an extension to greedy digit dynamics remain open here.
 
 ## GS70A supplement
 

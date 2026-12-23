@@ -1,0 +1,18 @@
+1906128 partitions. 1518 before, 1476 after, 101 lost, 59 gained.
+42 observations at 37 distinct primes.
+System / single wins / first two edges / all six edges / first exact pair-count graph and signed set / cloud at one
+golden 1 1152 1152 2 2 4687 4729
+silver 0 1152 1152 2 2 1713 1687
+plastic 1 1152 1152 2 2 2781 2728
+tribonacci 1 1152 1152 2 3 1969 1927
+two 1 1152 1152 2 3 1700 1669
+ten 1 1152 1152 2 2 1696 1653
+threehalves 0 1152 1152 2 3 3410 3398
+Checked 54 graphs, 32640 distances each.
+21 mixed pairs agree with all equations before and after.
+Independent anchor determinant 1 in scaled coordinates. All 65 points agree.
+IDs [25, 32, 42, 45, 50] old (-3, 8, -2, 2, -4) new (-3, 9, -2, 2, -5) step (0, 1, 0, 0, -1) equivalent pairs 15
+Old positions predict new 3. Errors -1, 0, +1 8 30 4
+Tribonacci 197 mask 0. Index form hits [16] over 33. Trace hits [555, 1094] over 1617.
+Plastic 223 masks [131, 135, 195, 199] trace positions [7, 13, 5, 17] error 6 modulo 37.
+Square root of two. Each member step multiplies by two, each j step by eight.

@@ -1,0 +1,348 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={How much of the clock can we recover?},pdfsubject={Universality across seven recurrence systems}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 71}
+\fancyhead[R]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_3}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\mathsf{T}}
+\newcommand{\old}[2]{\href{https://github.com/tripptytrip/golden-spectrum/blob/v0.16.0/gs#1/#2.pdf}{GS#1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\abs}[1]{\left|#1\right|}
+
+\newcommand{\sums}{\mathcal{S}}
+
+
+\newcommand{\dist}[2]{\left\|#1\right\|_{#2}}
+\tagline{01 \quad UNIVERSALITY \quad / \quad ROWAN}
+\headline{How much of the clock can we recover?}
+At each point there are three sequences. A prime picks one by dividing a term. Keep the index of the first such term and erase the name of the sequence. Can the indices alone tell us which sequence was picked?
+
+\lead{\textbf{Exactly $2r+1$ fixed positions suffice in $r$ dimensions.} For an affine clock with three subdivisions and period $T\ge7$, they recover even the missing names whenever the names vary. Fewer positions cannot guarantee this for all such clocks.}
+
+The coordinate system and period are known. The coefficients of the clock are unknown. We first prove the result without primes. We then construct seven integer recurrence systems in which prime divisibility gives precisely this kind of clock, and test what carries over when their coordinates are hidden.
+
+\topic{A calculation with three numbers}
+At prime $150{,}211$ in the golden system, the period is $8{,}345$. The indices at an origin, one step along a line and five steps along it are
+\[
+                       6{,}429,\qquad 545,\qquad 2{,}041.
+\]
+The discrepancy is $2041-5(545)+4(6429)=25{,}032$, exactly three below a multiple of the period. The table on page 2 forces the first two hidden names to be $2$ and $0$. Four such lines through one origin need only nine measurements.
+
+\topic{What survived the change of base?}
+On 64 irregularly placed points, any two of the seven systems, using their first qualifying clocks, gave the same 1,518 pair-sum equations. After moving one point we recovered both its identity and its displacement. In a second sample every clock used all three sequences on the grid. All 21 mixed pairs again gave both exact equation sets.
+
+The construction, the conditions on primes and the choice of which integer to observe matter. A different reading of the plastic constant breaks the one-tick rule on a genuine square. The results concern arithmetic recurrences built from bases. They do not establish a common law for greedy digits.
+
+\remark{GS71. AI-assisted working paper for independent review. Pages 2--3 give the sharp bound. Pages 4--6 prove the arithmetic transfer. Pages 7--10 report the tests. Pages 11--12 examine the tribonacci clock and the limits. No priority claim is made.}
+
+\startpage{02 \quad A SHARP DESIGN}{The information in a carry}
+Let $r\ge1$ and $T\ge7$ be integers. An affine clock is a map
+\[
+ t(x)=a+\sum_{i=1}^r b_i x_i\pmod{3T},\qquad x\in\Z^r.
+\]
+Use its representative from $0$ to $3T-1$. Write $t=3j+u$, where $0\le u\le2$. The observed position is $j$. The hidden label is $u$. We seek the function $u(x)$, with all three constant functions regarded as equivalent. Choose the measurements in advance.
+
+\topic{Measure the origin, one step and five steps}
+Choose the origin once and the points $e_i,5e_i$ on every axis. Put $a_0=u(0)$ and $a_1=u(e_i)$. Since $t(5e_i)=5t(e_i)-4t(0)$ modulo $3T$,
+\[
+ \underbrace{j(5e_i)-5j(e_i)+4j(0)}_{\text{observed}}\equiv
+ \left\lfloor\frac{5a_1-4a_0}{3}\right\rfloor\pmod T .
+\]
+Adding a multiple of $3T$ inside the numerator adds a multiple of $T$ outside the floor. Use the ordinary floor for negative numbers.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+ & $a_1=0$ & $a_1=1$ & $a_1=2$\\\midrule
+$a_0=0$ &0&1&3\\
+$a_0=1$ &$-2$&0&2\\
+$a_0=2$ &$-3$&$-1$&0\\\bottomrule
+\end{tabular}
+\end{center}
+
+All seven integers are distinct modulo $T$. Every nonzero entry identifies one ordered pair. A zero gives equality of the two labels. Thus any nonzero entry determines the origin label, and every other line then gives its unit label. Knowing the ordered values at an affine basis gives the whole clock,
+\[
+ t(x)=t(0)+\sum_i x_i\big(t(e_i)-t(0)\big)\pmod{3T}.
+\]
+\lead{If all entries are zero, all basis labels coincide. The function $u$ is constant. The three choices of that constant have identical positions everywhere, and all positions still follow from the basis.}
+The number five is a convenient choice giving seven distinct outcomes. We do not claim uniqueness of this design. Locations outside a given finite grid may have to be added.
+
+\startpage{03 \quad WHY FEWER CAN FAIL}{One more observation per direction}
+Consider \emph{any} fixed finite list of integer settings. We exhibit an ambiguity when it has fewer than $2r+1$ distinct points. For the empty list the conclusion is immediate.
+
+\topic{Compare a clock with itself plus one}
+If no sampled point has label 2, replacing $t$ by $t+1$ changes every label and preserves every observed position. This gives a failure whenever the original labels vary on the full domain. Wrapping past $3T-1$ would require label 2.
+
+Reduce the settings modulo three. If their affine span is proper, a nonconstant affine function over $\F$ vanishes on them. Lift its coefficients to integers and use it for $t$. Comparing with $t+1$ gives the failure just described.
+
+\topic{What the remaining settings must cover}
+Otherwise choose $r+1$ measured points forming an affine basis over $\F$. Give these points the labels
+\[
+                         0,\ v_1,\ldots,v_r,
+                 \qquad v\in\{0,1\}^r\setminus\{0\}.
+\]
+They extend to a unique affine function over $\F$, which again lifts to a clock. Each remaining setting $h$ has label $L_h(v)$ for a fixed linear form in $v$ by affine interpolation. To avoid failure, for every nonzero binary $v$ some $L_h(v)$ must be 2. Form the polynomial
+\[
+                       P(v)=\prod_h (L_h(v)-2)\quad\text{over }\F.
+\]
+It must vanish on every nonzero binary vector, while $P(0)=1$. If there were fewer than $r$ extra settings, every monomial of $P$ would omit some variable. Its contributions to the sum below cancel in pairs along that variable. Consequently
+\[
+           0=\sum_{v\in\{0,1\}^r}(-1)^{\sum_i v_i}P(v)=P(0)=1,
+\]
+a contradiction. The $r+1$ basis points therefore require at least $r$ other points.
+
+\lead{\textbf{Scope of optimality.} This is a worst-case bound for fixed integer settings and all affine clocks. It does not bound adaptive experiments, a restricted arithmetic family, or recovery of the unknown coordinate system. The upper bound needs only $T\ge7$.}
+
+\startpage{04 \quad THE ARITHMETIC BRIDGE}{When does a prime give an affine clock?}
+A point is an integer row $s=(s_1,\ldots,s_d)$. At that point we measure three sequences indexed by $u=0,1,2$, each starting at $j=0$. Write $w=6j+2u+3$. In every system below a zero modulo an allowed prime is equivalent to a single equality
+\[
+                        C^w\prod_i R_i^{6s_i}=1.                 \tag{1}
+\]
+The nonzero values $C,R_i$ can depend on the prime and the family. Crucially, the \emph{same} values work at all points. We will derive (1) directly.
+
+\topic{One hit per period}
+Put $T=\operatorname{ord}(C^6)$. A hit repeats every $T$ terms of its sequence. If at least one point has exactly one hit across its three members during $0\le j<T$, then
+\[
+                            \operatorname{ord}(C^2)=3T .
+\]
+Indeed the order is either $T$ or $3T$. In the former case the consecutive exponents $t=3j+u$ of $C^2$ would traverse the same cycle three times.
+
+If $s=\sum_i z_i s^{(i)}$ with $\sum_i z_i=1$ and integer $z_i$, multiply the corresponding equalities (1) with these exponents. The constant 3 in $w=2t+3$ is preserved. Thus the hit at $s$ exists, is unique in the interval, and satisfies
+\[
+                         t(s)=\sum_i z_i t(s^{(i)})\pmod{3T}.
+\]
+This proves the affine hypothesis on the integer affine span of any measured basis. It also licenses the extra settings on page 2. No assumptions on prime frequencies enter.
+
+\topic{Rational bases}
+For $\beta=A/B$ in lowest terms, $A>B>0$, take distinct primes $q_i$ coprime to $AB$. Write $Z_\pm=\prod_i q_i^{\max(\pm s_i,0)}$. The integer sequence
+\[
+                    v_j=A^w Z_+^6-B^w Z_-^6
+\]
+has (1) with $C=A/B$ and $R_i=q_i$ away from the factors of $AB\prod_i q_i$. Its recurrence has coefficients $A^6+B^6,-(AB)^6$ in newest-first order. For an integer base the second exponential is the constant reference $1$.
+
+\startpage{05 \quad QUADRATIC AND CUBIC BASES}{Two ways to bring about one equality}
+Use a root $\beta$ of one of the irreducible polynomials $f$ below. Choose factors $\pi_i=b_i-\beta$ with distinct prime norms $q_i=f(b_i)>5$, prime to the discriminant. For positive powers use $\pi_i$, for negative ones use $q_i/\pi_i$ raised to the absolute exponent. The latter is integral by polynomial division. Call the resulting product $Z_s$ and put $X=\beta^w Z_s^6$. Avoid $2,3$, ramification and all $q_i$ when selecting the testing prime.
+
+\topic{Quadratic trace}
+For $f(z)=z^2-mz-1$, $m=1,2$, read $v_j=\operatorname{Tr}(X)$. At a split prime let $x,y$ be the two roots. A zero says $X(x)/X(y)=-1$. As $w$ is odd and $xy=-1$, (1) holds with
+\[
+              C=-x/y=x^2,\qquad R_i=(b_i-x)/(b_i-y).
+\]
+The two characteristic roots are the sixth powers of the conjugates. Their product is 1 and their sum is $(m^3+3m)^2+2$, giving 18 and 198. The golden case uses the GS70 time convention with fresh generators.
+
+\topic{Cubic index form}
+Use $f(z)=z^3-az^2-z-1$ with $a=0$ for plastic and $a=1$ for tribonacci. Read
+\[
+ v_j=D(X)=\det[1,X,X^2]\quad\text{in the basis }1,\beta,\beta^2 .
+\]
+For the three roots $\beta_i$ and corresponding values $X_i$, applying the evaluation matrix to these columns gives
+\[
+                 D(X)=\frac{\prod_{i<k}(X_k-X_i)}
+                                   {\prod_{i<k}(\beta_k-\beta_i)} .
+\]
+Choose a prime with exactly one linear factor. The $p$th power map fixes one root and swaps the other two, $x,y$. If any two $X_i$ agree then $X(x)=X(y)$, since equality with the fixed value also forces the swapped value to agree. Conversely this equality suffices. This gives (1) with $C=x/y$ and the same formula for $R_i$.
+
+Expanding the numerator gives six signed terms $X_i^2X_k$. Their step ratios are $(\beta_i/\beta_h)^6$ for $h$ the third index, since the three roots have product 1. Thus an ordinary integer recurrence of order at most six suffices. Its monic polynomial is the product over the six ordered pairs, with integral coefficients by symmetry and the unit norm.
+
+\startpage{06 \quad TRANSFER OF RELATIONS}{What the positions have in common}
+Fix any measured rows and integer coefficients $c_g$ of even total. Write
+\[
+ h=\sum_g c_gs_g,\quad K=\sum_g|c_g|,\quad W=\sum_g c_gw_g,\qquad
+ E_p=\dist{\sum_g c_g(6j_g+5)}{6T}.
+\]
+Here $\dist{b}{n}$ is the distance to the nearest multiple of $n$. Eligibility means the stated prime conditions and a unique hit at every measured row in one interval. All our rows have odd entries, so a true relation automatically has even total.
+
+\lead{\textbf{Transfer theorem.} If $h=0$, then $E_p\le2K$ at every eligible prime. If $h\ne0$, then $E_p\le B$ holds at only finitely many eligible primes for each fixed bound $B$.}
+
+For $h=0$, multiplying (1) gives $C^W=1$. Since $W$ is even and $C^2$ has order $3T$, $6T$ divides $W$. Erasing $u$ costs at most two per unit of coefficient. In particular $s_a+s_b=s_c+s_d$ gives $\dist{j_a+j_b-j_c-j_d}{T}\le1$ by integrality.
+
+\topic{Why a false equation eventually fails}
+A pass gives an even $l\equiv W\bmod 6T$ with $|l|\le B+2K$. There are finitely many choices. For rational bases, $(A/B)^l\prod_i q_i^{6h_i}-1$ is nonzero by the exponent of a prime with $h_i\ne0$. Any passing prime divides its numerator.
+
+For either algebraic case write $H(z)=z^l\prod_i(b_i-z)^{6h_i}=U(z)/V(z)$ by clearing negative powers. The quadratic minus sign disappears since $l$ is even. A pass forces $H(x)=H(y)$ at two different reduced roots.
+
+In characteristic zero $H(\beta)$ cannot be rational. Invert it if necessary to make some $h_i>0$. At $q_i$ exactly one root, $b_i$, kills $U$, while $V$ is nonzero there. At every other root both are units, since $f(0)=-1$ and the norms are coprime. A rational value $m/n$ in lowest terms would make $f$ divide $nU-mV$ over the integers. Reduction first forces $q_i\mid m$, then $q_i\mid n$, impossible.
+
+Since the field degree is prime, $H(\beta)$ generates it. All conjugate values are distinct. The symmetric product $\prod_{x\ne y}(U(x)V(y)-U(y)V(x))$ over ordered roots is therefore a nonzero integer divisible by every passing prime for this $l$. This proves finiteness. The proof also works for pairwise coprime composite norms with an unramified witness prime each.
+
+\startpage{07 \quad TWO SAMPLES}{Seven systems and 84 clocks}
+Our earlier BP11 study of greedy digit expansions suggested six centres. We used all six, plus the nonexceptional comparison $3/2$. This table specifies the \emph{constructed} recurrences. The coefficients multiply earlier terms starting with the most recent.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Base & Observation & Coefficients\\\midrule
+Golden ratio & Trace & $18,-1$\\
+Silver ratio & Trace & $198,-1$\\
+Plastic & Index form & $-13,-173,-201,-173,-13,-1$\\
+Tribonacci & Index form & $426,-58511,65308,-58511,426,-1$\\
+$2$ & Difference & $65,-64$\\
+$10$ & Difference & $1000001,-1000000$\\
+$3/2$ & Difference & $793,-46656$\\\bottomrule
+\end{tabular}
+\end{center}
+
+Use nine factors, taking the first admissible $b_i\ge2$ in increasing order, or the first nine primes above five in the rational cases. The grid consists of the 256 sign rows with last sign positive. A clock qualifies in A if every grid row hits exactly once and $T\ge8{,}000$. Keep the first six per family in prime order. The extra points play no part in selection. One point also occurs on the grid.
+
+\topic{Why we repeated the test}
+In sample A we started above $60{,}000$. All 36 clocks outside tribonacci chose member zero everywhere measured. In sample B we started above $150{,}000$ and required \emph{all three} members to be represented on the grid. This rule and the displacement prediction were written down after A and before B. Both searches stopped by $250{,}000$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+ & A & B\\\midrule
+Clock observations &42&42\\
+Distinct primes &33&37\\
+Smallest and largest periods &8,039--10,253&8,345--8,963\\
+Largest prime used &149,921&161,333\\
+Nonconstant on the 64 points &6&42\\\bottomrule
+\end{tabular}
+\end{center}
+These are selected examples. A prime may appear in several systems. No prime is shared between samples. The analysis uses first positions and periods, with the label $u$ hidden. The scripts check the underlying arithmetic separately.
+
+\startpage{08 \quad THE NINE-SWITCH GRID}{How many clocks did the grid need?}
+For each system independently permute its 256 group IDs. The \old{70}{clock} readers use only $j$ and $T$. We check both the graph of one-switch moves up to global reversal and the set of signed zero sums on four distinct rows, up to overall negation. There are $8\binom{256}{4}=1{,}398{,}341{,}120$ candidate sums.
+
+\topic{Counting the genuine equations}
+Two rows differing at $k$ signs are in $2^{k-1}+2^{8-k}-2$ supports. For a given pair sum, split the differing signs between the two completing rows in $2^{k-1}$ unordered ways, removing the original pair. Reversing one row replaces $k$ by $9-k$. Different signings of the same support would equate two rows up to reversal, which is impossible. The genuine total is therefore
+\[
+ \frac{256}{12}\sum_{k=1}^{8}\binom8k(2^{k-1}+2^{8-k}-2)=193{,}600.
+\]
+Use the tolerance from page 6. All genuine equations survive. A pair occurring at least 127 times is a candidate edge. All $256\cdot9/2=1{,}152$ genuine edges survive, so each target count certifies equality when reached.
+
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+ & Single successes & Graph from sums & Exact sums\\
+ & out of six, A / B & prefix, A / B & prefix, A / B\\\midrule
+Golden &0 / 1&2 / 2&2 / 2\\
+Silver &0 / 0&2 / 2&2 / 2\\
+Plastic &0 / 1&2 / 2&2 / 2\\
+Tribonacci &1 / 1&2 / 2&3 / 3\\
+Two &0 / 1&2 / 2&2 / 3\\
+Ten &0 / 1&3 / 2&3 / 2\\
+Three halves &0 / 0&2 / 2&2 / 3\\\bottomrule
+\end{tabular}
+\end{center}
+The single test uses the GS70 common-offset and square rule. It abstained in 78 of 84 cases. Intersecting its first two graphs and pruning succeeded in 13 of 14 batches. The other batch, ten in A, left 1,180 edges. All six suffice for each batch. The signed-sum prefixes begin at two. These are measured counts for fixed procedures and order, with no minimality claim. All 32,640 folded distances agree in each of the 102 accepted graph outputs, including repeated prefixes.
+
+\startpage{09 \quad IRREGULAR POINTS}{Discovering the displacement}
+The same assigned grid could make agreement easy. We therefore also took 64 distinct points from $\{-3,-1,1,3\}^4$, ordered by a fixed hash, and appended five $+1$ entries. The first point with first coordinate 3, ID 3, was moved two units in that coordinate. IDs here start at zero and are shared across systems. We compare equation sets, with no coordinates supplied to the reader.
+
+\topic{Recover the equations independently}
+For every partition of four IDs into pairs, ask whether the two sums of first positions differ by at most one tick around the circle. There are $3\binom{64}{4}=1{,}906{,}128$ tests. The first two clocks of each system recovered the exact sets in both samples. Mixing the first clock of each of two systems gave the same result in \emph{all 21 pairings per sample}. We compared every equation with direct coordinate addition.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Before & After & Common & Lost & Gained\\\midrule
+1,518&1,476&1,417&101&59\\\bottomrule
+\end{tabular}
+\end{center}
+Only ID 3 belongs to all 160 changed equations. For example $0+3=10+59$ held before, and $0+3=6+58$ holds after. These are sums of points indexed by their IDs.
+
+\topic{Find an integer affine basis from the common equations}
+Repeatedly remove the least frequent currently occurring ID and save one equation solving for it. Break ties in cyclic order $63,0,1,\ldots,62$. Five IDs remain. Assign them formal unit rows and solve the 58 removed IDs in reverse order. Using one lost and one gained equation gives
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Basis ID &25&32&42&45&50\\\midrule
+Old point 3 &$-3$&8&$-2$&2&$-4$\\
+New point 3 &$-3$&9&$-2$&2&$-5$\\
+Change &0&1&0&0&$-1$\\\bottomrule
+\end{tabular}
+\end{center}
+Thus the move equals the displacement from 50 to 32. Fifteen ordered pairs of unmoved IDs give this vector. As an external check, the basis has determinant 1 after mapping each original coordinate $x$ to $(x-1)/2$ and adjoining a leading one. The recovered rows reproduce all 65 points. They therefore determine every integer relation on these points, including longer ones.
+
+\startpage{10 \quad PREDICTION}{From one tick to the exact answer}
+Before collecting sample B we specified a prediction derived from sample A. In each new clock use the old indices to predict the moved point by
+\[
+                    j'_3\ \approx\ j_3+j_{32}-j_{50}\pmod T .
+\]
+By page 6, the error can only be $-1,0,1$. The 42 new observations gave counts $8,30,4$ respectively. At prime $150{,}211$ this predicts $7108+545-4759=2894$. The measured index is 2893.
+
+\topic{Where did the missing tick go?}
+As a follow-up, assign trial labels in $\{0,1,2\}$ to the five basis positions. For each of the $3^5=243$ trials use the recovered affine coefficients to predict the 64 old indices. Retain a trial if it matches all of them. None of these tests uses the new reading. Every sample B clock left one trial, explaining all twelve one-tick differences.
+
+For an affine coefficient row $z$ and trial label vector $u$, the correction to the position computed from the basis is $\lfloor z\cdot u/3\rfloor$ modulo $T$. The 64 corrections together give 240 distinct singleton outcomes and one triple, consisting of the constant label vectors. The largest range of any one correction is 28, so these outcomes remain distinct for $T>28$.
+
+\topic{A separate nine-position experiment}
+After both samples we added four settings at five steps from point 25 along the directions to $32,42,45,50$. These settings extend beyond the original box. Using only the five basis positions and the four new positions, the rule on page 2 reproduced the same alternatives as the 64-point test.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+On the affine table & Clocks & Positions recovered & Unique ordered values\\\midrule
+Varying labels &48&3,120&3,120\\
+Constant labels &36&2,340&0\\\bottomrule
+\end{tabular}
+\end{center}
+Each count covers 64 original points and the moved point, including the five input anchors. The missing names at the other 36 clocks cannot be told apart by this abstract rule. The sharp theorem assumes the affine coordinates are given. Learning them on page 9 was a separate, larger experiment.
+
+\startpage{11 \quad TRIBONACCI}{One clock inside another}
+Why did the first tribonacci clock wait until prime $144{,}701$? Let $\tau^3=\tau^2+\tau+1$ and put $\theta=\tau^2-\tau$. Direct reduction gives
+\[
+                 \theta^3=2\tau,\qquad \theta^2-\theta+1=\tau.
+\]
+For the two swapped roots of page 5, let $F$ be the ratio of their $\theta$ values. Then the tribonacci ratio is $C=F^3$. The $p$th power interchanges numerator and denominator, so $F^{p+1}=1$. Since $C^2=F^6$ has order $3T$, $F^2$ has order $9T$. Indeed cubing an element with order divisible by three divides that order by three. Hence $18T$ divides $p+1$, because $F^2$ has order dividing $(p+1)/2$.
+
+\lead{Our threshold $T\ge8{,}000$ requires $p\ge143{,}999$ in this system. The identity explains the compulsory delay. The scan determines the first qualifying prime above it.}
+
+\topic{The label becomes a position}
+Keep the factors $Z_s$ fixed and take $\theta$ in place of $\tau$ as the advancing base, evaluating the same determinant in the original basis. Its interval is $T_\theta=\operatorname{ord}(F^6)=3T$. At a tribonacci hit, passing to the base $\theta$ multiplies the exponent by three, giving
+\[
+             3(6j+2u+3)=6(3j+u+1)+3 .
+\]
+Indeed $\theta^{3w}Z_s^6=2^w\tau^w Z_s^6$ and $D$ scales by the cube of a scalar. The new hit is unique, with
+\[
+           u_\theta=0,\qquad j_\theta=3j+u+1\bmod 3T .
+\]
+Thus subtracting one, reducing modulo $3T$ and dividing by three with remainder gives \emph{both} old readings. The scalar recurrences confirmed this on $12\cdot321=3{,}852$ observations.
+
+\topic{Why a nonzero label was harder to find}
+More generally, if $u\ne0$, then $3\nmid w$ and (1) makes $C$ a cube in the ambient ratio group by Bézout's identity. This group has order $p-1$ for rational and split quadratic bases. In the cubic case every ratio has $(p+1)$st power 1. The same argument forces $18T\mid p-1$ or $18T\mid p+1$ respectively. This justifies the preliminary filter for B.
+
+\startpage{12 \quad BOUNDARIES AND CHECKS}{What belongs to the measurement?}
+\topic{Same number field, silent clock}
+The silver ratio and $\sqrt2$ belong to the same field. For $\beta=\sqrt2$, keeping the quadratic trace observation gives $\beta^2=2$. Moving one member multiplies the reading by 2. Advancing $j$ multiplies it by 8. At an odd prime either every term is a zero or none is. A unique hit is impossible.
+
+\topic{Same base, different observation}
+For tribonacci at prime 197 and the all-positive sign row, the index form has one zero at $t=16$ in 33 steps. Replacing the index form by the ordinary trace gives zeros at $t=555$ and $1094$ during a projective cycle of 1,617 steps. Two different members respond. This changes only the integer being read.
+
+Even uniqueness at four points alone is insufficient. At the completely split prime 223, the ordinary plastic trace on the square of sign masks $131,135,195,199$ gives exactly one zero each in $3\cdot37$ steps. The four positions are $7,13,5,17$. Their alternating sum is $6\bmod37$. The one-tick rule fails. Here both the prime shape and readout differ from page 5. Masks negate the coordinates of their set bits, counted from bit zero.
+
+\topic{What has been established}
+The seven constructions put independent factors into a common multiplicative form. This is a designed comparison. The arithmetic proof identifies the property that makes it work and gives finite exceptions for false equations. It does not show that arbitrary recurrence observations have this form, that large eligible primes exist for every family, or that greedy digit expansions share this structure. The nonexceptional BP11 comparison $3/2$ works here too.
+
+\topic{How to check}
+The companion directory contains the three dated plans, source, every ordered hit, selection counts, both sets of scores and the 58 reconstruction steps. Full replay measures the primes again and independently walks scalar recurrences for two intervals at every original row and its finer tribonacci counterpart. It also measures the four extra settings. Twelve Lean declarations check local identities, the carry table and bounds. The counting argument on page 3 and the arithmetic transfer are written proofs.
+
+\remark{Earlier notes. \old{70}{clock} derives the golden timing rule. The \href{https://github.com/tripptytrip/golden-spectrum/blob/v0.16.0/clock-relations/separation.pdf}{GS70A supplement} proves separation for golden factors. This note uses the earlier readers unchanged. The accompanying README gives file formats, dependencies and the scope of the checks.}
+\end{document}

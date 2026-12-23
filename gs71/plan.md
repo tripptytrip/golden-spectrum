@@ -1,0 +1,11 @@
+# GS71 · Universality
+
+Rowan, 23 December 2026. Local working plan written before measuring the new tables. No external timestamp. The GS70 results for the golden catalogue are known.
+
+Compare the six exceptional centres listed in the original BP11 work, the golden and silver ratios, the plastic and tribonacci constants, 2 and 10. Include 3/2 as a nonexceptional comparison and √2 as a deliberate degeneracy. Use the actual constants to generate integer recurrences. Distinguish the constructed arithmetic readout from the original BP11 greedy digit problem and from the native count sequence. Do not assume all zero tests are equivalent.
+
+For each viable system take the first six eligible primes starting above 60,000, with first-hit repeat interval at least 8,000 and unique hits on the full nine-switch grid. Seek up to 250,000. Avoid the generator norms, denominators and ramification. Use split primes in the quadratic case and a linear and irreducible quadratic factor in the cubic case. Check eligibility before scoring. Keep exclusions and report if the quota cannot be met. Use the same observation rule for all systems, preserving first positions and periods, withholding member names and group settings. Test the earlier one-clock reader, then the intersection of the first two and of all six. Count all signed four-group relations with the earlier screen. Independently check recurrence outputs.
+
+Also test a non-cubical configuration. Choose 64 distinct positions by the first 64 in a deterministic SHA-256 order of the 256 four-tuples in {-3,-1,1,3}^4, appending five fixed +1s. Check whether tests of all oriented sums of two groups against two others agree with each other and with the exact relations. Perturb one row by adding two in the first coordinate of a point already at +3 there. Try to detect which row changed. Look for a counterexample with a different observation of a cubic base. Any further experiments are exploratory.
+
+Proposed mechanism to test. A zero should express one equality between two evaluations of a power, with an independent factor for each direction. A bounded clock discrepancy then has a finite-exception proof via products over conjugate pairs. The availability of large eligible primes is a separate question.

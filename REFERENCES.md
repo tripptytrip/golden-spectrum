@@ -1,8 +1,14 @@
 # Related work and terminology
 
-[Golden Spectrum](README.md) · [GS70 paper](gs70/clock.pdf) · [GS69 paper](gs69/balanced.pdf) · [GS68 paper](gs68/directions.pdf) · [GS67 paper](gs67/visible.pdf) · [GS66 paper](gs66/gap.pdf) · [GS65 paper](gs65/hierarchy.pdf) · [GS64 paper](gs64/missing.pdf) · [GS63 paper](gs63/structure.pdf) · [GS62 paper](gs62/through.pdf) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
+[Golden Spectrum](README.md) · [GS71 paper](gs71/universal.pdf) · [GS70 paper](gs70/clock.pdf) · [GS69 paper](gs69/balanced.pdf) · [GS68 paper](gs68/directions.pdf) · [GS67 paper](gs67/visible.pdf) · [GS66 paper](gs66/gap.pdf) · [GS65 paper](gs65/hierarchy.pdf) · [GS64 paper](gs64/missing.pdf) · [GS63 paper](gs63/structure.pdf) · [GS62 paper](gs62/through.pdf) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
 
 This is a targeted comparison with established results. A full search for prior work on the combined theorem remains open.
+
+## Comparing recurrences in GS71
+
+[The transfer argument](gs71/universal.pdf#page=6) extends the [golden separation proof](clock-relations/separation.pdf) by multiplying over ordered conjugate pairs. The cubic observation comes from the Vandermonde determinant. The [lower bound](gs71/universal.pdf#page=3) uses the elementary alternating sum of a polynomial on a Boolean cube. The proof is included in full.
+
+The choice of constants comes from Michael’s original BP11 exploration of greedy digit expansions. The [definitions](gs71/model.py) and [comparison](gs71/README.md) are self-contained. The seven recurrences are new test constructions for this study. Priority for the combined statements has not been checked.
 
 ## First-hit positions and product settings in GS70
 

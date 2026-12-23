@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven bases, one test · GS71</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:system-ui,sans-serif;color:#123637;background:#f5f4ee;--teal:#006d68;--rust:#a24023;--line:#c8d5ce;--mint:#e3f3ee;--peach:#f8e6da}
+body{margin:0;padding:0 18px 30px}
+main,header,footer{max-width:1070px;margin:auto}
+header,footer{padding:22px 0 15px;display:flex;justify-content:space-between;border-bottom:1px solid #9ab7ae;align-items:center;gap:12px}
+footer{margin-top:26px;border:0;align-items:flex-start}
+p{line-height:1.5;margin:.55em 0}
+small,.meta,footer{font-size:.84rem;line-height:1.5;color:#45635f}
+a{color:#00625c;text-underline-offset:3px}
+.tag,.meta{font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.105em;color:var(--teal)}
+.rust{color:var(--rust)}
+h1,h2{font-weight:500;letter-spacing:-.035em;font-family:Georgia,serif;margin:0;line-height:1.08}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);margin:25px 0 12px}
+h2{font-size:clamp(1.6rem,3.2vw,2.1rem);margin:8px 0 14px}
+.lead{max-width:770px;font-size:1.09rem}
+nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+nav{margin:22px 0 14px}
+button,select{border:1px solid #a6bdb4;background:#fffeff;color:#133b39;font:inherit;cursor:pointer;font-size:.93rem;font-weight:600;min-height:38px;border-radius:7px;padding:7px 13px}
+button:hover,select:hover{border-color:#005c57}
+button[aria-pressed=true]{color:white;background:#075d57;border-color:#075d57}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d58127;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+.box{background:#fffefa;border-radius:15px;padding:22px;border:1px solid var(--line);min-width:0}
+
+h1{max-width:925px}
+body{font-variant-numeric:tabular-nums}
+button{min-height:40px}
+section{margin-top:18px}
+.grid{align-items:stretch}
+.row{gap:10px}
+.controls{display:flex;flex-wrap:wrap;gap:.7rem;align-items:end;margin:14px 0 22px}
+label{display:flex;flex-direction:column;gap:5px}
+h3{font-size:1.04rem;margin:.45em 0 .25em}
+strong{font-weight:690}
+table{width:100%;border-collapse:collapse;text-align:center;margin:14px 0}
+td,th{padding:.56rem .36rem;border-bottom:1px solid var(--line);font-size:.96rem}
+th{font-weight:650}
+thead th{font-size:.8rem;color:#476660}
+td.hl{background:#945027;color:#fff;font-weight:bold;border-radius:5px}
+tr.chosen{background:var(--mint)}
+tr.chosen button{background:#075d57;color:white}
+th button{background:none;border:1px solid #d1ddd8;padding:5px 11px;font-size:.89rem}
+.note{background:var(--mint);padding:14px 16px;border-radius:10px;line-height:1.47;margin-top:16px}
+.rust.note{background:var(--peach)}
+.band{background:#103d3b;color:#fff;border-radius:14px;padding:23px 25px;margin-top:17px}
+.band .meta,.band small{color:#aedfd2}
+.band .answer{font-family:Georgia,serif;font-size:1.55rem;line-height:1.35;margin:.25em 0}
+.band p{max-width:800px}
+.band button{margin-top:8px;background:none;color:white}
+.visual{width:100%;display:block;overflow:visible}
+#expr{font-size:1.04rem;font-weight:bold;color:var(--rust)}
+.num{font-size:1.9rem;line-height:1.18;display:block;font-family:Georgia,serif;color:#0c5149}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
+.stats div{background:#f0f4ed;border-radius:9px;padding:14px 10px;min-width:0}
+input{accent-color:#006d68;width:100%;margin:12px 0}
+#bound{font-family:Georgia,serif;font-size:1.6rem}
+footer a{white-space:nowrap}
+footer{border-top:1px solid #94aca5}
+@media(max-width:830px){.grid{grid-template-columns:1fr}header,footer{flex-wrap:wrap}.box{padding:18px}h1{font-size:2.75rem}}
+@media(max-width:530px){body{padding:0 12px 18px}.box,.band{padding:16px}.tag,.meta{font-size:.68rem}h1{font-size:2.35rem}nav{gap:5px}button,select{font-size:.88rem}td,th{padding:.42rem .2rem;font-size:.86rem}.lead{font-size:1rem}.stats div{padding:11px 6px}.num{font-size:1.48rem}header{padding:16px 0 10px}.stats{gap:5px}label{max-width:100%}}
+@media(max-width:360px){button,select{padding:5px 9px}th,td,thead th{font-size:.76rem}.box,.band{padding:12px}.stats{grid-template-columns:1fr}.stats div{display:flex;align-items:center;justify-content:space-between}th button{padding:3px 7px}.band .answer{font-size:1.35rem}}
+</style>
+<header><span class="tag">Golden Spectrum &nbsp; / &nbsp; 71</span><small>23 December 2026 &nbsp; · &nbsp; Offline edition</small></header>
+<main>
+<h1>Which sequence did the prime pick?</h1>
+<p class="lead">Every point has three sequences labelled 0, 1 and 2. A prime picks one by dividing a term. Keep only the position of the first such term. Can we recover the missing labels?</p>
+<nav id="bases" aria-label="Recurrence system"></nav>
+<div class="controls">
+ <label><span class="meta">Sample</span><select id="sample"><option value="0">B · All labels on the grid</option><option value="1">A · Original sample</option></select></label>
+ <label><span class="meta">Prime</span><select id="prime"></select></label>
+ <div id="clock"></div>
+</div>
+<section class="grid">
+<div class="box">
+<div class="meta">01 &nbsp; / &nbsp; Take nine readings</div>
+<h2>Four lines, one origin</h2>
+<p>The origin is point 25. Read it once, then take two readings on each line. Choose a line to examine the calculation.</p>
+<div id="origin" class="note"></div>
+<table aria-label="First positions and discrepancies">
+<thead><tr><th>Line to</th><th>Step 1</th><th>Step 5</th><th>Carry</th></tr></thead>
+<tbody id="lines"></tbody></table>
+<small>At step five we extend the same line beyond the original set of points. The numbers in the middle columns are measured first-hit positions.</small>
+</div>
+<div class="box">
+<div class="meta">02 &nbsp; / &nbsp; Read the carry</div>
+<h2 id="axis"></h2>
+<svg class="visual" id="diagram" viewBox="0 0 420 97" role="img" aria-label="A number line with the observed readings at steps zero, one and five"></svg>
+<p id="expr"></p><small id="reduce"></small>
+<table aria-label="Carry by hidden label at the origin and at step one">
+<thead><tr><th>Origin ↓</th><th>Step 1 = 0</th><th>1</th><th>2</th></tr></thead>
+<tbody id="lookup"></tbody></table>
+<div class="rust note" id="explain"></div>
+</div>
+</section>
+<div class="band" aria-live="polite">
+<div class="meta">03 &nbsp; / &nbsp; Combine all four lines</div>
+<div id="result" class="answer"></div>
+<p id="reason"></p>
+<button id="show" aria-expanded="false">Check against the recorded labels</button>
+<p id="truth" hidden></p>
+</div>
+<section class="grid">
+<div class="box">
+<div class="meta">04 &nbsp; / &nbsp; Make a prediction</div>
+<h2>Where did point 3 go?</h2>
+<p>All seven systems found the same displacement. Point 3 moved by the step from point 50 to point 32. Add that difference to its old position and wrap around the clock.</p>
+<p id="move"></p>
+<div class="stats">
+ <div><small>Three terms</small><span class="num" id="rough"></span></div>
+ <div><small>Nine readings</small><span class="num" id="fine"></span></div>
+ <div><small>Measured</small><span class="num" id="seen"></span></div>
+</div>
+<p id="precision"></p>
+<small>In B, the three-term prediction was exact 30 times and off by one tick 12 times. The nine-reading method used the recovered coordinates and four additional settings.</small>
+</div>
+<div class="box">
+<div class="meta">05 &nbsp; / &nbsp; Change the dimension</div>
+<h2>How many readings?</h2>
+<label for="dim">Choose the number of independent directions</label>
+<input id="dim" type="range" min="1" max="25" value="4">
+<div id="bound" aria-live="polite"></div>
+<div class="note">One shared origin and two points per direction give the sharp count. A fixed set with fewer readings always leaves some pair of varying label patterns indistinguishable.</div>
+<p>The proof assumes an affine map into a clock with three subdivisions, a known coordinate system and a period of at least seven. Learning the coordinates is a separate experiment.</p>
+</div>
+</section>
+<section class="box">
+<div class="meta">06 &nbsp; / &nbsp; The limit</div>
+<h2>When the rule breaks</h2>
+<p>The seven recurrences were built so that each hit expresses one equality between two values. Read the ordinary trace of the plastic constant instead, at prime 223. On a genuine square the four positions are 7, 13, 5 and 17. Their alternating sum is six on a 37-tick clock. The one-tick guarantee fails.</p>
+<p>The measurements concern divisibility in these recurrences. The question of a common structure in greedy digit expansions remains separate.</p>
+</section>
+</main>
+<footer><span>Working paper for independent review · All 84 observations are stored in this file.</span><a href="https://github.com/tripptytrip/golden-spectrum/tree/v0.16.0/gs71">Proof and data ↗</a></footer>
+<script>
+'use strict';
+const {table,ids,new:target}=@@READINGS@@;
+const labels=['Golden ratio','Silver ratio','Plastic','Tribonacci','2','10','3/2'];
+const kinds=['Quadratic trace','Quadratic trace','Cubic index form','Cubic index form','Rational difference','Rational difference','Rational difference'];
+const $=s=>document.getElementById(s),fmt=x=>x.toLocaleString('en-GB'),floor=Math.floor;
+const mod=(v,m)=>((v%m)+m)%m, signed=n=>n<0?'−'+(-n):String(n);
+const j=k=>floor(k/3);
+let base=0,axis=0;
+labels.forEach((s,i)=>{
+ const b=document.createElement('button');b.textContent=s;
+ b.onclick=()=>{base=i;choose()};$('bases').append(b)
+});
+function choose(){
+ Array.from($('bases').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===base)));
+ $('prime').innerHTML=table[+$('sample').value][base].map((r,i)=>'<option value="'+i+'">'+fmt(r[0])+'</option>').join('');
+ refresh();
+}
+function refresh(){
+ const [p,T,origin,extra,old,moved]=table[+$('sample').value][base][+$('prime').value];
+ const v=origin.map(j),e=extra.map(j);
+ const q=e.map((x,i)=>mod(x-5*v[i+1]+4*v[0]+3,T)-3);
+ const lut=[0,1,2].map(a=>[0,1,2].map(b=>floor((5*b-4*a)/3)));
+ let poss=[];
+ for(let a=0;a<=2;a++){
+  const guess=[a,...q.map(c=>lut[a].indexOf(c))];
+  if(!guess.includes(-1))poss.push(guess);
+ }
+ if(!poss.length)throw Error('No compatible label assignments');
+ const known=poss.length===1;
+ $('clock').innerHTML='<strong>'+fmt(T)+' ticks</strong><br><small>'+kinds[base]+'</small>';
+ $('origin').innerHTML='Origin position &nbsp; <strong>'+fmt(v[0])+'</strong>';
+ $('lines').innerHTML=q.map((c,i)=>'<tr class="'+(i===axis?'chosen':'')+'"><th><button aria-pressed="'+(axis===i)+'" data-id="'+i+'">'+ids[i+1]+'</button></th><td>'+fmt(v[i+1])+'</td><td>'+fmt(e[i])+'</td><td>'+signed(c)+'</td></tr>').join('');
+ for(const b of $('lines').querySelectorAll('button'))b.onclick=()=>{axis=+b.dataset.id;refresh();$('lines').querySelectorAll('button')[axis].focus({preventScroll:true})};
+ const c=q[axis],h=axis+1;
+ $('axis').textContent='From 25 towards '+ids[h];
+ let svg='<path d="M40 46H380" stroke="#84a19b" stroke-width="3"/>';
+ for(let i=0;i<6;i++){
+  const x=40+68*i, val=({0:v[0],1:v[h],5:e[axis]})[i];
+  svg+='<circle cx="'+x+'" cy="46" r="'+(val===undefined?4:9)+'" fill="'+(val===undefined?'#84a19b':i===5?'#a24023':'#006d68')+'"/>';
+  if(val!==undefined)svg+='<text x="'+x+'" y="23" font-size="20" font-weight="700" fill="#103d3b" text-anchor="middle">'+fmt(val)+'</text><text x="'+x+'" y="80" font-size="17" text-anchor="middle" fill="#41605c">Step '+i+'</text>';
+ }
+ $('diagram').innerHTML=svg;
+ $('expr').textContent=fmt(e[axis])+' − 5 × '+fmt(v[h])+' + 4 × '+fmt(v[0])+' ≡ '+signed(c);
+ $('reduce').textContent='Wrap by '+fmt(T)+' ticks until the result lies between −3 and 3.';
+ $('lookup').innerHTML=lut.map((row,i)=>'<tr><th>'+i+'</th>'+row.map(z=>'<td class="'+(z===c?'hl':'')+'">'+signed(z)+'</td>').join('')+'</tr>').join('');
+ $('explain').textContent=c?'Only one pair gives '+signed(c)+'. The origin label is '+poss[0][0]+' and the label at point '+ids[h]+' is '+poss[0][h]+'.':'A zero means these two labels are equal. A different line can tell us their value.';
+ $('result').textContent=known?'Recovered labels in order · '+poss[0].join('  ·  '):'All five labels agree. Three possibilities remain.';
+ $('reason').textContent=known?'These are the labels at points '+ids.join(', ')+'. Combine each with its position to recover the full reading on that point.':'Every line gives a zero. Constant 0, constant 1 and constant 2 produce the same first positions everywhere on this affine table.';
+ $('show').setAttribute('aria-expanded','false');$('truth').hidden=true;
+ $('truth').textContent='The five recorded labels are '+origin.map(z=>z%3).join(', ')+'. '+(known?'All five match.':'The common value is among the three possibilities.');
+ const rough=mod(j(old)+v[1]-v[4],T);
+ const exact=poss.map(a=>j(mod(target.reduce((s,z,i)=>s+z*(3*v[i]+a[i]),0),3*T)));
+ if(!poss.some(a=>a.every((x,i)=>x===origin[i]%3))||exact.some(x=>x!==j(moved)))throw Error('Disagreement');
+ $('move').textContent=fmt(j(old))+' + '+fmt(v[1])+' − '+fmt(v[4])+' ≡ '+fmt(rough)+' on this clock.';
+ $('rough').textContent=fmt(rough);$('fine').textContent=fmt(exact[0]);$('seen').textContent=fmt(j(moved));
+ $('precision').textContent=rough===j(moved)?'Both predictions are exact on this clock.':'Recovering the labels resolves the one-tick error.';
+}
+$('show').onclick=()=>{$('truth').hidden=!$('truth').hidden;$('show').setAttribute('aria-expanded',String(!$('truth').hidden))};
+$('dim').oninput=()=>{const r=+$('dim').value;$('bound').textContent=r+(r===1?' direction':' directions')+' · '+(2*r+1)+' fixed readings'};
+$('sample').onchange=choose;$('prime').onchange=refresh;
+$('dim').oninput();choose();
+</script>
+</html>
