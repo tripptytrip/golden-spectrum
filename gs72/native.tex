@@ -1,0 +1,367 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={When do three hits force a fourth?},pdfsubject={Ordinary linear recurrences and exact timing}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 72}
+\fancyhead[R]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_p}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\mathsf{T}}
+\newcommand{\old}[2]{\href{https://github.com/tripptytrip/golden-spectrum/blob/v0.16.0/gs#1/#2.pdf}{GS#1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\units}{^{\times}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Hh}{\mathcal H}
+\tagline{01 \quad ORDINARY RECURRENCES \quad / \quad ROWAN}
+\headline{When do three hits force a fourth?}
+
+At prime 211 the plastic recurrence gives a perfect prediction and a failed prediction on the \emph{same four points}. The difference is how much of the timing we keep.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Reading & Origin & Side A & Side B & Predicted & Measured\\\midrule
+Position $j$ &27&30&18&21&21\\
+Full tick $t=3j+u$ &83&90&55&62&65\\\bottomrule
+\end{tabular}
+\end{center}
+Add the side readings and subtract the origin. At the predicted full tick the actual fourth output is 118 modulo 211. Its only zero in the 105-tick cycle arrives three ticks later. The three subdivisions correspond to the three sequence labels in \old{71}{universal}.
+
+\lead{\textbf{A test from ordinary recurrence terms.} Form the matrix whose entry in row $i$, column $j$ is term $i+j$. If its rank is $r\ge2$, the matrix of actual fourth outputs at the predicted times has rank exactly $r-2$ when we test all invertible settings at one fixed hit.}
+
+So rank two gives an exact square rule. Rank three gives a precise obstruction. At each anchor every square fails unless one side leads back to the same effective hit up to scale. The criterion allows repeated roots, hidden reductions in order and every prime, including two.
+
+\topic{What if only a smaller family is observed?}
+A higher-order recurrence can contain an exact clock on a restricted family. For irreducible recurrences we prove a minimum degree of \textbf{six} if the settings form a multiplicative coset, cover at least two distinct time orbits, have one hit per cycle and the period is divisible by three. An ordinary trace at prime 269 realises this with 13 orbits and all three labels.
+
+\remark{AI-assisted working paper for independent review. Pages 2--6 prove the rank criterion. Pages 7--8 give the finite checks. Pages 9--12 treat restricted families. Page 13 tests a single series. Page 14 gives limits. No claim of priority is made.}
+
+\startpage{02 \quad DEFINITIONS}{A clock from a linear recurrence}
+Let $p$ be prime. Take a monic polynomial $f$ of degree $d$ with $f(0)\ne0$ in $\F$, set $A=\F[z]/(f)$, and let $\beta$ be the class of $z$. Multiplication by $\beta$ is invertible. For any nonzero linear output $L:A\to\F$ and unit start $g$, the ordinary reading is
+\[
+                         v_g(n)=L(g\beta^n).
+\]
+The equation $f(\beta)=0$ gives the recurrence. Conversely any scalar sequence with that recurrence arises by setting $L(\beta^i)$ to its first $d$ terms, with $g=1$. The top coefficient in the power basis and the trace of the multiplication matrix are two examples. We specify how settings combine. They multiply as units of $A$. An unrelated assignment of starting sequences to points need not obey this law.
+
+\topic{What the rule says}
+A hit means output zero. For settings $g_0,g_1,g_2$ and $g_3=g_1g_2/g_0$, take any three hit times $t_0,t_1,t_2$. The exact prediction is
+\[
+                            t_3=t_1+t_2-t_0.
+\]
+Negative times are allowed by invertibility, or can be taken modulo a period. If $X,Y,Z$ denote the states at the first three hits, the state at the predicted fourth time is $YZ/X$. Thus the question is whether $L(YZ/X)=0$. The same reduction works with a common time step $B$ other than $\beta$, for example $B=\beta^2$ in the grid tests.
+
+There is no uniqueness assumption yet. The rule concerns zeros at specified times. To infer first positions as a function of the setting one needs uniqueness on the cycle as well.
+
+\topic{The effective order}
+Let $s_n=L(\beta^n)$, and form the Hankel matrix
+\[
+                H=(s_{i+j})_{0\le i,j<d},\qquad r=\rk H.
+\]
+The first $2d-1$ terms suffice. In the power basis $H$ represents $b(x,y)=L(xy)$. Its radical $I=\{x:L(xA)=0\}$ is an ideal. The quotient $A/I$ has dimension $r$ and the induced form is nondegenerate. Its defining polynomial is the least monic recurrence polynomial, since $q(\beta)\in I$ exactly when the corresponding relation holds at every shift. Multiplying the start by any unit preserves the rank.
+
+\startpage{03 \quad THE RANK THEOREM}{Two dimensions disappear at a hit}
+Suppose $X$ is a unit hit. Set $\ell(u)=L(Xu)$ and $W=\ker\ell$. Now $1\in W$. For the other two hits take $Y=Xu$ and $Z=Xv$. Their predicted fourth output is
+\[
+                    D_X(u,v)=\ell(uv),\qquad u,v\in W .
+\]
+Rank refers to a matrix over $\F$ of these actual scalar outputs. Replacing a nonzero row or column representative by a scalar multiple has no effect on rank.
+
+\lead{\textbf{Theorem 1.} For $r\ge2$ a unit hit exists. At every such anchor $X$, index the rows and columns by all units in $W$, or one per scalar class. Then $\rk D_X=r-2$. In particular every triple forces its fourth zero precisely when $r=2$.}
+
+\topic{First compute on the whole hyperplane}
+The symmetric form $b_X(u,v)=\ell(uv)$ has rank $r$, with the same radical $I$ as $b$. Pass to $A/I$, where the form is nondegenerate. The image of $W$ is the orthogonal hyperplane to 1. The class of 1 is nonzero, lies in this hyperplane and spans its orthogonal complement. Thus the restricted form has a one-dimensional radical in dimension $r-1$. Its rank is $r-2$.
+
+One can see both losses directly. Choose $w$ with $\ell(w)=1$. In a basis starting with $1,w$ followed by a complement to the line of 1 in the hyperplane, the matrix has the form
+\[
+                 \begin{pmatrix}0&1&0\\1&a&c^{\tr}\\0&c&D\end{pmatrix}.
+\]
+Row and column operations using the first two entries remove $c$ without changing $D$. The leading block has determinant $-1$, also nonzero in characteristic two.
+
+\topic{The remaining issue}
+A starting state has to be invertible for multiplication of settings to work in both directions. We still have to show that these states span enough of the hyperplane. Pages 4--5 do so in the quotient. This suffices because the form factors through the quotient and every unit there lifts to a unit. The rank computation above is also formalised in \code{lean/Native.lean}.
+
+\startpage{04 \quad THE SPANNING LEMMA}{Why invertible states suffice}
+Work in the effective algebra $R=A/I$. We show that for any linear functional $\ell$ with nondegenerate product pairing on $R$, the units of $\ker\ell$ span it if $r\ge2$. This proves existence using the original $L$ and the rank assertion using the translated $\ell$.
+
+By the Chinese remainder theorem $R$ is a product of local rings $R_i=\F[z]/(q_i^{m_i})$ with distinct irreducible $q_i$ dividing $f$. The quotient from $A$ shortens or removes some of these factors. A unit in a shortened factor lifts to a unit because its reduction modulo $q_i$ stays nonzero. In removed factors choose 1. This proves the lifting assertion on page 3.
+
+Write $\ell=\sum_i \ell_i$. Each local pairing is nondegenerate, so each $\ell_i$ is nonzero. The nonunits of $R_i$ form its maximal ideal $J_i$, of codimension $\deg q_i$. For any value $c_i$ look at the slice $\ell_i(x)=c_i$.
+\begin{itemize}
+\item Every nonzero value occurs at a unit. A whole nonzero slice in $J_i$ would span the whole ring as a vector space inside a proper subspace.
+\item Zero occurs at a unit except in scalar factors $R_i=\F$. Otherwise $\ker\ell_i\subseteq J_i$ would force equality by dimension, making the nonzero ideal $J_i$ part of the radical.
+\end{itemize}
+
+\topic{First look only at the values}
+The possible vectors of local values at unit hits are precisely the points of
+\[
+       S=\{c:\textstyle\sum_i c_i=0\}
+\]
+with $c_i\ne0$ at the scalar factors. There are at most $p-1$ such restrictions because $\beta$ is invertible and a scalar factor comes from a different nonzero root. Each forbidden coordinate hyperplane in $S$ is proper unless the whole algebra is scalar, excluded here.
+
+These allowed vectors span $S$. If $S=0$ the assertion is immediate. Otherwise failure would cover $S$ by at most $p$ proper subspaces, including the proposed span. Each holds at most $1/p$ of $S$ and all share 0, so this is impossible.
+
+\startpage{05 \quad THE SPANNING LEMMA, CONTINUED}{What happens inside a local slice?}
+For odd $p$, take any allowed vector of local values from page 4. In each corresponding slice the nonunits occupy at most a fraction $1/p$, since the intersection with $J_i$ is empty or a proper affine subspace. The remaining points affinely span the slice, as a proper affine subspace has at most a fraction $1/p$.
+
+Varying just one factor of the tuple and taking differences therefore spans its entire local kernel. The projection to $S$ already spans $S$. Combining the two proves the assertion for all odd primes.
+
+\topic{The prime two}
+Here a half-full slice may fail to span. We give the details so that the small-field case is testable. Work throughout in the effective quotient. Let a linear functional $m=\sum_i m_i$ vanish at every unit hit. We will show $m$ is proportional to $\ell$.
+
+\begin{itemize}
+\item In a field factor of degree at least two, the slice of value 1 consists entirely of units. It occurs in an allowed tuple whenever there is another factor. Give another factor value 1, choosing the scalar factor if present, and the rest zero. Hence $m_i$ vanishes on $\ker\ell_i$ by taking differences. If the whole ring is a field, all nonzero elements of the kernel are units and we are already done.
+\item In a repeated factor $J_i\ne0$ and $\ell_i$ is nonzero on $J_i$ by nondegeneracy. Every slice therefore maps onto the residue field with equal fibre sizes. If the residue degree is at least two, at most a quarter of the slice is lost. Again $m_i$ is proportional to $\ell_i$. This conclusion is automatic for a scalar factor.
+\item There is at most one repeated factor with residue field $\mathbb F_2$, since the only available linear polynomial is $z-1$. In this factor, with residue map $\rho$, the units have $\rho=1$. Their differences in a slice span $\ker\ell_i\cap\ker\rho$. Hence $m_i$ is a combination of $\ell_i$ and $\rho$.
+\end{itemize}
+In the last case there is no scalar factor. The all-zero value vector is allowed, so $m=0$ there forces the coefficient of $\rho$ to vanish. We are left with a linear form in the $c_i$ vanishing on a spanning set of $S$. Its coefficients are all equal. This finishes the proof of Theorem 1.
+
+\startpage{06 \quad THE SHAPE OF FAILURE}{Why a cubic square is so rigid}
+At any anchor the part of the zero hyperplane left after removing the radical and the anchor line has dimension $r-2$. The induced form is nondegenerate. At rank three this space is a line. For a coordinate $a$ on that line, some nonzero $\lambda$ gives
+\[
+                        D_X(u,v)=\lambda a(u)a(v).
+\]
+Thus a fourth zero occurs exactly when $u$ or $v$ is scalar in the effective algebra. In terms of the original three hits, $Y$ or $Z$ is then proportional to $X$ in that algebra. The two settings on that side are on the same time orbit up to scale.
+
+\lead{At rank three, two sides that both leave the anchor's time orbit cannot close an exact square. This holds even for split polynomials and repeated roots. Keeping only the three-way position can hide the failure.}
+
+\topic{Counting without a prime distribution assumption}
+Suppose the effective algebra is a field of degree $r\ge3$. Every nonzero element is a unit. The number of projective hit states is $(p^{r-1}-1)/(p-1)$. For fixed $Y$ different from the anchor projectively, the possible partners $Z$ giving a fourth zero form a hyperplane inside the hit space. It has vector dimension $r-2$ and includes the anchor. Excluding the anchor from both choices, the exact closing fraction is
+\[
+                       \frac{p^{r-3}-1}{p^{r-2}-1}.
+\]
+This is zero for cubics and $1/(p+1)$ for quartics. These fractions count hit states, before any requirement of unique timing.
+
+\topic{Connection with known geometry}
+In a cubic field the trace-zero points form the classical planar Singer difference set in the projective multiplicative group. A nonidentity ratio occurs exactly once among ordered pairs. This is the field version of the same obstruction. See \href{https://page.mi.fu-berlin.de/szabo/PDF/singer.pdf}{M\'esz\'aros, R\'onyai and Szab\'o, \emph{Singer difference sets and the projective norm graph}}. The proof above uses only the product pairing, so it also covers algebras with zero divisors, such as the example on page 1.
+
+\startpage{07 \quad AN EXHAUSTIVE CHECK}{The rank law in 20,596 tables}
+For each prime and degree range below we enumerated every monic polynomial with nonzero constant term. At an invertible hit $X$ one may translate by $X$, replacing the output by $\ell(u)=L(Xu)$. The anchor is now 1. So we enumerated every nonzero output with $\ell(1)=0$ up to scale. This covers all possible translated problems and avoids counting scalar duplicates separately. Each degree gives
+\[
+             (p-1)p^{d-1}\cdot\frac{p^{d-1}-1}{p-1}
+\]
+tables. Repeated factors were allowed throughout.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Prime & Degrees & Tables & Fourth outputs & All zero tables\\\midrule
+2&2--6&1,302&531,652&32\\
+3&2--4&780&75,966&54\\
+5&2--4&16,120&10,791,636&500\\
+7&2--3&2,394&121,182&294\\\midrule
+Total&&20,596&11,520,436&880\\\bottomrule
+\end{tabular}
+\end{center}
+
+The program generates the first $2d-1$ scalar terms from the feedback rule and measures their Hankel rank. Independently it forms all nonzero states up to scale, checks invertibility by the rank of multiplication, selects the hits, multiplies every ordered pair of hits and reads the scalar output. Gaussian elimination then measures the rank of the resulting table.
+
+\lead{All 20,596 ranks agreed with $r-2$. Exactly 880 tables were identically zero. In degree three with full rank, every entry away from the anchor row and column was nonzero.}
+
+\topic{Why the effective space matters}
+At prime 5, among the 15,500 degree-four tables, 400 have rank two, 2,080 have rank three and 13,020 have rank four. At prime 2 some unit hits fail to span the original hyperplane, yet still span its image after the invisible states are identified. This is why the proof on pages 4--5 works in the quotient.
+
+\remark{Source and full counts are in \code{sweep.cpp} and \code{data/sweep.txt}. Table entries are actual values modulo the indicated prime, before any binary or positional reduction.}
+
+\startpage{08 \quad ORDINARY READINGS ON THE OLD GRID}{A perfect prediction can conceal an error}
+We kept the golden, silver, plastic and tribonacci starts of \old{71}{universal}, namely $g=\beta^3 Z_s^6$. At tick $t=3j+u$ we read the ordinary trace or highest power-basis coefficient of $g\beta^{2t}$. In the cubic cases GS71 used a determinant, a different, nonlinear function on these states. The two linear readings here have full rank away from ramification. For the top coefficient, pairing a nonzero polynomial of degree $k$ with $\beta^{d-1-k}$ detects its leading term.
+
+Let $T$ be the first positive $j$ with $\beta^{6j}$ scalar. We require a unique hit over all $3T$ ticks at each of the four corners. The 256 rows give 1,792 coordinate faces. We used all allowed primes from 5 through 79, plus 197 and 223, excluding ramification and nonunit generators. Every eligible cubic face in this first test came from prime 223. As a separate follow-up we used every new allowed completely split cubic prime from 80 through 1,000.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Test & Eligible faces & Exact & Failed & Hidden by rounding\\\midrule
+Initial quadratic &19,719&19,719&0&0\\
+Initial cubic &16&0&16&3\\
+Further cubic &375&16&359&10\\\bottomrule
+\end{tabular}
+\end{center}
+All 16 exact cubic cases have a side returning to the same projective hit. The other 375 cubic cases all fail. A hidden failure has an incorrect full tick but a position error of at most one, measured around the period. These are selected face counts, with many settings in common.
+
+\topic{Two ways a square can look right}
+The plastic top coefficient at 211 on masks $20,21,22,23$ gives page 1. The four projective hit states are $(1,y,0)$ with $y=57,172,76,180$. They are all different. At the predicted tick 62 the output is 118. Dropping the labels conceals the error completely.
+
+For the tribonacci trace at 397 on masks $4,5,20,21$ the ticks are $63,12,7,22$ modulo 66. They agree exactly. The first and third hit states coincide up to scale, as do the second and fourth. The square has four settings and only two distinct projective hits.
+
+\startpage{09 \quad SMALLER FAMILIES}{When a higher-order clock survives}
+Work in the effective algebra and identify states differing by a nonzero scalar. The projective unit group is $P=A^\times/\F^\times$ with $A$ now effective. Fix time multiplier $B$ with projective order $N$. A time orbit consists of all $gB^j$. The hit condition is well defined on scalar classes.
+
+\topic{The clock condition}
+Consider a coset $g_0G$ of a subgroup of $P$. Require exactly one zero per state in $0\le t<N$ and the exact square rule on this coset. Equivalently, $t(g_0g)-t(g_0)$ is a homomorphism from $G$ to $\Z/N$. Require at least two time orbits to be represented. This excludes a collection made solely of shifts of one sequence.
+
+\lead{\textbf{Criterion.} Such a family exists precisely when there are a unit $X$ and a nontrivial subgroup $\K\le P$ satisfying
+\[
+ L(Xh)=0,\qquad L(XhB^n)\ne0\quad(1\le n<N)
+ \quad\text{for all } h\in\K .
+\]
+The conditions concern full ticks and one whole projective period.}
+
+Indeed take $X=g_0B^{t(g_0)}$ and send $g$ to $gB^{t(g_0g)-t(g_0)}$. This is a homomorphism with image $\K$. Its image gives exactly the hit states divided by $X$. Representatives on different time orbits yield different image points. The condition follows from uniqueness.
+
+Conversely the two subgroups $\K$ and $\langle B\rangle$ have trivial intersection by the nonzero condition. On
+\[
+                    X\K\langle B\rangle,\qquad
+                    t(XhB^j)=-j\pmod N ,
+\]
+the prescribed rule holds and each $h$ supplies one orbit.
+
+\topic{What the zero states must span}
+Let $E$ be the linear span of representatives of $\K$. It contains 1 and is closed under multiplication by bilinearity. The form $L(Xuv)$ vanishes on $E\times E$. Nondegeneracy gives $\dim E\le r/2$ since $E$ lies in its orthogonal complement. If $A$ is a field then $E$ is a subfield, since a finite subring of a field containing 1 is a field.
+
+\startpage{10 \quad A MINIMUM DEGREE}{Why degrees two through five fail}
+\lead{\textbf{Theorem 2.} For an irreducible recurrence over a prime field the least degree admitting the family of page 9 with $3\mid N$ is six. It is achieved with $N=21$, so all three labels occur on a clock with seven positions.}
+
+Here irreducibility is over the field of measurement. The output is linear and nonzero, the time step is common and invertible, and the measurement interval is the full projective period. Examples at degree six follow on pages 11--12.
+
+\topic{The field obstruction}
+For a field of degree $r$ the pairing is nondegenerate for every nonzero output. From page 9, a subfield $E$ of degree $e$ is required with
+\[
+                         1<e<r,\qquad e\mid r.
+\]
+This excludes prime degrees, and degree one has only one projective point. At degree four the only possibility is the quadratic subfield. Now $B^{N/3}$ is nonscalar but its cube is scalar. It has degree at most three over $\F$, and that degree divides four. Hence it lies in the unique quadratic subfield. This gives $L(XB^{N/3})=0$ because $L(XE)=0$. The hit is repeated, a contradiction.
+
+\topic{A split quartic that works}
+Irreducibility is essential. In $\mathbb F_{43}$ let $z=9$ of order 21. Choose the four distinct roots $1,z,z^2,z^3$. In root coordinates the algebra is the direct product of four copies of the field. Take the ordinary trace, the sum of coordinates. At starts $(1,-1,h,-h)$ with $h$ running through the seven powers of $z^3$, the output at term $n$ is
+\[
+                  1-z^n+hz^{2n}-hz^{3n}=(1-z^n)(1+hz^{2n}).
+\]
+The second factor cannot vanish because $-1$ is outside the odd-order group generated by $z$. Thus there is one hit at zero, and the seven distinct starts give seven distinct time orbits. Taking all 21 rotations gives 147 settings satisfying the criterion. In general page 9 already requires $r\ge4$ for two distinct time orbits, since $\dim E\ge2$. So four is sharp if splitting is allowed.
+
+\startpage{11 \quad A CONSTRUCTION}{Infinitely many primes, variable recurrence}
+The following argument keeps the clock length and orbit count fixed. The recurrence polynomial is allowed to depend on the prime.
+
+\topic{Choose a time cycle and a subfield}
+Take any prime $p\equiv269\pmod{273}$, where $273=21\cdot13$. There are infinitely many by \href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes18.pdf}{Dirichlet's theorem}, since $\gcd(269,273)=1$. The powers of $p$ modulo 21 run through $17,16,20,4,5,1$. Thus an element $\beta$ of order 21 in $A=\mathbb F_{p^6}$ has degree six, with $\beta^{p^3}=\beta^{-1}$. It still has order 21 projectively since $\gcd(p-1,21)=1$.
+
+Let $E=\mathbb F_{p^3}$. As $p$ has order three modulo 13, $E^\times$ contains an element $h$ of order 13 and none of its nonidentity powers is scalar. Let $\K=\langle h\rangle$. No power $\beta^n$ for $1\le n<21$ lies in $E$, since it would equal its inverse. Use the ordinary trace $L=\Tr_{A/\F}$.
+
+\topic{A supply of starting states}
+Write $\bar x=x^{p^3}$. The three-dimensional $\F$-space $W=\{X:\bar X=-X\}$ is the orthogonal complement of $E$ for the trace pairing. Indeed it is a line over $E$ spanned by $\beta-\beta^{-1}$, and all elements of $XE$ have trace zero for $X\in W$. The trace pairing is nondegenerate since $L(1)=6\ne0$ and $A$ is a field.
+
+For $X\in W$, every $Xh^i$ is therefore a hit. Each unwanted additional hit
+\[
+                       L(Xh^i\beta^n)=0,\quad 1\le n<21
+\]
+excludes a proper hyperplane of $W$, since $h^i\beta^n\notin E=W^\perp$. Conjugation gives opposite readings for $n$ and $21-n$, so at most $13\cdot10=130$ planes are excluded. On taking scalar classes each removes $p+1$ of $p^2+p+1$ choices. This leaves at least
+\[
+                          p^2+p+1-130(p+1)>0 .
+\]
+Any remaining origin meets the criterion. This proves the upper bound of Theorem 2. It makes no assertion about infinitely many primes for one fixed polynomial.
+
+\startpage{12 \quad AN EXPLICIT SIX-TERM EXAMPLE}{Thirteen cycles at prime 269}
+Use the ordinary trace of $g\beta^n$ with $\beta$ the class of $z$ modulo
+\[
+                f(z)=z^6-29z^5+31z^4-32z^3+31z^2-29z+1 .
+\]
+Over $\mathbb F_{269}$ this divides the cyclotomic polynomial
+$z^{12}-z^{11}+z^9-z^8+z^6-z^4+z^3-z+1$. Its roots have order 21 and degree six by page 11. Thus $f$ is irreducible. In ascending powers of $\beta$ set
+\[
+ \begin{aligned}
+ h&=(203,56,85,99,221,162),\\
+ X&=(208,124,116,125,178,31)
+       =(\beta-\beta^{-1})(2+\beta+\beta^{-1}).
+ \end{aligned}
+\]
+Direct multiplication gives $h^{13}=1$ and $h\ne1$. The 273 starts are $Xh^i\beta^j$ for $0\le i<13$, $0\le j<21$. Here is the beginning of the first cycle.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+Tick&0&1&2&3&4&5&6&7&8&9\\\midrule
+Trace&0&171&232&114&87&207&148&185&246&244\\\bottomrule
+\end{tabular}
+\end{center}
+
+All 13 cycles have a unique zero at tick 0 before rotation. The scalar recurrence checked every start for two periods. Each of the three labels occurred 91 times. All $273^2=74{,}529$ square tests anchored at $X$ agreed. As an example, exponent pairs $(0,0),(1,16),(3,13),(4,8)$ give four different orbits and ticks $0,5,8,13$.
+
+\topic{How special is this origin?}
+In the space $W$ of page 11 we counted projective points on all 130 excluded lines. The lines are distinct in this example.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Lines through a point &0&1&2&3&4&5\\\midrule
+Origin classes &44,616&22,113&4,797&1,066&0&39\\\bottomrule
+\end{tabular}
+\end{center}
+Of 72,631 candidates, 44,616 work, giving 3,432 different catalogues. Indeed multiplying by $\K$ gives 13 equivalent origins, and no other time rotation stays in $W$ because no nonidentity time power belongs to $E$. The denominator counts only the indicated subspace.
+
+\startpage{13 \quad ONE ORDINARY SEQUENCE}{No choice of starting states}
+Take the same plain rule in each degree $d$, with $d-1$ initial zeros followed by 1,
+\[
+                     s_{n+d}=s_{n+1}+s_n\pmod3 .
+\]
+There is only one time series at each degree. Stop at the first return of the length-$d$ window to a nonzero scalar multiple of its initial value. For every pair of zero indices $i,j$ in that interval, read $s_{i+j}$ directly, continuing the sequence as necessary.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Degree & Period & Zeros & Rank of $(s_{i+j})$ on zeros & Nonzero entries\\\midrule
+2&4&1&0&0\\
+3&13&4&1&9\\
+4&40&13&2&108\\
+5&121&40&3&1,053\\
+6&364&121&4&9,720\\
+7&968&323&5&69,364\\\bottomrule
+\end{tabular}
+\end{center}
+These are top-coefficient readings for $\beta$ modulo $z^d-z-1$. The length-$d$ windows are faithful state coordinates because the Hankel matrix has ones on its anti-diagonal and zeros before it. In degrees 2 through 6 the orbit visits all $(3^d-1)/2$ projective points. Its zero hyperplane therefore has $(3^{d-1}-1)/2$ points, exactly the full projective count in one lower dimension.
+
+\topic{Why 364 is followed by 323}
+At seven the polynomial splits over $\mathbb F_3$ as
+\[
+           (z^2+z+2)(z^5+2z^4+2z^3+2z+1).
+\]
+The factors are coprime. In this product the two component subspaces of dimensions 2 and 5 consist of nonunits, and their projective points are disjoint. Removing them leaves at most $(3^2-1)(3^5-1)/2=968$ possible points, all reached by the observed orbit. The hit hyperplane cuts those subspaces in dimensions 1 and 4 because the output pairing is nondegenerate. Thus exactly $1+40=41$ of its 364 points are unavailable. The rank law survives.
+
+\remark{The exploratory scan continues through degree 13 in \code{data/single.txt}. The full projective count returns at 13. We make no prediction of infinitely many full periods for this polynomial family.}
+
+\startpage{14 \quad SCOPE AND REPRODUCIBILITY}{Where the universality ends}
+\topic{Three different questions}
+\textbf{Does every triple of hits force a fourth?} For any ordinary linear output on invertible multiplicative settings the nonvacuous answer is yes exactly at effective rank two. At rank one there is no unit hit. A rank-zero output vanishes everywhere and has been excluded. The theorem is about exact zeros, with no uniqueness needed.
+
+\textbf{Can a smaller family behave perfectly?} Yes. We kept the trace ordinary and chose a polynomial, prime and subset of starts to exhibit the phenomenon. At degree six we proved the minimum under the assumptions of Theorem 2. Restricting the set of settings can conceal the higher rank. A few successful faces alone cannot certify universal closure.
+
+\textbf{Can positions alone certify exact closure?} The example at 211 shows a limitation of the local one-tick test. The $2r+1$ measurement result of \old{71}{universal} assumes a known affine clock in $r$ coordinate directions. That dimension need not equal the Hankel rank denoted by $r$ in this paper. The nonlinear cubic determinant in GS71 also lies outside Theorem 1 as a reading on the original cubic states.
+
+\topic{Proof and computation}
+The companion folder contains the two plans, full sources, checksums, cycle table, face records, an offline demonstration and replay commands. The exhaustive tables and the grids test the written statements. They do not substitute for the general arguments.
+
+\code{lean/Native.lean} proves the rank loss for a symmetric form at an isotropic vector outside the radical, applies it to a product pairing and checks a change of representatives. Its dependency audit is included. The spanning argument, catalogue criterion, field obstruction and finite computations are outside the Lean proof.
+
+\topic{Background and credit}
+The algebraic preliminaries on cyclic multiplicative groups, subfields and conjugacy can be found in \href{https://kconrad.math.uconn.edu/blurbs/galoistheory/finitefields.pdf}{Keith Conrad's \emph{Finite Fields}}. Page 6 identifies the classical difference-set connection. The only prime distribution input is \href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes18.pdf}{MIT 18.785, Lecture 18, Theorem 18.1}, for the infinitude statement on page 11. The explicit example uses no distribution result.
+
+\remark{Michael directed the research. Rowan is the name used for the AI assistant that helped develop the arguments and prepare this note. Corrections, related results and independent replications are welcome.}
+\end{document}

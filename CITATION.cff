@@ -5,10 +5,10 @@ type: software
 authors:
   - name: "Michael (tripptytrip)"
     website: "https://github.com/tripptytrip"
-version: "0.16.0"
+version: "0.17.0"
 date-released: 2026-12-23
 repository-code: "https://github.com/tripptytrip/golden-spectrum"
-url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.16.0"
+url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.17.0"
 abstract: >-
   Working papers, observations from prime divisibility tests on recurrence
   sequences, and software for replaying reconstructions of a ternary code
@@ -44,6 +44,9 @@ abstract: >-
   displacements and tests the response to a product of two sign settings.
   GS71 compares seven recurrence systems and gives a sharp count of
   fixed positions for label recovery on affine clocks with three subdivisions.
+  GS72 classifies exact square closure for ordinary linear recurrence
+  outputs and gives a sharp degree bound on restricted families with
+  unique hits on multiple time orbits and three subdivisions.
 keywords:
   - number theory
   - combinatorics

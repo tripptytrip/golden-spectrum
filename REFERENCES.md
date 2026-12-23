@@ -1,8 +1,14 @@
 # Related work and terminology
 
-[Golden Spectrum](README.md) · [GS71 paper](gs71/universal.pdf) · [GS70 paper](gs70/clock.pdf) · [GS69 paper](gs69/balanced.pdf) · [GS68 paper](gs68/directions.pdf) · [GS67 paper](gs67/visible.pdf) · [GS66 paper](gs66/gap.pdf) · [GS65 paper](gs65/hierarchy.pdf) · [GS64 paper](gs64/missing.pdf) · [GS63 paper](gs63/structure.pdf) · [GS62 paper](gs62/through.pdf) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
+[Golden Spectrum](README.md) · [GS72 paper](gs72/native.pdf) · [GS71 paper](gs71/universal.pdf) · [GS70 paper](gs70/clock.pdf) · [GS69 paper](gs69/balanced.pdf) · [GS68 paper](gs68/directions.pdf) · [GS67 paper](gs67/visible.pdf) · [GS66 paper](gs66/gap.pdf) · [GS65 paper](gs65/hierarchy.pdf) · [GS64 paper](gs64/missing.pdf) · [GS63 paper](gs63/structure.pdf) · [GS62 paper](gs62/through.pdf) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
 
 This is a targeted comparison with established results. A full search for prior work on the combined theorem remains open.
+
+## Ordinary outputs and finite geometry in GS72
+
+[The cubic field case](gs72/native.pdf#page=6) recovers the planar Singer difference set description. See Mészáros, Rónyai and Szabó, [Singer difference sets and the projective norm graph](https://page.mi.fu-berlin.de/szabo/PDF/singer.pdf). The product-pairing argument in GS72 also applies to split factors and repeated roots. The recurrence rank statement and representation by a Hankel matrix are derived in the paper.
+
+For basic field facts see Keith Conrad, [Finite Fields](https://kconrad.math.uconn.edu/blurbs/galoistheory/finitefields.pdf). The [variable-polynomial construction](gs72/native.pdf#page=11) uses Dirichlet’s theorem, [MIT 18.785, Lecture 18, Theorem 18.1](https://math.mit.edu/classes/18.785/2021fa/LectureNotes18.pdf), only to guarantee infinitely many primes in one progression. The example at prime 269 can be checked independently of this theorem.
 
 ## Comparing recurrences in GS71
 

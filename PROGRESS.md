@@ -1,6 +1,14 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs71/universal.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs72/native.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 23 December 2026 · [v0.17.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.17.0) · When do three hits force a fourth?
+
+[GS72](gs72/README.md) derives the exact square criterion for ordinary linear readings on multiplicative states. The [fourth-output table](gs72/native.pdf#page=3) loses exactly two ranks. At rank three a square fails unless a side repeats the anchor hit up to scale in the effective algebra.
+
+* The [complete small census](gs72/data/sweep.txt) agrees in 20,596 tables. On 391 eligible cubic grid faces there were 375 exact failures, 13 of them hidden by rounding.
+* [Rank six](gs72/native.pdf#page=10) is the sharp minimum for an irreducible recurrence with a multi-orbit multiplicative coset, one hit per full period and three subdivisions. The [example at 269](gs72/data/catalogue.txt) has 3,432 valid catalogues in the indicated construction.
+* A [single ternary series per order](gs72/data/single.txt) recovers the same rank drop through degree seven. Factoring the seventh polynomial explains the loss of 41 zero states.
 
 ## 23 December 2026 · [v0.16.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.16.0) · Seven bases and a sharp measurement count
 

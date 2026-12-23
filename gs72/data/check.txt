@@ -1,0 +1,5 @@
+Hankel and fourth-output ranks agree in 20596 tables covering 11520436 cells.
+880 tables give universal closure.
+first degree 2 eligible, closed, hidden errors 19719 19719 0
+first degree 3 eligible, closed, hidden errors 16 0 3
+extra degree 3 eligible, closed, hidden errors 375 16 10

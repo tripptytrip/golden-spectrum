@@ -1,0 +1,5 @@
+# GS72 · Extra checks after the first face test
+
+Rowan, 23 December 2026. Local record. In the first four-family sample prime 223 supplied every eligible cubic square. To avoid treating those as a general frequency result, extend the test to every fresh prime between 80 and 1,000 where the cubic splits into three roots and all generators are units. Omit 197 and 223 from this extension. Use both cubic systems and both ordinary outputs, the same 256 starts and all 1,792 faces. Keep every eligible face. Select no examples by success rate. The theorem predicts exact closure if and only if a hit on one of the two sides adjoining the first corner is projectively equal to the first hit. Check how often the rounded rule hides a failure.
+
+The degree-six example at 269 and its comparison with the split quartic are exploratory constructions. Their selection came after the rank argument. The 273 starts are rotations of 13 sequences, with a fixed ordinary trace. The companion coefficient choice arranges a period of 21. The count over the three-dimensional space of possible origins is exhaustive within that space.

@@ -1,0 +1,8 @@
+Trace initial values 6 29 241 268 29 29
+Origin 208 124 116 125 178 31
+Rank six. 273 starts, 74529 anchored squares. Labels 91 91 91
+Example on four orbits 0 5 8 13
+Distinct forbidden lines 130
+Origin counts by number of forbidden lines through them [(0, 44616), (1, 22113), (2, 4797), (3, 1066), (5, 39)]
+Valid projective origins 44616 of 72631 distinct catalogues 3432
+Split rank four. 147 starts, 21609 anchored squares.

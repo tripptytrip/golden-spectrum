@@ -1,0 +1,8 @@
+exact golden top 53 predicted 21 value 0 actual 21
+GS71 plastic trace 223 predicted 35 value 119 actual 52
+visible plastic trace 223 predicted 62 value 64 actual 79
+rounded_repeat plastic trace 223 predicted 82 value 98 actual 85
+rounded plastic top 211 predicted 62 value 118 actual 65
+visible plastic top 211 predicted 4 value 51 actual 27
+exact tribonacci trace 397 predicted 22 value 0 actual 22
+All 236 grid tables reproduced by scalar recurrence windows.

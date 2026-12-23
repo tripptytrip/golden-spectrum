@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When do three hits force a fourth? · GS72</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:system-ui,sans-serif;color:#123637;background:#f5f4ee;--teal:#006d68;--rust:#a24023;--line:#c8d5ce;--mint:#e3f3ee;--peach:#f8e6da}
+body{margin:0;padding:0 18px 30px}
+main,header,footer{max-width:1070px;margin:auto}
+header,footer{padding:22px 0 15px;display:flex;justify-content:space-between;border-bottom:1px solid #9ab7ae;align-items:center;gap:12px}
+footer{margin-top:26px;border:0;align-items:flex-start}
+p{line-height:1.5;margin:.55em 0}
+small,.meta,footer{font-size:.84rem;line-height:1.5;color:#45635f}
+a{color:#00625c;text-underline-offset:3px}
+.tag,.meta{font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.105em;color:var(--teal)}
+.rust{color:var(--rust)}
+h1,h2{font-weight:500;letter-spacing:-.035em;font-family:Georgia,serif;margin:0;line-height:1.08}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);margin:25px 0 12px}
+h2{font-size:clamp(1.6rem,3.2vw,2.1rem);margin:8px 0 14px}
+.lead{max-width:770px;font-size:1.09rem}
+nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+nav{margin:22px 0 14px}
+button,select{border:1px solid #a6bdb4;background:#fffeff;color:#133b39;font:inherit;cursor:pointer;font-size:.93rem;font-weight:600;min-height:38px;border-radius:7px;padding:7px 13px}
+button:hover,select:hover{border-color:#005c57}
+button[aria-pressed=true]{color:white;background:#075d57;border-color:#075d57}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d58127;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+.box{background:#fffefa;border-radius:15px;padding:22px;border:1px solid var(--line);min-width:0}
+
+body{font-variant-numeric:tabular-nums}
+header,footer{flex-wrap:wrap}
+footer{border-top:1px solid #8eb4a8}
+h1{max-width:930px}
+.box,.dark{margin-top:18px}
+.dark{padding:26px;background:#113d3e;color:#fdfcf4;border-radius:15px}
+.dark .meta,.dark small{color:#bde6dd}
+.dark h2{margin-top:12px}
+.box .box{background:#f7f8f1}
+.grid{align-items:stretch;gap:18px}
+.grid .box{margin:0}
+section.grid{margin-top:18px}
+nav{margin:16px 0 0}
+button{min-height:42px}
+#tile{max-width:450px;margin:0 auto}
+#tile svg{width:100%;display:block;max-height:315px;margin:15px 0 0}
+.note{padding:12px 15px;border-radius:10px;margin:12px 0;background:var(--mint);line-height:1.53}
+.warn{color:#883c20;background:#faeadc}
+.formula{font-family:Georgia,serif;font-size:1.7rem;margin:21px 0 7px;line-height:1.25;color:#0c5954}
+#eq{font-size:1.85rem}
+#case{letter-spacing:0;font-size:1rem}
+#mode{display:flex;padding:4px;border-radius:12px;background:#f1f2ec;gap:5px}
+#mode button{flex:1;border-color:transparent;background:transparent}
+#mode button[aria-pressed=true]{background:#00645d}
+.inner{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:15px;align-items:center}
+#matrix{margin:15px 0 5px;max-width:400px}
+canvas{width:100%;height:auto;aspect-ratio:1;display:block;border-radius:4px;cursor:crosshair;touch-action:pan-y}
+.key{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem}
+.key span{display:flex;gap:6px;align-items:center}
+.key i{width:13px;height:13px;border-radius:3px;display:inline-block}
+#dims button,#shift{accent-color:#db762d}
+.dark button{color:#ebfcf8;background:transparent;border-color:#779c9a;min-width:43px}
+.dark button[aria-pressed=true]{background:#aee4d4;border-color:#aee4d4;color:#123a3b}
+.dark button:hover{border-color:white}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}
+.stats div{border-top:1px solid #79a5a2;padding-top:10px}
+.stats strong{display:block;font-size:2rem;font-family:Georgia,serif;font-weight:500;margin-top:3px}
+.inspect{background:#234e50;padding:15px;border-radius:9px;margin-top:16px}
+label{display:flex;flex-direction:column;gap:8px}
+input[type=range]{width:100%;min-width:80px;margin:6px 0;accent-color:#a24922}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#cell{font-weight:600}
+#cycles{display:grid;grid-template-columns:repeat(21,1fr);gap:3px;margin:18px 0 8px}
+.block{padding:13px 0;text-align:center;font-size:.85rem;border-radius:5px;background:#e4eae2}
+.block.zero{color:white;background:#006a63;font-weight:bold}
+.choices{display:grid;grid-template-columns:160px 1fr;gap:21px;align-items:center}
+#caption{min-height:42px}
+@media(max-width:850px){
+ .grid,.inner{grid-template-columns:1fr}
+ .inner{gap:4px}
+ #matrix{max-width:390px;margin:15px auto}
+ h1{font-size:2.5rem}
+ #cycles{grid-template-columns:repeat(7,1fr)}
+ .block{padding:9px 0}
+ .box,.dark{padding:18px}
+}
+@media(max-width:520px){
+ body{padding:0 12px 16px}
+ .box,.dark{padding:15px}
+ h1{font-size:2.22rem;line-height:1.07}
+ .lead{font-size:1rem}
+ .choices{grid-template-columns:1fr}
+ .key,.tag,.meta{font-size:.72rem}
+ button{font-size:.86rem;padding:6px 9px}
+ .stats{gap:7px}
+ .stats strong{font-size:1.7rem}
+ .stats small{font-size:.77rem}
+ .grid{gap:12px}
+ #eq{font-size:1.55rem}
+ #dims button{min-width:36px}
+ .inner{gap:2px}
+}
+</style>
+<header><span class="tag">Golden Spectrum &nbsp; / &nbsp; 72</span><small>23 December 2026 &nbsp; · &nbsp; Offline edition</small></header>
+<main>
+<h1>When do three hits force a fourth?</h1>
+<p class="lead">A hit means a prime divides a term. Take two steps from an origin in either order. Adding the side readings and subtracting the origin predicts the fourth corner. Try it with the sequence labels hidden, then reveal them.</p>
+<nav aria-label="Choose an example" id="cases"></nav>
+<section class="grid">
+ <div class="box">
+  <div class="meta">01 &nbsp; / &nbsp; A measured square</div>
+  <h2 id="title"></h2><div id="case"></div>
+  <div id="tile"></div>
+  <small id="caption"></small>
+ </div>
+ <div class="box">
+  <div id="mode" role="group" aria-label="Timing scale">
+   <button id="position">Positions</button><button id="tick">Full ticks</button>
+  </div>
+  <p class="formula" id="eq"></p>
+  <div id="period"></div>
+  <div id="result" class="note" aria-live="polite"></div>
+  <p id="why"></p>
+  <small>Every position holds three ticks, one for each sequence. A hit at position 27 on member 2 has full tick 3 × 27 + 2 = 83.</small>
+ </div>
+</section>
+<section class="dark">
+ <div class="meta">02 &nbsp; / &nbsp; One recurrence, one prime</div>
+ <div class="inner">
+  <div>
+   <h2>See the failures take shape</h2>
+   <p>Start with zeros followed by a single 1. Add the first two terms of the current window and take the remainder after division by 3. Move the window forward one place. Its length is the order.</p>
+   <nav id="dims" aria-label="Recurrence order"></nav>
+   <div class="stats">
+    <div><small>Period up to scale</small><strong id="len"></strong></div>
+    <div><small>Zero terms</small><strong id="hitcount"></strong></div>
+    <div><small>Table rank</small><strong id="rank"></strong></div>
+   </div>
+   <p id="desc"></p>
+   <div class="inspect">
+    <div id="pair">
+     <label>Row index <input type="range" min="0" id="ii"></label>
+     <label>Column index <input type="range" min="0" id="jj"></label>
+    </div>
+    <p id="cell" aria-live="polite"></p>
+    <small>Choose a cell on the grid or use the two sliders.</small>
+   </div>
+  </div>
+  <div>
+   <div id="matrix"><canvas id="heat" width="970" height="970" role="img" aria-label="Table of ordinary recurrence terms at sums of two zero indices"></canvas></div>
+   <div class="key"><span><i style="background:#e1f6ef"></i>0 · hit</span><span><i style="background:#e2a15d"></i>1 · miss</span><span><i style="background:#a24935"></i>2 · miss</span></div>
+   <p><small>Each row and column represents a zero term. Add the two indices. The colour shows the actual term there. The first row and column always close because the origin is a zero.</small></p>
+  </div>
+ </div>
+</section>
+<section class="box">
+ <div class="meta">03 &nbsp; / &nbsp; A smaller family</div>
+ <h2>Order six can keep perfect time</h2>
+ <p>At prime 269 a six-term recurrence gives 13 cycles with a single zero each. Rotate any cycle. The phase changes predictably as you move the starting point. These are 13 selected cycles and their 21 rotations, giving 273 settings.</p>
+ <div class="choices">
+  <label>Cycle<select id="orbit"></select></label>
+  <label id="shiftlabel"><span id="offset"></span><input type="range" min="0" max="20" value="16" id="shift"></label>
+ </div>
+ <div id="cycles"></div><small>Read the 21 terms from left to right, starting at tick 0. The highlighted zero is the hit.</small>
+ <div id="sol" class="note" aria-live="polite"></div>
+ <p>For irreducible recurrences, six is the first possible degree under the paper’s assumptions. The period must be divisible by three, every start needs a unique hit, and the multiplicative family must include more than one time orbit. A split recurrence already works at degree four.</p>
+</section>
+</main>
+<footer><span>Working paper for independent review · GS72</span><a href="https://github.com/tripptytrip/golden-spectrum/tree/v0.17.0/gs72">Proof and reproducible data ↗</a></footer>
+<script>
+'use strict';
+const [samples,grids,cycles]=@@DATA@@;
+const $=id=>document.getElementById(id), mod=(x,p)=>(x%p+p)%p;
+let choice=0,full=false,g=0;
+function buttons(id,labels,click){
+ labels.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>click(i);$(id).append(b)})
+}
+function mark(id,n){Array.from($(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)))}
+function show(){
+ mark('cases',choice);mark('mode',+full);
+ const s=samples[choice],m=(full?3:1)*s.T, vals=full?s.t:s.j,[a,b,c,d]=vals,guess=mod(b+c-a,m);
+ const exact=s.exact===0,ok=guess===d;
+ $('title').textContent=['Plastic constant','Plastic constant','Tribonacci constant','Golden ratio'][choice];
+ $('case').textContent='Prime '+s.p.toLocaleString('en-GB')+' · '+(s.output==='trace'?'ordinary trace':'highest coefficient');
+ const points=[[92,58],[308,58],[92,218],[308,218]];
+ let svg='<svg viewBox="0 0 400 280" role="img" aria-label="Square with readings '+vals.join(', ')+'"><path d="M92 58H308V218H92Z" fill="#f7f6ee" stroke="#87a5a3" stroke-width="2" stroke-dasharray="7 4"/>';
+ points.forEach(([x,y],i)=>{
+  svg+='<g transform="translate('+x+','+y+')"><rect x="-72" y="-46" width="144" height="92" fill="'+(i===3?(ok?'#00675f':'#a04526'):'#e2f0eb')+'" rx="12"/><g text-anchor="middle" fill="'+(i===3?'#fff':'#103e3b')+'"><text y="-16" font-size="16">'+['Origin','Side A','Side B','Fourth'][i]+'</text><text y="26" font-size="36" font-weight="650">'+vals[i]+'</text></g></g>'
+ });
+ $('tile').innerHTML=svg+'</svg>';
+ $('caption').textContent='Setting IDs '+s.face.join(', ')+'. Label order '+(full?s.t.map(x=>x%3).join(', '):'hidden')+'.';
+ $('eq').textContent=b+' + '+c+' − '+a+' ≡ '+guess;
+ $('period').textContent='Wrap around '+m+(full?' full ticks.':' positions.');
+ $('result').className='note'+(ok?'':' warn');
+ $('result').textContent=(ok?'Exact match. ':'Discrepancy of '+(full?s.exact:s.coarse)+(full?' ticks. ':' positions. '))+'The fourth reading is '+d+'.'+(full?' The output at the predicted tick is '+s.value+' modulo '+s.p+'.':'');
+ $('why').textContent=full?(exact?(choice===2?'The first and third hit states agree up to scale. This square follows a single direction.':'At rank two all triples of invertible hits force a fourth zero.'):'Here both sides leave the origin’s time orbit. The rank-three rule forces a miss at the predicted tick.'):(choice===0?'This looks like an exact square. Select Full ticks to see what the hidden labels change.':'Select Full ticks to put the three sequence labels back into the calculation.');
+}
+buttons('cases',['Plastic · 211','Plastic · 223','Tribonacci · 397','Golden · 53'],i=>{choice=i;show()});
+$('position').onclick=()=>{full=false;show()};$('tick').onclick=()=>{full=true;show()};
+function selectGrid(i){
+ g=i;mark('dims',i);const s=grids[i],n=s.hits.length;
+ $('len').textContent=s.n;$('hitcount').textContent=n;$('rank').textContent=s.d-2;
+ $('desc').textContent='Order '+s.d+' gives '+s.nz.toLocaleString('en-GB')+' misses in '+(n*n).toLocaleString('en-GB')+(n===1?' cell':' cells')+'. The table rank is the effective order minus two.';
+ for(const id of ['ii','jj']){$(id).max=n-1;$(id).value=Math.min(n-1,id==='ii'?1:2);$(id).disabled=n===1}
+ draw()
+}
+function draw(){
+ const s=grids[g],n=s.hits.length,canvas=$('heat'),ctx=canvas.getContext('2d'),w=canvas.width/n;
+ const r=+$('ii').value,c=+$('jj').value;
+ ctx.fillStyle='#113d3e';ctx.fillRect(0,0,970,970);
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+  const z=+s.cells[i][j];ctx.fillStyle=['#e1f6ef','#e2a15d','#a24935'][z];
+  const edge=w>18?1:0;
+  ctx.fillRect(Math.round(j*w)+edge,Math.round(i*w)+edge,Math.round((j+1)*w)-Math.round(j*w)-2*edge,Math.round((i+1)*w)-Math.round(i*w)-2*edge);
+  if(n<=5){ctx.fillStyle=z===2?'white':'#113d3e';ctx.font='bold '+Math.min(w*.41,92)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(z,(j+.5)*w,(i+.5)*w)}
+ }
+ const lw=Math.min(8,w*.23);
+ ctx.strokeStyle='#071b37';ctx.lineWidth=lw;ctx.strokeRect(c*w+lw/2,r*w+lw/2,w-lw,w-lw);
+ const a=s.hits[r],b=s.hits[c];
+ $('cell').textContent='Terms '+a+' and '+b+' are zero. Term '+(a+b)+' is '+s.cells[r][c]+'.'
+}
+$('heat').onclick=e=>{const box=e.target.getBoundingClientRect(),n=grids[g].hits.length;$('ii').value=Math.floor(n*(e.clientY-box.top)/box.height);$('jj').value=Math.floor(n*(e.clientX-box.left)/box.width);draw()};
+$('ii').oninput=draw;$('jj').oninput=draw;
+buttons('dims',grids.map(s=>'Order '+s.d),selectGrid);
+$('orbit').innerHTML=cycles.map((r,i)=>'<option value="'+i+'">'+(i+1)+' of '+cycles.length+'</option>').join('');
+function orbit(){
+ const n=+$('shift').value,v=cycles[+$('orbit').value],k=mod(-n,21);
+ $('offset').textContent='Advance by '+n+' ticks';
+ $('cycles').innerHTML=v.map((_,i)=>{const x=v[(i+n)%21];return '<div class="block'+(x===0?' zero':'')+'">'+x+'</div>'}).join('');
+ $('sol').textContent='Tick '+k+' · Position '+Math.floor(k/3)+' · Member '+(k%3)+'. Advancing '+n+' ticks moves the zero to '+k+' on the 21-tick clock.'
+}
+$('shift').oninput=orbit;$('orbit').onchange=orbit;
+show();selectGrid(2);orbit();
+</script>
+</html>

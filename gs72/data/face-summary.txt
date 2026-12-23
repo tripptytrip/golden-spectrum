@@ -1,0 +1,14 @@
+family output empty unique multiple tested collapsed open coarse_pass hidden distinct distinct_hidden
+golden trace 3072 768 256 5376 5376 0 5376 0 0 0
+golden top 2560 768 768 5376 5376 0 5376 0 0 0
+silver trace 3200 512 640 3584 3584 0 3584 0 0 0
+silver top 2148 796 1408 5383 5383 0 5383 0 0 0
+plastic trace 189 50 4881 7 0 7 3 3 4 0
+plastic top 172 77 4871 9 0 9 0 0 8 0
+tribonacci trace 293 0 4827 0 0 0 0 0 0 0
+tribonacci top 321 0 4799 0 0 0 0 0 0 0
+Clocks 146 face tests 19735
+exact golden top 53 9 (0, 1, 2, 3) [0, 15, 6, 21] [0, 5, 2, 7] 0 0
+GS71 plastic trace 223 37 (131, 135, 195, 199) [22, 40, 17, 52] [7, 13, 5, 17] 17 6
+visible plastic trace 223 37 (155, 159, 219, 223) [49, 67, 44, 79] [16, 22, 14, 26] 17 6
+rounded_repeat plastic trace 223 37 (39, 47, 55, 63) [58, 13, 16, 85] [19, 4, 5, 28] 3 1

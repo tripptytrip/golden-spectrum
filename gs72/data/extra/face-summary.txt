@@ -1,0 +1,9 @@
+family output empty unique multiple tested collapsed open coarse_pass hidden distinct distinct_hidden
+plastic trace 3533 834 1265 195 0 195 4 4 177 4
+plastic top 3557 790 1285 153 0 153 6 6 141 6
+tribonacci trace 4268 172 1448 18 12 6 12 0 0 0
+tribonacci top 4179 229 1480 9 4 5 4 0 3 0
+Clocks 90 face tests 375
+rounded plastic top 211 35 (20, 21, 22, 23) [83, 90, 55, 65] [27, 30, 18, 21] 3 0
+visible plastic top 211 35 (132, 133, 134, 135) [76, 86, 99, 27] [25, 28, 33, 9] 23 8
+exact tribonacci trace 397 22 (4, 5, 20, 21) [63, 12, 7, 22] [21, 4, 2, 7] 0 0

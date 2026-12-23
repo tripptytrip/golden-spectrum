@@ -1,8 +1,14 @@
 # Verification and limits
 
-[Golden Spectrum](README.md) · [Progress](PROGRESS.md) · [Hypothesis](HYPOTHESIS.md) · Study plans for [GS54](gs54/plan.md), [GS55](gs55/plan.md), [GS56](gs56/plan.md), [GS57](gs57/plan.md), [GS58](gs58/plan.md), [GS59](gs59/plan.md), [GS60](gs60/plan.md), [GS61](gs61/plan.md), [GS62](gs62/plan.md), [GS63](gs63/plan.md), [GS64](gs64/plan.md), [GS65](gs65/plan.md), [GS66](gs66/plan.md), [GS67](gs67/plan.md), [GS68](gs68/plan.md), [GS69](gs69/plan.md), [GS70](gs70/plan.md) and [GS71](gs71/plan.md)
+[Golden Spectrum](README.md) · [Progress](PROGRESS.md) · [Hypothesis](HYPOTHESIS.md) · Study plans for [GS54](gs54/plan.md), [GS55](gs55/plan.md), [GS56](gs56/plan.md), [GS57](gs57/plan.md), [GS58](gs58/plan.md), [GS59](gs59/plan.md), [GS60](gs60/plan.md), [GS61](gs61/plan.md), [GS62](gs62/plan.md), [GS63](gs63/plan.md), [GS64](gs64/plan.md), [GS65](gs65/plan.md), [GS66](gs66/plan.md), [GS67](gs67/plan.md), [GS68](gs68/plan.md), [GS69](gs69/plan.md), [GS70](gs70/plan.md), [GS71](gs71/plan.md) and [GS72](gs72/plan.md)
 
-The eighteen folders include source, saved observations, checksums, papers and offline demonstrations. The finite checks require no prime distribution theorem. [GS56, page 17](gs56/local.pdf#page=17) gives the local reduction. GS57 addresses the arithmetic existence question raised on [page 10 of GS55](gs55/four.pdf#page=10).
+The nineteen folders include source, saved observations, checksums, papers and offline demonstrations. The finite checks require no prime distribution theorem. [GS56, page 17](gs56/local.pdf#page=17) gives the local reduction. GS57 addresses the arithmetic existence question raised on [page 10 of GS55](gs55/four.pdf#page=10).
+
+## GS72 proof and verification
+
+* [Theorem 1](gs72/native.pdf#page=3) concerns all invertible settings of a linear output on the recurrence algebra. [The Lean file](gs72/lean/Native.lean) and its [dependency log](gs72/lean/checks.txt) cover the central rank calculation. The lemma about spanning by unit hits on pages 4–5 is a written proof.
+* The [first sample](gs72/plan.md) had eligible cubic faces at only one prime. The [second test](gs72/extension.md) extends it to fresh completely split primes. The [scalar replay](gs72/audit.py) checks every face count with consecutive ordinary terms.
+* [Theorem 2](gs72/native.pdf#page=10) requires irreducibility, unique timing and more than one time orbit on a multiplicative coset with full period divisible by three. The [example](gs72/catalogue.py) is an ordinary trace with deliberately selected polynomial and settings. The proof for infinitely many primes allows the polynomial to vary.
 
 ## GS71 proof and verification
 
