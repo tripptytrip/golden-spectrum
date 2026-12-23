@@ -1,6 +1,16 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs72/native.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs73/binary.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 23 December 2026 · [v0.18.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.18.0) · Can yes and no reveal dimension?
+
+[GS73](gs73/README.md) removes the numerical values from the GS72 experiment. For [complete tables](gs73/binary.pdf#page=2) the longest strict chain of success sets under intersection gives the effective order minus two. The proof allows missing projective directions and repeated factors.
+
+* [The erased census](gs73/data/score.txt) recovers every order, including 3,376 below the original recurrence degree. Reading rows in their supplied order stops early in 62 cases.
+* [The binary-field argument](gs73/binary.pdf#page=7) reduces all orders to 26 printed lists. A longer check retaining all simple cubics covers 767 cases and [18,795 prescribed entries](gs73/data/audit.txt).
+* [One trajectory can remain ambiguous forever](gs73/binary.pdf#page=11) even when the observed hits span the entire hit hyperplane. A [different family](gs73/binary.pdf#page=13) gives the exact order in every degree from the opening run of zeros.
+
+Next question. Which small collections of starts guarantee recovery before seeing the output?
 
 ## 23 December 2026 · [v0.17.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.17.0) · When do three hits force a fourth?
 

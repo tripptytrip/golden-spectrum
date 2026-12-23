@@ -8,7 +8,7 @@ case "$mode" in
   --quick|--full|--search) ;;
   *) echo 'Usage: bash verify.sh [--quick | --full | --search]' >&2; exit 2 ;;
 esac
-for study in gs54 gs55 gs56 gs57 gs58 gs59 gs60 gs61 gs62 gs63 gs64 gs65 gs66 gs67 gs68 gs69 gs70 gs71 gs72; do
+for study in gs54 gs55 gs56 gs57 gs58 gs59 gs60 gs61 gs62 gs63 gs64 gs65 gs66 gs67 gs68 gs69 gs70 gs71 gs72 gs73; do
   echo "Checking $study"
   (cd "$study" && sha256sum --check --quiet SHA256SUMS)
   if [[ "$mode" == --quick && "$study" == gs57 ]]; then

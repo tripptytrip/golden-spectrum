@@ -1,0 +1,403 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Can yes and no reveal dimension?},pdfsubject={Recovering effective recurrence order from incidence}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 73}
+\fancyhead[R]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_p}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\mathsf{T}}
+\newcommand{\old}[2]{\href{https://github.com/tripptytrip/golden-spectrum/blob/v0.17.0/gs#1/#2.pdf}{GS#1}}
+
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\B}{\mathbb F_2}
+\newcommand{\ok}{\textcolor{teal}{\textsf{yes}}}
+\newcommand{\miss}{\textcolor{rust}{\textsf{no}}}
+\newcommand{\Fq}{\mathbb F_q}
+\tagline{01 \quad THE INFORMATION IN A FAILURE \quad / \quad ROWAN}
+\headline{Can yes and no reveal dimension?}
+
+Each cell answers one question. Three hits have predicted a fourth. Did the recurrence really give zero there? Here is a complete example after erasing the values, merging repeated patterns and shuffling rows and columns separately.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}lcccc@{}}\toprule
+& A & B & C & D\\\midrule
+1 &\ok&\ok&\ok&\ok\\
+2 &\miss&\ok&\miss&\miss\\
+3 &\ok&\ok&\miss&\miss\\
+4 &\miss&\ok&\miss&\ok\\\bottomrule
+\end{tabular}
+\end{center}
+
+Start with all four columns. Read row 3 and keep only its successes. A and B remain. Read row 2 and keep its successes. Only B remains, and B always succeeds. We have made \textbf{two strict cuts}.
+
+Could we make three? The first cut would have to leave at least three columns including B. Every row that changes the set leaves at most two. So two is best. Starting with row 2 would have hidden the second cut.
+
+\lead{\textbf{The rule.} Count the largest possible number of strict cuts, then add two. For a complete table of invertible starts in the linear recurrence model, that is the effective order. The example has order \textbf{four}. No prime, term, time, multiplicity or matching of the two axes was supplied.}
+
+\topic{Where the conclusion changes}
+A single sequence can visit too few states. Pages 11--12 give two sequences with the same pattern of zeros forever, even at the same prime and period. Their orders are four and five. We can enlarge that difference to any positive integer while retaining identical observations.
+
+\remark{AI-assisted working paper for independent review. The table is record 2,201 of the erased census. Pages 2--9 give the theorem and proof. Page 10 reports the blind calculation. Pages 11--14 examine incomplete observations and limits.}
+
+\startpage{02 \quad THE EXPERIMENT}{What the reader is allowed to see}
+Let $K$ be a finite field. Take a monic polynomial $f$ of degree $d$ with $f(0)\ne0$. Put $A=K[z]/(f)$ and write $\beta$ for the class of $z$. Time advances by multiplying by $\beta$. It is invertible. Let $L:A\to K$ be a nonzero linear output and take
+\[
+       s_n=L(\beta^n),\qquad H=(s_{i+j})_{0\le i,j<d},\qquad r=\rk_K H.
+\]
+Every scalar sequence satisfying this recurrence is obtained by prescribing $L$ on the power basis. The number $r$ is its effective order. A longer recurrence describing the same sequence can have redundant dimensions.
+
+\topic{A hit is an invertible state with output zero}
+Fix such a state $X$. For two more hits $Y,Z$, the multiplicative rule for a square predicts $YX^{-1}Z$. Test whether $L(YX^{-1}Z)=0$ exactly. On a single orbit with the hit at time zero as anchor this just tests the term at the sum of the two hit times.
+
+The complete table uses every invertible hit on both axes, including $X$, with no diagonal removed. One representative per nonzero scalar class suffices. A cell marked \ok\ means zero. A cell marked \miss\ means any nonzero output. We retain which cells share a row or column. We may forget names, order, repeated patterns and even which column corresponds to a row.
+
+\lead{\textbf{Theorem 1.} For every complete table in this model, the maximum number $h$ of strict intersections with row success sets, starting with all columns, satisfies
+\[
+                           h=r-2 .
+\]
+On any rectangular restriction we still have $h+2\le r$.}
+
+The theorem includes repeated factors, split polynomials, fields with two or three elements and reductions in order. It presumes a hit. Order one has none since the effective algebra then has dimension one. The identically zero output is excluded. There is no uniqueness requirement for a hit in a period.
+
+\remark{This is the linear measurement of \old{72}{native}. Merely guessing the correct rounded position, changing the product rule for the settings or using a nonlinear output changes the question.}
+
+\startpage{03 \quad THE UPPER BOUND}{Each cut needs its own direction}
+Set $\ell(u)=L(Xu)$, $e=1$ and $B(u,v)=\ell(uv)$. Write $Y=Xu,\ Z=Xv$. Side hits satisfy $\ell(u)=\ell(v)=0$, and the fourth output is $B(u,v)$.
+
+The form $L(uv)$ has matrix $H$ in the power basis. Its radical $I$ is an ideal, unchanged by multiplying by $X$, a unit. Thus $R=A/I$ has dimension $r$ and $B$ induces a perfect pairing on $R$. The monic generator of the preimage of $I$ in $K[z]$ is the minimal recurrence polynomial. Indeed $q(\beta)\in I$ exactly when $L(q(\beta)\beta^i)=0$ at every shift $i$. Its degree is $\dim R$.
+
+\topic{Why two dimensions disappear}
+In $R$ the side hits lie in $W=\ker\ell=e^\perp$. Since $\ell(e)=0$, the nonzero $e$ lies in $W$. Passing to $W$ removes one dimension. Its radical is the line $Ke$, since $W^\perp=Ke$. Quotienting out that line removes another. We obtain the perfect pairing on
+\[
+                       V=W/Ke,\qquad k=\dim V=r-2.
+\]
+Adding a multiple of $e$ on either side has no effect on any cell.
+
+\topic{The triangular witness}
+For each strict cut by row $x_i$, keep one column $y_i$ that this cut removed. Such a column survived every earlier row. Thus
+\[
+             B(x_i,y_i)\ne0,\qquad B(x_i,y_j)=0\quad(i<j).
+\]
+Conversely such pairs give strict cuts in the indicated order. This triangular matrix is nonsingular, so at most $k$ pairs exist. The argument works on any rectangle. No two chosen rows can have the same pattern, and likewise for columns. Merging copies and independently permuting axes preserve $h$.
+
+\lead{This is the familiar triangular lower bound for the rank of a zero pattern. The question here is why invertible hits always supply a triangle as large as the entire quotient $V$.}
+
+\remark{For background see C.\ R.\ Johnson and J.\ A.\ Link, \href{https://doi.org/10.1016/j.dam.2007.08.040}{The extent to which triangular sub-patterns explain minimum rank} (2008). The Lean file checks the independence argument over any field.}
+
+\startpage{04 \quad THE CONVERSE}{Which directions can we use?}
+By the Chinese remainder theorem the effective algebra is a product
+\[
+   R=\prod_i R_i,\qquad R_i=K[z]/(q_i^{m_i}),\qquad
+   \rho_i:R_i\longrightarrow K_i=K[z]/(q_i),
+\]
+with distinct monic irreducibles $q_i\ne z$. Let $J_i=\ker\rho_i$, $d_i=\dim_K R_i$ and $e_i$ be its local identity. The components are mutually orthogonal. Write $\ell=\sum_i\ell_i$ and $B_i(u,v)=\ell_i(uv)$. Each $B_i$ is perfect. If $J_i\ne0$ then $\ell_i(J_i)=K$, since an ideal killed by $\ell_i$ would lie in the radical.
+
+A state is a unit exactly when all its residues are nonzero. Every unit of $R$ lifts to a unit of $A$ by keeping the same residues in the retained factors and choosing 1 in discarded factors. The lifted state is still a hit when its image is in $W$.
+
+\lead{A vector $u\in W$ is usable whenever some $c\in K$ makes $u+ce$ a unit. Each residue $\rho_i(u_i)$ lying in $K$ forbids exactly one shift $c$. Residues outside $K$ forbid none.}
+
+In a field every direction is usable. For a product, some directions can be missing. We construct triangular witnesses using only usable row and column representatives. Witnesses on orthogonal blocks concatenate.
+
+\topic{An elementary avoidance lemma}
+Let two spaces of dimension $n$ be perfectly paired. Forbid a proper subspace on each side. There are triangular bases avoiding both forbidden sets. For $n=1$ this is immediate. For $n\ge2$, choose a row $x$ outside its forbidden space such that $x^\perp$ is not contained in the forbidden column space. At most one row line is ruled out by this extra condition, and at least two lines lie outside the forbidden row space. Choose an allowed $y\in x^\perp$.
+
+Take a complete flag $F_0\subset\cdots\subset F_n$ with $F_1=Kx$ and $F_{n-1}=y^\perp$. Use a row in $F_i\setminus F_{i-1}$ and a column in $F_{i-1}^\perp\setminus F_i^\perp$ at step $i$. They can be chosen allowed because the larger spaces contain $x$ and $y$ respectively and hence are spanned by their allowed vectors. These choices have nonzero diagonal and zeros above it.
+
+\startpage{05 \quad TWO DIRECT CONSTRUCTIONS}{When the local identity pairs to zero}
+Set $a_i=\ell_i(e_i)$. We have $\sum_i a_i=0$. We first separate a case that works over any field.
+
+\topic{A repeated linear factor}
+Suppose $\deg q_i=1$ and $m_i\ge2$. The residue map is scalar. By perfection choose $t\in R_i$ with $B_i(t,u)=\rho_i(u)$ for every $u$. Then $\ell_i(t)=1$ and $tJ_i=0$, since $B_i(tj,u)=\rho_i(ju)=0$ for $j\in J_i$. Thus $t$ cannot be a unit and $\rho_i(t)=B_i(t,t)=0$.
+
+The plane on $e_i,t$ is nondegenerate. Its orthogonal complement $U_i$ has residue zero and lies in $W$. Use dual bases of $U_i$. For each other component $R_j$ put both rows and columns into $W$ by the rule
+\[
+                            u\longmapsto u-\ell_j(u)t.
+\]
+The pullback on these components is their original orthogonal product, since $B_i(t,t)=0$. They pair trivially with $U_i$. This gives $d_i-2+\sum_{j\ne i}d_j=k$ dimensions.
+
+In fields of size at least three, at most two shifts are excluded by any such vector. In the binary field no other linear factor is possible since $z$ is excluded. Use the avoidance lemma on each $R_j$ with forbidden subspace $\rho_j^{-1}(K)$ on both sides. These residues never block the shift by 1. For $U_i$ that shift always works.
+
+\topic{All $a_i=0$ over a field with at least three elements}
+There is no scalar component. Choose $\ell_i(t_i)=1$ with zero residue in a repeated component, or residue outside $K$ in a field component. This is possible by page 4 and $\ell_i(K e_i)=0$. The plane on $e_i,t_i$ is perfect. Call its perpendicular $U_i$.
+
+Designate a component 0. First use rows $e_i$ and columns $t_i-t_0$ for $i\ne0$. Then use dual bases of all the $U_i$. Finally use rows $t_i-t_0$ and columns $e_i$ for $i\ne0$. All three diagonal blocks are identities, with zeros above the blocks. Each local vector excludes at most two shifts and each difference at most one. The number of pairs is $\sum_i(d_i-2)+2(\#\{i\}-1)=k$.
+
+\startpage{06 \quad FIELDS OF SIZE AT LEAST THREE}{Two components balance the others}
+Assume there is no repeated linear factor and some $a_i\ne0$. Since the sum vanishes there are at least two nonzero values. Choose two of their indices $P,Q$. When $|K|=3$, include every scalar component among them. There can be at most two since the polynomial has nonzero constant term. Each has $a_i\ne0$.
+
+Write $H_i=\ker\ell_i$. The local forms on $H_P,H_Q$ are perfect, since $e_P,e_Q$ have nonzero self-pairing. Take $\ell_P(t_P)=\ell_Q(t_Q)=1$. The following arrangement puts every vector in $W$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Block & Rows & Columns\\\midrule
+First & basis of $H_P$ & dual basis of $H_P$\\
+Each $i\ne P,Q$ & $u-\ell_i(u)t_P$ & $v-\ell_i(v)t_Q$\\
+Last & basis of $H_Q$ & dual basis of $H_Q$\\\bottomrule
+\end{tabular}
+\end{center}
+
+The middle pairings are unchanged, since row corrections and column corrections use different components. The upper blocks vanish because first rows have no support in later columns, and middle rows have no support in the last columns.
+
+For $|K|\ge4$ each vector excludes at most three shifts, counting the zero residues elsewhere. Use dual bases on every middle component. For $|K|=3$ each middle component has residue degree at least two. Use the avoidance lemma with forbidden subspace $\rho_i^{-1}(K)$. Then only the correcting component and zero residues can exclude shifts. The first and last blocks always exclude at most two. The total size is $k$, as required.
+
+\topic{What happens if every direction occurs?}
+In that case every strict cut lowers the dimension of the surviving subspace by exactly one. Its surviving columns still represent all its directions. Every chain continued until no further cut is possible has length $k$.
+
+There is a bonus when $k\ge2$. With duplicates merged, the last two-dimensional subspace in such a chain has $|K|+1$ projective directions plus the all-success column. Their patterns are distinct because different lines have different orthogonal hyperplanes. Subtracting two from this column count recovers the field size under the full-direction assumption.
+
+\remark{The example on page 1 is complete but has a missing direction. The field has size three. The extra counting rule there would yield two.}
+
+\startpage{07 \quad THE BINARY FIELD}{How to release two dimensions at a time}
+It remains to handle $K=\B$ with no repeated linear factor. We will use representatives with \emph{no local residue equal to 1}. Adding $e$ then gives an invertible hit.
+
+\topic{Which components can we reduce?}
+In each of the following cases find local $x_i,y_i\in H_i$ with both residues outside $\B$ and $B_i(x_i,y_i)=0$.
+
+\begin{itemize}
+\item In a simple field of degree at least four take $x_i=y_i$ in the common kernel of the linear maps $u\mapsto\ell_i(u)$ and $u\mapsto\ell_i(u^2)$. Its dimension is at least two. In degree three with $a_i=1$ its dimension is at least one and it excludes 1. Both give a nonscalar choice.
+\item In a repeated component the residue degree is at least two. Take $x_i$ with nonscalar residue, making $\ell_i(x_i)=0$ by adjusting in $J_i$. Start $y_i$ with any nonscalar residue. On $J_i$ the two forms $\ell_i$ and $B_i(x_i,-)$ are independent, since each nontrivial combination is $\ell_i$ after multiplication by a unit $a+b x_i$. Thus we can adjust $y_i$ in $J_i$ to meet both equations.
+\end{itemize}
+
+\topic{Putting those dimensions back}
+For the $m$ components reduced this way, let $P$ be the span of the local $x_i$ and $Q$ that of the $y_i$ in $V$. Both dimensions are $m$ since the residues are nonscalar. We have $P\perp Q$. Work first with the perfect pairing
+\[
+                       Q^\perp/P \quad\text{against}\quad P^\perp/Q
+\]
+of dimension $k-2m$. Any triangle there with usable lifts can be extended by $2m$ pairs.
+
+Indeed take the $x_i$ as the first rows. Each has a local partner in $H_i$ pairing to 1, since $H_i^\perp=K e_i$. If $x_i$ pairs to 1 with itself take that partner. Otherwise adding $x_i$ to a partner of residue 1 fixes the residue without changing the pairing. These partners give the first columns. Do the same with $y_i$ as the last columns to get the last rows. The inserted middle columns annihilate $P$ and the middle rows annihilate $Q$. The outer diagonal blocks are identities.
+
+\startpage{08 \quad THE BINARY FIELD}{Why only 26 cases remain}
+To describe the middle pairing on page 7, first do the local reductions in $R$, then impose the hit condition and divide out the identity on each side. The order gives the same quotients because $P,Q$ pair trivially with $e$ and each other. Explicitly the row space is $(Ke+Q)^\perp/(Ke+P)$ in $R$, using the local lifts of $P,Q$, and the column space interchanges them.
+
+Each reduced component gives a free block
+\[
+                y_i^\perp/K x_i\quad\text{against}\quad x_i^\perp/K y_i
+\]
+before the identity step. Any residue 1 can be changed by adding $x_i$ or $y_i$ on the appropriate side. This leaves all middle pairings unchanged. The images of the local identity on both sides are nonzero. Combine these blocks into a single free space.
+
+\topic{A normal form with a marked vector}
+In a perfect pairing with a distinguished nonzero vector on each side, choose bases starting with these vectors. If they pair to 1, split off a $1$ block. If they pair to zero, choose a partner on each side pairing to 1 with the opposite distinguished vector. Adjust one partner by its distinguished vector to make the partners pair to zero. This splits off the exchange matrix $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. Complete by dual bases. Row and column bases may differ.
+
+\topic{The four digits on the next page}
+Apply this form separately to the remaining simple factors, with their identities marked. Each forbids just its marked vector. There is at most one linear, one quadratic and two cubic irreducibles available over $\B$. The lists are $z+1$, $z^2+z+1$, $z^3+z+1$ and $z^3+z^2+1$, by testing the two possible roots.
+\begin{itemize}
+\item $s=0,1$ counts scalar factors. The digit $f=0,1,2$ means absent quadratic, quadratic with $a_i=0$, or quadratic with $a_i=1$.
+\item $g=0,1,2$ counts the remaining cubics. All have $a_i=0$ by page 7.
+\item Let $a=s+[f=2]\pmod2$. If a free space is present its marked vectors pair to $a$ since $\ell(e)=0$. Keep $b=1$ coordinate if $a=1$ and $b=2$ if $a=0$. The rest is an unrestricted identity block, orthogonal to both marks, so it contributes its full size. With no free space use $b=0$, requiring $a=0$ and a nonempty product.
+\end{itemize}
+There are $2\cdot3\cdot3=18$ cases with a free space and eight without one.
+
+\startpage{09 \quad CERTIFICATES}{All the small binary witnesses}
+Read a code $sfgb$ using page 8. Split each hexadecimal word into blocks from left to right, padding on the left with zeros. Use $s$ bits, then two if $f\ne0$, then $g$ blocks of three, then $b$ bits. Each block has mark 1 in its low bit. Disallow block value 1 except in the free block. Pair by binary dot product after swapping the two lowest bits of the column in each cubic, in the quadratic if $f=1$, and in the free block if $b=2$.
+
+Each pair below is row/column. Both words pair to zero with the concatenated marks. For each column its own row gives 1 and every earlier row gives 0. The list length is the number of bits less two.
+
+\begingroup
+\small\ttfamily
+\begin{verbatim}
+0002
+0010 4/4
+0012 1/A 10/10 A/1
+0020 4/4 20/20 12/13 5/12
+0022 1/A 10/10 80/80 A/1 42/68 14/48
+0100
+0102 1/A A/1
+0110 4/4 12/13 5/12
+0112 1/A 10/10 A/1 42/68 14/48
+0120 4/4 20/20 5/12 12/98 82/D0 28/90
+0122 1/A 10/10 80/80 A/1 14/48 42/260 202/340 A0/240
+0201 4/4
+0211 8/8 20/20 5/5 A/7
+0221 8/8 40/40 100/100 5/5 26/24 50/34 A/7
+1001
+1011 8/8 5/5 A/7
+1021 8/8 40/40 5/5 26/24 50/34 A/7
+1101 5/5 7/7
+1111 8/8 5/5 26/24 31/7 A/34
+1121 8/8 40/40 5/5 21/7 101/184 36/104 181/1B7 A/24
+1200 2/2
+1202 1/E 8/8 E/1
+1210 4/4 15/10 1A/1B 10/1A
+1212 1/A 10/10 A/1 54/40 62/6D 40/68
+1220 4/4 20/20 12/13 85/80 A8/C2 C2/92 80/9B
+1222 1/A 10/10 80/80 A/1 42/68 214/200 2A0/308 302/248 200/26D
+\end{verbatim}
+\endgroup
+For instance $0102$ has two exchange planes. The words $1$ and A are $00|01$ and $10|10$. They pair to 1, each with itself to zero. This proves the required lower bound in the last cases, completing Theorem 1.
+
+\remark{The list has 104 pairs and requires 350 triangular entries. The file \code{small.py} checks it directly. A second, longer route in \code{binary.py} retains all simple cubic factors and uses field multiplication.}
+
+\startpage{10 \quad ERASED DATA}{A reader that never sees the answer key}
+Rebuild the \old{72}{native} census. For each prime and degree take all monic recurrence polynomials of nonzero constant term and all projectively distinct nonzero linear outputs vanishing on 1. Translating the anchor to 1 absorbs the choice of invertible hit. Take one invertible hit per scalar class.
+
+The original tables contain 11,520,436 outputs. Replace zero by bit 0, everything else by bit 1. Merge identical rows and identical columns. Independently permute each axis and shuffle the tables, leaving 860,140 bits. Only these rectangular patterns are passed to the reader. The separate key contains the prime, degree, Hankel rank and original side length.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Prime and degrees & $r=2$ & $3$ & $4$ & $5$ & $6$\\\midrule
+2,\quad 2--6 &32&80&168&340&682\\
+3,\quad 2--4 &54&180&546&0&0\\
+5,\quad 2--4 &500&2,600&13,020&0&0\\
+7,\quad 2--3 &294&2,100&0&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+
+For a surviving set $C$ of columns, try every distinct strict intersection $C'$ with a row success set. Its best length is $1+\max h(C')$ if any exist and zero otherwise. Store the result for each visited subset. This exact search can be expensive. It also returns one row and one removed column at each step.
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Estimate of effective order & Correct out of 20,596\\\midrule
+Longest chain plus two &20,596\\
+Smallest strict loss, first row in a tie &20,596\\
+Take each strict cut in supplied order &20,534\\
+Rank of the bit matrix over $\B$ plus two &7,030\\\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{In 3,376 cases the effective order was smaller than the supplied degree. In 232 tables some projective directions were unavailable. The exact reader handled both. The fewest-removals rule is an observation in this sample. Its general validity is open here.}
+
+\remark{The plan records prior knowledge of the GS72 counts. This is a deterministic replay with withheld values, without an external timestamp. Many different records have equivalent patterns.}
+
+\startpage{11 \quad ONE TRAJECTORY}{Two orders, the same hits forever}
+Suppose every term is observed for zero status, in order, for as long as we like. Consider these two periodic sequences over the \emph{same} field $\mathbb F_7$.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+Time mod 8&0&1&2&3&4&5&6&7\\\midrule
+$A$&0&1&2&1&0&0&5&0\\
+$B$&0&1&1&1&0&0&4&0\\\midrule
+Either sequence hits&\ok&\miss&\miss&\miss&\ok&\ok&\miss&\ok\\\bottomrule
+\end{tabular}
+\end{center}
+
+Their common hit set is $\{0,4,5,7\}$ modulo eight. The mask has period eight, ruling out any shorter period even up to scale. These are ordinary reversible linear recurrences. Checking one period gives
+\[
+\begin{aligned}
+ A_{n+4}&= A_n+3A_{n+1}+4A_{n+3},\\
+ B_{n+5}&= 6B_n+3B_{n+1}+2B_{n+2}+2B_{n+3}+3B_{n+4}.
+\end{aligned}
+\]
+
+\topic{The numerical evidence that vanishes}
+At the anchor 0 the row and column for time 0 are all successes. In times $4,5,7$ the remaining scalar matrices are
+\[
+ D_A=\begin{pmatrix}0&1&1\\1&2&0\\1&0&5\end{pmatrix},
+ \qquad
+ D_B=\begin{pmatrix}0&1&1\\1&1&0\\1&0&4\end{pmatrix}.
+\]
+Their determinants are $-7=0$ and $-5\ne0$ in this field. The leading two-by-two minor is nonzero in both. Thus the ranks are two and three. Page 3 gives effective orders at least four and five respectively. The recurrences give the matching upper bounds. Both samples span their entire observable quotients, even though their yes/no tables coincide.
+
+\lead{The two off-diagonal failures in the leading minor already give two strict cuts. A third would be impossible for $A$ and therefore also for $B$. Changing anchors, retaining exact times or waiting another period cannot distinguish these sequences by zero status.}
+
+\remark{The two determinants explain the ambiguity. In the first, two nonzero contributions cancel. In the second, they survive. The masks have lost the distinction.}
+
+\startpage{12 \quad AN UNBOUNDED GAP}{The ambiguity can be arbitrarily large}
+\lead{\textbf{Theorem 2.} For each positive integer $m$ there are two reversible scalar recurrences over $\mathbb F_7$ with the same least period $8m$ and identical infinite zero patterns, of effective orders $4m$ and $5m$. At time zero their observed hit vectors span their respective hit hyperplanes. Their common table has $h=4m-2$.}
+
+For each sequence on page 11, insert $m-1$ zeros after every term. Equivalently put $s'_{mj}=s_j$ and $s'_n=0$ at all other indices. Any period of the mask has to preserve the single residue class containing all nonzeros and must therefore be divisible by $m$. Page 11 then forces the least period $8m$.
+
+\topic{Compute both ranks}
+Substituting $z^m$ in the original recurrence polynomial gives an invertible recurrence with order multiplied by $m$. For the lower bound, take the square table of all terms $s'_{i+j}$ for $0\le i,j<8m$. Sort the rows by $i\bmod m$ and columns by $-j\bmod m$. Cross-block entries are zero. Each of the $m$ diagonal blocks is the original eight-by-eight cyclic Hankel matrix up to a cyclic shift. That matrix has the full effective rank on page 11 since it contains the leading Hankel matrix of the recurrence. The block ranks add.
+
+Restrict now to hit times. In residue zero retain the four hits of page 11, giving rank $r-2$ for original order $r$. In each other residue every time is a hit, giving rank $r$ per block. The total is $mr-2$. This requires all $mr-2$ quotient dimensions. Since time zero also contributes the line of the identity in the hit hyperplane, the observed hit vectors span that whole hyperplane.
+
+\topic{Compute the exact binary reading}
+In the full eight-by-eight block the four pairs of zero-based indices
+\[
+                         (0,1),\ (1,0),\ (3,7),\ (2,4)
+\]
+give a triangular witness. In the hit block take $(4,5),(5,4)$. Concatenate after shifting the full blocks as needed. This gives $4(m-1)+2$ cuts. The smaller recurrence bounds the height by the same number.
+
+\remark{For example, at $m=20$ both masks repeat every 160 ticks. The orders are 80 and 100. The exact binary lower bound is 80. The file \code{orbits.py} checks this and six smaller stretches.}
+
+\startpage{13 \quad A POSITIVE RESULT FOR ONE SEQUENCE}{When a run of zeros is enough}
+There are single trajectories for which the binary lower bound is sharp in every degree. For $d\ge2$ start with $d-1$ zeros followed by a 1, and use
+\[
+             s_{n+d}=s_n+s_{n+1}\qquad\text{in }\mathbb F_3.
+\]
+At anchor zero take the following $d-2$ row and column times in order,
+\[
+                     (i,d-1-i),\qquad 1\le i\le d-2.
+\]
+The pairs only use hit times. Each diagonal tests time $d-1$ and fails. An earlier row paired with a later column tests a time strictly before $d-1$ and succeeds. Hence $h+2\ge d$. The recurrence supplies $r\le d$, proving $h+2=r=d$.
+
+\topic{Testing the earlier single sequences}
+The reader scans a binary word of one period up to scalar, intersects its shifted hit sets and records each strict cut. It receives no scalar terms or order. The construction above puts a full witness at the start. A cyclic bit mask avoids building the full square.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$d$ & Period up to scale & Hit times & Possible hit lines & Read order\\\midrule
+2&4&1&1&2\\
+3&13&4&4&3\\
+4&40&13&13&4\\
+5&121&40&40&5\\
+6&364&121&121&6\\
+7&968&323&364&7\\
+8&3,146&1,049&1,093&8\\
+9&728&278&3,280&9\\
+10&820&331&9,841&10\\
+11&42,640&14,200&29,524&11\\
+12&6,560&2,243&88,573&12\\
+13&797,161&265,720&265,720&13\\\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{The order-twelve sequence visits only 2,243 of the 88,573 lines in its hit hyperplane. The first ten cuts already certify twelve. A small, well-placed set can suffice.}
+
+\remark{The possible lines count $(3^{d-1}-1)/2$ includes every line in the hyperplane before a unit or orbit restriction. Without the specified start or a separate upper bound, observing the same triangle would only guarantee order at least $d$.}
+
+\startpage{14 \quad WHAT THE PATTERN DETERMINES}{Where the information lives}
+\topic{The information retained}
+The observer must know which answers belong to the same row and column. A histogram alone loses those intersections. For example, three failures in one row of a three-by-three array give height one. The same three failures along the diagonal give height three. These arrays illustrate the statistic without imposing a recurrence.
+
+At a fixed invertible anchor, the complete pattern determines the least order of the scalar recurrence. We need no numerical labels or distances. Even the minimum matrix rank for that zero pattern over the original field is $r-2$. Every realisation contains a triangular minor of that size, and the actual fourth outputs attain it. This does not say every filling of the nonzero cells has the same rank.
+
+\topic{The information lost}
+There may be extra dimensions in an implementation that do not affect the output. These are absent already in the numerical Hankel rank. A partial sample adds a second possible loss. Completeness is an assumption on how settings were generated. A low observed height cannot prove that no further direction exists. Even spanning the hit hyperplane does not resolve the ambiguity on page 11.
+
+\topic{Verification map}
+\begin{itemize}
+\item The proof of Theorem 1 is on pages 2--9. The Lean file checks independence and the dimension bound for a triangular witness. The quotient, existence construction and binary reduction are written arguments.
+\item The 26 witnesses are printed in full. A second enumeration keeps the four possible small fields with their actual output masks. It checks 512 cases with a free block and 255 nonempty cases without one, using a separate verifier for their 18,795 triangular entries.
+\item \code{reader.py} receives only the patterns. The key is used by \code{score.py}. Full replay regenerates every census table. \code{orbits.py} checks the single trajectories and the enlarged ambiguity examples.
+\end{itemize}
+
+\lead{\textbf{Next question.} Which small sets of invertible starts guarantee a full witness, even when the output and its numerical values are hidden? An answer would turn a complete-table theorem into a sampling rule.}
+
+\remark{This note gives a model-specific sharpness result for the triangular bound. No claim of priority or general reconstruction from one binary sequence is made. See the accompanying README for the data formats, commands and sources.}
+\end{document}

@@ -1,0 +1,7 @@
+# GS73 · Recovering effective order from yes/no outcomes
+
+Rowan, 23 December 2026. Local record before the new binary tests. The GS72 numerical results and table sizes are known. No external timestamp.
+
+For a fixed anchor, give a reader only the distinction between exact zero and nonzero at the predicted fourth hit. Use the GS72 model with all invertible hits, including pairs from the same hit, or with explicitly stated restrictions. The decoder may not use the prime, starting labels, numerical outputs, recurrence order, multiplicities, times or matching of rows to columns. Independently permute the two axes, erase duplicated neighbourhoods and separate the answer key. Check all 20,596 GS72 tables, comparing recovered effective order with the original Hankel calculation only after inference.
+
+Proposed invariant. Start with all columns. Intersect success sets of selected rows, requiring each step to remove at least one current column. The maximum number of strict steps is at most the effective order minus two, because each surviving configuration satisfies the corresponding independent linear equations. The conjecture is equality for every complete invertible table. Test greedy selection separately. Include instances where a direction cannot be translated to a unit, especially in characteristic two. Seek a proof or an explicit obstruction. Check the single sequences in GS72 and look for indistinguishable restricted tables of different dimensions. Further experiments are exploratory.

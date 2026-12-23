@@ -1,0 +1,15 @@
+r  p2  p3  p5  p7
+2 32 54 500 294
+3 80 180 2600 2100
+4 168 546 13020 0
+5 340 0 0 0
+6 682 0 0 0
+tables 20596
+entries 11520436
+compressed 860140
+drop 3376
+missing 232
+exact 20596
+greedy 20596
+first 20534
+binary_rank 7030

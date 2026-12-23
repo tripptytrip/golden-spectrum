@@ -1,0 +1,2 @@
+Binary cores by witness size [(0, 3), (1, 10), (2, 18), (3, 36), (4, 73), (5, 92), (6, 143), (7, 172), (8, 146), (9, 74)]
+Verified 767 cases and 18795 diagonal or upper entries
