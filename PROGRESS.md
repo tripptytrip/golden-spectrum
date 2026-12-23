@@ -1,6 +1,14 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs65/hierarchy.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs66/gap.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 23 December 2026 · [v0.11.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.11.0) · Why three?
+
+[GS66](gs66/README.md) explains why the eight-weight problem forces a gap of three when every digit is available. The [pairing theorem](gs66/gap.pdf#page=3) proves that from gap three onwards a missing digit must spoil a singleton or pair.
+
+* For n a multiple of four from eight, the largest gap is n/4 + 1. Every positive gap through that bound works from 12. Preserving the original eight assignments caps the gap at three. [One nested basis](gs66/gap.pdf#page=8) supports all allowed histories.
+* The [nearest completion](gs66/gap.pdf#page=9) has normalized determinant equal to the gap. Its three-adic depth is exactly the exponent of three dividing the gap. The path multiplier is independent.
+* A [direct check](gs66/data/audit.txt) on 255 panels verified all normalized determinants, minors and ranks modulo three. The [recurrence replay](gs66/data/observed.txt) checked 1,758,348 decisions with the GS62 testing primes.
 
 ## 23 December 2026 · [v0.10.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.10.0) · The hierarchy of consecutive weights
 

@@ -1,0 +1,9 @@
+Weights 16, original columns 15, panel order 401
+Complete gaps 1 2 3 4 5 multipliers 2 3 5 7 11 steps per path 10
+Distinct panels 255 single sign changes 250
+Distinct groups before adding references 658
+Gap 1 last factors after removing the common two 1024 59049 9765625 282475249 25937424601
+Gap 2 last factors after removing the common two 2048 118098 19531250 564950498 51874849202
+Gap 3 last factors after removing the common two 3072 177147 29296875 847425747 77812273803
+Gap 4 last factors after removing the common two 4096 236196 39062500 1129900996 103749698404
+Gap 5 last factors after removing the common two 5120 295245 48828125 1412376245 129687123005

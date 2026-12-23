@@ -1,0 +1,14 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Gap.mono' depends on axioms: [propext, Quot.sound]
+'Golden.Gap.size' depends on axioms: [propext, Quot.sound]
+'Golden.Gap.truncate' depends on axioms: [propext, Quot.sound]
+'Golden.Gap.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Gap.paired' depends on axioms: [propext, Quot.sound]
+'Golden.Gap.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Gap.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Gap.binaryEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Gap.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Gap.onlyThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Gap.nearestColumn' depends on axioms: [propext]
+'Golden.Gap.pathStep' depends on axioms: [propext, Quot.sound]
+All 12 declarations passed the dependency audit.

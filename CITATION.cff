@@ -5,10 +5,10 @@ type: software
 authors:
   - name: "Michael (tripptytrip)"
     website: "https://github.com/tripptytrip"
-version: "0.10.0"
+version: "0.11.0"
 date-released: 2026-12-23
 repository-code: "https://github.com/tripptytrip/golden-spectrum"
-url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.10.0"
+url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.11.0"
 abstract: >-
   Working papers, observations from prime divisibility tests on recurrence
   sequences, and software for replaying reconstructions of a ternary code
@@ -28,6 +28,8 @@ abstract: >-
   arbitrary length with one sign change for each increase in depth.
   GS65 constructs nested sign matrices forcing consecutive weights at every
   doubling from eight, proves a converse and checks six levels in one panel.
+  GS66 proves a sharp threshold for coverage by subset sums, classifies
+  the gaps and relates the nearest completion to a Smith entry.
 keywords:
   - number theory
   - combinatorics

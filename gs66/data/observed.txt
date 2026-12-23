@@ -1,0 +1,5 @@
+Distinct target groups 658
+Testing primes 402 observed groups 1458
+SHA256 of concatenated masked answers 439f72547fd15664079515c3be5e95699d9a769f42a9500aeb3b010313f95a62
+Matched all 401 sign columns up to row and column sign and column order.
+401 1458 groups 1758348 recurrence answers checked

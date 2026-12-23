@@ -1,0 +1,12 @@
+Direct checks through gap 1 panels 51
+Direct checks through gap 2 panels 102
+Direct checks through gap 3 panels 153
+Direct checks through gap 4 panels 204
+Direct checks through gap 5 panels 255
+Rank 400 modulo three 91 rank 401 164
+Maximum gap column 8 weights, normalized determinant 3
+Maximum gap column 12 weights, normalized determinant 4
+Maximum gap column 16 weights, normalized determinant 5
+Maximum gap column 32 weights, normalized determinant 9
+Maximum gap column 104 weights, normalized determinant 27
+Maximum gap column 320 weights, normalized determinant 81

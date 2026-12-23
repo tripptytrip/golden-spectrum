@@ -1,0 +1,49 @@
+Gap 1 holes 1 and B minus 1 through 128 weights
+Gap 2 holes 2 and B minus 2 through 128 weights
+Pair test with singleton bound, all set sizes at 4,8,12,16 535 passed 125 failed
+Fresh 8 gap / all cuts / all cuts and all digits
+1 1 0
+2 0 0
+3 1 1
+Fresh 12 gap / all cuts / all cuts and all digits
+1 9 1
+2 3 2
+3 5 5
+4 2 2
+Fresh 16 gap / all cuts / all cuts and all digits
+1 110 31
+2 61 41
+3 53 53
+4 28 28
+5 6 6
+Fresh 20 gap / all cuts / all cuts and all digits
+1 1326 467
+2 790 542
+3 621 621
+4 345 345
+5 95 95
+6 10 10
+Fresh 24 gap / all cuts / all cuts and all digits
+1 15978 6277
+2 9901 6875
+3 7475 7475
+4 4261 4261
+5 1348 1348
+6 229 229
+7 14 14
+Every complete gap constructed through 128 weights.
+First possible gap 3 at 8 weights
+First possible gap 9 at 32 weights
+First possible gap 27 at 104 weights
+First possible gap 81 at 320 weights
+First possible gap 243 at 968 weights
+First possible gap 729 at 2912 weights
+Inherited 8 gaps 1, 2, 3 0 0 1
+Inherited 12 gaps 1, 2, 3 1 1 2
+Inherited 16 gaps 1, 2, 3 5 5 6
+Inherited 20 gaps 1, 2, 3 21 21 22
+Inherited 24 gaps 1, 2, 3 85 85 86
+Inherited 28 gaps 1, 2, 3 341 341 342
+Inherited 32 gaps 1, 2, 3 1365 1365 1366
+Five completions of the same GS65 matrix agree.
+GS66 local checks passed.

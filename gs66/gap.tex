@@ -1,0 +1,347 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Why three?},pdfsubject={The gap threshold, balanced signs and the last Smith entry}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 66}
+\fancyhead[R]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_3}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\mathsf{T}}
+\newcommand{\old}[2]{\href{https://github.com/tripptytrip/golden-spectrum/blob/v0.10.0/gs#1/#2.pdf}{GS#1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\abs}[1]{\left|#1\right|}
+
+\newcommand{\sums}{\mathcal{S}}
+\tagline{01 \quad THE MISSING CORNER \quad / \quad ROWAN}
+\headline{Why three?}
+In \old{65}{hierarchy}, the missing corner always lay three beyond the available range. Was that inevitable? Does it explain why powers of three appear in the sign panels?
+
+\lead{\textbf{Three is a sharp threshold.} From gap three onwards, the ability to balance every split that isolates one or two fixed weights forces every digit to be available. At gaps one and two, even the ability to balance \emph{every} nonconstant split can leave holes.}
+
+\topic{The first eight}
+Split the weights $1,\ldots,8$ into fixed weights $3,5,6,7$ and free weights $1,2,4,8$. Balancing requires 18 on each side. The free weights make every sum from 0 to 15, so the gap is $18-15=3$. Four free weights have at most 16 subset sums. A smaller gap would require at least 17 distinct sums to fill the entire range. Page 4 excludes a larger gap. This pins down the original four binary weights.
+
+\topic{Two ways to go further}
+\begin{center}
+\begin{tabular}{@{}rrll@{}}\toprule
+Weights & Half total & All gaps with full coverage & Starting from the original eight\\\midrule
+8 & 18 & 3 & 3\\
+12 & 39 & 1 to 4 & 1 to 3\\
+16 & 68 & 1 to 5 & 1 to 3\\
+32 & 264 & 1 to 9 & 1 to 3\\
+104 & 2,730 & 1 to 27 & 1 to 3\\
+320 & 25,680 & 1 to 81 & 1 to 3\\\bottomrule
+\end{tabular}
+\end{center}
+Full coverage here includes all nonconstant fixed splits and every digit. The last column adds two fixed and two free weights per block of four, retaining the earlier choices. All three gaps remain possible. Equal pair sums preserve three.
+
+\topic{The arithmetic connection}
+Complete the matrix with the column closest to balance at the missing corner. Its determinant, after removing the standard factor of two per difference row, has magnitude \emph{exactly the gap}. This gives one factor of three in the original construction. A separate argument allows subsequent steps to multiply by any integer $b\ge2$.
+
+\remark{AI-assisted working paper for independent review. Lean checks the threshold theorem. The matrix arguments are written proofs. We make no claim of priority.}
+
+\startpage{02 \quad DEFINITIONS}{Turning a split into a required digit}
+Let $n=4r$, $r\ge2$, and $T=n(n+1)/4$. Split the labels $1,\ldots,n$ into two sets of size $2r$. Use each label as its weight. Let $F$ be the fixed labels and $G$ the free labels. Write
+\[
+           B=\sum G,\qquad g=T-B>0,\qquad \sum F=T+g .
+\]
+The set $\sums(G)$ consists of all sums of subsets of $G$, including the empty sum. Call these sums digits. We say the digits are complete when $\sums(G)=\{0,\ldots,B\}$.
+
+\topic{The split test}
+Prescribe the plus signs on $F$ by a subset $D\subseteq F$. The digit $d$ records the sum of the \emph{negative} free labels. The positive side has total $\sum D+B-d$. Therefore the split extends to an equal division if and only if
+\[
+                     d=\sum D-g \ \in\ \sums(G).
+\]
+We require all nonempty proper $D$ to work. A split and its reversal specify the same division up to sign. At $D=F$ the digit would be $T=B+g$. At $D=\varnothing$ it would be $-g$. Those are the two orientations of the missing corner.
+
+\topic{The first obstruction}
+Taking $D$ to be a singleton gives $g\le\min F$. In particular all positive integers below $g$ are free. Conversely, if $g\le\min F$ and the digits are complete, every nonconstant split works. Both $D$ and its complement contain at least $g$ in total weight, so $0\le\sum D-g\le B$.
+
+\topic{How to detect a hole}
+Scan the free weights in increasing order. If those already read make all sums from 0 to $s$, the next weight $y$ also gives the translated interval from $y$ to $y+s$. The two intervals together cover $0$ to $s+y$ precisely when $y\le s+1$. At the first failure, $d=s+1$ is the smallest missing digit. All later weights exceed $d$.
+
+\lead{If the first missing digit is $d$, the free labels at most $d$ add to exactly $d-1$. This is the fact that makes the threshold argument work.}
+
+\remark{Only the spectrum and counting results need the two sets to have the same size. The next proof uses the consecutive labels, the prescribed digit rule and at least three fixed labels.}
+
+\startpage{03 \quad THE THRESHOLD}{Why a pair detects a missing digit}
+\textbf{Theorem.} Suppose $g\ge3$. If $g\le\min F$ and every two-element subset of $F$ passes the digit test, then the digits are complete. Consequently all nonconstant splits work. Testing every singleton and pair is sufficient.
+
+\topic{Proof by pairing}
+Suppose $d$ is the first missing digit. All labels $1,\ldots,g-1$ are free, so $d\ge g$. Also $d<n$ since a later free weight exceeds it. Pair labels in the interval from $g$ to $d$ from the two ends inwards.
+\[
+             (g,d),\quad(g+1,d-1),\quad(g+2,d-2),\quad\ldots
+\]
+Stop before the labels meet or cross. If both members of a pair were fixed, their required digit would be $(g+d)-g=d$, which is missing. Thus each pair contributes at least one free label of weight at least $g$.
+
+The first $g-1$ labels and these disjoint pairs already give the following lower bound on the free sum up to $d$.
+\[
+ \begin{aligned}
+       d-1&\ \ge\ \frac{g(g-1)}2+g\left\lfloor\frac{d-g+1}{2}\right\rfloor\\
+          &\ \ge\ \frac{g(g-1)}2+\frac{g(d-g)}2
+           \ =\ \frac{g(d-1)}2.
+ \end{aligned}
+\]
+Since $d>1$, cancellation gives $g\le2$, a contradiction. \hfill$\square$
+
+\lead{Three is the first integer strictly greater than the bound two. The two comes from pairing the ends of an interval. No assumption about primes, determinants or measurements enters the proof.}
+
+\topic{A concrete failed split}
+Take $F=\{3,4,6,8\}$ and $G=\{1,2,5,7\}$ at $n=8$. We have $g=3$ and the first hole is 4. The pair $3,4$ is fixed. Putting it on one side requires $3+4-3=4$, which the free weights cannot supply.
+
+\remark{The Lean theorem \code{Golden.Gap.coverage} formalises this implication with a recursive subset-sum predicate. It bounds the sum from the paired labels by using three per pair, which suffices, then proves that every free label passes the interval test on page 2.}
+
+\startpage{04 \quad SHARPNESS}{Why one and two can hide holes}
+Here are two counterexamples. The sets are specified by their free labels. In each case $F$ is the complement and $B$ is the sum of the displayed labels.
+\begin{center}
+\begin{tabular}{@{}rrlrr@{}}\toprule
+$n$ & Gap & Free weights $G$ & $B$ & Missing digits\\\midrule
+8 & 1 & $2,3,4,8$ & 17 & $1,16$\\
+12 & 2 & $1,3,4,6,11,12$ & 37 & $2,35$\\\bottomrule
+\end{tabular}
+\end{center}
+The holes follow by successively adjoining the translates of the set of previous sums. In the first row the fixed weights $1,5,6,7$ cannot make 2, so the digit 1 is never requested. In the second the fixed weights $2,5,7,8,9,10$ cannot make 4, so the digit 2 is never requested. Complementation excludes the matching high hole $B-g$ in each case. All nonconstant cuts pass.
+
+Both examples persist indefinitely. Assign each new inner pair to $G$ and each new outer pair to $F$. The gap stays $g$. Initially the digits include $[g+1,B-g-1]$. Each successive new free weight $y$ satisfies $g<y\le B-2g-1$ with $B$ updated after each addition. Thus this interval and its translate touch or overlap. The low hole and its complement remain, and no others appear. No new fixed weight can help make $2g$.
+
+\topic{Why the binary start is unique}
+At eight, write the four fixed weights in increasing order. They start at or above $g$, so $18+g\ge4g+6$ and $g\le4$. Equality at four requires $F=\{4,5,6,7\}$ and $G=\{1,2,3,8\}$. The pair $4,7$ needs digit 7, impossible. Thus $g\le3$.
+
+If every digit is present, four free weights have to supply $B+1=19-g$ values from only 16 subsets. Hence $g\ge3$. At $g=3$ the free weights sum to 15. The interval test on page 2 bounds the successive weights by $1,2,4,8$. Only equality in all four positions can reach 15.
+
+\lead{The unique eight-weight split with both properties has gap three. If we require only the nonconstant cuts, gap one is also possible. The exhaustive check finds just the two splits at eight.}
+
+\startpage{05 \quad ALL FRESH SPLITS}{The exact range of gaps}
+\textbf{Theorem.} For $n=4r$ with $r\ge3$, the possible positive gaps with all nonconstant splits are precisely
+\[
+                         1,2,\ldots,r+1 .
+\]
+Each can also have complete digits. The maximum $r+1$ holds at $r=2$ as well, subject to the exceptions for smaller gaps on page 4.
+
+\topic{Upper bound}
+There are $2r$ distinct fixed labels at least $g$. Therefore
+\[
+    4r^2+r+g=T+g\ge 2rg+r(2r-1),\qquad
+    (2r-1)g\le 2r^2+2r .
+\]
+Taking $g\ge r+2$ would require $2r^2+3r-2\le2r^2+2r$, impossible for $r\ge3$.
+
+\topic{Construct the maximum}
+Take the middle $2r$ labels $r+1,\ldots,3r$, which sum to $T$. In that list replace $2r$ by $3r+1$. The new fixed sum is $T+r+1$ and the smallest fixed weight is $r+1$. The free set is
+\[
+                 G=\{1,\ldots,r\}\ \cup\ \{2r\}\ \cup\
+                          \{3r+2,\ldots,4r\}.
+\]
+It passes the interval test since $2r\le 1+r(r+1)/2$ and $3r+2\le1+r(r+1)/2+2r$ for $r\ge2$. Subsequent labels are consecutive. This proves attainability.
+
+\topic{Fill the intervening values}
+For any $g\ge3$ start at $4(g-1)$ with the maximum construction and append equal-sum pairs as on page 4. For gaps one and two start at 12 with $G=\{1,2,4,8,11,12\}$ and $\{1,2,4,8,10,12\}$ respectively. These have complete digits. At each extension the next free weight $n+2$ lies within reach since $n+2\le T-g+1$. The second new free weight is $n+3$. All digits remain available and the singleton bound persists.
+
+\lead{By choosing the split afresh, the smallest size that admits the gap $3^j$ is $4(3^j-1)$ for each $j\ge1$. This concerns the gap at the missing corner. It is not a lower bound for arbitrary matrices of depth $j$.}
+
+\startpage{06 \quad COUNTING}{How many choices reach the limit?}
+Let $p(t)$ count the unordered integer partitions of $t$. From 16 weights onward, the number of choices at the maximum gap $r+1$ is exactly
+\[
+                              p(r+1)-1 .
+\]
+This counts assignments of labels to $F$ and $G$, with $F$ the heavier side. It counts neither matrices nor permutations of rows.
+
+\topic{Proof}
+Write the $2r$ fixed labels in increasing order. Subtract the sequence $r+1,\ldots,3r$ term by term. The singleton bound and distinctness give a weakly increasing list of nonnegative integers. The sum is $r+1$ and the last entry is at most $r$. Conversely every such list gives a valid set of labels with the right sum and singleton bound. After removing initial zeros these lists are the partitions of $r+1$ except the one-part partition. Padding to $2r$ is always possible.
+
+It remains to prove all their free digits are complete. All of $1,\ldots,r$ are free. For $r\ge5$ the next free label is at most $3r+1$, which is at most $1+r(r+1)/2$. Every later free label satisfies the interval test too. Indeed, the $j$-th free label after the initial $r$ is at most $3r+j$, and the available sum increases by at least one per step.
+
+At $r=4$ the free sum starts at 10. If the next label exceeded 11, the seven labels 5 through 11 would all be fixed. The remaining fixed label would have to be $73-56=17$, impossible. The next free label is therefore within reach and the available sum then reaches at least 15, enough to finish. \hfill$\square$
+
+\topic{Small census}
+Entries give the number of splits with all nonconstant cuts, followed in parentheses by the number also having complete digits. Dashes indicate impossible gaps.
+\begin{center}
+\setlength{\tabcolsep}{4pt}\small
+\begin{tabular}{@{}rccccccc@{}}\toprule
+$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7\\\midrule
+8 & 1 (0)& 0 (0)&1 (1)&--&--&--&--\\
+12 & 9 (1)&3 (2)&5 (5)&2 (2)&--&--&--\\
+16 & 110 (31)&61 (41)&53 (53)&28 (28)&6 (6)&--&--\\
+20 & 1326 (467)&790 (542)&621 (621)&345 (345)&95 (95)&10 (10)&--\\
+24 & 15978 (6277)&9901 (6875)&7475 (7475)&4261 (4261)&1348 (1348)&229 (229)&14 (14)\\\bottomrule
+\end{tabular}
+\end{center}
+\remark{The equality of the two counts starting at gap three follows from the pairing theorem. The last entry at each size from 16 agrees with the partition count.}
+
+\startpage{07 \quad KEEPING THE ORIGINAL EIGHT}{Three possible gaps at every later step}
+Return to $F_8=\{3,5,6,7\}$ and $G_8=\{1,2,4,8\}$. At each extension preserve all assignments and place exactly two of the next four labels in $F$. If these two are $n+i,n+j$ with $1\le i<j\le4$, then
+\[
+                    g'=g+i+j-5 .
+\]
+This follows because $T_{n+4}-T_n=2n+5$. The smallest fixed label stays at three. Thus the allowed steps are exactly those with $1\le g'\le3$. Any such choice preserves complete digits, since even $n+4$ is at most $T_n-g+1$.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+New fixed positions & Change in gap & Starting at three\\\midrule
+$1,2$ & $-2$ & 1\\
+$1,3$ & $-1$ & 2\\
+$1,4$ or $2,3$ & 0 & 3\\
+$2,4$ & $+1$ & excluded\\
+$3,4$ & $+2$ & excluded\\\bottomrule
+\end{tabular}
+\end{center}
+The two neutral choices put equal new sums on the two sides. This explains the invariant in \old{65}{hierarchy}. We chose the outer pair at every step. Either neutral choice works.
+
+\topic{An exact count of histories}
+Require a positive allowed gap at \emph{every} step. From a current gap there are two ways to stay put and one way to reach each other gap. There are $4^m$ histories after $m$ blocks. If the previous counts are $c_1,c_2,c_3$, each new count equals its old count plus their sum. The differences therefore stay unchanged. Starting from $(0,0,1)$ gives
+\[
+              (c_1,c_2,c_3)
+               =\frac13(4^m-1,\ 4^m-1,\ 4^m+2).
+\]
+Only $2^m$ histories stay at three continuously. The rest can leave and some return.
+
+\lead{At 32 weights there are 4,096 valid histories from the original split. Of these, 1,366 end at three, while only 64 stayed there throughout. A preserved gap of three tells us how the weights were assigned. The growth in size alone does not force it.}
+
+\startpage{08 \quad THE SAME BALANCES}{Can the gap change with no matrix changes?}
+Yes. In fact one sequence of balanced sign matrices can serve every history on page 7. At each $n$ the $n-1$ columns have rank $n-1$ and restrict to distinct nonconstant cuts on every inherited $F$, even up to reversal. Changing the designation of rows changes the gap without moving a sign.
+
+\topic{Construction}
+Begin with the original eight balanced rows in \old{65}{hierarchy}, page 2, retaining only the first seven columns. Row 3 is positive throughout. At size $n$ append $q=(+,-,-,+)$ on the four new rows of every existing column. The new weights cancel in each old balance.
+
+In the four new columns reverse the indicated positions $J$ of $q$. Choose the old positive rows among $F_8$ as shown. Supply the rest from the remaining old labels, which are $1,2,4,8$ and $9,\ldots,n$. Write $T=T_n$.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}\toprule
+$J$ & Positive in $F_8$ & Old positive sum & Remainder\\\midrule
+$1,2,3,4$ & $3,5$ & $T$ & $T-8$\\
+$2,3,4$ & $3$ & $T-n-1$ & $T-n-4$\\
+$1,3,4$ & $3,5,6$ & $T+n+2$ & $T+n-12$\\
+$1,2,4$ & $3,5,7$ & $T+n+3$ & $T+n-12$\\\bottomrule
+\end{tabular}
+\end{center}
+Each old positive sum is $T+\sum_{i\in J}q_i(n+i)$, the required value. The remainders lie in $[0,2T-21]$ for $n\ge8$ since $T\ge n+9$. The available labels fill that interval by the test on page 2.
+
+\topic{Independence and distinctness}
+Delete row 1. Subtract $q_i$ times row 3 from new row $i$. As on page 5 of GS65 the determinant magnitude is multiplied by $2^4$ times the absolute determinant of the indicator matrix of the four sets $J$. Subtracting the first indicator from the last three gives three negative coordinate vectors. The indicator determinant has magnitude one. Starting at $2^6$, the deleted-row minor therefore has magnitude $2^{n-2}$ at size $n$.
+
+The four new cuts differ already on $F_8$. Each reversal touches at least one of any two newly fixed rows, so no new projected column agrees with an old one. Row 3 keeps the orientation throughout. This proves the assertion simultaneously for every history.
+
+\startpage{09 \quad THE DETERMINANT}{Where the gap enters the arithmetic}
+Let $H$ be an $n\times(n-1)$ balanced sign matrix on weights $w=(1,\ldots,n)^\tr$ with the deleted-first-row minor of magnitude $2^{n-2}$. Both the preceding construction and the GS65 constructions have this property. Let $u$ be a new sign column, positive on all of $F$. Put $d$ equal to the weight of the positive entries in $G$. Here $d$ counts the free weight moved to the positive side, unlike the negative digit on page 2.
+
+\topic{The nearest column}
+The signed sum is
+\[
+                w^\tr u=(T+g)+d-((T-g)-d)=2(g+d).
+\]
+The closest possible approach to balance has $d=0$, so every sign on $G$ is negative. Call this column $u_0$. It is the unique closest one in the chosen orientation.
+
+Replace the first row of $[H\mid u]$ by the weighted sum of all rows. The coefficient of row 1 is one, so this preserves the determinant. The new row vanishes except in the last column. Expansion gives
+\[
+            |\det[H\mid u]|=2^{n-1}(g+d).
+\]
+In particular the normalized determinant of $[H\mid u_0]$ is exactly $g$.
+
+\topic{All the odd factors occupy one Smith entry}
+Every sign minor of size $k$ is divisible by $2^{k-1}$ by row subtraction. The minor obtained by removing row 1 and the new column achieves that bound for $k=n-1$. The greatest common divisor of the minors of order $n-1$ is the product of the first $n-1$ Smith entries. Since the first entry is one and all further entries are even, the full Smith list is
+\[
+                     1,\quad \underbrace{2,\ldots,2}_{n-2},\quad 2(g+d).
+\]
+For the closest column the depth is therefore $v_3(g)$, the exponent of three in $g$.
+
+\lead{Among the three inherited gaps, exactly gap three gives a rank drop modulo three for the closest column. Requiring this drop after every extension forces the equal-sum pair rule of page 7. It selects the two neutral assignments, without distinguishing the outer pair from the inner pair.}
+
+\remark{The closest-column condition matters. At eight the other completions with $F$ positive have normalized determinants $3+d$ for every $0\le d\le15$, including 9 and 18.}
+
+\startpage{10 \quad CHANGING THE MULTIPLIER}{Does a gap of three force later tripling?}
+\textbf{Theorem.} Keep the same $H$ and its closest column, with gap $g$. For any integer $b\ge2$ and any length $E$, we can enlarge the panel so one sign change per step gives normalized determinant $g\,b^e$ for $0\le e\le E$. The same starting panel can support any finite collection of these paths.
+
+\topic{External positions}
+Start with position $P_0$ carrying coefficient $k_{P_0}=1$. Each further position is assigned the negative sum of a subset of earlier coefficients. Store the equation as a binary support row, including the new position. Several paths share $P_0$. Give each its own remaining positions.
+
+Suppose $k_{P_i}=b^i$. First append $b-1$ copies of $-k_{P_i}$ by separate equations. Append a position $C_i$ equal to the negative sum of those copies. Next append the negative of $k_{P_i}+k_{C_i}$, then its negative as $P_{i+1}$. This uses $b+2$ positions and gives
+\[
+                      k_{C_i}=(b-1)b^i,\qquad k_{P_{i+1}}=b^{i+1}.
+\]
+Padding positions have coefficient zero by an empty sum. If there are $L$ positions in total, the $(L-1)\times L$ support matrix $U$ has a triangular unit minor on deleting $P_0$. Thus $k$ is its signed cofactor vector up to global sign.
+
+\topic{The signs}
+Pick an anchor $a\in F$ different from the label $g$. That label exists since $1\le g\le\min F$. Use column $u_0$ at $P_0$. Place the same balanced column at every other external position, positive at $a$ and negative at $g$. Such a column exists among the columns of $H$ up to reversal. Otherwise rows $a$ and $g$ would agree, contradicting the unique relation with full support.
+
+Below the $n$ rows append one copy of row $a$ per support row. In each copy reverse exactly the indicated external positions. On the chosen path, change the sign at row $g$ in position $C_i$ from minus to plus at step $i+1$. The copies stay unchanged.
+
+\lead{The half signed sum is $g$ at $P_0$, zero initially elsewhere, and $g$ at each position switched on. The missing corner sets the initial value. The support equations specify its multipliers.}
+
+\startpage{11 \quad PROOF AND TEST}{Separating the two factors}
+Write $N=n+L-1$ for the panel order. Subtract the anchor row from its copies, giving zeros under $H$ and $-2U$ on the external columns. Replace row 1 by the weighted sum of the first $n$ rows. This gives zeros on $H$ and twice the vector of half signed sums $m$ externally. Expansion using the minor of $H$ gives
+\[
+    |\det M|=2^{n-2}2^{L-1}2\,|m^\tr k|
+       =2^{N-1}\left(g+g\sum_{i=0}^{e-1}(b-1)b^i\right)
+       =2^{N-1}g\,b^e .
+\]
+After those integral row operations, delete the weighted row and $P_0$. The remaining determinant has magnitude $2^{n-2}2^{L-1}=2^{N-2}$ by the two triangular blocks. The row operations preserve the gcd of the minors. Page 9 now gives the final Smith entry $2g\,b^e$ and depth $v_3(g)+e\,v_3(b)$.
+
+\topic{Five gaps on the very same 15 columns}
+Use the GS65 matrix of order $16\times15$. The following free sets all have complete digits and the fixed labels meet the singleton bound. The original 15 columns restrict to 15 different nonconstant cuts on each fixed set, checked in \code{panels.py}.
+\begin{center}
+\begin{tabular}{@{}rlrrr@{}}\toprule
+$g$ & Free labels & $B$ & Depth at $b=3,e=10$ & At $b=5,e=10$\\\midrule
+1 & $1,2,4,8,10,11,15,16$ & 67 & 10 & 0\\
+2 & $1,2,4,8,10,11,14,16$ & 66 & 10 & 0\\
+3 & $1,2,4,8,10,11,14,15$ & 65 & 11 & 1\\
+4 & $1,2,3,4,11,13,14,16$ & 64 & 10 & 0\\
+5 & $1,2,3,4,11,13,14,15$ & 63 & 10 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+For all five use anchor 7. A common balanced column with positive set $\{7,8,10,12,15,16\}$ is negative on 1 through 5. Use multipliers $2,3,5,7,11$, ten steps per path, and five padding positions. This gives $L=1+380+5=386$, hence $N=401$.
+
+\lead{There are five starting panels, one per gap. From each start five paths are available. For example, at gap three, ten steps multiplying by five give $3\cdot5^{10}$, with just one factor of three. Starting at gap one and multiplying by three gives ten factors of three.}
+
+\startpage{12 \quad VERIFICATION AND LIMITS}{What the measurements establish}
+\topic{Exact finite checks}
+The program \code{checks.py} enumerates the equal-sized splits at 8, 12, 16, 20 and 24. It computes attainable digits by adjoining each translate of a set of subset sums. It tests the construction of every possible complete gap through 128 weights. The examples with holes persist in the checks through the same range.
+
+The separate construction on page 8 is checked through 32 weights for every permitted history. The calculations compare restrictions, row relations, deleted-row minors and sample closest columns. They do not assume the partition formula to count the assignments.
+
+\topic{The 401-switch panels}
+There are 255 distinct panels and 250 single-sign changes. The direct check in \code{audit.py} evaluates the full normalized determinant and the designated normalized minor of order 400 for every panel. It also computes rank modulo three directly. Exactly 91 panels have rank 400 and 164 have rank 401. The predicted 91 consist of all 51 at gap three and the 40 positive steps multiplying by three at the four other gaps.
+
+We reused the 401 catalogue factors, 402 testing primes and 800 reference groups from \old{62}{through}. The union of the target panels contains 658 groups. With the references the table has 1,458 groups. The GS59 decoder received the masked answers and reference positions. It recovered all 401 sign columns up to signs and order. The full replay checked $1{,}458\cdot402\cdot3=1{,}758{,}348$ yes-or-no answers against the recurrence.
+
+\topic{Scope of the result}
+The measurements check that the constructed signs can be recovered with those references. They do not identify which rows we designated as fixed or free. The gap needs that extra choice. Counting the three member names in the observations is a separate use of three. We have no derivation of those names or of the recurrence multiplier 18 from the threshold theorem.
+
+Twelve Lean declarations check the coverage theorem and supporting statements. The full matrix and counting arguments remain written proofs for independent review. The finite checks are reproducible from the accompanying files.
+
+\lead{Three is the sharp threshold for automatic digit coverage. It is also the only possible complete gap at eight. The nearest column converts the gap into an exact arithmetic factor. Preserving that factor and multiplying it at each later step are separate conditions.}
+\end{document}
