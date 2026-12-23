@@ -1,0 +1,36 @@
+train01 3703 250
+train02 3525 237
+train03 3806 250
+train04 3775 249
+train05 5929 250
+train06 5763 250
+train07 4955 250
+train08 5288 250
+train09 7216 250
+train10 6944 249
+train11 7120 293
+train12 6904 273
+train13 7208 295
+train14 6168 253
+train15 10970 298
+train16 11627 298
+train17 11839 298
+train18 10069 298
+train19 10282 293
+train20 10737 298
+train21 15097 298
+train22 16186 298
+train23 14270 297
+train24 14622 298
+train25 15647 298
+train26 15604 298
+train27 18261 298
+train28 19171 298
+train29 19823 298
+train30 18185 298
+train31 18770 298
+train32 19373 298
+Training panels 32 nontrivial decisions 8957 scored options 42207
+Seeds 17 49 83 hidden units 24 epochs 25 temperature 0.065
+split 12 features 336 parameters per network
+pairs 36 features 912 parameters per network

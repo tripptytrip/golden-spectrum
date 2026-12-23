@@ -1,0 +1,12 @@
+cooler 129 records, optimum total 484
+random01 666 records, optimum total 3149
+Questions 3 and 7 both yes, 173 reports remain
+Next question and exact total cost {1: 569, 2: 520, 4: 520, 5: 520, 6: 520, 8: 514, 9: 624, 10: 651}
+random11 777 records, optimum total 3903
+Question 10 gives a gap, 70 reports remain
+Next question and exact total cost {1: 328, 2: 328, 3: 328, 4: 328, 5: 337, 6: 328, 7: 334, 8: 322, 9: 344}
+plane 1884 records, optimum total 11547
+Questions 6 and 8 agree on all 36 inputs. Their six further inputs are
+6 0.456478 0.367171 0.400674 0.49711 0.609414 0.386457
+8 0.456478 0.365364 0.400674 0.49711 0.669694 0.393064
+On random11, questions 1 and 8 agree on all 42 inputs.

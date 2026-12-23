@@ -1,6 +1,14 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs75/minimum.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs76/network.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 23 December 2026 · [v0.21.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.21.0) · Which measurement should we ask for next?
+
+[GS76](gs76/README.md) uses a known answer table and asks which reports identify a hidden row economically. Exact finite optimisation supplies 8,957 training decisions on fragments of the order-three plane. The trained scorer ranks questions. A separate consistency check decides when to stop.
+
+* On 48 new panels the [follow-up model](gs76/data/fresh.txt) averaged 5.227 reports, compared with 5.312 for information gain and 5.166 for the optimum. Every method identified all 39,960 allowed cases.
+* A [counterexample](gs76/network.pdf#page=4) has two questions agreeing on all 42 inputs while just one is optimal. The complete state in the exact recursion contains more information.
+* The network matched the exact cost on the ideal six-report cooler model. The [replay of previously studied measurements](gs76/network.pdf#page=5) still lost 47 of 756 potentially unsettled cycles as measured.
 
 ## 23 December 2026 · [v0.20.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.20.0) · How few answers fix a plane?
 

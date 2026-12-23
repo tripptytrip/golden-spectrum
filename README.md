@@ -1,5 +1,23 @@
 # Golden Spectrum
 
+## GS76 · Which measurement should we ask for next?
+
+**A network trained on fragments of a projective plane learned to choose the next sensor report.** It ranks questions by the alternatives they separate and the follow-ups they leave available. A separate rule stops when only one state fits the evidence. The response table is supplied in advance.
+
+[**Try the interactive reader**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.21.0/explore.html) · [**Read the seven-page paper**](gs76/network.pdf) · [Trained models and replay](gs76/README.md) · [GS76 ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.21.0/gs76.zip)
+
+| Policy on 48 fresh synthetic panels | Mean reports per identification |
+|---|---:|
+| Best fixed order with early stopping | 5.885 |
+| Greedy information gain | 5.312 |
+| Neural network with pair distances | 5.253 |
+| Neural network with follow-up choices | **5.227** |
+| Exact adaptive optimum | 5.166 |
+
+The final system used 11.18% fewer reports than the best fixed order and 1.59% fewer than information gain. [All policies](gs76/data/fresh.txt) identified the hidden state correctly on the 39,960 permitted cases, with up to one wrong bit and a separate marked gap. [Two questions](gs76/network.pdf#page=4) can still have identical network inputs and different optimal costs.
+
+> **Scope** · AI-assisted pilot for independent review. On a [hydraulic rig replay](gs76/network.pdf#page=5) the revised sensor panel handled all 1,449 stable cycles. Of 756 potentially unsettled cycles, 47 were wrong even without extra damage. These were previously studied measurements. [Data and credit](gs76/README.md#prior-work-and-data-credit).
+
 ## GS75 · How few answers fix a plane?
 
 **Twenty successes are enough to recover all thirteen lines through the named points.** Keep just these successes in the [twelve-by-twelve grid from GS74](gs74/README.md). Leave all 124 other cells unknown.
@@ -408,10 +426,11 @@ All **9,720** full patterns appeared across the four catalogues. The five-factor
 
 All three trees pass the ordinary cube test. A stronger condition on diagonal rectangles forces the star with its leaves marked when the supports are known. GS57 addresses [the original arithmetic question](HYPOTHESIS.md) of why primes supply the required tests and attain that maximum. [Related work](REFERENCES.md) connects this to multidimensional consistency, VC theory, one-step nilspaces and affine Cartesian codes.
 
-### Read the twenty-two studies
+### Read the twenty-three studies
 
 | Study | Question | Files |
 |---|---|---|
+| **GS76** | Can a network trained on geometry choose measurements on unfamiliar panels? | [Paper](gs76/network.pdf) · [Training](gs76/train.py) · [Checks](gs76/README.md) |
 | **GS75** | How few answers determine the lines on the named points? | [Paper](gs75/minimum.pdf) · [Lean](gs75/lean/Minimum.lean) · [Checks](gs75/README.md) |
 | **GS74** | Can the binary pattern determine projective coordinates and missing incidences? | [Paper](gs74/geometry.pdf) · [Lean](gs74/lean/Incidence.lean) · [Checks](gs74/README.md) |
 | **GS73** | What dimension survives when every numerical value is erased? | [Paper](gs73/binary.pdf) · [Lean](gs73/lean/Staircase.lean) · [Checks](gs73/README.md) |
@@ -435,7 +454,7 @@ All three trees pass the ordinary cube test. A stronger condition on diagonal re
 | **GS55** | After removing every full observation, do four positive answers suffice? | [Paper](gs55/four.pdf) · [Methods](gs55/README.md) · [65,610 witnesses](gs55/data/complete.txt) |
 | **GS54** | How much geometry can anonymous intersections recover? When can pairwise counts mislead us? | [Paper](gs54/relations.pdf) · [Data and methods](gs54/README.md) |
 
-Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.20.0/golden-spectrum-v0.20.0.zip), extract it and open **gs75/explore.html** in a browser. Erase any of the twenty successes or watch the reader choose its questions. All twenty-two studies have offline demonstrations and a PDF in each study folder.
+Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.21.0/golden-spectrum-v0.21.0.zip), extract it and open **gs76/explore.html** in a browser. Try a wrong sensor report and a missing one, then compare the learned readers. All twenty-three studies have offline demonstrations and a PDF in each study folder.
 
 ### Separate checks by Wren
 
@@ -443,13 +462,13 @@ Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/relea
 
 ### Reproduce the results
 
-On Linux with Python 3.10 or newer, Bash, GNU core utilities, gzip and a C++20 compiler such as g++, run the following from the repository root. Python uses only the standard library. Leave assertions enabled.
+On Linux with Python 3.10 or newer, Bash, GNU core utilities, gzip and a C++20 compiler such as g++, run the following from the repository root. Quick replay uses only the Python standard library. Full scoring of GS76 and the optional training replay also need NumPy. Leave assertions enabled.
 
 ~~~sh
 bash verify.sh --quick
 ~~~
 
-This checks the study manifests, earlier reconstructions, the GS57 summaries and diagram, the GS58 panel counts and probability calculations, the GS59 finite reconstructions, the GS60 certificate and joint tables, the GS61 exclusion proof, every depth in GS62, the GS63 classification and inequality, the GS64 profiles and paths, the GS65 nested balances, the GS66 gap census and panels, the GS67 observation bounds, the GS68 agreement tests, the GS69 group equations and signed sums, the GS70 timing and bend checks, the GS71 cross-system equations and carry predictions, the GS72 rank and timing examples, the GS73 binary reconstruction, GS74 geometry checks and GS75 exclusion proof and adaptive strategy. For the new study alone, run `bash gs75/replay.sh`. Add `--quick` for a shorter check. For the full series allow about 1.5 GB of available memory for the largest search.
+This checks the study manifests, earlier reconstructions, the GS57 summaries and diagram, the GS58 panel counts and probability calculations, the GS59 finite reconstructions, the GS60 certificate and joint tables, the GS61 exclusion proof, every depth in GS62, the GS63 classification and inequality, the GS64 profiles and paths, the GS65 nested balances, the GS66 gap census and panels, the GS67 observation bounds, the GS68 agreement tests, the GS69 group equations and signed sums, the GS70 timing and bend checks, the GS71 cross-system equations and carry predictions, the GS72 rank and timing examples, the GS73 binary reconstruction, GS74 geometry checks, the GS75 exclusion proof and adaptive strategy, and GS76 explicit cost and inference checks. For the new study alone, run `bash gs76/replay.sh`. Add `--quick` for a shorter check or `--train` to fit all twelve models again. For the full series allow about 1.5 GB of available memory for the largest search.
 
 ~~~sh
 bash verify.sh --full

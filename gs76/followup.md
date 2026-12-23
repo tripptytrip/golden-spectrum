@@ -1,0 +1,7 @@
+# GS76 follow-up · What is missing from the pair counts?
+
+23 December 2026, after seeing the first 24 random panels, the plane, the earlier GS31 rig results and the network replays. The pair scorer averaged 5.25647 on those 24 panels. Information gain averaged 5.29679. Panel random01 has two questions with identical inputs to both networks after yes at 3 and 7, but different optimal continuations. We have inspected the immediate successors. This is exploratory.
+
+Add six scores computed over each possible answer to a question, weighted by answer frequency among feasible reports. Summarise the quality and diversity of the possible following questions. Compare a neural scorer given these quantities with both earlier networks, a wider local scorer of similar parameter count, exact optimal fixed and adaptive readers, immediate information gain and a two-step information rule. Use the same training decisions, loss, three seeds and stopping rule. The main follow-up metric is mean questions averaged equally over new panels. Compare paired wins and losses, clean cost and errors.
+
+Keep a new set separate. Use seed 768075 to draw 48 ten-test binary panels, 12 at each state count 6 through 9. Use the earlier minimum-distance-four construction and reject already used fingerprints. Report results whether or not the new summaries help. Any rescoring of earlier examples is exploratory. This is a developer log without independent timestamp.

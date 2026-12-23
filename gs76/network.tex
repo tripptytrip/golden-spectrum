@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Which measurement should we ask for next?},pdfsubject={Training a shared neural scorer on exact diagnostic decisions}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 76}
+\fancyhead[R]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_p}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+
+\tagline{01 \quad A PILOT STUDY IN ADAPTIVE MEASUREMENT}
+\headline{Which measurement should we ask for next?}
+
+We trained a small neural network on fragments of a projective plane, then gave it a choice of six sensor reports on a hydraulic rig. It chose a sequence as economical as the exact optimum on the rig's ideal three-setting model. The network had never been trained on a hydraulic measurement.
+
+\lead{\textbf{Separate the choice of evidence from the decision.} A network ranks the questions still available. An exact rule keeps a list of states consistent with the answers. We stop when just one remains. The main risk is a measurement that violates the rule's assumptions.}
+
+\topic{What transferred?}
+The network sees how the current possibilities would divide under a question, how many remaining measurements distinguish each pair and what useful follow-ups would remain. It never sees a sensor name or the hidden answer. The same weights apply to different numbers of states and questions.
+
+On a follow-up set of 48 synthetic panels with ten questions each, the mean costs per identification were
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Policy & Mean reports\\\midrule
+Best fixed order with early stopping & 5.885\\
+Greedy information gain & 5.312\\
+Network using the immediate split & 5.309\\
+Add pair distances & 5.253\\
+Add follow-up choices & \textbf{5.227}\\
+Exact adaptive optimum & 5.166\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Compared with the best fixed order the final system saved 11.18\%. Compared with information gain, a much stronger adaptive baseline, it saved 1.59\%. All policies passed all 39,960 allowed cases. Correctness under the assumed damage model comes from the stopping rule.
+
+\topic{What failed?}
+Two distinct cooler settings can give exactly the same six reports. On a replay of 756 potentially unsettled cycles, 47 decisions were wrong before we injected any extra damage. Page 5 shows which measurement separated one such pair. A second kind of ambiguity, inside the network itself, appears on page 4.
+
+\remark{Golden Spectrum 76 \quad / \quad 23 December 2026\\
+Exploratory AI-assisted working paper for independent review. No live rig or prospective trial was involved. Report counts measure simulated requests.}
+
+\startpage{02 \quad THE FULL STATE}{What has to be remembered?}
+A panel is a known binary table. Rows are conditions, columns are questions and the task is to identify a single hidden row. The same panel can be used repeatedly. Each question costs one and can be asked once. A record may contain one wrong bit, one reported gap, both on different questions, or neither.
+
+\topic{Where the guarantee comes from}
+Require each pair of ideal rows to disagree in at least four places. A gap hides at most one difference. Two different rows cannot each be within one disagreement of the same remaining record, since their mutual distance there is at least three. The true row survives every prefix. Hence stopping at one survivor is sound, and asking all questions if necessary always suffices. Any ordering policy has this property.
+
+Write $U$ for unasked questions, $A$ for rows with no observed disagreement, $B$ for rows with one and $g\in\{0,1\}$ for whether a gap is still possible. A binary answer keeps matching rows in their groups, moves mismatches from $A$ to $B$ and drops mismatches from $B$. A gap leaves the groups unchanged and sets $g=0$. Remove each question from $U$ as it is asked.
+
+\topic{Exact teaching labels}
+For $r=|U|$, a row in $A$ has $1+r+gr^2$ possible completions by no damage, a flip, or a gap with an optional separate flip. A row in $B$ has $1+gr$. Thus
+\[
+ M(s)=|A|(1+r+gr^2)+|B|(1+gr),\qquad s=(U,A,B,g).
+\]
+Give each compatible record equal weight, including its underlying row. These variables, together with the known response table on the remaining rows and questions, are sufficient for optimal choices. They determine every next state and its exact multiplicity.
+
+Let $V(s)$ be the minimum \emph{total} future cost across compatible records. It is zero when at most one candidate remains. Otherwise
+\[
+       Q(s,j)=M(s)+\sum_y V(s_{j,y}),\qquad
+       V(s)=\min_{j\in U}Q(s,j),
+\]
+where $y$ ranges over feasible answers. Every remaining record pays for this question once. Its answer assigns it to exactly one child. Induction on $r$ proves the recursion.
+
+The training target is based on the excess cost $[Q(s,j)-V(s)]/M(s)$. It measures the penalty for choosing $j$ now and continuing optimally. The network receives only the summaries on page 3.
+
+\startpage{03 \quad THE INPUTS}{From an exact rule to a trained choice}
+\topic{Twelve variables for the immediate split}
+For each possible next test, use $r$, $g$, $|A|$, $|B|$ and the counts on one side of its binary split in each of $A$ and $B$. Take the lexicographically smaller pair of counts, so reversing the two answers has no effect. Include those counts as fractions of their respective groups, the smaller side's overall fraction, expected fraction eliminated, probability of stopping and information gain. Use zero for an empty group fraction. The code scales some counts by fixed constants.
+
+Information gain is the current entropy of the hidden row minus the expected entropy after this test. Row probabilities are proportional to the number of compatible records from page 2. All expectations use this same distribution.
+
+\topic{Twenty-four more variables for pairs}
+For each live pair $x,y$ let $d$ count unasked tests separating them, and $f$ count how many of the two are in $A$. The residual margin $d-f-g$ is at least one. Indeed at most $2-f$ disagreements and $1-g$ gaps could already hide a difference. Group pairs by $f=0,1,2$ and by margin $1,2,3,4$ or more, with the last group containing all values from four upwards. Count all pairs in each of the twelve bins and those separated by the proposed test, dividing each count by the total pair count.
+
+\topic{Six more for what comes afterwards}
+For each possible response, evaluate the remaining questions one step further. Compute the maximum and mean information gain, largest expected fraction eliminated, largest chance of stopping, fraction of distinct partitions up to reversing the sides, and fraction attaining the best information gain. Give terminal branches zero. Average each of the six quantities over responses. No cost from the exact optimiser enters the inputs.
+
+\topic{A single score for any question}
+A hidden layer of 24 hyperbolic tangent units and a linear output without bias give the 42-input model 1,056 fitted coefficients. Three models started from different seeds. The reported policy averages their scores and chooses the largest. Ties after rounding to eight places go to the first available column. A separate 75-unit control with twelve inputs has 1,050 coefficients.
+
+\remark{The inputs are unchanged by renaming conditions. Renaming questions permutes their scores, subject to numerical rounding. Exact score ties can make the final order depend on the labelling. The full table remains necessary to compute these summaries.}
+
+\startpage{04 \quad MISSING INFORMATION}{When two choices look identical}
+On a given decision, if two questions have equal inputs, any deterministic shared scoring function of those inputs must give them the same score. If just one is optimal, a rule that settles ties by label cannot be optimal under all relabellings. A larger network cannot remove this limitation. Here are two reproducible examples, each selected after inspecting results.
+
+\topic{A distinction that became visible}
+On panel \code{random01}, questions 3 and 7 have both answered yes. There are five live states and 173 possible full reports. The columns below contain the ideal answers to questions 1 through 10, one row per state before observing anything.
+\begin{center}
+\code{0111111110 \quad 0010010100 \quad 1011110000}\\
+\code{1010001010 \quad 0111100001 \quad 0100010010}
+\end{center}
+The first 36 input values for questions 6 and 8 coincide. We can compare their actual costs under optimal continuation by explicit enumeration.
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Ask next & 1&2&4&5&6&8&9&10\\\midrule
+Total reports & 569&520&520&520&520&\textbf{514}&624&651\\
+\bottomrule
+\end{tabular}
+\end{center}
+The six extra variables separate these choices. For instance the expected fraction of distinct partitions among the follow-ups is 0.6094 for question 6 and 0.6697 for question 8. The updated ensemble selects 8. One of its three members selects 6.
+
+\topic{A distinction the network still misses}
+In panel \code{random11}, let the first request be question 10 and let it return a gap. Seven states and 70 records remain. All 42 variables agree for questions 1 and 8.
+\begin{center}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Ask next & 1&2&3&4&5&6&7&8&9\\\midrule
+Total reports & 328&328&328&328&337&328&334&\textbf{322}&344\\
+\bottomrule
+\end{tabular}
+\end{center}
+The ensemble actually picks 4, at cost 328 with optimal continuation. The tie between 1 and 8 is enough to show a representational limitation, regardless of the fitted weights. The gap is an admissible history. We make no claim that the learned policy would request 10 first.
+
+\remark{Both tables count the initial request shown in the header and everything afterwards. The program \code{audit.py} represents every compatible damaged record explicitly. It checks these costs independently of the compressed recursion.}
+
+\startpage{05 \quad THE PHYSICAL EXAMPLE}{What a better order cannot fix}
+In earlier work, GS31, we converted selected sensor means from the \href{https://doi.org/10.24432/C5CW21}{UCI hydraulic rig dataset} into six binary reports. Two sensors support each of three cooler settings. The ideal signatures are
+\[
+          3\%\ \ 110000 \qquad 20\%\ \ 001100 \qquad 100\%\ \ 000011.
+\]
+Every pair differs in four places. There are $1+6+6+30=43$ allowed report patterns per setting. On these 129 ideal cases the pair network and later the follow-up network used 484 requests, matching the optimum. The original GS31 exact reader already attained this cost. A fixed order optimised for these cases requires 544 requests.
+
+\topic{Replay of measured reports}
+Earlier calibration used stable cycles at three accumulator pressure settings and held out the fourth, repeating across four choices. Each channel reported whether its mean was in a training range for its assigned cooler setting. The revised screen required three separated training ranges on each eligible sensor after a failure of the original design. Both sets of results below use the existing processed reports. Damage was added after measurement.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Panel and cycles & Correct as measured & Pass all 43 & Wrong trials\\\midrule
+Original, stable & 1,449 / 1,449 & 1,437 / 1,449 & 288 / 62,307\\
+Revised, stable & 1,449 / 1,449 & 1,449 / 1,449 & 0 / 62,307\\
+Either, potentially unsettled & 709 / 756 & 703 / 756 & 1,995 / 32,508\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The revised stable panel averaged 2.669 reports as measured and 3.754 across all challenges. On the original panel twelve measured records already used the flip allowance. The exact rule cannot promise protection against additional changes beyond its model.
+
+\topic{A concrete ambiguity}
+At 90 bar, cycles 611 and 733 both yield \code{110000}. The cooler labels are 3\% and 20\%. Every policy restricted to the six reports faces the same transcript for both. A temperature change on channel TS4, last ten seconds minus first ten, was $-0.0831$ and $-1.8084$ degrees Celsius respectively. This separates this pair. Using the trend more generally needs fresh transitions and a frozen test.
+
+\remark{These are replays of a single studied rig. The 43 trials for a cycle share the same sensor measurements. No saving in acquisition time, power or maintenance cost was measured.}
+
+\startpage{06 \quad TRANSFER}{How much did the network learn?}
+The training panels came from the completed plane of \href{https://github.com/tripptytrip/golden-spectrum/tree/v0.20.0/gs75}{GS75}. There we inferred geometry. Here we supply the table and infer one hidden state. We sampled 32 panels with four to seven states and eight or nine tests. Across them we retained 8,957 decision states with unequal costs. Every model sees the same 42,207 question options. Earlier and later stages used the same sampling seed.
+
+\topic{First comparison}
+The first 24 evaluation panels contain six to nine rows and ten columns. We sampled random binary rows with pair distance at least four and disallowed constant columns. The twelve-input ensemble used 5.291 requests per record, the 36-input ensemble 5.256 and information gain 5.297. We examined examples from this set before adding the six follow-up variables. We had also seen the cooler results.
+
+In a later revisit to the twelve-point, twelve-question GS75 example, the final ensemble spent 11,548 reports against the exact minimum of 11,547 across 1,884 possible records. This related table shares its geometry with training. It illustrates scale transfer under one model.
+
+\topic{The follow-up comparison}
+After recording the change we generated 48 fresh ten-question panels with a new seed. The sorted pair distances and minority counts per column together distinguish each from every previously used panel. There are twelve panels of each size from six to nine states. The record distribution is uniform within each panel and the panel means are equally weighted.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Method & Mean & Clean mean & Worst & Tied optimum\\\midrule
+Best fixed order & 5.885 & 4.488 & 10 & 0\\
+One-step information gain & 5.312 & 4.186 & 9 & 0\\
+Two-step information gain & 5.322 & 4.217 & 9 & 0\\
+Immediate split, 24 hidden units & 5.309 & 4.163 & 9 & 0\\
+Immediate split, 75 hidden units & 5.349 & 4.234 & 9 & 0\\
+Pair summaries added & 5.253 & 4.069 & 9 & 0\\
+Follow-up summaries added & 5.227 & 4.027 & 9 & 3\\
+Optimal mean policy & 5.166 & 3.942 & 9 & 48\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The final ensemble beat information gain on 45 panels and lost on three. Against the pair ensemble it won 37, tied three and lost eight. These are finite comparisons. Richer inputs have a computation cost. The study counts questions alone.
+
+\startpage{07 \quad SCOPE AND REPLAY}{What we can use today}
+\lead{Where a domain supplies a reliable table of alternatives, a trained scorer can decide what to measure next. Preserve the exact consistency test when possible. Where distinct outcomes give the same readings, measure something new or allow the system to defer.}
+
+\topic{Training and comparisons}
+For each decision, convert the negative excess costs on page 2 divided by 0.065 to a probability distribution with softmax. Fit the question scores by cross-entropy with that distribution. Inputs are standardised on training options with a scale floor of 0.08, then clipped at four standardised units. Training uses Adam for 25 epochs. All models use seeds 17, 49 and 83. Individual means for the final network on the 48 fresh panels were 5.227, 5.226 and 5.248. The reported policies use all three models.
+
+The best fixed order can use the exact stopping rule. Its optimal permutation for each panel follows by dynamic programming on subsets. For each subset the number of records still unresolved depends only on the subset. Pay that count and choose the cheapest remaining continuation. The two-step information baseline adds the expected best next information gain to the immediate gain, with the latter breaking ties.
+
+\topic{Reproduction}
+The study folder supplies trained weights, panels, grouped cooler reports, code and an offline viewer. Run \code{bash replay.sh --quick} for independent checks of selected optima, standard-library inference and viewer generation. Run \code{bash replay.sh} for all policy evaluations with NumPy or \code{bash replay.sh --train} to repeat training as well. See the README for the local plans and selected examples. The mathematical stopping criterion is elementary. We make no claim of optimality for the neural method.
+
+\topic{Context and credit}
+Choosing measurements after earlier answers is studied as active feature acquisition. For a related learned information-gain objective see Covert et al., \href{https://proceedings.mlr.press/v202/covert23a.html}{\emph{Learning to Maximize Mutual Information for Dynamic Feature Selection}}, ICML 2023. Here the labels come from a finite decision problem with possible report damage.
+
+Cycle counts, binary reports and two temperature changes on page 5 are derived from Nikolai Helwig, Eliseo Pignanelli and Andreas Sch\"utze (2015), \href{https://doi.org/10.24432/C5CW21}{\emph{Condition monitoring of hydraulic systems}}, UCI Machine Learning Repository, \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The earlier panel design used the same dataset. Independent validation of the sensor representation remains open.
+\end{document}

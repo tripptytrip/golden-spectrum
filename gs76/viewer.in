@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The next question · GS76</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:system-ui,sans-serif;color:#123637;background:#f5f4ee;--teal:#006d68;--rust:#a24023;--line:#c8d5ce;--mint:#e3f3ee;--peach:#f8e6da}
+body{margin:0;padding:0 18px 30px}
+main,header,footer{max-width:1070px;margin:auto}
+header,footer{padding:22px 0 15px;display:flex;justify-content:space-between;border-bottom:1px solid #9ab7ae;align-items:center;gap:12px}
+footer{margin-top:26px;border:0;align-items:flex-start}
+p{line-height:1.5;margin:.55em 0}
+small,.meta,footer{font-size:.84rem;line-height:1.5;color:#45635f}
+a{color:#00625c;text-underline-offset:3px}
+.tag,.meta{font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.105em;color:var(--teal)}
+.rust{color:var(--rust)}
+h1,h2{font-weight:500;letter-spacing:-.035em;font-family:Georgia,serif;margin:0;line-height:1.08}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);margin:25px 0 12px}
+h2{font-size:clamp(1.6rem,3.2vw,2.1rem);margin:8px 0 14px}
+.lead{max-width:770px;font-size:1.09rem}
+nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+nav{margin:22px 0 14px}
+button,select{border:1px solid #a6bdb4;background:#fffeff;color:#133b39;font:inherit;cursor:pointer;font-size:.93rem;font-weight:600;min-height:38px;border-radius:7px;padding:7px 13px}
+button:hover,select:hover{border-color:#005c57}
+button[aria-pressed=true]{color:white;background:#075d57;border-color:#075d57}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d58127;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+
+.box{background:#fffefa;border-radius:15px;padding:20px;border:1px solid var(--line);min-width:0}
+[hidden]{display:none!important}
+h3{font-size:1.05rem;margin:5px 0 7px}
+body{font-variant-numeric:tabular-nums}
+button:disabled{opacity:.55;cursor:default}
+.row label{display:grid;gap:4px;font-size:.84rem;color:#45635f}
+#controls{align-items:end;gap:12px}
+#controls label{flex:1}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:.93rem}
+td,th{padding:9px 3px;border-bottom:1px solid #e1e6df}
+td:first-child,th:first-child{text-align:left}
+td:last-child,th:last-child{text-align:right}
+th{font-size:.79rem}
+#report{margin:18px 0}
+#report td:not(:first-child,:last-child){font-family:ui-monospace,monospace;font-size:1.02rem;width:9.5%}
+#report tr.faded{color:#85918b}
+#report .flag{background:#f8e4d6;color:#993713}
+#report .hit{background:var(--mint);color:#00554b}
+#report .next{outline:2px solid var(--teal);outline-offset:-2px}
+#report .answer{font-weight:bold;color:var(--teal);background:#f0f4ed}
+.info{padding:14px 15px;background:var(--mint);line-height:1.46;border-radius:9px;margin:12px 0}
+.alert{background:var(--peach)}
+.big{font:2.45rem Georgia,serif;color:#005c56;margin:12px 0 3px}
+#path{padding-left:21px;line-height:1.55}
+#path li{padding:3px 0}
+#labels{justify-content:space-between}
+.entry{display:grid;grid-template-columns:minmax(130px,1fr) minmax(50px,1fr) 60px;gap:12px;align-items:center;margin:16px 0;font-size:.9rem}
+.entry .track{background:#edeee8;border-radius:4px;overflow:hidden}
+.entry .bar{height:13px;background:#98bbb1;border-radius:4px}
+.entry .em{background:#006d65}
+.entry .num{text-align:right}
+#explain{margin-top:15px}
+#both{margin-top:15px}
+#both .big{letter-spacing:.08em}
+#note{margin-top:12px;display:block}
+@media(max-width:810px){.grid{grid-template-columns:1fr;gap:12px}.box{padding:15px}body{padding:0 11px 12px}nav button{font-size:.88rem;padding:6px 10px}footer{flex-wrap:wrap}.big{font-size:2.15rem}}
+@media(max-width:440px){header .meta{display:none}.box{padding:12px}.meta,.tag{font-size:.65rem}.lead{font-size:1rem}nav{margin:14px 0 10px}.row button,select{padding:5px 7px;font-size:.84rem}#controls{gap:7px}th{font-size:.7rem}td{font-size:.83rem}#report td:not(:first-child,:last-child){font-size:.88rem}.entry{gap:7px;grid-template-columns:minmax(112px,1fr) 22% 52px}#report td:last-child{font-size:.75rem}}
+</style>
+<header><span class="tag">Golden Spectrum &nbsp; / &nbsp; 76</span><span class="meta rust">Learning to choose</span></header>
+<main>
+<h1>Which question comes next?</h1>
+<p class="lead">We trained a small network on pieces of a thirteen-point plane. Here it chooses sensors on a hydraulic rig. A separate rule keeps every cooler setting consistent with the answers and stops when only one remains.</p>
+<nav aria-label="Experiment"><button data-view="rig">Try the reader</button><button data-view="study">Compare results</button><button data-view="limit">Find the blind spot</button></nav>
+<section id="rig" class="grid">
+<div class="box">
+<div class="row" id="controls">
+<label>Setting<select id="truth"><option value="0">3%</option><option value="1">20%</option><option value="2">100%</option></select></label>
+<label>Wrong report<select id="flip"></select></label><label>Missing report<select id="gap"></select></label>
+</div>
+<table id="report" aria-label="Remaining cooler settings and reports"></table>
+<div class="row"><button id="start">Restart</button><button id="back">Back</button><button id="step">Ask next</button><button id="all">Finish</button></div>
+<small id="note">The six columns are sensor reports in the 90 bar example. Every row is a possible setting. One answer may be wrong and a different one may be missing. A dot means unasked.</small>
+</div>
+<div id="reading" class="box" aria-live="polite"></div>
+</section>
+<section id="study" class="grid" hidden>
+<div class="box">
+<div class="row" id="labels"><span class="tag">Reports needed · fewer is better</span><select id="panel" aria-label="Evaluation panel"></select></div>
+<div id="bars"></div>
+<small>Bars show mean reports on a scale from zero to ten. Every setting and every allowed combination of one possible flip and one possible gap get equal weight. Each of the 48 panels counts equally in the overall mean.</small>
+</div>
+<div class="box" id="compare" aria-live="polite"></div>
+</section>
+<section id="limit" class="grid" hidden>
+<div class="box">
+<span class="tag">Inside the network</span><h2>Two identical inputs</h2>
+<div class="row"><button id="first">36 inputs</button><button id="second">42 inputs</button></div>
+<div id="collision"></div>
+</div>
+<div class="box">
+<span class="tag rust">Inside the measurements</span><h2>Two different cooler settings</h2>
+<p>On two recorded cycles at 90 bar, every one of the six reports agreed.</p>
+<div class="big">110000</div>
+<table><thead><tr><th>Cycle</th><th>Recorded setting</th><th>TS4 change</th></tr></thead><tbody id="cycles"></tbody></table>
+<p>The change in temperature from the first ten seconds to the last ten differs. Its value is lost when we keep just six bits.</p>
+<div class="info alert">Any decision based on those six bits must give the same answer to both cycles. The time trace offers a further variable to investigate.</div>
+</div>
+</section>
+<aside id="explain" class="box"><span class="meta">What this experiment measures</span>
+<p>These are simulated requests for binary reports. All sensor channels had already been recorded. The network sees no hydraulic data during training. Earlier work on this same rig selected and calibrated the reports. A successful replay gives no assurance on a fresh machine.</p>
+<small>Cycle data adapted from Helwig, Pignanelli and Schütze, <a href="https://doi.org/10.24432/C5CW21">Condition monitoring of hydraulic systems</a>, UCI, 2015, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</small></aside>
+</main>
+<footer><span>Research note GS76 · Pilot study for review</span><a href="https://github.com/tripptytrip/golden-spectrum/tree/v0.21.0/gs76">Paper, models and replay ↗</a></footer>
+<script>
+"use strict";
+const data=__DATA__, $=id=>document.getElementById(id);
+const names=['TS1','TS3','TS2','TS4','PS5','PS6'], labels=['3%','20%','100%'], ideal=['110000','001100','000011'];
+let path=[],at=0;
+for(const btn of document.querySelectorAll('[data-view]'))btn.onclick=()=>{
+ for(const b of document.querySelectorAll('[data-view]')){
+  const active=b===btn;$(b.dataset.view).hidden=!active;b.setAttribute('aria-pressed',active)
+ }
+};
+for(const id of ['flip','gap']){
+ $(id).add(new Option('None',-1));names.forEach((v,j)=>$(id).add(new Option(v,j)))
+}
+function prepare(source=''){
+ if($('flip').value===$('gap').value)$(source==='gap'?'flip':'gap').value=-1;
+ const w=[...ideal[+$('truth').value]],f=+$('flip').value,g=+$('gap').value;
+ if(f>=0)w[f]=String(1-Number(w[f]));if(g>=0)w[g]='?';
+ path=data.paths[w.join('')];show(0)
+}
+function show(t){
+ at=t;
+ const next=path[t]?.[0],a=t?path[t-1][2]:7,b=t?path[t-1][3]:0;
+ const remaining=labels.filter((x,i)=>(a|b)>>i&1),observed=Array(6).fill('·');
+ path.slice(0,t).forEach(([j,y])=>observed[j]=y);
+ let table='<thead><tr><th>State</th>'+names.map((x,j)=>'<th class="'+(j===next?'next':'')+'">'+x+'</th>').join('')+'<th>Conflicts</th></tr></thead><tbody>';
+ ideal.forEach((line,i)=>{
+  const d=[...line].filter((x,j)=>'01'.includes(observed[j])&&observed[j]!==x).length;
+  table+='<tr class="'+(d>1?'faded':'')+'"><td>'+labels[i]+'</td>'+[...line].map((x,j)=>'<td class="'+('01'.includes(observed[j])?(observed[j]===x?'hit':'flag'):'')+'">'+x+'</td>').join('')+'<td>'+(d>1?'Out':d)+'</td></tr>'
+ });
+ $('report').innerHTML=table+'<tr class="answer"><td>Seen</td>'+observed.map(x=>'<td>'+x+'</td>').join('')+'<td></td></tr></tbody>';
+ $('step').disabled=$('all').disabled=t===path.length;$('back').disabled=$('start').disabled=t===0;
+ $('reading').innerHTML='<span class="tag">'+t+(t===1?' report':' reports')+' requested</span><div class="big">'+remaining.join(' · ')+'</div><h2>'+(remaining.length>1?'Possible settings':'Only one setting fits')+'</h2>'+
+ '<div class="info">'+(next===undefined?'Stop. Every other setting contradicts at least two reports.':'The network requests <b>'+names[next]+'</b> next. The reader allows one disagreement for each possible setting.')+'</div>'+
+ '<ol id="path">'+path.slice(0,t).map(([j,y])=>'<li>'+names[j]+' &nbsp; '+(y==='?'?'Missing':y==='1'?'Yes':'No')+'</li>').join('')+'</ol>'+
+ '<small>These paths were computed from the trained weights for all 129 allowed records. The reader receives each requested bit separately. The setting and injected errors are hidden from it.</small>';
+}
+for(const id of ['truth','flip','gap'])$(id).onchange=()=>prepare(id);
+$('start').onclick=()=>show(0);$('back').onclick=()=>show(at-1);$('step').onclick=()=>show(at+1);$('all').onclick=()=>show(path.length);
+$('panel').add(new Option('All 48 panels','all'));
+for(const k of Object.keys(data.costs))$('panel').add(new Option('Panel '+k.slice(5),k));
+function compare(){
+ const key=$('panel').value,chosen=key==='all'?Object.values(data.costs):[data.costs[key]];
+ const titles=['Best fixed order','Information gain','Immediate split','Wider split net','Pairs added','Follow-ups added','Exact optimum'];
+ const means=titles.map((_,i)=>chosen.reduce((y,x)=>y+x[i+1]/x[0],0)/chosen.length);
+ $('bars').innerHTML=titles.map((name,i)=>'<div class="entry"><span>'+name+'</span><div class="track"><div class="bar '+(i===5?'em':'')+'" style="width:'+10*means[i]+'%"></div></div><span class="num">'+means[i].toFixed(3)+'</span></div>').join('');
+ const delta=100*(means[1]-means[5])/means[1];
+ $('compare').innerHTML='<span class="meta">Compared with information gain</span><div class="big">'+Math.abs(delta).toFixed(2)+'% '+(delta>=0?'fewer':'more')+'</div><h2>Reports per diagnosis</h2><p>The network scores each possible measurement using the current split, distances between surviving settings and the questions likely to remain useful afterwards.</p><div class="info">It beat information gain on 45 of 48 fresh synthetic panels. The exact optimiser was matched on three panels.</div><p>All methods identified every allowed record. The stopping rule supplies that protection. The network changes the cost of reaching it.</p>';
+}
+$('panel').onchange=compare;
+function example(second){
+ $('first').setAttribute('aria-pressed',!second);$('second').setAttribute('aria-pressed',second);
+ const opts=second?[[1,328],[8,322]]:[[6,520],[8,514]];
+ $('collision').innerHTML='<p>'+(second?'A gap appears on question 10 in panel random11. There are 70 possible records.':'Questions 3 and 7 in panel random01 both return yes. There are 173 possible records.')+'</p><table><thead><tr><th>Ask next</th><th>Total further reports</th></tr></thead><tbody>'+opts.map(a=>'<tr><td>Question '+a[0]+'</td><td>'+a[1]+'</td></tr>').join('')+'</tbody></table><p>The total covers all compatible records, including the next request, with the best possible choices thereafter.</p><div class="info">'+(second?'Even with all 42 inputs, the two scores must tie. No amount of retraining a shared scorer on these inputs alone can distinguish them.':'The first 36 inputs are identical. Six further inputs describing follow-up questions distinguish them. The revised ensemble chooses question 8.')+'</div>';
+}
+$('cycles').innerHTML=data.clash.map(x=>'<tr><td>'+x.cycle+'</td><td>'+x.cooler+'%</td><td>'+x.TS4_change_C+' °C</td></tr>').join('');
+$('first').onclick=()=>example(false);$('second').onclick=()=>example(true);
+document.querySelector('[data-view]').click();prepare();compare();example(false);
+</script></html>

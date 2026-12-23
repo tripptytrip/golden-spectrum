@@ -1,0 +1,45 @@
+random mean queries per panel / clean mean / worst / panels at optimum
+order        6.53730 5.47685 10 0/24
+fixed        5.84282 4.35227 10 0/24
+balance      5.91118 5.13054 9 0/24
+eliminate    6.17715 5.57474 10 0/24
+information  5.29679 4.15691 9 0/24
+split17      5.29182 4.14459 9 0/24
+split49      5.28753 4.13608 9 0/24
+split83      5.28692 4.12806 9 0/24
+split        5.29078 4.13996 9 0/24
+pairs17      5.26069 4.09210 9 1/24
+pairs49      5.25186 4.06605 9 0/24
+pairs83      5.28390 4.12905 9 0/24
+pairs        5.25647 4.07763 9 0/24
+oracle       5.16490 3.94172 9 24/24
+plane mean queries per panel / clean mean / worst / panels at optimum
+order        7.76699 7.33333 11 0/1
+fixed        7.14278 5.91667 11 0/1
+balance      7.30255 6.75000 10 0/1
+eliminate    7.42410 7.16667 11 0/1
+information  6.17834 4.91667 9 0/1
+split17      6.17834 4.91667 9 0/1
+split49      6.17834 4.91667 9 0/1
+split83      6.17834 4.91667 9 0/1
+split        6.17834 4.91667 9 0/1
+pairs17      6.13747 4.83333 9 0/1
+pairs49      6.13747 4.83333 9 0/1
+pairs83      6.16561 4.91667 9 0/1
+pairs        6.14066 4.83333 9 0/1
+oracle       6.12898 4.83333 9 1/1
+cooler mean queries per panel / clean mean / worst / panels at optimum
+order        4.35659 3.33333 6 0/1
+fixed        4.21705 3.33333 6 0/1
+balance      4.17054 3.33333 6 0/1
+eliminate    4.17054 3.33333 6 0/1
+information  3.78295 2.66667 6 0/1
+split17      3.78295 2.66667 6 0/1
+split49      3.78295 2.66667 6 0/1
+split83      3.78295 2.66667 6 0/1
+split        3.78295 2.66667 6 0/1
+pairs17      3.75194 2.66667 6 1/1
+pairs49      3.75194 2.66667 6 1/1
+pairs83      3.75194 2.66667 6 1/1
+pairs        3.75194 2.66667 6 1/1
+oracle       3.75194 2.66667 6 1/1

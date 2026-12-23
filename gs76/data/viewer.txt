@@ -1,0 +1,2 @@
+Pure Python inference matches the cooler, plane, fresh01 and fresh48 totals.
+Cooler, plane 484 11548

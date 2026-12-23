@@ -1,0 +1,9 @@
+design,phase,method,damage,records,correct,wrong,reject,cost,mean,worst,passed_cycles
+planned,stable,follow,all,62307,62019,288,0,234159,3.758149,6,1437
+planned,stable,follow,clean,1449,1449,0,0,3891,2.6853,5,1449
+planned,unsettled,follow,all,32508,30513,1995,0,122683,3.773933,6,703
+planned,unsettled,follow,clean,756,709,47,0,2055,2.718254,5,709
+restricted,stable,follow,all,62307,62307,0,0,233931,3.75449,6,1449
+restricted,stable,follow,clean,1449,1449,0,0,3867,2.668737,3,1449
+restricted,unsettled,follow,all,32508,30513,1995,0,122683,3.773933,6,703
+restricted,unsettled,follow,clean,756,709,47,0,2055,2.718254,5,709
