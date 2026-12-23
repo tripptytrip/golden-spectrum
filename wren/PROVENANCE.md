@@ -25,6 +25,8 @@ Each predictions file was written, its SHA-256 appended to a ledger, and both co
 | Folding: do folds save measurements? | `folds/predictions-saving.md` | 86d5b6c 2026-12-23 10:31 | `folds/results-saving.md` | 6e95c8a 2026-12-23 10:32 | 6e95c8a 2026-12-23 10:32 |
 | Folding: kinds of fold, angles and partial folds | `folds/predictions-kinds.md` | 4f13b39 2026-12-23 11:17 | `folds/results-kinds.md` | 32a7d63 2026-12-23 11:20 | 32a7d63 2026-12-23 11:20 |
 | Folding: the gap left by a partial fold | `folds/predictions-partial.md` | ee2ef47 2026-12-23 11:19 | `folds/results-kinds.md` | 32a7d63 2026-12-23 11:20 | 32a7d63 2026-12-23 11:20 |
+| Rotation | `rotation/predictions.md` | ef658f4 2026-12-23 11:36 | `rotation/results.md` | efd87c7 2026-12-23 11:39 | efd87c7 2026-12-23 11:39 |
+| Rotation and layers | `rotation/predictions-layers.md` | 4472910 2026-12-23 11:38 | `rotation/results.md` | efd87c7 2026-12-23 11:39 | efd87c7 2026-12-23 11:39 |
 | Why three members? Two, three and five compared | `members/predictions.md` | 650ab2d 2026-12-23 10:58 | `members/results.md` | dc10790 2026-12-23 11:00 | dc10790 2026-12-23 11:00 |
 | Is three the best number of members? | `members/predictions-best.md` | 346b463 2026-12-23 11:07 | `members/results-best.md` | b50baa8 2026-12-23 11:08 | b50baa8 2026-12-23 11:08 |
 
@@ -74,6 +76,10 @@ Each predictions file was written, its SHA-256 appended to a ledger, and both co
 | `181fab61ad060e73910d1ec509222cf4502dced87ee7342b401e4884899352d7` | `folds/kinds.py` | changed after registration (see below) |
 | `40bf2be5e9a9c9563583384cf188530348cb3b42986a06b3a682618279366b6a` | `folds/predictions-partial.md` | as here |
 | `b696e33346dad633f6bf45128e8cfd02738cc716a97e9b516d661b64e973788e` | `folds/partial.py` | as here |
+| `78a78ce9d83a3757d1ebc629e74620575dd22f4ba6379e6882e992456b8f68db` | `rotation/predictions.md` | as here |
+| `79034e8b7d1fd8851fc1067545eada82d8aaa2fca4fe673b021ade88c44d03c0` | `rotation/rotation.py` | as here |
+| `6a12eed3f32e5c4d1427f83caa2e807b32880cad2103f9c00362e73c4841efdb` | `rotation/predictions-layers.md` | as here |
+| `f7bddf84dafe68a5a7385eafb63d2eaf6c7041ea5eb622259dd9dd2b6b09b9c5` | `rotation/layers.py` | as here |
 
 ## Differences from the working copies
 
