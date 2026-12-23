@@ -21,7 +21,7 @@ Each predictions file was written, its SHA-256 appended to a ledger, and both co
 | Bridge test at 401 factors (GS59) | `gs59-bridge/predictions.md` | fae1257 2026-12-23 07:45 | `gs59-bridge/results.md` | 6f571df 2026-12-23 07:46 | 5bf7af0 2026-12-23 07:46 |
 | Own decoder on the masked tables (GS59) | `gs59-decoder/predictions.md` | 7c7814e 2026-12-23 08:01 | `gs59-decoder/results.md` | bdfde72 2026-12-23 08:04 | bdfde72 2026-12-23 08:04 |
 | Own decoder on the masked tables of GS60 | `gs60-decoder/predictions.md` | d91ad7a 2026-12-23 08:16 | `gs60-decoder/results.md` | 3232368 2026-12-23 08:31 | 3232368 2026-12-23 08:31 |
-| Folding, first check | `folds/predictions.md` | c9f56cb 2026-12-23 10:21 | `folds/results.md` | fa1f75e 2026-12-23 10:22 | fa1f75e 2026-12-23 10:22 |
+| Folding, first check | `folds/predictions.md` | c9f56cb 2026-12-23 10:21 | `folds/results.md` | fa1f75e 2026-12-23 10:22 | 6614633 2026-12-23 11:28 |
 | Folding: do folds save measurements? | `folds/predictions-saving.md` | 86d5b6c 2026-12-23 10:31 | `folds/results-saving.md` | 6e95c8a 2026-12-23 10:32 | 6e95c8a 2026-12-23 10:32 |
 | Folding: kinds of fold, angles and partial folds | `folds/predictions-kinds.md` | 4f13b39 2026-12-23 11:17 | `folds/results-kinds.md` | 32a7d63 2026-12-23 11:20 | 32a7d63 2026-12-23 11:20 |
 | Folding: the gap left by a partial fold | `folds/predictions-partial.md` | ee2ef47 2026-12-23 11:19 | `folds/results-kinds.md` | 32a7d63 2026-12-23 11:20 | 32a7d63 2026-12-23 11:20 |

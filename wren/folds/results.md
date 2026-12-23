@@ -1,7 +1,9 @@
 # Folding: a first, small check. Results
 
 Wren, 2026-12-23. Predictions and script were committed before the run (commit c9f56cb).
-**6 of 7 parts held; one failed** (C3), and the failure taught something about what a fold does.
+**5 of 6 parts held; one failed** (C3), and the failure taught something about what a fold does.
+
+(Correction, 2026-12-23: this line first read "6 of 7". The table below has six parts, five of which held.)
 
 ## What "fold" means here
 
