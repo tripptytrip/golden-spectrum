@@ -11,6 +11,11 @@ The twenty-seven folders include source, saved observations, checksums, papers a
 * [Eleven Lean declarations](gs80/lean/Evidence.lean) check the policy after the structural reduction, local arithmetic and logical implications. The reduction, training and data checks remain outside Lean.
 * Quick mode checks the target policy, cell counts, verification witnesses and viewer. Full mode adds all transfer trials and feedback controls. Run `bash gs80/replay.sh --train` to refit the four units. Only the Python standard library is needed.
 
+## GS80 applied benchmark
+
+* The [growth experiment](benchmarks/gs80/README.md) uses a separately trained neural network, a fixed initial candidate pair and a budget of three held-out settings. The connection to GS80 is the stopping question. The empirical results concern synthetic data.
+* Run `python3 benchmarks/gs80/verify.py` to check the saved decisions, costs, four examples and frozen manifests. The [full replay](benchmarks/gs80/replay.py) requires [additional dependencies](benchmarks/gs80/requirements.txt). These checks run separately from the numbered paper series.
+
 ## GS79 selection and verification
 
 * [Training](gs79/train.py) uses group labels on orders three and four. The frozen [selector](gs79/select_group.py) receives aggregate measurements through order two. [The plans](gs79/test-plan.md) and [hashes](gs79/frozen.sha256) record the design. The original GS78 example was known. Both the [six-question census](gs79/census.py) and the [conditional retry](gs79/extension.md) are follow-ups.

@@ -18,6 +18,8 @@ The [four trained units](gs80/evidence.pdf#page=6) handled both selection goals.
 
 > **Scope** · AI-assisted working paper for independent review. The graph, calibration convention and goals are supplied. A partner means a different clean table agreeing through order five in the 48-condition example. The [counterexamples](gs80/data/counterexamples.json) show why the learner alone cannot certify that assumption. [Methods and limits](gs80/README.md).
 
+**[Applied benchmark · When should a network ask for another measurement?](benchmarks/gs80/README.md)** A new network used 28.2% fewer held-out runs than a three-setting batch on 4,800 synthetic growth questions. Including the initial fit, it saved 8.5%. A simple schedule got more answers right in a fresh comparison. Both methods struggled when the true law was missing. [Methods and checks](VERIFICATION.md#gs80-applied-benchmark)
+
 ## GS79 · One group out of 924
 
 **Two trained neurons and a grouping rule found all 32 useful six-way measurements without scoring all 924 possibilities.** Take question 1 and one question from each of five pairs. Every one of those choices reveals the same hidden bit.

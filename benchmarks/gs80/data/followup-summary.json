@@ -1,0 +1,208 @@
+{
+  "scores": {
+    "planner": {
+      "correct": 3103,
+      "wrong": 3,
+      "abstained": 1694,
+      "none_fit": 41,
+      "fragile": 82,
+      "stopped": 0,
+      "bought": 4800,
+      "extra_runs": 57600,
+      "heldout_runs": 172800,
+      "total_runs": 576000
+    },
+    "network": {
+      "correct": 3122,
+      "wrong": 4,
+      "abstained": 1674,
+      "none_fit": 38,
+      "fragile": 97,
+      "stopped": 3710,
+      "bought": 1090,
+      "extra_runs": 8488,
+      "heldout_runs": 123688,
+      "total_runs": 526888
+    },
+    "gate": {
+      "correct": 3182,
+      "wrong": 6,
+      "abstained": 1612,
+      "none_fit": 30,
+      "fragile": 53,
+      "stopped": 2950,
+      "bought": 1850,
+      "extra_runs": 14120,
+      "heldout_runs": 129320,
+      "total_runs": 532520
+    },
+    "hybrid": {
+      "correct": 3152,
+      "wrong": 6,
+      "abstained": 1642,
+      "none_fit": 37,
+      "fragile": 92,
+      "stopped": 3951,
+      "bought": 849,
+      "extra_runs": 6644,
+      "heldout_runs": 121844,
+      "total_runs": 525044
+    },
+    "fixed": {
+      "correct": 3099,
+      "wrong": 6,
+      "abstained": 1695,
+      "none_fit": 41,
+      "fragile": 94,
+      "stopped": 4800,
+      "bought": 0,
+      "extra_runs": 0,
+      "heldout_runs": 115200,
+      "total_runs": 518400
+    },
+    "fixed_gate": {
+      "correct": 3204,
+      "wrong": 6,
+      "abstained": 1590,
+      "none_fit": 28,
+      "fragile": 60,
+      "stopped": 3105,
+      "bought": 1695,
+      "extra_runs": 12636,
+      "heldout_runs": 127836,
+      "total_runs": 531036
+    }
+  },
+  "hybrid_differences": {
+    "planner": {
+      "correct_pp": [
+        1.0208333333333333,
+        0.4375,
+        1.6046874999999925
+      ],
+      "wrong_pp": [
+        0.0625,
+        0.0,
+        0.14583333333333334
+      ],
+      "saved_total_pct": [
+        8.846527777777778,
+        8.751388888888888,
+        8.940277777777778
+      ],
+      "saved_heldout_pct": [
+        29.488425925925927,
+        29.171296296296298,
+        29.800925925925927
+      ],
+      "gained": 133,
+      "lost": 84,
+      "wrong_added": 3,
+      "wrong_prevented": 0
+    },
+    "network": {
+      "correct_pp": [
+        0.625,
+        0.4166666666666667,
+        0.8541666666666666
+      ],
+      "wrong_pp": [
+        0.041666666666666664,
+        0.0,
+        0.10416666666666667
+      ],
+      "saved_total_pct": [
+        0.32013888888888886,
+        0.26875,
+        0.3736111111111111
+      ],
+      "saved_heldout_pct": [
+        1.0671296296296295,
+        0.8958333333333334,
+        1.2453703703703705
+      ],
+      "gained": 30,
+      "lost": 0,
+      "wrong_added": 2,
+      "wrong_prevented": 0
+    },
+    "gate": {
+      "correct_pp": [
+        -0.625,
+        -1.1041666666666667,
+        -0.14583333333333334
+      ],
+      "wrong_pp": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "saved_total_pct": [
+        1.2979166666666666,
+        1.2027777777777777,
+        1.39375
+      ],
+      "saved_heldout_pct": [
+        4.326388888888889,
+        4.0092592592592595,
+        4.645833333333333
+      ],
+      "gained": 54,
+      "lost": 84,
+      "wrong_added": 0,
+      "wrong_prevented": 0
+    },
+    "fixed": {
+      "correct_pp": [
+        1.1041666666666667,
+        0.3958333333333333,
+        1.8333333333333333
+      ],
+      "wrong_pp": [
+        0.0,
+        -0.08333333333333333,
+        0.08333333333333333
+      ],
+      "saved_total_pct": [
+        -1.1534722222222222,
+        -1.2465451388888888,
+        -1.0611111111111111
+      ],
+      "saved_heldout_pct": [
+        -3.8449074074074074,
+        -4.155150462962963,
+        -3.537037037037037
+      ],
+      "gained": 175,
+      "lost": 122,
+      "wrong_added": 2,
+      "wrong_prevented": 2
+    },
+    "fixed_gate": {
+      "correct_pp": [
+        -1.0833333333333333,
+        -1.7291666666666667,
+        -0.4583333333333333
+      ],
+      "wrong_pp": [
+        0.0,
+        -0.08333333333333333,
+        0.08333333333333333
+      ],
+      "saved_total_pct": [
+        1.0402777777777779,
+        0.9277777777777778,
+        1.1555555555555554
+      ],
+      "saved_heldout_pct": [
+        3.4675925925925926,
+        3.0925925925925926,
+        3.8518518518518516
+      ],
+      "gained": 94,
+      "lost": 146,
+      "wrong_added": 2,
+      "wrong_prevented": 2
+    }
+  }
+}

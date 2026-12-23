@@ -1,0 +1,2491 @@
+{
+  "test": {
+    "n": 4800,
+    "fallbacks": 0,
+    "full_ask_runs": 240,
+    "joint_only": {
+      "n": 166,
+      "stopped": 58,
+      "examples": [
+        482,
+        490,
+        523,
+        552,
+        672,
+        715,
+        739,
+        1325
+      ]
+    },
+    "scores": {
+      "planner": {
+        "correct": 3175,
+        "wrong": 5,
+        "abstained": 1620,
+        "none_fit": 26,
+        "fragile": 0,
+        "stopped": 0,
+        "bought": 4800,
+        "extra_runs": 57600,
+        "heldout_runs": 172800,
+        "total_runs": 576000,
+        "arms": {
+          "1": 4800
+        }
+      },
+      "combine": {
+        "correct": 2978,
+        "wrong": 7,
+        "abstained": 1815,
+        "none_fit": 22,
+        "fragile": 0,
+        "stopped": 4800,
+        "bought": 0,
+        "extra_runs": 0,
+        "heldout_runs": 115200,
+        "total_runs": 518400,
+        "arms": {
+          "0": 4800
+        }
+      },
+      "readings": {
+        "correct": 3176,
+        "wrong": 7,
+        "abstained": 1617,
+        "none_fit": 24,
+        "fragile": 0,
+        "stopped": 3700,
+        "bought": 1100,
+        "extra_runs": 8800,
+        "heldout_runs": 124000,
+        "total_runs": 527200,
+        "arms": {
+          "0": 3700,
+          "2": 113,
+          "3": 303,
+          "1": 684
+        }
+      },
+      "bits": {
+        "correct": 3189,
+        "wrong": 4,
+        "abstained": 1607,
+        "none_fit": 22,
+        "fragile": 0,
+        "stopped": 2541,
+        "bought": 2259,
+        "extra_runs": 16620,
+        "heldout_runs": 131820,
+        "total_runs": 535020,
+        "arms": {
+          "3": 892,
+          "1": 872,
+          "2": 495,
+          "0": 2541
+        }
+      },
+      "blind": {
+        "correct": 3183,
+        "wrong": 8,
+        "abstained": 1609,
+        "none_fit": 28,
+        "fragile": 0,
+        "stopped": 1681,
+        "bought": 3119,
+        "extra_runs": 26060,
+        "heldout_runs": 141260,
+        "total_runs": 544460,
+        "arms": {
+          "3": 912,
+          "2": 582,
+          "0": 1681,
+          "1": 1625
+        }
+      },
+      "stop_only": {
+        "correct": 3156,
+        "wrong": 6,
+        "abstained": 1638,
+        "none_fit": 26,
+        "fragile": 0,
+        "stopped": 3700,
+        "bought": 1100,
+        "extra_runs": 8800,
+        "heldout_runs": 124000,
+        "total_runs": 527200,
+        "arms": {
+          "0": 3700,
+          "1": 1100
+        }
+      },
+      "gate": {
+        "correct": 3215,
+        "wrong": 10,
+        "abstained": 1575,
+        "none_fit": 18,
+        "fragile": 0,
+        "stopped": 2985,
+        "bought": 1815,
+        "extra_runs": 13036,
+        "heldout_runs": 128236,
+        "total_runs": 531436,
+        "arms": {
+          "1": 1815,
+          "0": 2985
+        }
+      },
+      "gate_open": {
+        "correct": 3204,
+        "wrong": 10,
+        "abstained": 1586,
+        "none_fit": 29,
+        "fragile": 0,
+        "stopped": 3007,
+        "bought": 1793,
+        "extra_runs": 12788,
+        "heldout_runs": 127988,
+        "total_runs": 531188,
+        "arms": {
+          "1": 1793,
+          "0": 3007
+        }
+      },
+      "matched_random": {
+        "correct": 3045,
+        "wrong": 7,
+        "abstained": 1748,
+        "none_fit": 20,
+        "fragile": 0,
+        "stopped": 3700,
+        "bought": 1100,
+        "extra_runs": 8800,
+        "heldout_runs": 124000,
+        "total_runs": 527200,
+        "arms": {
+          "0": 3700,
+          "1": 1100
+        }
+      },
+      "matched_gate": {
+        "correct": 3125,
+        "wrong": 8,
+        "abstained": 1667,
+        "none_fit": 26,
+        "fragile": 0,
+        "stopped": 3700,
+        "bought": 1100,
+        "extra_runs": 8800,
+        "heldout_runs": 124000,
+        "total_runs": 527200,
+        "arms": {
+          "1": 1100,
+          "0": 3700
+        }
+      },
+      "matched_bits": {
+        "correct": 3152,
+        "wrong": 5,
+        "abstained": 1643,
+        "none_fit": 23,
+        "fragile": 0,
+        "stopped": 3700,
+        "bought": 1100,
+        "extra_runs": 8800,
+        "heldout_runs": 124000,
+        "total_runs": 527200,
+        "arms": {
+          "0": 3700,
+          "3": 262,
+          "2": 219,
+          "1": 619
+        }
+      },
+      "matched_blind": {
+        "correct": 3115,
+        "wrong": 9,
+        "abstained": 1676,
+        "none_fit": 25,
+        "fragile": 0,
+        "stopped": 3700,
+        "bought": 1100,
+        "extra_runs": 8800,
+        "heldout_runs": 124000,
+        "total_runs": 527200,
+        "arms": {
+          "0": 3700,
+          "3": 193,
+          "2": 148,
+          "1": 759
+        }
+      },
+      "fixed_128_64": {
+        "correct": 3160,
+        "wrong": 4,
+        "abstained": 1636,
+        "none_fit": 34,
+        "fragile": 0,
+        "stopped": 4800,
+        "bought": 0,
+        "extra_runs": 0,
+        "heldout_runs": 115200,
+        "total_runs": 518400,
+        "arms": {
+          "0": 4800
+        }
+      },
+      "veto_planner": {
+        "correct": 3093,
+        "wrong": 3,
+        "abstained": 1704,
+        "none_fit": 26,
+        "fragile": 84,
+        "stopped": 0,
+        "bought": 4800,
+        "extra_runs": 57600,
+        "heldout_runs": 172800,
+        "total_runs": 576000,
+        "arms": {
+          "1": 4800
+        }
+      },
+      "veto_readings": {
+        "correct": 3089,
+        "wrong": 5,
+        "abstained": 1706,
+        "none_fit": 24,
+        "fragile": 89,
+        "stopped": 3700,
+        "bought": 1100,
+        "extra_runs": 8800,
+        "heldout_runs": 124000,
+        "total_runs": 527200,
+        "arms": {
+          "0": 3700,
+          "2": 113,
+          "3": 303,
+          "1": 684
+        }
+      },
+      "veto_combine": {
+        "correct": 2879,
+        "wrong": 6,
+        "abstained": 1915,
+        "none_fit": 22,
+        "fragile": 100,
+        "stopped": 4800,
+        "bought": 0,
+        "extra_runs": 0,
+        "heldout_runs": 115200,
+        "total_runs": 518400,
+        "arms": {
+          "0": 4800
+        }
+      },
+      "veto_gate": {
+        "correct": 3153,
+        "wrong": 7,
+        "abstained": 1640,
+        "none_fit": 20,
+        "fragile": 58,
+        "stopped": 2885,
+        "bought": 1915,
+        "extra_runs": 14444,
+        "heldout_runs": 129644,
+        "total_runs": 532844,
+        "arms": {
+          "1": 1915,
+          "0": 2885
+        }
+      }
+    },
+    "differences": {
+      "planner": {
+        "correct_pp": [
+          0.020833333333333332,
+          -0.4791666666666667,
+          0.5208333333333334
+        ],
+        "wrong_pp": [
+          0.041666666666666664,
+          -0.0625,
+          0.14583333333333334
+        ],
+        "saved_total_pct": [
+          8.472222222222221,
+          8.363888888888889,
+          8.579166666666667
+        ],
+        "saved_heldout_pct": [
+          28.24074074074074,
+          27.87962962962963,
+          28.59722222222222
+        ],
+        "gained": 77,
+        "lost": 76,
+        "wrong_added": 4,
+        "wrong_prevented": 2
+      },
+      "combine": {
+        "correct_pp": [
+          4.125,
+          3.5,
+          4.75
+        ],
+        "wrong_pp": [
+          0.0,
+          -0.10416666666666667,
+          0.125
+        ],
+        "saved_total_pct": [
+          -1.5277777777777777,
+          -1.6354166666666667,
+          -1.4229166666666666
+        ],
+        "saved_heldout_pct": [
+          -5.092592592592593,
+          -5.451388888888889,
+          -4.743055555555555
+        ],
+        "gained": 218,
+        "lost": 20,
+        "wrong_added": 4,
+        "wrong_prevented": 4
+      },
+      "bits": {
+        "correct_pp": [
+          -0.2708333333333333,
+          -0.7291666666666666,
+          0.1875
+        ],
+        "wrong_pp": [
+          0.0625,
+          -0.020833333333333332,
+          0.16666666666666666
+        ],
+        "saved_total_pct": [
+          1.3576388888888888,
+          1.25625,
+          1.4645833333333333
+        ],
+        "saved_heldout_pct": [
+          4.525462962962963,
+          4.1875,
+          4.881944444444445
+        ],
+        "gained": 58,
+        "lost": 71,
+        "wrong_added": 4,
+        "wrong_prevented": 1
+      },
+      "blind": {
+        "correct_pp": [
+          -0.14583333333333334,
+          -0.6041666666666666,
+          0.3125
+        ],
+        "wrong_pp": [
+          -0.020833333333333332,
+          -0.125,
+          0.08333333333333333
+        ],
+        "saved_total_pct": [
+          2.9965277777777777,
+          2.8465104166666673,
+          3.1479166666666667
+        ],
+        "saved_heldout_pct": [
+          9.988425925925926,
+          9.488368055555556,
+          10.493055555555555
+        ],
+        "gained": 59,
+        "lost": 66,
+        "wrong_added": 3,
+        "wrong_prevented": 4
+      },
+      "stop_only": {
+        "correct_pp": [
+          0.4166666666666667,
+          0.020833333333333332,
+          0.8125
+        ],
+        "wrong_pp": [
+          0.020833333333333332,
+          -0.041666666666666664,
+          0.10416666666666667
+        ],
+        "saved_total_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "saved_heldout_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gained": 57,
+        "lost": 37,
+        "wrong_added": 2,
+        "wrong_prevented": 1
+      },
+      "gate": {
+        "correct_pp": [
+          -0.8125,
+          -1.2916666666666667,
+          -0.3333333333333333
+        ],
+        "wrong_pp": [
+          -0.0625,
+          -0.16666666666666666,
+          0.041666666666666664
+        ],
+        "saved_total_pct": [
+          0.7354166666666667,
+          0.6354166666666666,
+          0.8354166666666667
+        ],
+        "saved_heldout_pct": [
+          2.451388888888889,
+          2.1180555555555554,
+          2.7847222222222223
+        ],
+        "gained": 53,
+        "lost": 92,
+        "wrong_added": 2,
+        "wrong_prevented": 5
+      },
+      "gate_open": {
+        "correct_pp": [
+          -0.5833333333333334,
+          -1.0833333333333333,
+          -0.10416666666666667
+        ],
+        "wrong_pp": [
+          -0.0625,
+          -0.16666666666666666,
+          0.041666666666666664
+        ],
+        "saved_total_pct": [
+          0.6923611111111111,
+          0.5930555555555556,
+          0.7916666666666666
+        ],
+        "saved_heldout_pct": [
+          2.3078703703703702,
+          1.9768518518518519,
+          2.638888888888889
+        ],
+        "gained": 55,
+        "lost": 83,
+        "wrong_added": 2,
+        "wrong_prevented": 5
+      },
+      "matched_random": {
+        "correct_pp": [
+          2.7291666666666665,
+          2.1666666666666665,
+          3.2916666666666665
+        ],
+        "wrong_pp": [
+          0.0,
+          -0.125,
+          0.125
+        ],
+        "saved_total_pct": [
+          0.0,
+          -0.15,
+          0.15138888888888888
+        ],
+        "saved_heldout_pct": [
+          0.0,
+          -0.5,
+          0.5046296296296297
+        ],
+        "gained": 165,
+        "lost": 34,
+        "wrong_added": 5,
+        "wrong_prevented": 5
+      },
+      "matched_gate": {
+        "correct_pp": [
+          1.0625,
+          0.5208333333333334,
+          1.6041666666666667
+        ],
+        "wrong_pp": [
+          -0.020833333333333332,
+          -0.14583333333333334,
+          0.10416666666666667
+        ],
+        "saved_total_pct": [
+          0.0,
+          -0.1076388888888889,
+          0.10416666666666667
+        ],
+        "saved_heldout_pct": [
+          0.0,
+          -0.3587962962962963,
+          0.3472222222222222
+        ],
+        "gained": 116,
+        "lost": 65,
+        "wrong_added": 4,
+        "wrong_prevented": 5
+      },
+      "matched_bits": {
+        "correct_pp": [
+          0.5,
+          0.041666666666666664,
+          0.9583333333333334
+        ],
+        "wrong_pp": [
+          0.041666666666666664,
+          -0.0625,
+          0.14583333333333334
+        ],
+        "saved_total_pct": [
+          0.0,
+          -0.09236111111111112,
+          0.09166666666666666
+        ],
+        "saved_heldout_pct": [
+          0.0,
+          -0.30787037037037035,
+          0.3055555555555556
+        ],
+        "gained": 79,
+        "lost": 55,
+        "wrong_added": 4,
+        "wrong_prevented": 2
+      },
+      "matched_blind": {
+        "correct_pp": [
+          1.2708333333333333,
+          0.7916666666666666,
+          1.75
+        ],
+        "wrong_pp": [
+          -0.041666666666666664,
+          -0.125,
+          0.041666666666666664
+        ],
+        "saved_total_pct": [
+          0.0,
+          -0.11041666666666666,
+          0.11180555555555556
+        ],
+        "saved_heldout_pct": [
+          0.0,
+          -0.3680555555555556,
+          0.3726851851851852
+        ],
+        "gained": 99,
+        "lost": 38,
+        "wrong_added": 1,
+        "wrong_prevented": 3
+      },
+      "fixed_128_64": {
+        "correct_pp": [
+          0.3333333333333333,
+          -0.2916666666666667,
+          0.9583333333333334
+        ],
+        "wrong_pp": [
+          0.0625,
+          -0.041666666666666664,
+          0.16666666666666666
+        ],
+        "saved_total_pct": [
+          -1.5277777777777777,
+          -1.6347222222222222,
+          -1.4215277777777777
+        ],
+        "saved_heldout_pct": [
+          -5.092592592592593,
+          -5.449074074074074,
+          -4.738425925925926
+        ],
+        "gained": 127,
+        "lost": 111,
+        "wrong_added": 5,
+        "wrong_prevented": 2
+      },
+      "veto_planner": {
+        "correct_pp": [
+          -0.08333333333333333,
+          -0.6666666666666666,
+          0.4791666666666667
+        ],
+        "wrong_pp": [
+          0.041666666666666664,
+          -0.041666666666666664,
+          0.125
+        ],
+        "saved_total_pct": [
+          8.472222222222221,
+          8.365972222222222,
+          8.57638888888889
+        ],
+        "saved_heldout_pct": [
+          28.24074074074074,
+          27.886574074074073,
+          28.587962962962962
+        ],
+        "gained": 97,
+        "lost": 101,
+        "wrong_added": 3,
+        "wrong_prevented": 1
+      },
+      "veto_combine": {
+        "correct_pp": [
+          4.375,
+          3.75,
+          5.0
+        ],
+        "wrong_pp": [
+          -0.020833333333333332,
+          -0.10416666666666667,
+          0.0625
+        ],
+        "saved_total_pct": [
+          -1.5277777777777777,
+          -1.636111111111111,
+          -1.4229166666666666
+        ],
+        "saved_heldout_pct": [
+          -5.092592592592593,
+          -5.453703703703703,
+          -4.743055555555555
+        ],
+        "gained": 228,
+        "lost": 18,
+        "wrong_added": 2,
+        "wrong_prevented": 3
+      },
+      "veto_gate": {
+        "correct_pp": [
+          -1.3333333333333333,
+          -1.875,
+          -0.8125
+        ],
+        "wrong_pp": [
+          -0.041666666666666664,
+          -0.125,
+          0.041666666666666664
+        ],
+        "saved_total_pct": [
+          0.9798611111111111,
+          0.87359375,
+          1.0909722222222222
+        ],
+        "saved_heldout_pct": [
+          3.2662037037037037,
+          2.9119791666666663,
+          3.636574074074074
+        ],
+        "gained": 53,
+        "lost": 117,
+        "wrong_added": 1,
+        "wrong_prevented": 3
+      }
+    },
+    "by_noise": {
+      "4": {
+        "planner": {
+          "correct": 1083,
+          "wrong": 4,
+          "abstained": 1313,
+          "none_fit": 14,
+          "fragile": 0,
+          "stopped": 0,
+          "bought": 2400,
+          "extra_runs": 9600,
+          "heldout_runs": 28800,
+          "total_runs": 96000,
+          "arms": {
+            "1": 2400
+          }
+        },
+        "readings": {
+          "correct": 1093,
+          "wrong": 5,
+          "abstained": 1302,
+          "none_fit": 12,
+          "fragile": 0,
+          "stopped": 1575,
+          "bought": 825,
+          "extra_runs": 3300,
+          "heldout_runs": 22500,
+          "total_runs": 89700,
+          "arms": {
+            "0": 1575,
+            "2": 91,
+            "3": 225,
+            "1": 509
+          }
+        },
+        "gate": {
+          "correct": 1107,
+          "wrong": 6,
+          "abstained": 1287,
+          "none_fit": 12,
+          "fragile": 0,
+          "stopped": 946,
+          "bought": 1454,
+          "extra_runs": 5816,
+          "heldout_runs": 25016,
+          "total_runs": 92216,
+          "arms": {
+            "1": 1454,
+            "0": 946
+          }
+        },
+        "combine": {
+          "correct": 943,
+          "wrong": 3,
+          "abstained": 1454,
+          "none_fit": 12,
+          "fragile": 0,
+          "stopped": 2400,
+          "bought": 0,
+          "extra_runs": 0,
+          "heldout_runs": 19200,
+          "total_runs": 86400,
+          "arms": {
+            "0": 2400
+          }
+        }
+      },
+      "20": {
+        "planner": {
+          "correct": 2092,
+          "wrong": 1,
+          "abstained": 307,
+          "none_fit": 12,
+          "fragile": 0,
+          "stopped": 0,
+          "bought": 2400,
+          "extra_runs": 48000,
+          "heldout_runs": 144000,
+          "total_runs": 480000,
+          "arms": {
+            "1": 2400
+          }
+        },
+        "readings": {
+          "correct": 2083,
+          "wrong": 2,
+          "abstained": 315,
+          "none_fit": 12,
+          "fragile": 0,
+          "stopped": 2125,
+          "bought": 275,
+          "extra_runs": 5500,
+          "heldout_runs": 101500,
+          "total_runs": 437500,
+          "arms": {
+            "3": 78,
+            "0": 2125,
+            "1": 175,
+            "2": 22
+          }
+        },
+        "gate": {
+          "correct": 2108,
+          "wrong": 4,
+          "abstained": 288,
+          "none_fit": 6,
+          "fragile": 0,
+          "stopped": 2039,
+          "bought": 361,
+          "extra_runs": 7220,
+          "heldout_runs": 103220,
+          "total_runs": 439220,
+          "arms": {
+            "1": 361,
+            "0": 2039
+          }
+        },
+        "combine": {
+          "correct": 2035,
+          "wrong": 4,
+          "abstained": 361,
+          "none_fit": 10,
+          "fragile": 0,
+          "stopped": 2400,
+          "bought": 0,
+          "extra_runs": 0,
+          "heldout_runs": 96000,
+          "total_runs": 432000,
+          "arms": {
+            "0": 2400
+          }
+        }
+      }
+    },
+    "passes_primary_margins": true,
+    "action_breakdown": {
+      "buy": {
+        "n": 1100,
+        "would_gain_from_planner": 199,
+        "would_lose_from_planner": 21,
+        "correct_combining": 254,
+        "correct_network": 452,
+        "wrong_network": 5
+      },
+      "finish": {
+        "n": 3700,
+        "would_gain_from_planner": 39,
+        "would_lose_from_planner": 20,
+        "correct_combining": 2724,
+        "correct_network": 2724,
+        "wrong_network": 2
+      }
+    },
+    "selected_settings": {
+      "48": 93,
+      "40": 254,
+      "64": 669,
+      "128": 77,
+      "96": 7
+    }
+  },
+  "transfer": {
+    "n": 1920,
+    "fallbacks": 31,
+    "scores": {
+      "planner": {
+        "correct": 510,
+        "wrong": 19,
+        "abstained": 1391,
+        "none_fit": 17,
+        "fragile": 0,
+        "stopped": 0,
+        "bought": 1920,
+        "extra_runs": 23040,
+        "heldout_runs": 69120,
+        "total_runs": 230400,
+        "arms": {
+          "1": 1920
+        }
+      },
+      "combine": {
+        "correct": 504,
+        "wrong": 18,
+        "abstained": 1398,
+        "none_fit": 19,
+        "fragile": 0,
+        "stopped": 1920,
+        "bought": 0,
+        "extra_runs": 0,
+        "heldout_runs": 46080,
+        "total_runs": 207360,
+        "arms": {
+          "0": 1920
+        }
+      },
+      "readings": {
+        "correct": 514,
+        "wrong": 20,
+        "abstained": 1386,
+        "none_fit": 17,
+        "fragile": 0,
+        "stopped": 1654,
+        "bought": 266,
+        "extra_runs": 3208,
+        "heldout_runs": 49288,
+        "total_runs": 210568,
+        "arms": {
+          "0": 1654,
+          "1": 66,
+          "2": 40,
+          "3": 160
+        }
+      },
+      "bits": {
+        "correct": 520,
+        "wrong": 19,
+        "abstained": 1381,
+        "none_fit": 16,
+        "fragile": 0,
+        "stopped": 1174,
+        "bought": 746,
+        "extra_runs": 7896,
+        "heldout_runs": 53976,
+        "total_runs": 215256,
+        "arms": {
+          "0": 1174,
+          "1": 138,
+          "3": 492,
+          "2": 116
+        }
+      },
+      "blind": {
+        "correct": 518,
+        "wrong": 19,
+        "abstained": 1383,
+        "none_fit": 18,
+        "fragile": 0,
+        "stopped": 397,
+        "bought": 1523,
+        "extra_runs": 15116,
+        "heldout_runs": 61196,
+        "total_runs": 222476,
+        "arms": {
+          "3": 881,
+          "1": 320,
+          "2": 322,
+          "0": 397
+        }
+      },
+      "stop_only": {
+        "correct": 511,
+        "wrong": 19,
+        "abstained": 1390,
+        "none_fit": 17,
+        "fragile": 0,
+        "stopped": 1654,
+        "bought": 266,
+        "extra_runs": 3208,
+        "heldout_runs": 49288,
+        "total_runs": 210568,
+        "arms": {
+          "0": 1654,
+          "1": 266
+        }
+      },
+      "gate": {
+        "correct": 537,
+        "wrong": 20,
+        "abstained": 1363,
+        "none_fit": 16,
+        "fragile": 0,
+        "stopped": 522,
+        "bought": 1398,
+        "extra_runs": 14472,
+        "heldout_runs": 60552,
+        "total_runs": 221832,
+        "arms": {
+          "1": 1398,
+          "0": 522
+        }
+      },
+      "gate_open": {
+        "correct": 532,
+        "wrong": 19,
+        "abstained": 1369,
+        "none_fit": 22,
+        "fragile": 0,
+        "stopped": 541,
+        "bought": 1379,
+        "extra_runs": 14236,
+        "heldout_runs": 60316,
+        "total_runs": 221596,
+        "arms": {
+          "1": 1379,
+          "0": 541
+        }
+      }
+    },
+    "differences": {
+      "planner": {
+        "correct_pp": [
+          0.20833333333333334,
+          -0.625,
+          1.0416666666666667
+        ],
+        "wrong_pp": [
+          0.052083333333333336,
+          -0.15625,
+          0.2604166666666667
+        ],
+        "saved_total_pct": [
+          8.60763888888889,
+          8.42013888888889,
+          8.793402777777779
+        ],
+        "saved_heldout_pct": [
+          28.69212962962963,
+          28.06712962962963,
+          29.31134259259259
+        ],
+        "gained": 35,
+        "lost": 31,
+        "wrong_added": 3,
+        "wrong_prevented": 2
+      },
+      "combine": {
+        "correct_pp": [
+          0.5208333333333334,
+          -0.052083333333333336,
+          1.1458333333333333
+        ],
+        "wrong_pp": [
+          0.10416666666666667,
+          0.0,
+          0.2604166666666667
+        ],
+        "saved_total_pct": [
+          -1.3923611111111112,
+          -1.5729600694444446,
+          -1.2118055555555556
+        ],
+        "saved_heldout_pct": [
+          -4.641203703703703,
+          -5.243200231481482,
+          -4.039351851851852
+        ],
+        "gained": 22,
+        "lost": 12,
+        "wrong_added": 2,
+        "wrong_prevented": 0
+      },
+      "bits": {
+        "correct_pp": [
+          -0.3125,
+          -0.9895833333333334,
+          0.3125
+        ],
+        "wrong_pp": [
+          0.052083333333333336,
+          -0.15625,
+          0.3125
+        ],
+        "saved_total_pct": [
+          2.0347222222222223,
+          1.7743055555555556,
+          2.3038194444444446
+        ],
+        "saved_heldout_pct": [
+          6.782407407407407,
+          5.914351851851852,
+          7.679398148148148
+        ],
+        "gained": 18,
+        "lost": 24,
+        "wrong_added": 3,
+        "wrong_prevented": 2
+      },
+      "blind": {
+        "correct_pp": [
+          -0.20833333333333334,
+          -0.8854166666666666,
+          0.46875
+        ],
+        "wrong_pp": [
+          0.052083333333333336,
+          -0.15625,
+          0.2604166666666667
+        ],
+        "saved_total_pct": [
+          5.168402777777778,
+          4.864583333333333,
+          5.465277777777778
+        ],
+        "saved_heldout_pct": [
+          17.22800925925926,
+          16.21527777777778,
+          18.21759259259259
+        ],
+        "gained": 21,
+        "lost": 25,
+        "wrong_added": 3,
+        "wrong_prevented": 2
+      },
+      "stop_only": {
+        "correct_pp": [
+          0.15625,
+          -0.46875,
+          0.78125
+        ],
+        "wrong_pp": [
+          0.052083333333333336,
+          -0.10416666666666667,
+          0.2604166666666667
+        ],
+        "saved_total_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "saved_heldout_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gained": 19,
+        "lost": 16,
+        "wrong_added": 2,
+        "wrong_prevented": 1
+      },
+      "gate": {
+        "correct_pp": [
+          -1.1979166666666667,
+          -1.9270833333333333,
+          -0.46875
+        ],
+        "wrong_pp": [
+          0.0,
+          -0.20833333333333334,
+          0.20833333333333334
+        ],
+        "saved_total_pct": [
+          4.888888888888889,
+          4.538194444444445,
+          5.229166666666667
+        ],
+        "saved_heldout_pct": [
+          16.296296296296298,
+          15.127314814814815,
+          17.430555555555557
+        ],
+        "gained": 13,
+        "lost": 36,
+        "wrong_added": 2,
+        "wrong_prevented": 2
+      },
+      "gate_open": {
+        "correct_pp": [
+          -0.9375,
+          -1.6158854166666654,
+          -0.2604166666666667
+        ],
+        "wrong_pp": [
+          0.052083333333333336,
+          -0.10416666666666667,
+          0.2604166666666667
+        ],
+        "saved_total_pct": [
+          4.786458333333333,
+          4.439236111111111,
+          5.121571180555555
+        ],
+        "saved_heldout_pct": [
+          15.95486111111111,
+          14.797453703703704,
+          17.071903935185183
+        ],
+        "gained": 14,
+        "lost": 32,
+        "wrong_added": 2,
+        "wrong_prevented": 1
+      }
+    },
+    "by_noise": {
+      "4": {
+        "planner": {
+          "correct": 99,
+          "wrong": 19,
+          "abstained": 842,
+          "none_fit": 9,
+          "fragile": 0,
+          "stopped": 0,
+          "bought": 960,
+          "extra_runs": 3840,
+          "heldout_runs": 11520,
+          "total_runs": 38400,
+          "arms": {
+            "1": 960
+          }
+        },
+        "readings": {
+          "correct": 103,
+          "wrong": 19,
+          "abstained": 838,
+          "none_fit": 8,
+          "fragile": 0,
+          "stopped": 828,
+          "bought": 132,
+          "extra_runs": 528,
+          "heldout_runs": 8208,
+          "total_runs": 35088,
+          "arms": {
+            "0": 828,
+            "1": 51,
+            "2": 13,
+            "3": 68
+          }
+        },
+        "gate": {
+          "correct": 106,
+          "wrong": 19,
+          "abstained": 835,
+          "none_fit": 8,
+          "fragile": 0,
+          "stopped": 117,
+          "bought": 843,
+          "extra_runs": 3372,
+          "heldout_runs": 11052,
+          "total_runs": 37932,
+          "arms": {
+            "1": 843,
+            "0": 117
+          }
+        },
+        "combine": {
+          "correct": 100,
+          "wrong": 17,
+          "abstained": 843,
+          "none_fit": 9,
+          "fragile": 0,
+          "stopped": 960,
+          "bought": 0,
+          "extra_runs": 0,
+          "heldout_runs": 7680,
+          "total_runs": 34560,
+          "arms": {
+            "0": 960
+          }
+        }
+      },
+      "20": {
+        "planner": {
+          "correct": 411,
+          "wrong": 0,
+          "abstained": 549,
+          "none_fit": 8,
+          "fragile": 0,
+          "stopped": 0,
+          "bought": 960,
+          "extra_runs": 19200,
+          "heldout_runs": 57600,
+          "total_runs": 192000,
+          "arms": {
+            "1": 960
+          }
+        },
+        "readings": {
+          "correct": 411,
+          "wrong": 1,
+          "abstained": 548,
+          "none_fit": 9,
+          "fragile": 0,
+          "stopped": 826,
+          "bought": 134,
+          "extra_runs": 2680,
+          "heldout_runs": 41080,
+          "total_runs": 175480,
+          "arms": {
+            "0": 826,
+            "3": 92,
+            "2": 27,
+            "1": 15
+          }
+        },
+        "gate": {
+          "correct": 431,
+          "wrong": 1,
+          "abstained": 528,
+          "none_fit": 8,
+          "fragile": 0,
+          "stopped": 405,
+          "bought": 555,
+          "extra_runs": 11100,
+          "heldout_runs": 49500,
+          "total_runs": 183900,
+          "arms": {
+            "0": 405,
+            "1": 555
+          }
+        },
+        "combine": {
+          "correct": 404,
+          "wrong": 1,
+          "abstained": 555,
+          "none_fit": 10,
+          "fragile": 0,
+          "stopped": 960,
+          "bought": 0,
+          "extra_runs": 0,
+          "heldout_runs": 38400,
+          "total_runs": 172800,
+          "arms": {
+            "0": 960
+          }
+        }
+      }
+    },
+    "passes_primary_margins": null,
+    "action_breakdown": {
+      "buy": {
+        "n": 266,
+        "would_gain_from_planner": 18,
+        "would_lose_from_planner": 11,
+        "correct_combining": 126,
+        "correct_network": 136,
+        "wrong_network": 17
+      },
+      "finish": {
+        "n": 1654,
+        "would_gain_from_planner": 15,
+        "would_lose_from_planner": 16,
+        "correct_combining": 378,
+        "correct_network": 378,
+        "wrong_network": 3
+      }
+    },
+    "selected_settings": {
+      "64": 51,
+      "48": 47,
+      "128": 8,
+      "40": 158,
+      "96": 2
+    }
+  },
+  "missing": {
+    "n": 480,
+    "fallbacks": 0,
+    "scores": {
+      "planner": {
+        "correct": 0,
+        "wrong": 83,
+        "abstained": 397,
+        "none_fit": 277,
+        "fragile": 0,
+        "stopped": 0,
+        "bought": 480,
+        "extra_runs": 5760,
+        "heldout_runs": 17280,
+        "total_runs": 57600,
+        "arms": {
+          "1": 480
+        }
+      },
+      "combine": {
+        "correct": 0,
+        "wrong": 94,
+        "abstained": 386,
+        "none_fit": 260,
+        "fragile": 0,
+        "stopped": 480,
+        "bought": 0,
+        "extra_runs": 0,
+        "heldout_runs": 11520,
+        "total_runs": 51840,
+        "arms": {
+          "0": 480
+        }
+      },
+      "readings": {
+        "correct": 0,
+        "wrong": 97,
+        "abstained": 383,
+        "none_fit": 265,
+        "fragile": 0,
+        "stopped": 267,
+        "bought": 213,
+        "extra_runs": 2404,
+        "heldout_runs": 13924,
+        "total_runs": 54244,
+        "arms": {
+          "0": 267,
+          "1": 98,
+          "2": 54,
+          "3": 61
+        }
+      },
+      "bits": {
+        "correct": 0,
+        "wrong": 97,
+        "abstained": 383,
+        "none_fit": 268,
+        "fragile": 0,
+        "stopped": 142,
+        "bought": 338,
+        "extra_runs": 4408,
+        "heldout_runs": 15928,
+        "total_runs": 56248,
+        "arms": {
+          "0": 142,
+          "3": 93,
+          "1": 184,
+          "2": 61
+        }
+      },
+      "blind": {
+        "correct": 0,
+        "wrong": 86,
+        "abstained": 394,
+        "none_fit": 278,
+        "fragile": 0,
+        "stopped": 168,
+        "bought": 312,
+        "extra_runs": 2576,
+        "heldout_runs": 14096,
+        "total_runs": 54416,
+        "arms": {
+          "3": 74,
+          "2": 74,
+          "0": 168,
+          "1": 164
+        }
+      },
+      "stop_only": {
+        "correct": 0,
+        "wrong": 96,
+        "abstained": 384,
+        "none_fit": 265,
+        "fragile": 0,
+        "stopped": 267,
+        "bought": 213,
+        "extra_runs": 2404,
+        "heldout_runs": 13924,
+        "total_runs": 54244,
+        "arms": {
+          "0": 267,
+          "1": 213
+        }
+      },
+      "gate": {
+        "correct": 0,
+        "wrong": 109,
+        "abstained": 371,
+        "none_fit": 260,
+        "fragile": 0,
+        "stopped": 94,
+        "bought": 386,
+        "extra_runs": 4968,
+        "heldout_runs": 16488,
+        "total_runs": 56808,
+        "arms": {
+          "0": 94,
+          "1": 386
+        }
+      },
+      "gate_open": {
+        "correct": 0,
+        "wrong": 108,
+        "abstained": 372,
+        "none_fit": 261,
+        "fragile": 0,
+        "stopped": 354,
+        "bought": 126,
+        "extra_runs": 888,
+        "heldout_runs": 12408,
+        "total_runs": 52728,
+        "arms": {
+          "0": 354,
+          "1": 126
+        }
+      }
+    },
+    "differences": {
+      "planner": {
+        "correct_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrong_pp": [
+          2.9166666666666665,
+          1.25,
+          4.791666666666667
+        ],
+        "saved_total_pct": [
+          5.826388888888889,
+          5.375,
+          6.284722222222222
+        ],
+        "saved_heldout_pct": [
+          19.421296296296298,
+          17.916666666666668,
+          20.949074074074073
+        ],
+        "gained": 0,
+        "lost": 0,
+        "wrong_added": 17,
+        "wrong_prevented": 3
+      },
+      "combine": {
+        "correct_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrong_pp": [
+          0.625,
+          -1.4583333333333333,
+          2.9166666666666665
+        ],
+        "saved_total_pct": [
+          -4.173611111111111,
+          -4.625,
+          -3.7222222222222223
+        ],
+        "saved_heldout_pct": [
+          -13.912037037037036,
+          -15.416666666666666,
+          -12.407407407407407
+        ],
+        "gained": 0,
+        "lost": 0,
+        "wrong_added": 16,
+        "wrong_prevented": 13
+      },
+      "bits": {
+        "correct_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrong_pp": [
+          0.0,
+          -1.8802083333333286,
+          1.875
+        ],
+        "saved_total_pct": [
+          3.4791666666666665,
+          2.9652777777777777,
+          4.0
+        ],
+        "saved_heldout_pct": [
+          11.597222222222221,
+          9.88425925925926,
+          13.333333333333334
+        ],
+        "gained": 0,
+        "lost": 0,
+        "wrong_added": 12,
+        "wrong_prevented": 12
+      },
+      "blind": {
+        "correct_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrong_pp": [
+          2.2916666666666665,
+          0.4166666666666667,
+          4.375
+        ],
+        "saved_total_pct": [
+          0.2986111111111111,
+          -0.3333333333333333,
+          0.9444444444444444
+        ],
+        "saved_heldout_pct": [
+          0.9953703703703703,
+          -1.1111111111111112,
+          3.1481481481481484
+        ],
+        "gained": 0,
+        "lost": 0,
+        "wrong_added": 17,
+        "wrong_prevented": 6
+      },
+      "stop_only": {
+        "correct_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrong_pp": [
+          0.20833333333333334,
+          -0.625,
+          1.25
+        ],
+        "saved_total_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "saved_heldout_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "wrong_added": 3,
+        "wrong_prevented": 2
+      },
+      "gate": {
+        "correct_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrong_pp": [
+          -2.5,
+          -4.166666666666667,
+          -1.0416666666666667
+        ],
+        "saved_total_pct": [
+          4.451388888888889,
+          3.9027777777777777,
+          4.972222222222222
+        ],
+        "saved_heldout_pct": [
+          14.837962962962964,
+          13.00925925925926,
+          16.574074074074073
+        ],
+        "gained": 0,
+        "lost": 0,
+        "wrong_added": 2,
+        "wrong_prevented": 14
+      },
+      "gate_open": {
+        "correct_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrong_pp": [
+          -2.2916666666666665,
+          -3.9583333333333335,
+          -0.625
+        ],
+        "saved_total_pct": [
+          -2.6319444444444446,
+          -3.0625,
+          -2.1944444444444446
+        ],
+        "saved_heldout_pct": [
+          -8.773148148148149,
+          -10.208333333333334,
+          -7.314814814814815
+        ],
+        "gained": 0,
+        "lost": 0,
+        "wrong_added": 3,
+        "wrong_prevented": 14
+      }
+    },
+    "by_noise": {
+      "4": {
+        "planner": {
+          "correct": 0,
+          "wrong": 56,
+          "abstained": 184,
+          "none_fit": 81,
+          "fragile": 0,
+          "stopped": 0,
+          "bought": 240,
+          "extra_runs": 960,
+          "heldout_runs": 2880,
+          "total_runs": 9600,
+          "arms": {
+            "1": 240
+          }
+        },
+        "readings": {
+          "correct": 0,
+          "wrong": 65,
+          "abstained": 175,
+          "none_fit": 73,
+          "fragile": 0,
+          "stopped": 124,
+          "bought": 116,
+          "extra_runs": 464,
+          "heldout_runs": 2384,
+          "total_runs": 9104,
+          "arms": {
+            "0": 124,
+            "1": 62,
+            "2": 28,
+            "3": 26
+          }
+        },
+        "gate": {
+          "correct": 0,
+          "wrong": 77,
+          "abstained": 163,
+          "none_fit": 69,
+          "fragile": 0,
+          "stopped": 68,
+          "bought": 172,
+          "extra_runs": 688,
+          "heldout_runs": 2608,
+          "total_runs": 9328,
+          "arms": {
+            "0": 68,
+            "1": 172
+          }
+        },
+        "combine": {
+          "correct": 0,
+          "wrong": 68,
+          "abstained": 172,
+          "none_fit": 70,
+          "fragile": 0,
+          "stopped": 240,
+          "bought": 0,
+          "extra_runs": 0,
+          "heldout_runs": 1920,
+          "total_runs": 8640,
+          "arms": {
+            "0": 240
+          }
+        }
+      },
+      "20": {
+        "planner": {
+          "correct": 0,
+          "wrong": 27,
+          "abstained": 213,
+          "none_fit": 196,
+          "fragile": 0,
+          "stopped": 0,
+          "bought": 240,
+          "extra_runs": 4800,
+          "heldout_runs": 14400,
+          "total_runs": 48000,
+          "arms": {
+            "1": 240
+          }
+        },
+        "readings": {
+          "correct": 0,
+          "wrong": 32,
+          "abstained": 208,
+          "none_fit": 192,
+          "fragile": 0,
+          "stopped": 143,
+          "bought": 97,
+          "extra_runs": 1940,
+          "heldout_runs": 11540,
+          "total_runs": 45140,
+          "arms": {
+            "2": 26,
+            "0": 143,
+            "3": 35,
+            "1": 36
+          }
+        },
+        "gate": {
+          "correct": 0,
+          "wrong": 32,
+          "abstained": 208,
+          "none_fit": 191,
+          "fragile": 0,
+          "stopped": 26,
+          "bought": 214,
+          "extra_runs": 4280,
+          "heldout_runs": 13880,
+          "total_runs": 47480,
+          "arms": {
+            "1": 214,
+            "0": 26
+          }
+        },
+        "combine": {
+          "correct": 0,
+          "wrong": 26,
+          "abstained": 214,
+          "none_fit": 190,
+          "fragile": 0,
+          "stopped": 240,
+          "bought": 0,
+          "extra_runs": 0,
+          "heldout_runs": 9600,
+          "total_runs": 43200,
+          "arms": {
+            "0": 240
+          }
+        }
+      }
+    },
+    "passes_primary_margins": null,
+    "action_breakdown": {
+      "buy": {
+        "n": 213,
+        "would_gain_from_planner": 0,
+        "would_lose_from_planner": 0,
+        "correct_combining": 0,
+        "correct_network": 0,
+        "wrong_network": 35
+      },
+      "finish": {
+        "n": 267,
+        "would_gain_from_planner": 0,
+        "would_lose_from_planner": 0,
+        "correct_combining": 0,
+        "correct_network": 0,
+        "wrong_network": 62
+      }
+    },
+    "selected_settings": {
+      "64": 95,
+      "48": 52,
+      "40": 62,
+      "128": 2,
+      "96": 2
+    }
+  },
+  "native": {
+    "n": 288,
+    "fallbacks": 0,
+    "full_ask_runs": 576,
+    "joint_only": {
+      "n": 21,
+      "stopped": 2,
+      "examples": [
+        200,
+        203
+      ]
+    },
+    "scores": {
+      "planner": {
+        "correct": 238,
+        "wrong": 0,
+        "abstained": 50,
+        "none_fit": 1,
+        "fragile": 0,
+        "stopped": 0,
+        "bought": 288,
+        "extra_runs": 3456,
+        "heldout_runs": 10368,
+        "total_runs": 34560,
+        "arms": {
+          "1": 288
+        }
+      },
+      "combine": {
+        "correct": 222,
+        "wrong": 0,
+        "abstained": 66,
+        "none_fit": 3,
+        "fragile": 0,
+        "stopped": 288,
+        "bought": 0,
+        "extra_runs": 0,
+        "heldout_runs": 6912,
+        "total_runs": 31104,
+        "arms": {
+          "0": 288
+        }
+      },
+      "readings": {
+        "correct": 235,
+        "wrong": 0,
+        "abstained": 53,
+        "none_fit": 2,
+        "fragile": 0,
+        "stopped": 227,
+        "bought": 61,
+        "extra_runs": 340,
+        "heldout_runs": 7252,
+        "total_runs": 31444,
+        "arms": {
+          "0": 227,
+          "3": 14,
+          "2": 8,
+          "1": 39
+        }
+      },
+      "bits": {
+        "correct": 232,
+        "wrong": 1,
+        "abstained": 55,
+        "none_fit": 2,
+        "fragile": 0,
+        "stopped": 166,
+        "bought": 122,
+        "extra_runs": 680,
+        "heldout_runs": 7592,
+        "total_runs": 31784,
+        "arms": {
+          "3": 48,
+          "2": 28,
+          "1": 46,
+          "0": 166
+        }
+      },
+      "blind": {
+        "correct": 236,
+        "wrong": 1,
+        "abstained": 51,
+        "none_fit": 2,
+        "fragile": 0,
+        "stopped": 120,
+        "bought": 168,
+        "extra_runs": 1136,
+        "heldout_runs": 8048,
+        "total_runs": 32240,
+        "arms": {
+          "3": 57,
+          "1": 78,
+          "2": 33,
+          "0": 120
+        }
+      },
+      "stop_only": {
+        "correct": 235,
+        "wrong": 0,
+        "abstained": 53,
+        "none_fit": 2,
+        "fragile": 0,
+        "stopped": 227,
+        "bought": 61,
+        "extra_runs": 340,
+        "heldout_runs": 7252,
+        "total_runs": 31444,
+        "arms": {
+          "0": 227,
+          "1": 61
+        }
+      },
+      "gate": {
+        "correct": 238,
+        "wrong": 0,
+        "abstained": 50,
+        "none_fit": 1,
+        "fragile": 0,
+        "stopped": 222,
+        "bought": 66,
+        "extra_runs": 328,
+        "heldout_runs": 7240,
+        "total_runs": 31432,
+        "arms": {
+          "1": 66,
+          "0": 222
+        }
+      },
+      "gate_open": {
+        "correct": 236,
+        "wrong": 0,
+        "abstained": 52,
+        "none_fit": 3,
+        "fragile": 0,
+        "stopped": 225,
+        "bought": 63,
+        "extra_runs": 300,
+        "heldout_runs": 7212,
+        "total_runs": 31404,
+        "arms": {
+          "1": 63,
+          "0": 225
+        }
+      },
+      "fixed_128_64": {
+        "correct": 233,
+        "wrong": 0,
+        "abstained": 55,
+        "none_fit": 1,
+        "fragile": 0,
+        "stopped": 288,
+        "bought": 0,
+        "extra_runs": 0,
+        "heldout_runs": 6912,
+        "total_runs": 31104,
+        "arms": {
+          "0": 288
+        }
+      },
+      "veto_planner": {
+        "correct": 231,
+        "wrong": 0,
+        "abstained": 57,
+        "none_fit": 1,
+        "fragile": 7,
+        "stopped": 0,
+        "bought": 288,
+        "extra_runs": 3456,
+        "heldout_runs": 10368,
+        "total_runs": 34560,
+        "arms": {
+          "1": 288
+        }
+      },
+      "veto_readings": {
+        "correct": 229,
+        "wrong": 0,
+        "abstained": 59,
+        "none_fit": 2,
+        "fragile": 6,
+        "stopped": 227,
+        "bought": 61,
+        "extra_runs": 340,
+        "heldout_runs": 7252,
+        "total_runs": 31444,
+        "arms": {
+          "0": 227,
+          "3": 14,
+          "2": 8,
+          "1": 39
+        }
+      },
+      "veto_combine": {
+        "correct": 213,
+        "wrong": 0,
+        "abstained": 75,
+        "none_fit": 3,
+        "fragile": 9,
+        "stopped": 288,
+        "bought": 0,
+        "extra_runs": 0,
+        "heldout_runs": 6912,
+        "total_runs": 31104,
+        "arms": {
+          "0": 288
+        }
+      },
+      "veto_gate": {
+        "correct": 232,
+        "wrong": 0,
+        "abstained": 56,
+        "none_fit": 1,
+        "fragile": 6,
+        "stopped": 213,
+        "bought": 75,
+        "extra_runs": 444,
+        "heldout_runs": 7356,
+        "total_runs": 31548,
+        "arms": {
+          "1": 75,
+          "0": 213
+        }
+      }
+    },
+    "differences": {
+      "planner": {
+        "correct_pp": [
+          -1.0416666666666667,
+          -2.4305555555555554,
+          0.3472222222222222
+        ],
+        "wrong_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "saved_total_pct": [
+          9.016203703703704,
+          8.738425925925926,
+          9.270833333333334
+        ],
+        "saved_heldout_pct": [
+          30.054012345679013,
+          29.128086419753085,
+          30.90277777777778
+        ],
+        "gained": 1,
+        "lost": 4,
+        "wrong_added": 0,
+        "wrong_prevented": 0
+      },
+      "combine": {
+        "correct_pp": [
+          4.513888888888889,
+          2.4305555555555554,
+          6.944444444444445
+        ],
+        "wrong_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "saved_total_pct": [
+          -0.9837962962962963,
+          -1.2731481481481481,
+          -0.7291666666666666
+        ],
+        "saved_heldout_pct": [
+          -3.279320987654321,
+          -4.243827160493828,
+          -2.4305555555555554
+        ],
+        "gained": 13,
+        "lost": 0,
+        "wrong_added": 0,
+        "wrong_prevented": 0
+      },
+      "bits": {
+        "correct_pp": [
+          1.0416666666666667,
+          -0.6944444444444444,
+          2.7777777777777777
+        ],
+        "wrong_pp": [
+          -0.3472222222222222,
+          -1.0416666666666667,
+          0.0
+        ],
+        "saved_total_pct": [
+          0.9837962962962963,
+          0.6712962962962963,
+          1.3425925925925926
+        ],
+        "saved_heldout_pct": [
+          3.279320987654321,
+          2.2376543209876543,
+          4.4753086419753085
+        ],
+        "gained": 5,
+        "lost": 2,
+        "wrong_added": 0,
+        "wrong_prevented": 1
+      },
+      "blind": {
+        "correct_pp": [
+          -0.3472222222222222,
+          -2.4305555555555554,
+          1.7361111111111112
+        ],
+        "wrong_pp": [
+          -0.3472222222222222,
+          -1.0416666666666667,
+          0.0
+        ],
+        "saved_total_pct": [
+          2.303240740740741,
+          1.7824074074074074,
+          2.8356481481481484
+        ],
+        "saved_heldout_pct": [
+          7.677469135802469,
+          5.941358024691358,
+          9.45216049382716
+        ],
+        "gained": 5,
+        "lost": 6,
+        "wrong_added": 0,
+        "wrong_prevented": 1
+      },
+      "stop_only": {
+        "correct_pp": [
+          0.0,
+          -1.0416666666666667,
+          1.0416666666666667
+        ],
+        "wrong_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "saved_total_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "saved_heldout_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gained": 1,
+        "lost": 1,
+        "wrong_added": 0,
+        "wrong_prevented": 0
+      },
+      "gate": {
+        "correct_pp": [
+          -1.0416666666666667,
+          -2.4305555555555554,
+          0.3472222222222222
+        ],
+        "wrong_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "saved_total_pct": [
+          -0.034722222222222224,
+          -0.24305555555555555,
+          0.1388888888888889
+        ],
+        "saved_heldout_pct": [
+          -0.11574074074074074,
+          -0.8101851851851852,
+          0.46296296296296297
+        ],
+        "gained": 1,
+        "lost": 4,
+        "wrong_added": 0,
+        "wrong_prevented": 0
+      },
+      "gate_open": {
+        "correct_pp": [
+          -0.3472222222222222,
+          -1.7361111111111112,
+          1.0416666666666667
+        ],
+        "wrong_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "saved_total_pct": [
+          -0.11574074074074074,
+          -0.3587962962962963,
+          0.08101851851851852
+        ],
+        "saved_heldout_pct": [
+          -0.38580246913580246,
+          -1.1959876543209877,
+          0.2700617283950617
+        ],
+        "gained": 2,
+        "lost": 3,
+        "wrong_added": 0,
+        "wrong_prevented": 0
+      },
+      "fixed_128_64": {
+        "correct_pp": [
+          0.6944444444444444,
+          -1.7361111111111112,
+          3.125
+        ],
+        "wrong_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "saved_total_pct": [
+          -0.9837962962962963,
+          -1.2731481481481481,
+          -0.7291666666666666
+        ],
+        "saved_heldout_pct": [
+          -3.279320987654321,
+          -4.243827160493828,
+          -2.4305555555555554
+        ],
+        "gained": 7,
+        "lost": 5,
+        "wrong_added": 0,
+        "wrong_prevented": 0
+      },
+      "veto_planner": {
+        "correct_pp": [
+          -0.6944444444444444,
+          -2.7777777777777777,
+          1.3888888888888888
+        ],
+        "wrong_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "saved_total_pct": [
+          9.016203703703704,
+          8.726851851851851,
+          9.270833333333334
+        ],
+        "saved_heldout_pct": [
+          30.054012345679013,
+          29.089506172839506,
+          30.90277777777778
+        ],
+        "gained": 4,
+        "lost": 6,
+        "wrong_added": 0,
+        "wrong_prevented": 0
+      },
+      "veto_combine": {
+        "correct_pp": [
+          5.555555555555555,
+          3.125,
+          7.986111111111111
+        ],
+        "wrong_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "saved_total_pct": [
+          -0.9837962962962963,
+          -1.2731481481481481,
+          -0.7291666666666666
+        ],
+        "saved_heldout_pct": [
+          -3.279320987654321,
+          -4.243827160493828,
+          -2.4305555555555554
+        ],
+        "gained": 16,
+        "lost": 0,
+        "wrong_added": 0,
+        "wrong_prevented": 0
+      },
+      "veto_gate": {
+        "correct_pp": [
+          -1.0416666666666667,
+          -3.125,
+          1.0416666666666667
+        ],
+        "wrong_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "saved_total_pct": [
+          0.30092592592592593,
+          0.09259259259259259,
+          0.5439814814814815
+        ],
+        "saved_heldout_pct": [
+          1.0030864197530864,
+          0.30864197530864196,
+          1.8132716049382716
+        ],
+        "gained": 3,
+        "lost": 6,
+        "wrong_added": 0,
+        "wrong_prevented": 0
+      }
+    },
+    "by_noise": {
+      "4": {
+        "planner": {
+          "correct": 96,
+          "wrong": 0,
+          "abstained": 48,
+          "none_fit": 1,
+          "fragile": 0,
+          "stopped": 0,
+          "bought": 144,
+          "extra_runs": 576,
+          "heldout_runs": 1728,
+          "total_runs": 5760,
+          "arms": {
+            "1": 144
+          }
+        },
+        "readings": {
+          "correct": 92,
+          "wrong": 0,
+          "abstained": 52,
+          "none_fit": 2,
+          "fragile": 0,
+          "stopped": 89,
+          "bought": 55,
+          "extra_runs": 220,
+          "heldout_runs": 1372,
+          "total_runs": 5404,
+          "arms": {
+            "0": 89,
+            "3": 12,
+            "2": 6,
+            "1": 37
+          }
+        },
+        "gate": {
+          "correct": 96,
+          "wrong": 0,
+          "abstained": 48,
+          "none_fit": 1,
+          "fragile": 0,
+          "stopped": 82,
+          "bought": 62,
+          "extra_runs": 248,
+          "heldout_runs": 1400,
+          "total_runs": 5432,
+          "arms": {
+            "1": 62,
+            "0": 82
+          }
+        },
+        "combine": {
+          "correct": 82,
+          "wrong": 0,
+          "abstained": 62,
+          "none_fit": 2,
+          "fragile": 0,
+          "stopped": 144,
+          "bought": 0,
+          "extra_runs": 0,
+          "heldout_runs": 1152,
+          "total_runs": 5184,
+          "arms": {
+            "0": 144
+          }
+        }
+      },
+      "20": {
+        "planner": {
+          "correct": 142,
+          "wrong": 0,
+          "abstained": 2,
+          "none_fit": 0,
+          "fragile": 0,
+          "stopped": 0,
+          "bought": 144,
+          "extra_runs": 2880,
+          "heldout_runs": 8640,
+          "total_runs": 28800,
+          "arms": {
+            "1": 144
+          }
+        },
+        "readings": {
+          "correct": 143,
+          "wrong": 0,
+          "abstained": 1,
+          "none_fit": 0,
+          "fragile": 0,
+          "stopped": 138,
+          "bought": 6,
+          "extra_runs": 120,
+          "heldout_runs": 5880,
+          "total_runs": 26040,
+          "arms": {
+            "0": 138,
+            "1": 2,
+            "2": 2,
+            "3": 2
+          }
+        },
+        "gate": {
+          "correct": 142,
+          "wrong": 0,
+          "abstained": 2,
+          "none_fit": 0,
+          "fragile": 0,
+          "stopped": 140,
+          "bought": 4,
+          "extra_runs": 80,
+          "heldout_runs": 5840,
+          "total_runs": 26000,
+          "arms": {
+            "0": 140,
+            "1": 4
+          }
+        },
+        "combine": {
+          "correct": 140,
+          "wrong": 0,
+          "abstained": 4,
+          "none_fit": 1,
+          "fragile": 0,
+          "stopped": 144,
+          "bought": 0,
+          "extra_runs": 0,
+          "heldout_runs": 5760,
+          "total_runs": 25920,
+          "arms": {
+            "0": 144
+          }
+        }
+      }
+    },
+    "passes_primary_margins": null,
+    "action_breakdown": {
+      "buy": {
+        "n": 61,
+        "would_gain_from_planner": 13,
+        "would_lose_from_planner": 0,
+        "correct_combining": 30,
+        "correct_network": 43,
+        "wrong_network": 0
+      },
+      "finish": {
+        "n": 227,
+        "would_gain_from_planner": 3,
+        "would_lose_from_planner": 0,
+        "correct_combining": 192,
+        "correct_network": 192,
+        "wrong_network": 0
+      }
+    },
+    "selected_settings": {
+      "40": 12,
+      "48": 8,
+      "64": 39,
+      "128": 2
+    }
+  }
+}

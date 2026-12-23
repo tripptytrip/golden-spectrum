@@ -2,6 +2,12 @@
 
 [Project overview](README.md) · [Current paper](gs80/evidence.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
 
+## 23 December 2026 · Combining measurements or requesting another
+
+[GS80 applied benchmark](benchmarks/gs80/README.md) asks when a network should finish with two measurements or spend more. On 4,800 fresh synthetic questions it used 527,200 runs against Research Loop’s 576,000, returning 3,176 correct answers and seven errors against 3,175 and five before the fragility check.
+
+On a [second 4,800](benchmarks/gs80/data/followup-summary.json) with that check, combining first and letting the network decide on further spending used 849 extra settings. A fixed pair with a third setting on abstention gave 52 more correct answers at a cost of 5,992 additional runs. When neither candidate described the truth in a separate stress test, the learner made 97 wrong declarations in 480 questions, the planner 83. [Reproduction](benchmarks/gs80/README.md#reproduce)
+
 ## 23 December 2026 · [v0.25.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.25.0) · When should a network ask?
 
 [GS80](gs80/README.md) trains four threshold units at orders four and five. Given the 48-condition example from GS79, a single bit of a triple count settles which six-way group to use. To identify all useful groups, the same weights sometimes request a second bit.
