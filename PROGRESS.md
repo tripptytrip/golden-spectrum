@@ -1,6 +1,17 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs58/frequency.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs59/depth.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 23 December 2026 · [v0.4.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.4.0) · How deep can finite observations see?
+
+[GS59](gs59/README.md) takes up the finite-data question left by GS58. It compares a single-panel histogram with measurements that retain group identities and which answers came together.
+
+* [Pages 3–5](gs59/depth.pdf#page=3) show how rare the informative events can be, with a scan through one billion. A model with independent draws from the limiting law yields sample bounds. It gives no guarantee for a particular prime cutoff.
+* [Pages 6–9](gs59/depth.pdf#page=6) identify the hidden coordinates using 2d − 2 reference groups. The decoder succeeded on all 129 planned target panels. The survey on 10,000 further panels agreed with a separate calculation from minors.
+* [Pages 10–13](gs59/depth.pdf#page=10) establish the first five maxima, a construction using finite projective spaces and the leading growth rate. A follow-up at 401 switches distinguished exponents 74, 78 and 360 from a single exponent of 512. The two panels were constructed deliberately and checked using the same selected primes on new groups.
+* [Page 14](gs59/depth.pdf#page=14) gives a prime experiment at every dimension with freedom to choose the factors. It uses qualitative theorems for fixed fields. This is a different quantifier from the result in GS57.
+
+Two questions remain especially useful. Can the finite bounds at 401 switches be tightened? How many additional measurements would protect the reconstruction against a wrong or missing answer?
 
 ## 22 December 2026 · [v0.3.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.3.0) · Why one pattern stands out
 
@@ -11,7 +22,7 @@
 * [Pages 10–12](gs58/frequency.pdf#page=10) prove the anonymous recovery statement under the distribution inputs and report the four new scans, their limitations and the scope of the formal checks. For the ratio between individual assignments, the analysis was corrected to remove locally all-zero results, including those coming from nonzero full words.
 * [Wren's GS57 review](wren/gs57-check/results.md) reports agreement on 40 selected statements. This separate AI-assisted review did not cover GS57's analytic tail or GS58.
 
-A next question is how much data are needed to distinguish successive powers of three in practice. The inverse theorem uses exact limiting frequencies. The finite five-neighbour rule provides an alternative source of information through which groups can appear together.
+[GS59](gs59/README.md) takes up how much data are needed to distinguish successive powers of three in practice. The inverse theorem uses exact limiting frequencies. The finite five-neighbour rule provides an alternative source of information through which groups can appear together.
 
 ## 22 December 2026 · [v0.2.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.2.0) · Prime realisation and frequency
 

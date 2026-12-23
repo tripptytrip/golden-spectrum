@@ -1,0 +1,25 @@
+IID cost under the limiting law. Bounds for both errors at most 5 percent.
+5 1 p=9.1478754059E-5 necessary 25205 sufficient 32747 false positive bound 4.109265E-3
+9 1 p=1.1290103152E-6 necessary 2039506 sufficient 2653413 false positive bound 5.073296E-5
+9 2 p=1.9119888824E-11 necessary 120430830393 sufficient 156681469285 false positive bound 5.073299E-5
+11 2 p=2.3604718107E-13 necessary 9754784680277 sufficient 12691243589425 false positive bound 5.636999E-6
+13 3 p=6.0927879565E-22 necessary 3779198604741860305894 sufficient 4916849716349279428022 false positive bound 6.263332E-7
+41 10 p=2.7100778E-202 sufficient scale 1.1054045E+202
+401 100 p=3.5437984E-19182 sufficient scale 8.4534500E+19181
+9 1 versus deficient, necessary 2039471
+bound on training failure at 1000 1.12901032E-3
+9 2 versus deficient, necessary 120428790886
+bound on training failure at 1000 1.91198888E-8
+panel cutoff eligible seen true-escapes training-rank fitted-escapes hist-excess winner log-likelihood gaps (one, two, deficient)
+one 10000000 71953 4414 0 8 0 0 deficient -0.08246 -0.00000 0.00000
+one 100000000 623670 6561 1 8 1 0 deficient -0.70656 -0.00001 0.00000
+one 1000000000 5505327 6566 5 8 5 5 one 0.00000 -48.70877 -Infinity
+  expected under limiting model 6.215570972 chance of none if iid 0.001998068
+two 10000000 71953 4371 0 8 0 0 deficient -0.08246 -0.00000 0.00000
+two 100000000 623670 6561 0 8 0 0 deficient -0.70659 -0.00001 0.00000
+two 1000000000 5505324 6561 0 8 0 0 deficient -6.22203 -0.00011 0.00000
+  expected under limiting model 0.000105261 chance of none if iid 0.999894744
+deficient 10000000 71960 4404 0 8 0 0 deficient -0.08247 -0.00000 0.00000
+deficient 100000000 623748 6561 0 8 0 0 deficient -0.70664 -0.00001 0.00000
+deficient 1000000000 5506079 6561 0 8 0 0 deficient -6.22306 -0.00011 0.00000
+  expected under limiting model 0.000000000 chance of none if iid 1.000000000

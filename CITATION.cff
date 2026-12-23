@@ -5,16 +5,18 @@ type: software
 authors:
   - name: "Michael (tripptytrip)"
     website: "https://github.com/tripptytrip"
-version: "0.3.0"
-date-released: 2026-12-22
+version: "0.4.0"
+date-released: 2026-12-23
 repository-code: "https://github.com/tripptytrip/golden-spectrum"
-url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.3.0"
+url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.4.0"
 abstract: >-
   Working papers, observations from prime divisibility tests on recurrence
   sequences, and software for replaying reconstructions of a ternary code
   on a folded cube. GS57 gives a proposed proof of realisation and density
   for every admissible catalogue. GS58 studies prime frequencies, a finite
-  five-neighbour rule and recognition from repeated observations.
+  five-neighbour rule and recognition from repeated observations. GS59 reconstructs
+  hidden integer sign matrices from finite joint observations and bounds
+  the largest exponent of three in a single Smith factor.
 keywords:
   - number theory
   - combinatorics

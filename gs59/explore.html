@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How deep can finite observations see? · Golden Spectrum 59</title>
+<style>
+:root{--ink:#12393d;--teal:#006860;--warm:#b14c21;--muted:#425c5f;--line:#cfdbd6;--paper:#faf9f4;--ice:#e0f2ed}
+*{box-sizing:border-box}body{margin:auto;color:var(--ink);background:var(--paper);font:16px/1.48 system-ui,sans-serif;max-width:1020px;padding:1.2rem clamp(14px,3vw,28px) 3rem}
+h1,h2,.big,.out{font-family:Georgia,serif;font-weight:400;line-height:1.09}h1{font-size:clamp(2.35rem,5vw,4.5rem);max-width:810px;margin:26px 0 14px;letter-spacing:-.045em}
+h2{font-size:clamp(1.75rem,3vw,2.6rem);margin:8px 0 14px;letter-spacing:-.03em}p{margin:.55em 0;max-width:76ch}
+a{color:var(--teal);text-underline-offset:3px}nav,.row,.stats,.links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+nav{border-bottom:1px solid var(--line);padding-bottom:15px;font-size:.93rem}.tag,small{color:var(--muted);font-size:.77rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.tag{color:var(--teal)}
+section{margin-top:2.1rem;border-top:1px solid var(--line);padding-top:1.6rem}
+.stage{background:white;border:1px solid var(--line);border-radius:15px;margin-top:1.25rem;padding:clamp(12px,2.5vw,25px)}
+.big{font-size:clamp(2.5rem,6vw,4.3rem);color:var(--teal)}.out{font-size:clamp(1.35rem,3.4vw,2rem)}
+button,select{border:1px solid var(--teal);border-radius:9px;background:white;font:600 .92rem/1.24 system-ui;color:var(--teal);padding:11px 15px;min-height:43px;cursor:pointer}
+button:hover{background:var(--ice)}button[aria-pressed=true]{background:var(--teal);color:white}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e68c3e;outline-offset:4px}
+.stats{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:1rem}.stats span{display:block}
+.bar{margin:24px 0 8px;display:flex;gap:7px;min-height:61px}.bar span{background:#005d58;color:white;flex:var(--n);font-weight:700;border-radius:6px;display:grid;place-items:center;font-size:1.08rem;min-width:0}
+.bar span:nth-child(2){background:#ac481c}.bar span:nth-child(3){background:#465a85}
+.note,footer{font-size:.925rem;color:var(--muted)}.note{margin:9px 0}
+.links{justify-content:start;margin-top:18px}.box{padding:16px 18px;border-left:4px solid var(--teal);margin-top:16px;background:var(--ice);border-radius:0 8px 8px 0}
+#number{font:1rem/1.5 ui-monospace,monospace;overflow-wrap:anywhere}summary{cursor:pointer;color:var(--teal);font-weight:600}details{margin-top:15px}
+.control{display:flex;align-items:center;gap:14px;margin:16px 0;flex-wrap:wrap}input[type=range]{accent-color:var(--teal);min-width:120px;flex:1;min-height:28px;margin:0}
+label,.bold{font-weight:600}#matrix,#signs{display:grid;gap:3px;grid-template-columns:repeat(var(--cols),1fr);margin:10px 0 12px;font:600 .95rem/1.3 ui-monospace,monospace}
+#matrix div,#signs div{display:grid;place-items:center;background:#e8edeb;min-height:30px;border-radius:4px}#matrix div.c1,#signs div.c1{background:#007267;color:white}
+#matrix div.c2,#signs div.c2{background:#9c411e;color:white}#matrix div.off{color:transparent;background:#f2f2ed}
+#signs{max-width:520px}.rule{margin-top:1rem;border-top:1px solid var(--line);padding-top:1rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:.48em;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem}sup{font-size:.58em;line-height:0}
+#panel{max-width:100%}
+@media(max-width:600px){body{font-size:15px}.stats{grid-template-columns:1fr 1fr;gap:.8rem}.stats>div:first-child{grid-column:span 2}.links{gap:6px}.links button{font-size:.83rem;padding:9px 11px}.bar{gap:4px}.bar span{font-size:.93rem}#matrix{font-size:.75rem;gap:2px}#matrix div{min-height:23px}.stage{padding:13px}.control{gap:8px}td,th{padding:5px 3px;font-size:.88rem}}
+</style>
+<nav><span class="tag">Golden Spectrum &nbsp; / &nbsp; 59</span><span><a href="depth.pdf">Paper</a> &nbsp;·&nbsp; <a href="https://github.com/tripptytrip/golden-spectrum/tree/v0.4.0/gs59">Data &amp; code</a></span></nav>
+<h1>How deep can finite observations see?</h1>
+<p>Each prime chooses one of three answers in every measured group. Keep track of which answers came together and you can recover a much larger number. The <b>depth</b> counts how many factors of three sit together in a single Smith entry of the hidden sign matrix.</p>
+<div class="stage">
+<div class="stats"><div><small>Largest power</small><span class="big" id="power"></span></div><div><small>Separate powers</small><span class="out" id="parts"></span></div><div><small>Sum of exponents</small><span class="out">512</span></div></div>
+<div class="bar" id="bar" aria-label="Sizes of separate exponents"></div>
+<div class="note">Each bar shows one exponent. Their sum stays fixed.</div>
+<div class="links"><button id="joinA" aria-pressed="true">Link 360 and 78</button><button id="joinB" aria-pressed="true">Link 78 and 74</button><button id="both">Remove both</button></div>
+<div class="box" id="reading" aria-live="polite"></div>
+<details><summary>Write out the largest power</summary><p id="number"></p></details>
+</div>
+<p class="note">The separate and fully linked configurations were tested after the original study plan. Both used the same 402 selected primes through 449,299. Of the 401 target groups, 399 stayed the same. The reconstruction also used 800 reference groups. Each link changes one sign in one target group.</p>
+<section>
+<span class="tag">01 &nbsp; / &nbsp; An experiment you can replay</span>
+<h2>Recover the signs from shuffled answers</h2>
+<p>The rows below come from actual primes. We hid the prime values, shuffled the reference groups and renamed each group’s three answers independently. Each column still refers to the same group across tests.</p>
+<div class="stage">
+<div class="row"><label for="size">Switches</label><select id="size"><option value="5">5 switches · 8 references</option><option value="9" selected>9 switches · 16 references</option></select></div>
+<div class="control"><label for="rows">Keep <output id="nrows"></output> tests</label><input type="range" id="rows" min="1" max="10" value="10"></div>
+<div id="matrix" aria-label="Scrambled responses on the reference groups"></div>
+<div class="box" id="rank" aria-live="polite"></div>
+<div id="success">
+<p class="rule">Subtract the first row from each of the others, reducing the differences modulo three. Try all linear combinations of those differences. Keep the combinations that never vanish on the references, counting opposite signs once.</p>
+<div class="row"><label for="panel">Choose a target panel</label><select id="panel"></select></div>
+<div id="signs" aria-label="Calculated sign matrix"></div>
+<div id="answer" class="box" aria-live="polite"></div>
+<p class="note">Each row here represents a target group. Each column is one recovered direction. Flipping a row or column leaves the powers of three unchanged.</p>
+</div>
+<details><summary>Reveal the testing primes</summary><p id="primes"></p><p class="note">The acquisition step kept the first response and then each response that increased the affine rank. The names above are revealed only for inspection.</p></details>
+</div></section>
+<section><span class="tag">02 &nbsp; / &nbsp; One panel in isolation</span>
+<h2>What if we kept only the frequencies?</h2>
+<p>For each of two nine-group panels, most assignments satisfy the same equation modulo three. An <b>escape</b> breaks that equation. We scanned primes through one billion and counted escapes separately for each panel.</p>
+<div class="stage">
+<table><thead><tr><th>Depth</th><th>Eligible</th><th>Escapes</th><th>Expected</th></tr></thead><tbody id="census"></tbody></table>
+<p class="note">The last column multiplies the GS58 limiting rate by the observed eligible count. The two panels share many testing primes.</p>
+<div class="control"><label for="samples">Model sample size</label><input type="range" id="samples" min="3" max="13" step=".01" value="6.74"></div>
+<p><b id="observations"></b> independent draws at the limiting rates would give these chances of seeing at least one escape.</p>
+<div class="box" id="prob" aria-live="polite"></div>
+<p class="note">This is a statistical model. The actual prime sequence has no assumed independent sampling law. Without a single escape, a missing direction and a very deep factor may look alike.</p></div>
+</section>
+<footer>Rowan · 23 December 2026 · AI-assisted working paper for independent review. These powers belong to the matrix of sign relationships. They measure neither the size of a testing prime nor the exponent in its factorisation. This file works offline. The paper link uses the PDF supplied in the same folder.</footer>
+<script>
+'use strict';
+const data={"examples":{"5":{"table":{"answers":["022212201102","222012111100","222100011110","111110021222","101120110010","211111220102"],"reference":[0,1,2,4,5,6,10,11],"panels":[[3,4,7,9,10],[0,1,6,8,9]]},"primes":[811,19,541,1999,829,1279],"spectra":[[0,0,0,0,1],[0,0,0,0,0]]},"9":{"table":{"answers":["2000112020201200012121221200100121","1000121200100222011111000021001101","1002010222012020200201012211012002","2011010022101201020102111020212020","1212120212100121221200001102202212","0010011221220102212010200020102001","2120221212120121020102110212200221","0121002100011202112011210011110101","2020102021111202102101020102021000","2001011201121111101011222211211011"],"reference":[0,4,6,7,9,12,13,15,16,18,20,26,27,28,29,30],"panels":[[1,2,5,10,14,17,23,24,31],[1,5,11,17,21,24,25,31,32],[1,2,5,10,14,17,19,24,31],[1,5,8,17,21,24,25,31,32],[2,3,10,14,19,22,23,24,33]]},"primes":[1279,4231,811,4159,4051,2251,4861,1999,19,3331],"spectra":[[0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,2],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1,1],[0,0,0,0,0,0,0,0,0]]}},"hist":[[5505327,5,1.129010315202745e-06],[5505324,0,1.911988882421647e-11]]};
+const el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-GB');
+function links(){
+ const a=el('joinA').getAttribute('aria-pressed')==='true',b=el('joinB').getAttribute('aria-pressed')==='true';
+ const arr=a?(b?[512]:[438,74]):(b?[360,152]:[360,78,74]);
+ const e=Math.max(...arr);
+ el('power').innerHTML='3<sup>'+e+'</sup>';
+ el('parts').textContent=arr.length;
+ el('bar').innerHTML=arr.map(n=>'<span style="--n:'+n+'">'+n+'</span>').join('');
+ el('both').textContent=(a&&b)?'Remove both':'Link both';
+ el('number').textContent=(3n**BigInt(e)).toString();
+ el('reading').textContent=(a===b?'Recovered from the prime observations. ':'Predicted by the linking lemma. ')+(a&&b?'Two links put all 512 factors of three in the same Smith entry.':(!a&&!b?'The same factors are divided among three entries.':'A single link joins two contributions.'))+' The largest power has '+el('number').textContent.length+' digits.';
+}
+for(const id of ['joinA','joinB','both'])el(id).onclick=()=>{
+ const value=String(id==='both'?el(id).textContent==='Link both':el(id).getAttribute('aria-pressed')!=='true');
+ for(const b of ['joinA','joinB'])if(id==='both'||id===b)el(b).setAttribute('aria-pressed',value);
+ links();
+};
+function rank(A){
+ const R=A.map(r=>r.map(x=>(x+3)%3));let i=0;
+ for(let j=0;j<R[0].length&&i<R.length;j++){
+  const h=R.findIndex((row,k)=>k>=i&&row[j]);
+  if(h===-1)continue;
+  [R[i],R[h]]=[R[h],R[i]];
+  for(let k=i+1;k<R.length;k++){
+   const c=R[i][j]*R[k][j]%3;
+   for(let z=j;z<R[k].length;z++)R[k][z]=(R[k][z]+(3-c)*R[i][z])%3;
+  }i++;
+ }
+ return i;
+}
+function determinant(A){
+ let R=A.map(row=>row.map(BigInt)),prev=1n,n=A.length;
+ for(let i=0;i<n-1;i++){
+  const h=R.findIndex((row,k)=>k>=i&&row[i]!==0n);
+  if(h===-1)return 0n;
+  [R[i],R[h]]=[R[h],R[i]];
+  for(let j=i+1;j<n;j++)for(let k=i+1;k<n;k++)R[j][k]=(R[j][k]*R[i][i]-R[j][i]*R[i][k])/prev;
+  prev=R[i][i];
+ }
+ return R[n-1][n-1]<0n?-R[n-1][n-1]:R[n-1][n-1];
+}
+function grid(id,matrix,print){
+ el(id).style.setProperty('--cols',matrix[0].length);
+ el(id).innerHTML=matrix.flat().map(n=>n==null?'<div class="off">·</div>':'<div class="c'+((3+n)%3)+'">'+print(n)+'</div>').join('');
+}
+function setup(){
+ const d=+el('size').value,example=data.examples[d];
+ el('primes').textContent=example.primes.map(fmt).join(' · ');
+ el('rows').max=d+1;el('rows').value=d+1;
+ el('panel').innerHTML=example.table.panels.map((_,i)=>'<option value="'+i+'">Panel '+String.fromCharCode(65+i)+'</option>').join('');
+ el('panel').value=d===9?'1':'0';
+ measure();
+}
+function measure(){
+ const d=+el('size').value,count=+el('rows').value,idx=+el('panel').value,E=data.examples[d],T=E.table;
+ el('nrows').textContent=count;
+ grid('matrix',T.answers.map((a,i)=>T.reference.map(j=>i<count?+a[j]:null)),String);
+ const V=T.answers.slice(1,count).map(row=>[...row].map((x,i)=>(3+(+x)-T.answers[0][i])%3));
+ const r=V.length?rank(V.map(row=>T.reference.map(i=>row[i]))):0;
+ el('success').hidden=r!==d;
+ if(r!==d){el('rank').textContent='Rank '+r+' of '+d+'. The certificate needs '+(d-r)+' more independent response'+(d-r===1?'':'s')+'. Move the slider to include more rows.';return;}
+ const axes=[];
+ for(let z=1;z<3**d;z++){
+  let m=z;while(m%3===0)m/=3;
+  if(m%3===2)continue;
+  m=z;const w=Array(V[0].length).fill(0);
+  for(const row of V){
+   const b=m%3;m=Math.floor(m/3);
+   for(let j=0;j<w.length;j++)w[j]=(w[j]+b*row[j])%3;
+  }
+  if(T.reference.every(i=>w[i]!==0))axes.push(w);
+ }
+ if(axes.length!==d)throw Error('Axis count mismatch');
+ el('rank').textContent='Rank '+r+' of '+d+'. Exactly '+d+' directions survive among '+fmt((3**d-1)/2)+' possible lines.';
+ const M=T.panels[idx].map(i=>axes.map(row=>row[i]===1?1:-1));
+ grid('signs',M,x=>x>0?'+':'−');
+ const a=rank(M),v=determinant(M);let q=v,e=0;
+ while(q&&q%3n===0n){q/=3n;e++;}
+ const values=v===0n?[]:d===a?[]:d-a===1?[e]:Array(d-a).fill(1);
+ if(v===0n&&a!==d-1||v!==0n&&d-a>1&&e!==d-a)throw Error('Unexpected example');
+ const saved=E.spectra[idx].filter(x=>x);
+ if(JSON.stringify(saved)!==JSON.stringify(values))throw Error('Unexpected powers');
+ const sentence=v===0n?'One rational direction is missing. All eight nonzero Smith entries are units at three.':values.length===0?'There are no factors of three.':values.length===1?'One entry carries a factor of '+(3**e)+'. The depth is '+e+'.':'Two entries each carry a factor of 3. The depth is 1.';
+ el('answer').textContent='Absolute determinant '+fmt(v)+'. Rank modulo three '+a+'. '+sentence;
+}
+el('rows').oninput=measure;el('panel').onchange=measure;el('size').onchange=setup;
+el('census').innerHTML=data.hist.map(([n,x,p],i)=>'<tr><td>'+(i+1)+'</td><td>'+fmt(n)+'</td><td>'+x+'</td><td>'+(n*p).toFixed(i?6:2)+'</td></tr>').join('');
+function trials(){
+ const n=Math.round(10**Number(el('samples').value));el('observations').textContent=fmt(n);
+ el('prob').innerHTML=data.hist.map(([,,p],i)=>{
+  const pc=-100*Math.expm1(n*Math.log1p(-p));
+  return '<div class="row"><span>Depth '+(i+1)+'</span><strong>'+(pc>99.999?'&gt;99.999':pc<.00001?'&lt;0.00001':pc.toFixed(pc<.1?5:2))+'%</strong></div>';
+ }).join('');
+}
+el('samples').oninput=trials;links();setup();trials();
+</script></html>

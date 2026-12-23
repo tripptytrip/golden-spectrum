@@ -1,0 +1,9 @@
+9 41 groups 1230 recurrence answers checked
+9 panel 0 rank 5 depths [1]
+9 panel 1 rank 6 depths [1]
+9 panel 2 rank 7 depths [2]
+9 panel 3 rank 8 depths [2]
+9 panel 4 rank 9 depths [3]
+401 1203 groups 1450818 recurrence answers checked
+401 panel 0 rank 401 depths [512]
+401 panel 1 rank 401 depths [74, 78, 360]

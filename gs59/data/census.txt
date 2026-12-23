@@ -1,0 +1,4 @@
+929 941 971 991 1009 1019 1021 1031 1039
+0 5505327 covered, 5 outside
+1 5505324 covered, 0 outside
+2 5506079 covered, 0 outside

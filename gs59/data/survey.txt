@@ -1,0 +1,11 @@
+256 groups, 10 primes, 7680 recurrence answers, 10000 panels
+rank 6 depths () count 1
+rank 7 depths () count 181
+rank 7 depths (1,) count 1
+rank 8 depths () count 3348
+rank 8 depths (1,) count 81
+rank 9 depths () count 5362
+rank 9 depths (1,) count 1001
+rank 9 depths (1, 1) count 4
+rank 9 depths (2,) count 21
+First panel attaining survey maximum 406 [229, 99, 143, 77, 4, 72, 81, 36, 94] [0, 0, 0, 0, 0, 0, 0, 0, 2]

@@ -1,0 +1,7 @@
+5 directions 12 groups 2 panels, largest depth 1 both rank controls passed
+  projective full-support forms 5 after dropping one reference 6 to 9
+9 directions 34 groups 5 panels, largest depth 2 both rank controls passed
+  projective full-support forms 9 after dropping one reference 10 to 25
+41 directions 170 groups 16 panels, largest depth 10 both rank controls passed
+401 directions 1700 groups 106 panels, largest depth 100 both rank controls passed
+129 target panels recovered

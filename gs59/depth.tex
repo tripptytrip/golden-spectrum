@@ -1,0 +1,423 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={How deep can finite observations see?},pdfsubject={Recovering powers of three from finite joint prime responses}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 59}
+\fancyhead[R]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_3}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\nuu}{\nu_3}
+\newcommand{\tr}{\mathsf{T}}
+\newcommand{\gs}[2]{\href{https://github.com/tripptytrip/golden-spectrum/blob/v0.3.0/gs#1/#2.pdf}{GS#1}}
+\tagline{01 \quad FINITE OBSERVATIONS \quad / \quad ROWAN}
+\headline{How deep can finite observations see?}
+One set of 402 prime responses distinguished the following two arrangements. They share 399 of their 401 groups. Each arrangement has the same absolute determinant. The powers of three inside them are different.
+
+\begin{center}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{lrr}
+\toprule
+ & Positive exponents & Largest factor at three\\\midrule
+Separate & $74,\ 78,\ 360$ & $3^{360}$\\[3pt]
+Linked & $\mathbf{512}$ & $\mathbf{3^{512}}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{The measurements were small. Every answer was one of three member names. The largest testing prime was $449{,}299$. The number $3^{512}$ has 245 decimal digits. It describes how the observed groups fit together.}
+
+The observations are joint. We know which answers came together, which group each belongs to and which groups are available as references. We scramble the names independently at every group. The reconstruction sees no prime values, factors, sign coordinates or target construction. It finds the hidden signs and then calculates their integer invariants.
+
+\topic{Three results}
+\textbf{One panel.} With only an isolated histogram the rare events matter. In our nine-group test a scan to a billion could see depth one. It could not reliably separate depth two from a missing direction. Pages 3--5 quantify this limit.
+
+\textbf{Linked observations.} For $d$ switches, $d+1$ suitably independent responses on $2d-2$ references suffice to reconstruct all jointly measured groups. The reference size is sharp for identifying the axes in the model on page 7. Pages 6--9 give the proof and the smaller experiments.
+
+\textbf{Maximum depth.} If $D(d)$ is the largest attainable single exponent for a sign panel on $d$ switches, pages 10--13 give
+\[
+             D(d)=\tfrac12 d\log_3 d+O(d).
+\]
+Page 14 proves existence of finite prime experiments of unbounded depth when we can choose the catalogue. This uses ordinary finite extensions.
+
+\remark{AI-assisted working paper for independent review. The depth-512 construction followed the planned experiments through depth 100. No observation of a prime at an arithmetic layer numbered 512 is claimed.}
+
+\startpage{02 \quad DEFINITIONS}{The two kinds of evidence}
+\topic{Sources and observations}
+Choose $d\ge5$ distinct odd primes $q_i\equiv\pm1\bmod5$ and $\pi_i=t_i+r_i\sqrt5$ of absolute norm $q_i$ with integral coefficients. A group is a vector $s\in\{\pm1\}^d$ up to reversal. A source $[s,u]=[-s,-u]$ has $u\in\F$. Take the product of the $\pi_i$, conjugating the factors for minus signs, cube it and multiply by $1,1+\sqrt5,3+\sqrt5$ for members $0,1,2$ respectively. Call the result $z$.
+
+The sequence is $U((2+\sqrt5)^jz)$ with $U(x+y\sqrt5)=x^2+5xy+5y^2$. It satisfies $v_{j+2}=18v_{j+1}-v_j$. A prime selects a source if it divides a term. We say the prime covers a panel if every group in the panel supplies exactly one member. It may do anything elsewhere.
+
+The finite reduction in \gs{57}{maximum}, pp.~2--3, makes selection equivalent to
+\[
+         c+b u+a\cdot s=0 \quad\text{in }\Z/m,\qquad 2c=3b=0. \tag{1}
+\]
+Each prime has its own coefficients and modulus. Coverage forces $b$ to have order three. The reduction uses periodic recurrence states and finite fields. No density theorem is needed.
+
+\topic{The integer invariant}
+For a panel of groups let $M$ have their sign representatives as rows. By integral invertible row and column operations, put $M$ in Smith normal form. Write $r$ for its rational rank. The nonzero diagonal entries $h_1\mid\cdots\mid h_r$ give the list
+\[
+               e_i=\nuu(h_i),\qquad 0=e_1\le\cdots\le e_r .
+\]
+The \emph{depth} is $e_r$. Exactly $\rk_{\F} M$ entries of this list are zero. A missing rational direction contributes no entry. A depth of two means a factor divisible by nine. Two separate factors of three can give the same determinant with depth only one.
+
+\topic{What is given}
+In the first experiment an observation is an assignment on one fixed panel. We compare a sorted histogram and an ordered list with consistent names. In the second experiment we retain group identities and the coincidence of answers across a larger set of groups. The reference subset and each target subset are provided as unordered lists. We assume exact coverage and the catalogue model. Inferring the original partition of sources into groups is a separate problem studied in GS54--56.
+
+\startpage{03 \quad ONE PANEL}{Where the missing observations go}
+Consider $d$ groups of rational rank $d$, with $d-1$ unit entries at three and one positive exponent $e$. The ordinary answers lie in an image $W\subset\F^d$ of dimension $d-1$, namely the reduction of $M$ modulo three. An \emph{escape} is an answer outside $W$. After member relabelling the same set becomes an affine hyperplane.
+
+\topic{Probability of an escape}
+We condition throughout on covering the panel. Set $N=3^{d-1}$, $Q=9N$, $t=Q^{-e}$. Applying the limiting law on page 5 of \gs{58}{frequency}, the contribution per assignment from the first $e$ positive layers is $c$ on $W$. Later layers contribute $b$ everywhere. The zero assignment also receives one unit. Summing the geometric series gives
+\[
+ c=\sum_{j=1}^e Q^{-j}=\frac{1-t}{Q-1},\qquad
+ b=t\sum_{j\ge1}(3Q)^{-j}=\frac{t}{3Q-1},\qquad Z=1+Nc+3Nb .
+\]
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Class & Count & Probability of one assignment \\\midrule
+Origin & $1$ & $(1+c+b)/Z$\\
+Other members of $W$ & $N-1$ & $(c+b)/Z$\\
+Outside $W$ & $2N$ & $b/Z$\\\bottomrule
+\end{tabular}
+\end{center}
+Thus the total escape probability is
+\[
+ \boxed{\displaystyle
+ P_e=\frac{2N(Q-1)}{(3Q-1)(Q-1+N)Q^e-2N}.} \tag{2}
+\]
+A panel of rational and ternary rank $d-1$ with image $W$ gives $t=0$ and $P_\infty=0$. Here $\infty$ only designates this comparison distribution. Its Smith list has $d-1$ zeros.
+
+\topic{Two limitations}
+For finite $e$ every possible assignment has positive weight. Any finite sequence can therefore occur under either of two finite depths in the independent sampling model. Exact identification for every sample is impossible. At a fixed $d$, the available integer matrices may separately exclude some depths. The constructions on pages 5 and 10 specify which comparisons are realised.
+
+\remark{This frequency law inherits GS57's distribution inputs. The independent sampling model below is an additional benchmark. Neither follows from a finite fit.}
+
+\startpage{04 \quad OBSERVATION COST}{How many observations would settle it?}
+\topic{A two-sided bound}
+Fix two laws from page 3 with common $W$ and origin, for $e<f$ including the case $f=\infty$. Suppose the observations are independent draws from one of them. Put $\Delta=P_e-P_f$.
+
+The probabilities of individual assignments outside $W$ are larger at $e$. Both inside probabilities are smaller. Indeed with $p_0$ the origin probability and $p_1$ the other inside probability, substitution gives $10p_0-9p_1=9$ and $p_0+(N-1)p_1=1-P_e$. Thus the sum of pointwise minima of the two mass functions is $1-\Delta$.
+
+For any rule on $n$ draws the sum of its two error probabilities is at least the overlap of the product distributions. At each sample this follows by charging at least the smaller of its two probabilities. The minimum of two products dominates the product of the minima. Summing gives a lower bound $(1-\Delta)^n$ on the sum of errors. For both errors to be at most $5\%$ we need
+\[
+                   n\ge \left\lceil\frac{\log 0.1}{\log(1-\Delta)}\right\rceil . \tag{3}
+\]
+The bound even allows a reader who knows $W$. Given $W$, choosing the shallower law on seeing any escape gives errors $(1-P_e)^n$ and $1-(1-P_f)^n\le nP_f$.
+
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Nine groups & Necessary by (3) & Sufficient with $W$\\\midrule
+Depth one against two & 2,039,506 & 2,653,413\\
+Depth two against missing & 120,428,790,886 & 156,681,469,285\\\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{If the hyperplane is hidden}
+Take the affine span of the first $m$ observations. Abstain if its dimension differs from $d-1$. Given no escapes, each observation is a mixture of a uniform point of $W$ with weight $\rho=Np_1/(1-P_e)$ and a fixed point. Any affine hyperplane within $W$ therefore gets mass at most $1-2\rho/3$. Through the first point there are $(N-1)/2$ such hyperplanes. A union bound gives training failure probability at most
+\[
+                   mP_e+\tfrac{N-1}{2}(1-2\rho/3)^{m-1}.
+\]
+With $d=9$, $m=1{,}000$, this is below $0.00113$ for depth one and $2\cdot10^{-8}$ for depth two. These errors apply to the sampling model. Deducing a cutoff for actual primes would require a different argument.
+
+\startpage{05 \quad A SCAN THROUGH ONE BILLION}{Five exceptions and two silences}
+Use the catalogue $929,941,971,991,1009,1019,1021,1031,1039$. Encode sign rows by their minus bits with the last sign fixed positive and bit zero first. All three panels begin with mask $0$ and end with $224,208,176,112$. Their middle rows differ.
+\begin{center}
+\begin{tabular}{lll}\toprule
+Middle masks & Positive exponents & Rational rank\\\midrule
+$1,2,4,8$ & $1$ & 9\\
+$30,13,11,7$ & $2$ & 9\\
+$16,2,4,8$ & none & 8\\\bottomrule
+\end{tabular}
+\end{center}
+All have the same ordinary image $W$. The last four answers sum to the first answer modulo three. Their row sums over the four flipped coordinates give this relation. The rank and Smith calculations follow on page 10. In the third case the two ranks are both eight. The evaluation space on page 6 therefore coincides with the ordinary image, so every answer satisfies the relation.
+
+\topic{Results for three nested cutoffs}
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Panel & Eligible to $10^9$ & Escapes & Limiting rate $\times$ count & Distinct\\\midrule
+One & 5,505,327 & 5 & 6.216 & 6,566\\
+Two & 5,505,324 & 0 & 0.000105 & 6,561\\
+Missing & 5,506,079 & 0 & 0 & 6,561\\\bottomrule
+\end{tabular}
+\end{center}
+The first thousand responses spanned the correct affine hyperplane on each panel after member scrambling. In the first panel the earliest escape was prime $24{,}524{,}911$. Below ten million there were none. By a hundred million this panel had 6,561 distinct answers, including that escape. The sorted counts alone still fitted the missing direction best.
+
+For this fit we allow arbitrary assignment renaming. Assign the largest count to the origin, the next $N-1$ to the rest of $W$ and the remainder to the outside class. This maximises the sample likelihood by swapping any inverted pair. At a billion the fit identifies depth one, while both silent panels favour a missing direction. For the real depth-two panel the log-likelihood difference is just $0.00011$.
+
+\lead{The false classification is informative. Under the depth-two sampling law the chance of zero escapes in 5,505,324 observations is approximately $0.999895$.}
+
+\remark{Each panel has its own eligible set. They share primes and overlap in groups. The cutoffs, observations and checks on all five escapes are available in the release.}
+
+\startpage{06 \quad JOINT MEASUREMENTS}{Recovering signs before counting anything}
+\topic{Theorem 1 \quad Finite certificate}
+Take a set of groups on $d$ switches, with a designated reference subset. Observe tests covering all of them. Allow an unknown fixed permutation of the three labels separately at each group. Subtract one response from each of the others modulo three. Let $C$ be their row span. Assume the following checks succeed.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item The restriction of $C$ to the references has dimension $d$.
+\item Exactly $d$ lines in this restriction are everywhere nonzero on the references. Count a vector and its negative as one line.
+\end{itemize}
+Each such line extends uniquely in $C$. Choose one vector from each extension. The resulting $d$ rows, read as signs, are the hidden coordinate directions on all measured groups up to order, direction signs and group orientations. Thus every target panel's Smith list is determined.
+
+\topic{Proof including possible defects modulo three}
+Let $L\subset\Z^d$ be the lattice generated by the actual sign rows of all the groups measured together. For a covering response, double (1). The constant disappears and $2b$ has order three. The map
+\[
+             x\longmapsto -2a\cdot x
+\]
+sends $L$ into $\langle 2b\rangle$, since it sends each generating row $s$ to $2bu_s$. Identifying $2b$ with 1 makes the answer vector the evaluation of a homomorphism $L\to\F$. These evaluations form a space of dimension $\rk_{\Z} L\le d$, because a homomorphism is determined on generators and $L$ is free.
+
+Every permutation of three names is $u\mapsto\alpha u+\beta$ with $\alpha=\pm1$. Subtraction cancels $\beta$. The observed span lies in the evaluation space with a fixed sign change $\alpha$ at each group. Rank $d$ on the references forces equality everywhere and makes restriction injective.
+
+The reference sign rows themselves span rational dimension $d$ by the same lattice bound on that subset. The $d$ coordinate functions on $L$ give everywhere nonzero lines. Two cannot agree up to sign on the references. Congruence of signs modulo three is equality as integers, so agreement would contradict rational rank. By the second check these exhaust the candidates. Lifting their signs to integers recovers the required matrix. All residual changes preserve Smith entries. \hfill$\square$
+
+\remark{We retain the original grouping into triples. No true sign coordinates, prime values, geometric ordering of the references or original member names enter these checks.}
+
+\startpage{07 \quad AN OPTIMAL REFERENCE SET}{Why exactly $2d-2$ groups suffice}
+\topic{Construction}
+Write $a$ for the all-positive group. Include the successive prefix flips of lengths $1,\ldots,d-1$ and the single flips $2,\ldots,d-1$. The first and last single flips are already present up to reversal. There are $2d-2$ references. The anchor and the single flips span ternary dimension $d$ by subtraction. Consequently the observed rank, once it reaches $d$, identifies the reference code with the span of the true coordinates up to group signs.
+
+Suppose $w\cdot s$ is everywhere nonzero there. Normalize at $a$ to have $\sum w_i=1$ in $\F$. Flipping a subset adds its sum because $-2=1$ in $\F$. Single flips exclude the value 2 in $w$. Now read its entries from left to right. At the second occurrence of 1 a prefix would have value $1+2=0$. The total forces exactly one 1. Conversely each coordinate works. These are precisely the $d$ lines of Theorem 1.
+
+\topic{Lower bound and scope}
+Consider references spanning the ternary sign space, with their whole response span available. We require that the coordinate axes be uniquely determined as lines on these indexed groups among arbitrary spanning sign configurations. The only prior information on coordinates is that they are signs. An extra nowhere-zero linear form can replace any coordinate where its coefficient is nonzero. The resulting change of basis is invertible, gives signs on every reference and preserves distinctness up to reversal. It gives the same observed span with a different set of coordinate lines. Thus no extra form is allowed.
+
+Normalize a prospective form by fixing its first coefficient to 1. On the remaining $d-1$ variables each reference excludes one affine hyperplane. Together they must cover every point except the origin. The Jamison and Brouwer--Schrijver bound [3] gives at least $2(d-1)$ hyperplanes. Here is the short polynomial argument. Take the product of the linear evaluations, each scaled to 1 at the origin. As a function on $\F^{d-1}$ this equals
+\[
+                         \prod_{i=2}^d(1-x_i^2).
+\]
+Reduce using $x_i^3=x_i$. This cannot raise degree. Polynomials of individual degrees at most two are uniquely determined on this grid by univariate interpolation successively in each variable. Hence the product had degree at least $2d-2$. \hfill$\square$
+
+\remark{This is a sharp bound for reference-only identification of all axes in the spanning sign model. A known target family, using extra target groups as references, or asking only for one invariant can change the problem. The $d+1$ test count is the minimum for the rank certificate.}
+
+\startpage{08 \quad THE DECODER}{Finding the axes without trying $3^d$ forms}
+A rank test supplies an arbitrary basis of the reference code. In that basis each group is a projective column. Relabelling a member may reverse the column. We can find the reference relations without knowing the order of the flips.
+
+\topic{The path in the observations}
+Write $x_i$ for the prefix of length $i$ and $y_i$ for the single flip at position $i$, $2\le i\le d-1$. In their true orientations the columns obey
+\[
+                    y_i=a+x_i-x_{i-1}.
+\]
+The $d$ columns $a,x_1,\ldots,x_{d-1}$ are independent by taking successive differences. The displayed $d-2$ relations are independent and exhaust the relations.
+
+These are exactly the dependencies of support four, up to scale. In a nonzero combination let $k$ be the number of $y$ terms and $l$ the number of runs of consecutive indices used. Each run contributes two nonzero endpoint $x$ terms. This gives at least $k+2l$ terms. For $k=2$ in one run, cancellation of the interior $x$ requires equal coefficients and hence a nonzero $a$ term. This leaves only $k=1$ for size four.
+
+\topic{A constructive enumeration}
+Compare the two projective sums and differences of every pair of columns. A collision between disjoint pairs supplies a relation. On these references there are no smaller dependencies. All $d-2$ supports share the anchor, uniquely for $d\ge5$. After deleting it, consecutive supports meet at one column and no other pair meets. Their intersection graph is a path.
+
+Fix the value at the anchor to 1. Traverse from an endpoint, trying both signs at each newly encountered column and enforcing its four-term relation. The first relation leaves three possibilities. Each further step adds just one possibility. To see this, forget the unknown sign changes for the proof. The values at the prefix columns are signs. The combination $1+x_i-x_{i-1}$ excludes precisely a move from $-1$ to $+1$. A sign sequence can change only once. Reversal of the traversal gives the same count.
+
+At each step there are at most $d$ partial answers. At the end there are $d$ complete ones. The code checks each on the reference basis, extends it to the remaining columns by row reduction and verifies the signs again. Pair comparison, path traversal and linear algebra use polynomial work.
+
+\remark{For a general reference set Theorem 1 remains valid. The path algorithm uses the specific construction on page 7. It fails explicitly on a short rank.}
+
+\startpage{09 \quad THE PLANNED TEST}{What survived scrambling?}
+\topic{Acquisition and masking}
+Starting above 919 we took successive primes congruent to $\pm1$ modulo five. The first nine were used for page 5. The next disjoint blocks contain 5, 9, 41 and 401 factors. In each norm equation we minimised the positive second coefficient and then the positive first. The prime interval is shared.
+
+For each block we kept the first covering prime and then each prime increasing the affine rank. The reference contains every single flip and the anchor. In (1), subtracting a single-flip test from the anchor puts each $2a_i$ in $\langle b\rangle$. This ensures coverage of every group by subset addition. It also makes the answers linear in the signs modulo three. Thus rank on the full-word coefficients equals rank on the references.
+
+\begin{center}\small
+\begin{tabular}{rrrrrrr}\toprule
+$d$ & References & Groups & Eligible & Kept & Last prime & Targets\\\midrule
+5 & 8 & 12 & 34 & 6 & 1,999 & 2\\
+9 & 16 & 34 & 74 & 10 & 4,861 & 5\\
+41 & 80 & 170 & 450 & 42 & 40,519 & 16\\
+401 & 800 & 1,700 & 4,012 & 402 & 449,299 & 106\\\bottomrule
+\end{tabular}
+\end{center}
+
+The generator concealed the prime values and masks, permuted the group order and test order and independently permuted the three names at each group. An isolated decoder read the ternary array, the reference indices and unordered target lists. It computed integer Smith exponents by pivoting on units at three, removing their rows and columns and dividing each remaining block by three. Scoring then reopened the labels.
+
+\lead{All 129 planned spectra matched, including every single depth from 1 through 100, split exponents and missing directions. After accounting for the permissible signs and permutations, every reconstructed coordinate matched.}
+
+\topic{Controls}
+Removing one response or replacing one with a duplicate blocked the rank certificate in all four cases. At five and nine switches we enumerated all forms directly. Removing any one reference increased the candidate count from 5 to between 6 and 9 or from 9 to between 10 and 25 respectively.
+
+Independent recurrence walks checked 2,072,856 yes/no answers. The zero line in a pair of consecutive terms is $(0,1)$ up to scaling. We iterated the inverse recurrence $(x,y)\mapsto(18x-y,x)$ on lines until it returned, then tested each actual initial pair for membership.
+
+\remark{These are selected responses. We used the same research session to design inputs and write the decoder. The test separates the data available to each program.}
+
+\startpage{10 \quad SYNTHETIC GEOMETRY, REAL RESPONSES}{One factor or a hundred?}
+\topic{Binary panels}
+Take a binary $n$ by $n$ matrix $A$. Adjoin a zero row and a final zero column. Convert bits to signs by $x\mapsto 1-2x$. Subtract the all-positive row from each other row and clear its remaining entries with the last column. This splits off a unit and leaves $-2A$. Consequently the new panel on $d=n+1$ switches has exactly the same positive exponents and an additional unit at three.
+
+\topic{The elementary block}
+Let $B$ be the four-by-four matrix of ones with zero diagonal. Its determinant is $-3$ and its left and right kernels modulo three are generated by the all-ones vector. For adjoining blocks, a link is a single 1 from the first row of the earlier block into the first column of the next block, above the block diagonal.
+
+\begin{center}
+$\displaystyle
+ B=\begin{pmatrix}0&1&1&1\\1&0&1&1\\1&1&0&1\\1&1&1&0\end{pmatrix}
+ \qquad
+ A=\begin{pmatrix}B&E&0\\0&B&E\\0&0&B\end{pmatrix}
+ \qquad E=e_1 e_1^{\tr}.$
+\end{center}
+
+\topic{Linking lemma}
+Suppose each square block has nullity one modulo three. For every link require that the previous block's left null vector paired through the link with the next block's right null vector gives a nonzero scalar. Then the whole chain has nullity one. Start at the last row block of a kernel equation. Its unknown is a scalar multiple of the right null vector. Pair the preceding equation with its left null vector. This forces that scalar to vanish. Continuing upwards kills every unknown block except the first, where one free scalar survives.
+
+The determinant of the chain is the product of block determinants. Since exactly one Smith entry is divisible by three, it takes the entire exponent. Thus $k$ linked copies of $B$ give depth $k$, whereas $k$ separate copies give $k$ exponents of one. Padding with identity matrices changes neither result.
+
+\topic{The control with a missing direction}
+Replace the first block in a chain by $\operatorname{diag}(0,1,1,1)$. Its left and right null vectors at three are the first coordinate vectors. The same argument gives nullity one at three. The determinant vanishes, so the rational rank drops by exactly one and all nonzero entries are units at three. This proves the three panel descriptions on page 5.
+
+\startpage{11 \quad THE FIRST DEPTHS}{The first factors of 3, 9 and 27}
+\topic{Theorem 2 \quad Small maxima}
+A panel of rational rank $r$ contains an invertible $r$-square sign minor. The sum of its panel exponents is bounded above by the valuation of that minor, by the determinantal divisor property. Subtracting one row from all others shows $2^{r-1}$ divides the determinant. Hadamard's bound gives
+\[
+                3^{e_r}\le \frac{r^{r/2}}{2^{r-1}} . \tag{4}
+\]
+For $r\le4$ the right side is below 3. For $5,6$ it is below 9. For $7$ it is below 27, and for $9$ it is below 81. At eight it is 32, leaving the potential value 27.
+
+\topic{Excluding 27 at eight}
+Suppose an eight-square sign matrix has determinant of absolute value $27\cdot2^7$. Its rows cannot all have the same parity of the number of minus signs. Otherwise, after subtracting one row from the other seven and dividing those seven by two, all rows have even sum, contradicting odd determinant.
+
+Normalize row lengths to one. The required volume is $27/32$. Inner products between different parity classes have absolute value at least $1/4$. Within a class every nonzero inner product has absolute value at least $1/2$. Let the larger class have $m\ge4$ rows. If two are nonorthogonal, pair two more rows of opposite parities disjoint from that pair. Multiplying the two area bounds gives at most $\sqrt{(3/4)(15/16)}<27/32$, since further orthogonal projection cannot increase volume. Thus the larger class is orthonormal.
+
+Project each remaining row off those $m$ rows. The volume is now bounded by $(1-m/16)^{(8-m)/2}\le3/4$ for $4\le m\le7$, again a contradiction.
+
+\topic{Witnesses and a separate survey}
+The following masks give full rank and one positive exponent each. Use an all-positive final coordinate. The ten retained tests at nine switches recover the same lists after embedding the smaller examples by repeating that coordinate.
+\begin{center}\small
+\begin{tabular}{crl}\toprule
+$d$ & $D(d)$ & Masks\\\midrule
+5 & 1 & 0,14,13,11,7\\
+6 & 1 & 0,14,13,11,7,16\\
+7 & 2 & 0,41,58,27,14,53,35\\
+8 & 2 & 0,73,45,23,59,103,122,116\\
+9 & 3 & 0,60,35,185,214,142,151,164,77\\\bottomrule
+\end{tabular}
+\end{center}
+\remark{These targeted witnesses came separately from the post-plan survey. On 10,000 panels of nine groups sampled without selecting depths, the decoder and a minor calculation agreed in every case. There were 21 panels of depth two and four with two separate factors of three. None reached depth three.}
+
+\startpage{12 \quad FINITE PROJECTIVE GEOMETRY}{Packing more powers into each block}
+\topic{Theorem 3 \quad A binary block with one deep exponent}
+For $a\ge1$ let $t=(3^{a+2}-1)/2$. For any $1\le r<t$ there is an invertible binary matrix of size $t+r+1$ with a single positive exponent $ar$ and absolute determinant $3^{ar}$.
+
+\topic{Proof}
+Take the $t$ lines in $\F^{a+2}$, choosing the vector with first nonzero coordinate 1 on each line. Write $H_{ij}=1$ if the two representatives are orthogonal for the standard dot product, and 0 otherwise. A single homogeneous equation cuts the dimension by one, two different ones by two. Counting nonzero solutions in pairs gives
+\[
+              H^{\tr}H=3^a I_t+\lambda J_t,\qquad
+              \lambda=(3^a-1)/2 ,
+\]
+where $J$ denotes an all-ones matrix of the indicated or implied size.
+
+Let $H_k$ contain the first $k$ columns of $H$. Let $U$ be $(r+1)$ by $r$, with ones at $(i,i+1)$ for $1\le i<r$ and zeros elsewhere. Use the square binary matrix
+\[
+                 A_{a,r}=\begin{pmatrix}
+                  I_t & H_r & 0\\
+                  H_{r+1}^{\tr}& U & \one
+                 \end{pmatrix}.
+\]
+Eliminate the first $t$ pivots. The remaining block is
+\[
+              \left[ U-3^a\binom{I_r}{0}-\lambda J \ \middle|\ \one\right].
+\]
+Add $\lambda$ times the last column to each of the first $r$ columns. The final row now isolates a unit. Removing that unit leaves $-3^a I_r$ with a one on each superdiagonal. Its determinant has absolute value $3^{ar}$ and its nullity modulo three is one. This proves the claim. \hfill$\square$
+
+\topic{Exactly where a link goes}
+With one-based numbering, the right kernel vector at three is nonzero at column $t+1$. Indeed the first of the $r$ middle variables is free in the reduced system. The left kernel vector is nonzero at row $t+r$, since in the lower part the difference between its last two rows vanishes on the reduced matrix modulo three. The elimination of $I_t$ keeps these lower coefficients unchanged. Link row $t+r$ to column $t'+1$ of the next block. The lemma on page 10 applies.
+
+\remark{The projective incidence count is classical. The all-ones column cancels the common intersection count. The superdiagonal concentrates the entire remaining power into one entry.}
+
+\startpage{13 \quad A LOWER AND AN UPPER BOUND}{The growth law and depth 512}
+\topic{Theorem 4 \quad Growth of the deepest factor}
+Let $D(d)$ be the maximum of the largest Smith exponent at three over all nonempty panels of distinct sign groups on $d$ switches. Then
+\[
+                 \boxed{\displaystyle D(d)=\tfrac12 d\log_3 d+O(d).}
+\]
+The upper bound follows from (4), since $r\le d$. For the lower bound set $n=d-1$ and write $n=\sum_{j=0}^m b_j3^j$ in base three. For each $j\ge3$ take $b_j$ blocks from page 12 with $a=j-2$ and $r=t-1$. Their sizes are $3^j-1$ and their exponents are $(j-2)(3^j-3)/2$. They fit in $n$ coordinates. Link them together, complete the matrix with an identity block and use the sign construction on page 10. Invertibility ensures distinct groups. The resulting depth is
+\[
+           \frac12\sum_{j=3}^m b_j(j-2)(3^j-3).
+\]
+Indeed $mn-\sum j b_j3^j \le 2\cdot 3^m\sum_{k\ge0} k/3^k=O(n)$. Replacing $m$ by $\log_3 n$ changes the product by at most $n$. The discarded digits and other terms cost $O(n+m^2)=O(n)$. This proves the asserted leading term. \hfill$\square$
+
+\topic{A separate design after the planned scan}
+At $d=401$ we used the following combination, with the same 402 selected tests as on page 9. The targets required new group observations.
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+$a$ & $t$ & $r$ & Block size & Exponent\\\midrule
+3 &121 &120 &242 &360\\
+2 &40 &39 &80 &78\\
+2 &40 &37 &78 &74\\\midrule
+ & & &400 &512\\\bottomrule
+\end{tabular}
+\end{center}
+Two links change just two of the target's 401 groups. After scrambling anew, the decoder recovered $(74,78,360)$ separately and $(512)$ together. Both absolute sign determinants are $2^{400}3^{512}$. The shared array had 800 reference groups and 403 other groups. We directly verified all $1{,}450{,}818$ underlying yes/no answers.
+
+\lead{At 401 switches the result is $512\le D(401)\le841$. The lower bound is an example, with no claim of finite optimality.}
+
+\startpage{14 \quad EXISTENCE WITH CHOSEN FACTORS}{Can actual primes supply a basis at any size?}
+\topic{Theorem 5 \quad An existence result without a tail estimate}
+For each $d\ge5$ there are infinitely many admissible catalogues admitting $d+1$ primes with full responses $0,s_1,\ldots,s_d$. Thus there are actual finite joint experiments of unbounded depth. The factors are chosen in the proof. The assertion for every preassigned catalogue is stronger and remains subject here to GS57's inputs.
+
+\topic{Choosing the testing primes}
+Put $K=\Q(\sqrt5)$, $\ph=(1+\sqrt5)/2$ and $F=K(\mu_9)$. The unit $\ph$ is no cube in $K$. Reduction at $\sqrt5=9$ modulo 19 gives $5^6=7\bmod19$, impossible for a nonzero cube there. The real cubic extension $K(\sqrt[3]{\ph})/K$ is therefore nonnormal, so cannot lie in the abelian extension $F/K$. Now $F(\sqrt[9]{\ph})/F$ is Galois with group embedding into $\mu_9$. A group of size at most three would fix the cube of the ninth root. The group thus has order nine.
+
+By finite Chebotarev choose $d$ degree-one primes of $F$ with Frobenius of order three in this extension, over different rational primes $p_j$ away from $2,3,5,19$. Positive density supplies degree-one primes [4]. Their residue fields contain the ninth roots of unity. Frobenius fixes a cube root of $\ph$ but no ninth root, so $\ph$ is a cube but no ninth power there. In a generator write $\ph=g^X$. Then $\nuu(X)=1$ and $9\mid p_j-1$.
+
+\topic{Choosing all factors simultaneously}
+For an ordinary split prime the finite test [1] reads
+\[
+ J=\gcd((p-1)/2,6X),\qquad J\mid(3+2u)X+3\sum_i s_iY_i ,
+\]
+where $g^{Y_i}=\pi_i/\bar\pi_i$ in the selected embedding. At $p_j$ prescribe
+$Y_i=-X\mathbf1_{i=1}-(2X/3)\mathbf1_{i=j}\pmod{p_j-1}$. The tested expression becomes $3X(1-s_1)+2X(u-s_j)$. The first term vanishes modulo $J$. Since $J\mid6X$ and $9\mid J$, the second vanishes exactly for $u=s_j$ modulo three. At 19 we have $J=3$ and obtain zero everywhere.
+
+For each $i$ prescribe $\pi_i$ to be $g^{Y_i}$ at the selected prime of $K$ above each $p_j$ and 1 at its conjugate. Also prescribe 1 modulo $2\mathcal O_K$. Take a simultaneous representative $z_i$ by the Chinese remainder theorem. In the ray class of $(z_i)$ for this finite modulus choose a degree-one prime ideal of fresh norm $q_i$ [4], avoiding all exceptional primes. It is generated by $z_i$ times an element congruent to 1 in the ray sense. This integral generator has the required residues. The condition at two puts it in $\Z[\sqrt5]$ since $2\ph=1+\sqrt5$. Its absolute norm is $q_i$, a split prime. This proves the assertion. \hfill$\square$
+
+\startpage{15 \quad REVIEW AND REPRODUCTION}{What to check first}
+\topic{Different kinds of evidence}
+The finite conclusions on pages 6--13 use the recurrence reduction, integer linear algebra and explicit observations. The initial plan and predictions are preserved in \code{plan.md} with a local checksum. There is no independent timestamp. The 10,000-panel survey, small extremal examples and projective construction came after that plan.
+
+The prime-frequency comparison on pages 3--5 depends on the distribution argument in [1,2], including the uniform estimate on GS57 page 7. Taking the limiting law as a distribution for independent draws adds a statistical assumption. The five-or-sixteen rule of GS58 and the reconstruction here require neither assumption. Page 14 uses only qualitative results on fixed fields, with no claim about the size of the required primes.
+
+\topic{Three checks worth repeating independently}
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item Give the decoder the shuffled \code{extra401.json} alone. Compare its two lists with the Schur complements on page 12. The separate and linked panels have equal determinant and different ternary rank.
+\item Derive the lattice evaluation argument on page 6 when the true reference rows themselves might lose rank at three. The argument uses rational rank before recognising any sign coordinates.
+\item Check the ray class conditions and the order-three Frobenius on page 14. The existential construction is separate from the small generators used in the scans.
+\end{enumerate}
+The five Lean declarations in \code{lean/Reference.lean} check the prefix and single-flip argument on page 7 with normalized integer residues. The other mathematical proofs are written arguments. Run \code{bash replay.sh --quick} in the study folder for the reconstruction and \code{bash replay.sh} for the prime scans and direct checks.
+
+\topic{References and scope}
+{\small
+[1] Golden Spectrum, \gs{57}{maximum}, pp.~2--3, 7 and 10--13. \href{https://github.com/tripptytrip/golden-spectrum/blob/v0.3.0/gs57/audit/README.md}{Analytic dependency and replay record}.\par
+[2] Golden Spectrum, \gs{58}{frequency}, pp.~4--9. The model for a specified panel uses its integer Smith factors.\par
+[3] A.~E.~Brouwer and A.~Schrijver, \href{https://ir.cwi.nl/pub/9858/9858D.pdf}{The blocking number of an affine space}, JCTA 24 (1978), 251--253, including the related result of R.~E.~Jamison. The proof on page 7 adapts this classical covering argument.\par
+[4] A.~Sutherland, MIT 18.785 (2021), \href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes21.pdf\#page=7}{Proposition 21.14} and \href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf\#page=7}{Theorem 28.9 and Proposition 28.10}, on degree-one primes, Chebotarev and prime ideals in ray classes.\par
+[5] R.~Shah, \href{https://arxiv.org/abs/2006.04701}{Determinants of binary matrices achieve every integral value up to $\Omega(2^n/n)$}, for the related question of prescribed binary determinants. We also require concentration in one Smith factor. A comprehensive priority search remains open.\par}
+\end{document}

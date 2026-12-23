@@ -1,8 +1,16 @@
 # Related work and terminology
 
-[Golden Spectrum](README.md) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
+[Golden Spectrum](README.md) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
 
 This is a targeted comparison with established results. A full search for prior work on the combined theorem remains open.
+
+## Finite reconstruction in GS59
+
+The lower bound on [GS59 page 7](gs59/depth.pdf#page=7) is the ternary case of the classical covering bound of Jamison and Brouwer–Schrijver. [The blocking number of an affine space](https://ir.cwi.nl/pub/9858/9858D.pdf) describes the prior result and a polynomial argument. The reference construction here requires sign vectors and recovers coordinate lines.
+
+[Shah’s paper on prescribed binary determinants](https://arxiv.org/abs/2006.04701) studies intervals of attainable integer values. GS59 also controls the distribution of factors of three among individual Smith entries. The linked block on page 12 uses ordinary point and hyperplane incidence in finite projective space.
+
+The prime experiment on [page 14](gs59/depth.pdf#page=14) uses Chebotarev for a fixed extension, prime ideals in a ray class and the density of degree-one primes. See Sutherland’s MIT notes, [Lecture 28](https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf#page=7) and [Lecture 21](https://math.mit.edu/classes/18.785/2021fa/LectureNotes21.pdf#page=7).
 
 ## Panel frequencies in GS58
 

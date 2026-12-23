@@ -1,0 +1,4 @@
+d=5 rank=5 through 1999, 34 eligible, 6 kept
+d=9 rank=9 through 4861, 74 eligible, 10 kept
+d=41 rank=41 through 40519, 450 eligible, 42 kept
+d=401 rank=401 through 449299, 4012 eligible, 402 kept

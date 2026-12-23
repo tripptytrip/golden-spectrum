@@ -1,0 +1,6 @@
+5 12 groups 6 primes 268 backward steps 216 answers
+9 34 groups 10 primes 1366 backward steps 1020 answers
+41 170 groups 42 primes 35912 backward steps 21420 answers
+401 1700 groups 402 primes 4287322 backward steps 2050200 answers
+Joint recurrence answers 2072856
+Single-panel witnesses 19688 records 10731 distinct primes 531576 answers
