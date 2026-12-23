@@ -44,7 +44,7 @@ The [paired control](paired.py) takes a common random permutation of 392 positio
 
 At depth 800 the reference entry was approximately −1.38522 × 10¹³. NumPy 2.5.5 returned +1.11172 × 10¹³. The normwise scaled residual was just 4.46 × 10⁻¹⁷. [residual.py](residual.py) uses exact integer arithmetic on the returned floats to evaluate the ratio ‖Ax − b‖∞ / (‖A‖∞ ‖x‖∞ + ‖b‖∞). The other build returned the correct sign with 67.5% relative error. These results are consistent with severe ill-conditioning. A small backward error can accompany a large forward error. See [Higham on testing stability and accuracy](https://nhigham.com/wp-content/uploads/2023/10/high97t.pdf).
 
-[The larger sweep](solves.csv) also includes LAPACK SGESV, DGESV and [DGESVX](https://www.netlib.org/lapack/explore-html/d5/dbe/group__gesvx_ga82173a93234afc15d70b64233b3e5bc8.html). DGESVX returned a condition warning at depth 800. [NumPy solve](https://numpy.org/doc/stable/reference/generated/numpy.linalg.solve.html) uses the GESV family. None of these results establishes a software defect.
+[The larger sweep](solves.csv) also includes LAPACK SGESV, DGESV and [DGESVX](https://www.netlib.org/lapack/explore-html/d5/dbe/group__gesvx_ga82173a93234afc15d70b64233b3e5bc8.html). DGESVX returned a condition warning at depth 800. [NumPy solve](https://numpy.org/doc/stable/reference/generated/numpy.linalg.solve.html) uses the GESV family.
 
 On a repeat run the solver outputs, errors and warning codes matched. Of 834 DGESVX reciprocal condition estimates, 293 changed in their last digits. The largest relative change was below 6 × 10⁻¹⁶.
 
@@ -61,6 +61,8 @@ We then [recorded a rule](plan.md) before a sensitivity test on four variants of
 | Accepted without an exact retry | 57 |
 | Selected for exact solution | 159 |
 | Outside 1 ppm after the rule | 0 |
+
+**Correction after Wren’s review.** [Depth 819, trial 1](variants.csv) returned INFO 0 and ITER 27 with a nonfinite solution. In [the recording code](variants.py), a blank relative error with INFO 0 identifies this case. The explicit finiteness test sent it to an exact retry, so the reported counts stand. This is a separate issue from sensitivity to rounding. The [LAPACK 3.12.0 source](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsgesv.f#L328-L350) can pass the stopping test with a nonfinite value. The [development source](https://github.com/Reference-LAPACK/lapack/blob/master/SRC/dsgesv.f#L330-L347) checks finiteness and documents fallback with ITER −2.
 
 For verification, every variant was also solved over the rationals and multiplied back. The retry counts describe which answers the rule would use. The largest accepted error without retry was 2.77 × 10⁻⁸. This is a test of decision logic, with no throughput claim or guarantee on other systems. The plan is a local record without an independent timestamp.
 
