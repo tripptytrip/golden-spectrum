@@ -1,6 +1,14 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs64/missing.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs65/hierarchy.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 23 December 2026 · [v0.10.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.10.0) · The hierarchy of consecutive weights
+
+[GS65](gs65/README.md) extends the seven balances to an infinite nested family. At every doubling, all earlier entries remain in place. A second construction increases the number of weights by four.
+
+* [One split](gs65/hierarchy.pdf#page=4) forces the list of distinct positive weights under a sum and an omission condition on half the rows. [The explicit equations](gs65/lean/Doubling.lean) force their order at 16. A repeated-weight example explains the need for distinctness in the converse.
+* At eight the two projections in the [proof](gs65/hierarchy.pdf#page=9) coincide. At 16 one keeps all 15 nonconstant splits of five rows. The other preserves the gap of three at the missing corner on eight rows. A different list can balance at 72.
+* The [direct audit](gs65/data/audit.txt) checks 636 panels. The [membership check](gs65/data/observed.txt) reuses GS62's 402 testing primes and checks 3,713,274 decisions. No change to the 401-switch record.
 
 ## 23 December 2026 · [v0.9.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.9.0) · The missing corner
 

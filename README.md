@@ -1,5 +1,26 @@
 # Golden Spectrum
 
+## GS65 · The hierarchy of consecutive weights
+
+**The original seven balances extend to an infinite family.** Fifteen equations force the weights 1 through 16 up to scale. The original eight-row array sits inside the new one. Every further doubling keeps the entire earlier array.
+
+[**Read the proof**](gs65/hierarchy.pdf) · [**Explore the balances**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.10.0/explore.html) · [Reproduce the results](gs65/README.md#reproduce) · [Progress](PROGRESS.md) · [Latest release](https://github.com/tripptytrip/golden-spectrum/releases/latest)
+
+| Weights | Equal total on each side | Independent balances |
+|---|---:|---:|
+| 1 through 8 | 18 | 7 |
+| 1 through 16 | 68 | 15 |
+| 1 through 32 | 264 | 31 |
+| 1 through 64 | 1,040 | 63 |
+
+Start with **column 8** of the [16-row example](gs65/hierarchy.pdf#page=2). One side contains 3 and the entire group 1, 2, 4, 8, 10, 11, 14, 15. That group totals 65. The other seven weights total 68. The [converse](gs65/hierarchy.pdf#page=4) explains when just one division forces a consecutive list.
+
+* [Adding four rows](gs65/hierarchy.pdf#page=6) works at every multiple of four from eight. The missing corner stays three beyond the available digit range.
+* [Doubling](gs65/hierarchy.pdf#page=7) also keeps one column for every nonconstant split on a smaller set of rows. At 16 there are 657 equal divisions overall. Fifteen suffice.
+* [All six levels through 256](gs65/hierarchy.pdf#page=12) fit inside one 401-switch panel and survive each step from depth 0 to 48.
+
+> **Research status** · AI-assisted working paper for independent review. [Lean](gs65/lean/Doubling.lean) checks the 15 equations and the general inequality. The infinite construction has a written proof. A [counterexample at 72](gs65/hierarchy.pdf#page=10) shows that the maximum property at eight does not extend.
+
 ## GS64 · The missing corner
 
 **Why did the same eight weights appear at depths 545, 831 and 833?** Seven special digits fit seven corners of a cube. Extend the rule to the eighth corner. With binary place values, exactly two values of that corner force the weights 1 through 8.
@@ -185,10 +206,11 @@ All **9,720** full patterns appeared across the four catalogues. The five-factor
 
 All three trees pass the ordinary cube test. A stronger condition on diagonal rectangles forces the star with its leaves marked when the supports are known. GS57 addresses [the original arithmetic question](HYPOTHESIS.md) of why primes supply the required tests and attain that maximum. [Related work](REFERENCES.md) connects this to multidimensional consistency, VC theory, one-step nilspaces and affine Cartesian codes.
 
-### Read the eleven studies
+### Read the twelve studies
 
 | Study | Question | Files |
 |---|---|---|
+| **GS65** | Can the weights double forever? | [Paper](gs65/hierarchy.pdf) · [Sixteen weights](gs65/data/standard16.txt) · [Construction](gs65/doubling.py) |
 | **GS64** | Why do the same weights recur at different depths? | [Paper](gs64/missing.pdf) · [All profiles](gs64/data/panels.txt) · [Single-sign paths](gs64/path.py) |
 | **GS63** | What does the 833 panel force at 834? | [Paper](gs63/structure.pdf) · [Integer check](gs63/quadratic.py) · [Targets](gs63/data/targets.txt) |
 | **GS62** | Can a different set of 397 groups take us past 831? | [Paper](gs62/through.pdf) · [Certificate](gs62/certificate.py) · [All 834 panels](gs62/data/ladder.json) |
@@ -201,7 +223,7 @@ All three trees pass the ordinary cube test. A stronger condition on diagonal re
 | **GS55** | After removing every full observation, do four positive answers suffice? | [Paper](gs55/four.pdf) · [Methods](gs55/README.md) · [65,610 witnesses](gs55/data/complete.txt) |
 | **GS54** | How much geometry can anonymous intersections recover? When can pairwise counts mislead us? | [Paper](gs54/relations.pdf) · [Data and methods](gs54/README.md) |
 
-Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.9.0/golden-spectrum-v0.9.0.zip), extract it and open **gs64/explore.html** in a browser. Change depth while keeping the seven digits fixed, or compare all nine profiles at one depth. All eleven studies have offline demonstrations and a PDF in each study folder.
+Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.10.0/golden-spectrum-v0.10.0.zip), extract it and open **gs65/explore.html** in a browser. Pick any column, compare the three 16-row examples and try to complete the missing corner. All twelve studies have offline demonstrations and a PDF in each study folder.
 
 ### Separate checks by Wren
 
@@ -215,14 +237,14 @@ On Linux with Python 3.10 or newer, Bash and GNU core utilities, run the followi
 bash verify.sh --quick
 ~~~
 
-This checks the study manifests, earlier reconstructions, the GS57 summaries and diagram, the GS58 panel counts and probability calculations, the GS59 finite reconstructions, the GS60 certificate and joint tables, the GS61 exclusion proof, every depth in GS62, the GS63 classification and inequality, and the GS64 profiles, panels and paths. For the new study alone, run `bash gs64/replay.sh`. For the full series install g++ with C++20 support and allow about 1.5 GB of available memory for the largest search.
+This checks the study manifests, earlier reconstructions, the GS57 summaries and diagram, the GS58 panel counts and probability calculations, the GS59 finite reconstructions, the GS60 certificate and joint tables, the GS61 exclusion proof, every depth in GS62, the GS63 classification and inequality, the GS64 profiles and paths, and the GS65 nested balances and panels. For the new study alone, run `bash gs65/replay.sh`. For the full series install g++ with C++20 support and allow about 1.5 GB of available memory for the largest search.
 
 ~~~sh
 bash verify.sh --full
 bash verify.sh --search
 ~~~
 
-Full mode regenerates prime observations and checks witnesses against recurrence terms. Search mode repeats the two GS55 witness searches as well. The [GS64 Lean checks](gs64/README.md#additional-checks), [GS63 Lean checks](gs63/README.md#additional-checks), [GS62 Lean checks](gs62/README.md#formal-and-other-checks), [GS61 Lean checks](gs61/README.md#formal-and-other-checks), [GS60 Lean checks](gs60/README.md#formal-and-other-checks), [GS59 Lean checks](gs59/README.md#formal-and-other-checks), [GS58 Lean checks](gs58/README.md#scope-and-formal-checks) and [GS57 Lean and external proof checks](VERIFICATION.md#gs57-proof-and-verification) run separately.
+Full mode regenerates prime observations and checks witnesses against recurrence terms. Search mode repeats the two GS55 witness searches as well. The [GS65 Lean checks](gs65/README.md#reproduce), [GS64 Lean checks](gs64/README.md#additional-checks), [GS63 Lean checks](gs63/README.md#additional-checks), [GS62 Lean checks](gs62/README.md#formal-and-other-checks), [GS61 Lean checks](gs61/README.md#formal-and-other-checks), [GS60 Lean checks](gs60/README.md#formal-and-other-checks), [GS59 Lean checks](gs59/README.md#formal-and-other-checks), [GS58 Lean checks](gs58/README.md#scope-and-formal-checks) and [GS57 Lean and external proof checks](VERIFICATION.md#gs57-proof-and-verification) run separately.
 
 ### Authorship and review
 

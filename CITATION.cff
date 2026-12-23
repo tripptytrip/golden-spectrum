@@ -5,10 +5,10 @@ type: software
 authors:
   - name: "Michael (tripptytrip)"
     website: "https://github.com/tripptytrip"
-version: "0.9.0"
+version: "0.10.0"
 date-released: 2026-12-23
 repository-code: "https://github.com/tripptytrip/golden-spectrum"
-url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.9.0"
+url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.10.0"
 abstract: >-
   Working papers, observations from prime divisibility tests on recurrence
   sequences, and software for replaying reconstructions of a ternary code
@@ -26,6 +26,8 @@ abstract: >-
   GS64 characterises the repeated weights by an extrapolated cube value,
   realises nine profiles at all 834 depths, and constructs paths of
   arbitrary length with one sign change for each increase in depth.
+  GS65 constructs nested sign matrices forcing consecutive weights at every
+  doubling from eight, proves a converse and checks six levels in one panel.
 keywords:
   - number theory
   - combinatorics

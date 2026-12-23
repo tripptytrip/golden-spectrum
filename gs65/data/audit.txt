@@ -1,0 +1,13 @@
+Direct maximal minor and relation 8 rows
+Direct maximal minor and relation 16 rows
+Direct maximal minor and relation 32 rows
+Direct maximal minor and relation 64 rows
+Direct maximal minor and relation 128 rows
+Direct maximal minor and relation 256 rows
+Direct maximal minor and relation 512 rows
+Direct full sign determinants and ranks modulo three 8 weights 131 panels
+Direct full sign determinants and ranks modulo three 16 weights 129 panels
+Direct full sign determinants and ranks modulo three 32 weights 123 panels
+Direct full sign determinants and ranks modulo three 64 weights 113 panels
+Direct full sign determinants and ranks modulo three 128 weights 91 panels
+Direct full sign determinants and ranks modulo three 256 weights 49 panels

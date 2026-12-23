@@ -1,0 +1,26 @@
+Wide projection 8 rows 7 nonconstant cuts filled
+Wide projection 12 rows 31 nonconstant cuts filled
+Wide projection 16 rows 127 nonconstant cuts filled
+Wide projection 20 rows 511 nonconstant cuts filled
+Wide projection 24 rows 2047 nonconstant cuts filled
+Wide projection 28 rows 8191 nonconstant cuts filled
+Wide projection 32 rows 32767 nonconstant cuts filled
+Bases growing by four, all multiples from 8 through 68 passed
+Nested 8 rows 7 columns. Half 18 compact fixed sum 21 wide fixed sum 21
+Nested 16 rows 15 columns. Half 68 compact fixed sum 30 wide fixed sum 71
+Nested 32 rows 31 columns. Half 264 compact fixed sum 47 wide fixed sum 267
+Nested 64 rows 63 columns. Half 1040 compact fixed sum 80 wide fixed sum 1043
+Nested 128 rows 127 columns. Half 4128 compact fixed sum 145 wide fixed sum 4131
+Nested 256 rows 255 columns. Half 16448 compact fixed sum 274 wide fixed sum 16451
+Nested 512 rows 511 columns. Half 65664 compact fixed sum 531 wide fixed sum 65667
+All unordered equal divisions 8 7
+All unordered equal divisions 16 657
+All unordered equal divisions 32 15796439
+All unordered equal divisions 64 24435006625667338
+All unordered equal divisions 128 160854216084252411873489393540576425
+All unordered equal divisions 256 19442677660413216846883789277274804174565132972429501234393249973834671736
+8 fixed 3 5 6 7 patterns 7 constant 0
+8 fixed 3 5 6 7 patterns 7 constant 0
+16 fixed 3 5 6 7 9 patterns 16 constant 34
+16 fixed 3 5 6 7 9 12 13 16 patterns 127 constant 0
+All exact checks passed.

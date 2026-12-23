@@ -1,0 +1,7 @@
+8 weights 7 local columns 131 panels of depths 0 through 130
+16 weights 15 local columns 129 panels of depths 0 through 128
+32 weights 31 local columns 123 panels of depths 0 through 122
+64 weights 63 local columns 113 panels of depths 0 through 112
+128 weights 127 local columns 91 panels of depths 0 through 90
+256 weights 255 local columns 49 panels of depths 0 through 48
+Distinct groups before adding references 2279

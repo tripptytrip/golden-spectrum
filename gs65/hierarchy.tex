@@ -1,0 +1,394 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={The hierarchy of consecutive weights},pdfsubject={How to double a sign matrix while preserving all earlier balances}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 65}
+\fancyhead[R]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_3}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\mathsf{T}}
+\newcommand{\old}[2]{\href{https://github.com/tripptytrip/golden-spectrum/blob/v0.9.0/gs#1/#2.pdf}{GS#1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\abs}[1]{\left|#1\right|}
+
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NN}{\mathbb N}
+\tagline{01 \quad SIGN MATRICES \quad / \quad ROWAN}
+\headline{The hierarchy of consecutive weights}
+Seven sign columns in \old{63}{structure} split eight weights into halves of 18. They also determine the weights. Does that geometry survive at 16, 32 and beyond?
+
+\lead{\textbf{Yes.} For every $n=8,16,32,\ldots$ there is an $n\times(n-1)$ sign matrix $H_n$ with a unique primitive positive row relation. Its coefficients in order are $1,2,\ldots,n$. The upper left block of $H_{2n}$ is exactly $H_n$. A second construction works in steps of four, including 12 and 20.}
+
+\topic{What a column says}
+A plus sign assigns a weight to one side and a minus sign to the other. The two totals must agree. A primitive positive relation is a positive integer solution $w$ of $H_n^\tr w=0$ whose entries have greatest common divisor one. Rank $n-1$ means the weights are determined up to a common factor.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+Weights & Total & Each side $T_n$ & Independent columns\\\midrule
+1 to 8 & 36 & 18 & 7\\
+1 to 16 & 136 & 68 & 15\\
+1 to 32 & 528 & 264 & 31\\
+1 to 64 & 2,080 & 1,040 & 63\\
+1 to 128 & 8,256 & 4,128 & 127\\
+1 to 256 & 32,896 & 16,448 & 255\\\bottomrule
+\end{tabular}
+\end{center}
+\topic{What else survives}
+The missing corner of \old{64}{missing} survives if we look at half of the rows. Its value exceeds the largest available digit by exactly three. Page 4 gives a converse. Under a prescribed sum on the other half, just one suitable balance forces any distinct positive integer weights to be consecutive.
+
+At eight, all seven possible balances are needed. At sixteen, there are 657 possible balances. Fifteen suffice. The earlier maximality statement stops at eight. Pages 9 and 10 give explicit counterexamples and describe the assumptions.
+
+\remark{AI-assisted working paper for independent review. Lean checks the 16-row equations and the general inequality. The matrix constructions are proved here. We make no claim of priority.}
+
+\startpage{02 \quad SIXTEEN WEIGHTS}{Fifteen equations you can read}
+Columns are equations. Each row carries an unknown weight. The numbers at left give the primitive solution. The first eight rows and seven columns reproduce all the balances of \old{63}{structure}, oriented with row 3 positive.
+\begin{center}
+{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}r|c|c@{}}\toprule
+Weight & First seven & Eight new columns\\\midrule
+1 & \color{teal}\texttt{+ - + - - + -} & \texttt{+ - - - + + + -}\\
+2 & \color{teal}\texttt{+ + - - - + +} & \texttt{+ - - + + - - +}\\
+3 & \color{teal}\texttt{+ + + + + + +} & \texttt{+ + + + + + + +}\\
+4 & \color{teal}\texttt{+ - - - + - -} & \texttt{+ + + + - - - +}\\
+5 & \color{teal}\texttt{- + - - + + -} & \texttt{- + - - + + - +}\\
+6 & \color{teal}\texttt{- - + - + - +} & \texttt{- - + - + - + +}\\
+7 & \color{teal}\texttt{- - - + - + +} & \texttt{- - - + - + + +}\\
+8 & \color{teal}\texttt{+ + + + - - -} & \texttt{+ - - - - + + -}\\
+\midrule
+9 & \texttt{+ + + + + + +} & \texttt{- - - - - - - -}\\
+10 & \texttt{- - - - - - -} & \texttt{+ - - - + - - -}\\
+11 & \texttt{- - - - - - -} & \texttt{+ - - + - - - -}\\
+12 & \texttt{+ + + + + + +} & \texttt{- + + + + - + +}\\
+13 & \texttt{+ + + + + + +} & \texttt{- + + + + + - +}\\
+14 & \texttt{- - - - - - -} & \texttt{+ - + - - - - -}\\
+15 & \texttt{- - - - - - -} & \texttt{+ + - - - + + -}\\
+16 & \texttt{+ + + + + + +} & \texttt{- + + + + + + +}\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+For instance, the first column adds the four new weights $9,12,13,16$ to the old positive side $1,2,3,4,8$. This gives $18+50=68$. The eighth column has the same top but reverses all eight new signs. It gives
+\[
+                 1+2+3+4+8+10+11+14+15=68.
+\]
+This particular pair of columns will matter in the proof.
+
+\topic{Can any different weights give the same answers?}
+Delete row 1. The remaining determinant has magnitude $2^{14}=16{,}384$. Thus the columns are independent. The integer solutions are precisely $x_i=i\,x_1$ for $1\le i\le16$. The theorem \code{Golden.Doubling.sixteen} proves the equivalence in Lean directly from the 15 displayed equations. The check \code{lean\_model.py} matches the equations to \code{data/standard16.txt}.
+
+\lead{A balance at 68 gives one equation. The way the 15 equations fit together determines every weight.}
+
+\startpage{03 \quad HALF OF THE ROWS}{A missing corner at every size}
+Let $n$ be a multiple of four with $n\ge8$. Split the labels $1,\ldots,n$ into two sets $F_n,G_n$. Start with
+\[
+       F_8=\{3,5,6,7\},\qquad G_8=\{1,2,4,8\}.
+\]
+For every subsequent block $a+1,a+2,a+3,a+4$ put the outer pair into $F$ and the inner pair into $G$. The pair sums agree. Writing $T_n=n(n+1)/4$ for half the total, we obtain
+\[
+       \sum F_n=T_n+3,\qquad B_n=\sum G_n=T_n-3 .
+\]
+At 16 the two sets have sums 71 and 65 respectively.
+\[
+ F_{16}=\{3,5,6,7,9,12,13,16\},\qquad G_{16}=\{1,2,4,8,10,11,14,15\}.
+\]
+
+\topic{The affine rule}
+Let $D$ be the positive part of $F_n$ in a column. Read the sum of the \emph{negative} weights in $G_n$ as the digit $d_D$. Balance is exactly
+\[
+               \sum D + B_n-d_D = T_n,\qquad
+               d_D=\sum D-3 .
+\]
+This is affine in the membership bits of $D$. Choose row 3 positive to remove overall sign. The other $n/2-1$ bits are cube coordinates. At the all-positive corner the digit would be $T_n$, three beyond the largest digit available. Reversing all signs gives the other description, a digit of $-3$.
+
+\topic{Every other corner is realisable}
+Every nonempty proper $D$ has $3\le\sum D\le T_n$ since each fixed label is at least three. The weights in $G_n$ make every integer from 0 to $B_n$. Indeed $1,2,4,8$ fill $0$ to 15. Each subsequent weight is at most one plus the total already present, so the interval and its translate overlap or touch. This continues since the weights jump by at most three after the first four.
+
+\lead{There are $2^{n/2-1}-1$ possible nonconstant cuts up to reversal. At 16 that gives 127. Each can be filled. Only 15 columns can be independent.}
+
+\remark{The selected matrices contain a basis of balances. If all other cuts are wanted, add one balanced column per unused cut. Their membership in the same hyperplane preserves the relation.}
+
+\startpage{04 \quad A CONVERSE}{One division can force the whole list}
+\textbf{Theorem.} Let $n=2k$, $k\ge4$, with $T_n$ integral. Take $n$ distinct positive integer weights. Split them into two sets of $k$ weights. Suppose $G$ omits 3 and has sum $B=T_n-3$. Suppose some balance places the smallest weight of $F$ on one side and all the other weights of $F$ on the opposite side. Then the weights are exactly $1,\ldots,n$.
+
+\topic{Proof}
+Let $m=\min F$ and $S=\sum F$. The side with just $m$ from $F$ has at most $m+B$, whereas the other has at least $S-m$. Consequently
+\[
+     S\le B+2m,\qquad
+     \underbrace{2T_n}_{1+\cdots+n}\le S+B\le 2B+2m .
+\]
+The first inequality in the chain uses distinctness. If $m\le3$, the upper bound is $2T_n$. Equality forces the increasing list to be $1,2,\ldots,n$.
+
+Suppose instead $m>3$. The whole list then omits 3. Its sum is at least the sum of the smallest $n$ distinct positive integers excluding 3, which adds $n-2$ to the previous lower bound. Hence
+\[
+       2T_n+n-2\le 2B+2m,\qquad m\ge k+2 .
+\]
+The $k$ fixed weights are distinct and at least $m$, so
+\[
+       km+\frac{k(k-1)}2 \le S\le B+2m .
+\]
+Using $B=k^2+k/2-3$ gives
+\[
+        k^2-4\le (k-2)m\le \frac{k^2}{2}+k-3 .
+\]
+This would require $k^2-2k-2\le0$, impossible for $k\ge4$. \hfill$\square$
+
+\lead{For $n=16$, $G$ can be the eight weights of sum 65 on page 3. Column 8 on page 2 puts only weight 3 from $F$ on the positive side. The theorem needs neither the other 14 balances nor the exact list in $G$. It determines the set of weights. The full matrix also determines their order.}
+
+\remark{The Lean theorem \code{Golden.Doubling.force} proves the ordered-list implication. The input accounting identity, the singleton inequality and the fact that a 3 must lie in $F$ are spelled out in its hypotheses.}
+
+\startpage{05 \quad INDEPENDENCE}{How to add new rows without losing rank}
+Here is the common argument behind both constructions. Start with $n$ rows and $n-1$ balanced columns, oriented so row 3 is positive throughout. Suppose deleting row 1 gives a determinant of magnitude $2^{n-2}$. This holds at eight by direct calculation on the upper left block of page 2. That block uses the seven subsets of $1,\ldots,8$ containing 3 that sum to 18.
+
+\topic{Append a common set of signs}
+Take $r$ new rows, with a sign vector $q$ on them whose weighted sum is zero. Append $q$ below every old column. This keeps the old balances and the old entries. Now add $r$ columns, keeping row 3 positive. For each new column choose some subset $J$ of the new positions and reverse those signs of $q$.
+
+If the new weights are $y_i$, the total needed from positive old rows is
+\[
+                    L=T_n+\sum_{i\in J} q_i y_i.
+\]
+Indeed changing $q_i$ to $-q_i$ changes the signed sum by $-2q_i y_i$. We will choose the old part of each new column with the indicated total.
+
+\topic{The determinant calculation}
+Let $C$ be the $r\times r$ zero-one matrix whose columns indicate the chosen sets $J$. Delete row 1 of the enlarged sign matrix. For each new row $i$, subtract $q_i$ times row 3. The result has block form
+\[
+       \begin{pmatrix}
+         H_{\widehat 1} & *\\
+         0 & -2\operatorname{diag}(q)\,C
+       \end{pmatrix}.
+\]
+Here $H_{\widehat 1}$ is the old matrix with its first row removed. Whenever the sets $J$ can be ordered so each introduces exactly one fresh position, reorder the positions by their first appearance. The indicator matrix becomes triangular with diagonal ones.
+
+\lead{The new determinant then has magnitude $2^{n-2}2^r=2^{n+r-2}$. This proves independence regardless of which old subsets supplied the required totals. The balance equations and weight 1 now give the unique primitive relation.}
+
+\remark{For a square sign matrix of order $n+r-1$, subtracting its first row from every other row shows that $2^{n+r-2}$ divides its determinant. The minor just constructed attains this smallest possible nonzero magnitude.}
+
+\startpage{06 \quad ADDING FOUR AT A TIME}{Every multiple of four from eight}
+Use $q=(+,-,-,+)$ on rows $n+1,\ldots,n+4$. The outer and inner sums agree. Put $T=T_n$. Extend the old columns by $q$, then append the four columns below. The second column of the table specifies the old positive fixed set. The last column gives the sum to be made using positive old rows in $G_n$.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}\toprule
+Reversed positions $J$ & Old positive fixed set & $L$ & Required from $G_n$\\\midrule
+$\{1\}$ & $F_n$ & $T+n+1$ & $n-2$\\
+$\{1,2\}$ & $\{3\}$ & $T-1$ & $T-4$\\
+$\{1,3\}$ & $\{3,5\}$ & $T-2$ & $T-10$\\
+$\{1,2,3,4\}$ & $\{3\}$ & $T$ & $T-3$\\\bottomrule
+\end{tabular}
+\end{center}
+
+All four required sums lie between 0 and $T-3$ since $n\ge8$. Page 3 supplies them. In particular the fourth uses the whole of $G_n$.
+
+\topic{What this preserves}
+The new fixed rows are the outer pair. On these two rows all old columns now read $(+,+)$. The first three new columns read $(-,+)$, with three different old fixed sets. The last reads $(-,-)$.
+
+Thus the projected columns on $F_{n+4}$ stay distinct even up to reversal, because row 3 is always positive. The last column has positive part $\{3\}\cup G_{n+4}$, the singleton balance of page 4. All earlier entries are unchanged.
+
+\topic{Why these four suffice}
+Each reversal set introduces exactly one new position in the displayed order. Page 5 proves the minor formula and uniqueness by induction from $n=8$. This gives a single sequence of nested matrices at
+\[
+                        8,\ 12,\ 16,\ 20,\ 24,\ 28,\ 32,\ldots
+\]
+
+\lead{If all nonconstant cuts are desired, extend every additional old balance by $q$ as well. These lifts have distinct fixed cuts and avoid the four new ones. Fill any remaining cuts by page 3. This gives a nested collection with all cuts, inside which the $n-1$ independent columns form a basis.}
+
+\remark{The construction in \code{by\_fours} differs at 16 from the one on page 2. The next two pages explain what the latter adds.}
+
+\startpage{07 \quad DOUBLING}{Exactly one column for each smaller cut}
+For powers $n=2^a$ with $a\ge3$, we can retain a second feature of the original eight rows. Select only $a+1$ fixed rows
+\[
+        P_8=\{3,5,6,7\},\qquad
+        P_{2n}=P_n\cup\{n+1\}.
+\]
+These lie in $F_n$ at each size. The number of nonconstant cuts on $P_n$ up to reversal is $2^a-1=n-1$. We will use each exactly once, while keeping the singleton column on the larger set $F_n$.
+
+\topic{Two kinds of column}
+For the new rows $n+1,\ldots,2n$, repeat $q=(+,-,-,+)$ in blocks of four. Every old column acquires exactly this tail. Row $n+1$ is positive on these $n-1$ columns.
+
+The other $n$ columns must have row $n+1$ negative. Give them all $n$ subsets $D$ of $P_n$ containing 3, including $P_n$ itself. The old positive rows in $P_n$ will be precisely $D$. Even this last choice becomes a nonconstant cut on $P_{2n}$ because the new row is negative.
+
+\topic{Which new signs change?}
+For indices $i=1,\ldots,n$ write $q_i$ for the repeated signs. The following $n$ reversal sets all contain 1. The required changes in old positive sum follow from page 5 with $y_i=n+i$.
+\begin{center}
+\begin{tabular}{@{}llr@{}}\toprule
+Reversed positions $J$ & Condition & $L-T_n$\\\midrule
+$\{1\}$ & & $n+1$\\
+$\{1,j\}$ & $2\le j<n,\ q_j=-1$ & $1-j$\\
+$\{1,n-1,j\}$ & $2\le j<n,\ q_j=+1$ & $j+2$\\
+$\{1,\ldots,n\}$ & & $0$\\\bottomrule
+\end{tabular}
+\end{center}
+In this order the second line introduces all the negative indices, including $n-1$. The third line introduces the other positive indices except $n$. The last introduces $n$. Page 5 therefore applies as soon as the old parts exist.
+
+\lead{Match the last line with $D=\{3\}$ and use $\{3\}\cup G_n$ on the old rows. The new tail is $-q$, positive just on the new inner pairs. This gives $\{3\}\cup G_{2n}$, so the larger projection keeps its singleton balance too.}
+
+\startpage{08 \quad FILLING THE OLD ROWS}{Why doubling cannot run out of choices}
+Write $s_n=\sum P_n$. The rows outside $P_n$ can make every sum between 0 and $2T_n-s_n$. They include all of $G_n$, which already fills the interval $0,\ldots,T_n-3$. Every remaining weight is at most $n$ and can extend that interval.
+
+\topic{The first doubling}
+At $n=8$ the old rows outside $P_8$ have weights $1,2,4,8$. After the singleton balance on page 7, match the other seven cuts and reversal sets as follows. Entries in the final column specify ordinary binary sums.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+$J$ & $\sum D$ & $L$ & $L-\sum D$\\\midrule
+$\{1,\ldots,8\}$ & 3 & 18 & 15\\
+$\{1,7\}$ & 8 & 12 & 4\\
+$\{1,6\}$ & 9 & 13 & 4\\
+$\{1,3\}$ & 10 & 16 & 6\\
+$\{1,2\}$ & 14 & 17 & 3\\
+$\{1,4,7\}$ & 15 & 24 & 9\\
+$\{1,5,7\}$ & 16 & 25 & 9\\
+$\{1\}$ & 21 & 27 & 6\\\bottomrule
+\end{tabular}
+\end{center}
+These are columns 8 to 15 on page 2.
+
+\topic{Every later doubling}
+For $n\ge16$ we have $T_n-s_n\ge 2n+1$. At 16 the left side is $68-30=38$. Doubling increases it by
+\[
+      T_{2n}-T_n-(n+1)=\frac{3n^2-3n-4}{4}\ \ge\ 2n .
+\]
+Thus the inequality continues by induction. Every shift on page 7 has absolute value at most $2n+1$. Consequently
+\[
+            s_n\le L\le 2T_n-s_n,\qquad
+            0\le L-\sum D\le 2T_n-s_n .
+\]
+Any bijection of the remaining cuts with the remaining reversal sets now works. Take a subset of the available old rows with the required sum.
+
+\lead{The entrywise nesting, both projections and the determinant formula hold through every doubling. Permuting the matching or changing the representation of a sum can give other matrices with exactly the same weights.}
+
+\startpage{09 \quad WHERE THE ANALOGY ENDS}{Two different views of the same 15 columns}
+At eight the two sets of fixed rows agree. At sixteen they differ. The resulting statements about the missing corner answer two different questions.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+At 16 & $P_{16}$ & $F_{16}$\\\midrule
+Fixed rows & 5 & 8\\
+Other rows & 11 & 8\\
+Projected nonconstant cuts possible & 15 & 127\\
+Used in the independent matrix & 15 & 15\\
+Total digit capacity & 106 & 65\\
+Extrapolated value at all positive & 68 & 68\\
+Balanced divisions with fixed rows all positive & 34 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+
+For $P_{16}$ the constant pattern is omitted by choice. For $F_{16}$ it is impossible. The count 34 comes from enumerating the subsets of $1,\ldots,16$ containing all of $P_{16}$ that sum to 68. One example uses $P_{16}$ together with $10,12,16$.
+
+\topic{Why these features separate}
+Retaining exactly one column per nonconstant cut in a basis with $n=2^a$ rows requires $a+1$ fixed rows. For $a\ge5$ even the sum of the largest $a+1$ weights is below $T_n$. Indeed $a+1<(2^a+1)/4$ at $a=5$ and thereafter by doubling. Thus the remaining capacity always exceeds $T_n$. The extrapolated value cannot lie beyond that capacity for any such choice of rows. This comparison alone does not guarantee a particular subset sum.
+
+Literal binary place values also cease to work. Already at 16 the eleven other rows would require a weight of $2^{10}$, far beyond 16. The larger construction allows multiple representations of a digit.
+
+\topic{Repeated weights can imitate the gap}
+In the final step $n\to2n$ increase weight $n+1$ by one and decrease weight $2n$ by one. Both signs in $q$ are positive, so the lifts still balance. The full reversal is unchanged in weight. Every other reversal now requires one extra unit in $L$. The table on page 8 still fits and the later bound still holds. Independence is unchanged by page 5.
+
+\lead{At 16 this repeats 10 and 15. The sum is still 136, the digit capacity still 65 and the singleton still present. Thus even with full rank, the distinctness hypothesis in the converse does real work.}
+
+\startpage{10 \quad A LARGER BALANCE}{Why 68 is not a maximum}
+The eight-row result of \old{63}{structure} maximised the primitive sum over all rank-seven sign matrices. In the smaller projection on $P_{16}$ we can even keep the other eleven weights and the original seven columns on rows 1 through 8 while increasing the primitive total to 144.
+
+\topic{An explicit witness at 16}
+Change only the weight on row 9, from 9 to 17. The positive new positions in the lifted columns are $1,2,3,8$ within the new block. Their weight is $17+10+11+16=54$, equal to $12+13+14+15$. Use this table in place of page 8.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+$J$ & $\sum D$ & $L$ & $L-\sum D$\\\midrule
+$\{1,4,5,6,8\}$ & 3 & 12 & 9\\
+$\{1,3,4,5\}$ & 8 & 21 & 13\\
+$\{1,2,4,5\}$ & 9 & 20 & 11\\
+$\{1,7\}$ & 10 & 20 & 10\\
+$\{1,6\}$ & 14 & 21 & 7\\
+$\{1,5\}$ & 15 & 22 & 7\\
+$\{1,4\}$ & 16 & 23 & 7\\
+$\{1\}$ & 21 & 35 & 14\\\bottomrule
+\end{tabular}
+\end{center}
+Reading from bottom to top introduces $1,4,5,6,7,2,3,8$ successively. Page 5 gives independence. Each side weighs 72. The fixed weight 3 can no longer appear alone among the eight rows of $F_{16}$, since $3+65<72$.
+
+\topic{The same failure at every larger doubling}
+At a final step $n\to2n$, $n\ge16$, start from the usual $H_n$ and change the first new weight from $n+1$ to $2n+1$. In $q$ exchange positions 5 and 2, then $n/2$ and 3. This reduces the positive sum by $3+(n/2-3)=n/2$ after increasing it by $n$. The tail balances again. Signs at $1,n-1,n$ are unchanged.
+
+Use the reversal rule on page 7 with the modified signs. Apart from full reversal, the shifts become $2n+1$, $n+1-j$ and $n+j+2$ respectively. In the third case $j\le n-2$. The page 8 bound still applies and all weights are distinct. The primitive total has increased by $n$. We do not determine its maximum.
+
+\startpage{11 \quad VARYING DEPTH}{Keep the hierarchy inside a square panel}
+Depth is the exponent of three in the largest Smith entry of a nonsingular integer matrix. Fix the doubling matrix $H_n$ and any $E\ge0$. We construct square sign panels of order $N\ge n+1+3E$ at depths $0,\ldots,E$, retaining $H_n$ throughout. Each step changes one sign. This adapts the path in \old{64}{missing}.
+
+\topic{Add columns and copies of row 3}
+Use $L=N-n+1$ new columns named
+\[
+             S,P_0,\ X_0,Y_0,P_1,\ldots,X_{E-1},Y_{E-1},P_E
+\]
+followed by any padding. In the first $n$ rows each starts as a copy of column 1 of $H_n$, which is positive on rows 1, 2 and 3. In $P_E$ reverse row 1. At depth $e$ also reverse row 2 in $X_i$ for $e\le i<E$. The new half signed sums $m_j$ on these $n$ rows are $-1$ at $P_E$, $-2$ at the indicated $X_i$, and zero elsewhere.
+
+Append $L-1$ copies of the all-positive row 3. In each copy negate the entries in one support from the following list. Let $U$ be the binary matrix of supports.
+\[
+ \begin{gathered}
+ (S,P_0),\qquad\text{then for each }i=0,\ldots,E-1\\
+ (P_i,X_i),\quad(P_i,Y_i),\quad(S,X_0,Y_0,\ldots,X_i,Y_i,P_{i+1}),
+ \end{gathered}
+\]
+with one singleton for each padding column. Deleting $S$ leaves a triangular unit minor. The primitive cofactor vector $k$ of $U$ can therefore be oriented with $k_S=-1$. Solving in order gives $k_{P_i}=3^i$, $k_{X_i}=k_{Y_i}=-3^i$ and zero on padding, since $-1-2\sum_{j=0}^i3^j=-3^{i+1}$.
+
+\topic{Check the determinant and the depth}
+Subtract row 3 from the copies and extract $-2$ from each. In the top block replace row 1 by the weighted sum of the first $n$ rows. This preserves the determinant as its weight is 1. The row becomes $[0\mid 2m]$. Expand using the minor on page 5. The determinant magnitude is
+\[
+ 2^{L-1}2^{n-2}\,2\,|m^\tr k|=2^{N-1}3^e,\qquad
+ m^\tr k=-3^E+2\sum_{i=e}^{E-1}3^i=-3^e .
+\]
+After these row operations, deleting the weighted row and column $S$ gives a minor of magnitude a power of two by triangularity. Hence the rank modulo three is at least $N-1$. All factors of three lie in the last Smith entry. Undoing one reversal in $X_e$ raises the depth by one.
+
+\startpage{12 \quad EVIDENCE AND LIMITS}{Six levels in a single panel}
+On the first $m-1$ columns of $H_n$ for any earlier level $m$, each row introduced after $m$ is constant, so it agrees with row 3 up to reversal. The copies on page 11 also agree. Within $H_m$ no two rows agree up to sign. Such a pair would give a relation supported on just two rows, contradicting the unique relation with full support.
+
+Consequently, keeping one row of each type up to reversal recovers precisely $H_m$ on those columns, up to row signs and order. The same 401-switch panel with $n=256$ therefore contains all six levels at all 49 depths from 0 to 48. This uses the prescribed column order. Automatic discovery of the order from an anonymous panel is a different question.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+Largest level $n$ & Columns retained & Depths & Panels\\\midrule
+8 & 7 & 0 through 130 & 131\\
+16 & 15 & 0 through 128 & 129\\
+32 & 31 & 0 through 122 & 123\\
+64 & 63 & 0 through 112 & 113\\
+128 & 127 & 0 through 90 & 91\\
+256 & 255 & 0 through 48 & 49\\\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Independent calculations on the constructed panels}
+The exact path calculation in \code{panels.py} checks the support equations, all changes of sign and the cofactor sums. The optional \code{audit.py} computes full determinants over the integers and ranks modulo three directly on all 636 panels. It also computes the indicated local minors through 512 rows.
+
+\topic{What the prime data check}
+Following \old{62}{through}, we used its 401 catalogue factors and 402 testing primes. We took the union of 2,279 target groups and the same 800 references. The decoder received masked member choices and the reference positions. It recovered all 401 sign columns up to signs and order. The full replay verified all $3{,}079\cdot402\cdot3=3{,}713{,}274$ yes-or-no answers against the original recurrence. The witnesses were designed first. The experiment checks that the finite observations encode the signs.
+
+\lead{The hierarchy follows from the balance equations. No probability of its spontaneous occurrence, connection with the recurrence multiplier 18, or improvement on the 401-switch record of 833 follows from these checks.}
+\end{document}

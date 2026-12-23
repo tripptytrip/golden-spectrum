@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The hierarchy of consecutive weights · GS65</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:system-ui,sans-serif;color:#123637;background:#f5f4ee;--teal:#006d68;--rust:#a24023;--line:#c8d5ce;--mint:#e3f3ee;--peach:#f8e6da}
+body{margin:0;padding:0 18px 30px}
+main,header,footer{max-width:1070px;margin:auto}
+header,footer{padding:22px 0 15px;display:flex;justify-content:space-between;border-bottom:1px solid #9ab7ae;align-items:center;gap:12px}
+footer{margin-top:26px;border:0;align-items:flex-start}
+p{line-height:1.5;margin:.55em 0}
+small,.meta,footer{font-size:.84rem;line-height:1.5;color:#45635f}
+a{color:#00625c;text-underline-offset:3px}
+.tag,.meta{font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.105em;color:var(--teal)}
+.rust{color:var(--rust)}
+h1,h2{font-weight:500;letter-spacing:-.035em;font-family:Georgia,serif;margin:0;line-height:1.08}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);margin:25px 0 12px}
+h2{font-size:clamp(1.6rem,3.2vw,2.1rem);margin:8px 0 14px}
+.lead{max-width:770px;font-size:1.09rem}
+nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+nav{margin:22px 0 14px}
+button,select{border:1px solid #a6bdb4;background:#fffeff;color:#133b39;font:inherit;cursor:pointer;font-size:.93rem;font-weight:600;min-height:38px;border-radius:7px;padding:7px 13px}
+button:hover,select:hover{border-color:#005c57}
+button[aria-pressed=true]{color:white;background:#075d57;border-color:#075d57}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d58127;outline-offset:2px}
+input[type=range]{accent-color:#006d68;width:100%;min-height:28px}
+.spread{justify-content:space-between}
+.card{background:white;border:1px solid var(--line);padding:clamp(14px,2.6vw,30px);border-radius:15px;margin-top:13px;min-width:0}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:15px}
+.grid>*{min-width:0}
+canvas{display:block;width:100%;height:auto;cursor:crosshair;margin:8px 0}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;line-height:1}
+.sum b{font-size:clamp(1.7rem,4vw,2.55rem);font-family:Georgia,serif;font-variant-numeric:tabular-nums;font-weight:500}
+.side{border-radius:10px;padding:4px 15px 13px;color:#00534f;background:var(--mint);margin:12px 0}
+.side.minus{background:var(--peach);color:#883719}
+.weights{overflow-wrap:anywhere;line-height:1.6;max-height:115px;overflow-y:auto;font-size:.95rem;font-variant-numeric:tabular-nums;margin-top:7px}
+input{margin:2px 0}
+.selector{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:10px}
+.selector button{font-size:1.3em;padding:4px}
+label{font-size:.94rem}
+.note{border-left:3px solid #43897e;padding-left:12px;margin:20px 0 5px;line-height:1.5}
+#choices button{flex:1;padding-inline:9px}
+#choices button:disabled{opacity:1;cursor:default;background:#344f50}
+#answer{padding:14px 16px;line-height:1.5;border-radius:9px;background:var(--mint);min-height:82px}
+#answer[data-missing=yes]{background:var(--peach);color:#82341b}
+.rule{padding:14px 0;border-top:1px solid var(--line);margin-top:16px}
+.num{font-family:Georgia,serif;font-size:1.5rem;line-height:1.3;color:var(--teal)}
+#power{font-size:.97rem;overflow-wrap:anywhere;margin:10px 0;min-height:40px}
+[hidden]{display:none!important}
+@media(max-width:740px){.grid{grid-template-columns:1fr;gap:0}.card{padding:15px}nav{gap:5px}button{padding:6px 10px}.lead{font-size:1rem}header{padding-top:14px}footer{display:block}
+header a{white-space:nowrap;font-size:.87rem}body{padding:0 11px 22px}select{max-width:100%;font-size:.87rem}.legend{gap:7px}#choices button{padding-inline:6px}}
+</style>
+<header><span class="tag">Golden Spectrum / GS65</span><a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.10.0/gs65/hierarchy.pdf">Read the paper ↗</a></header>
+<main>
+<h1>How eight weights become sixteen</h1>
+<p class="lead">Each column divides the rows into two equal sums. Read all the columns together and the ratios between the weights are forced. Start at 16 and look for the original eight in the upper left.</p>
+<nav id="sizes" aria-label="Number of weights"></nav>
+<div class="grid">
+<section class="card">
+<div class="row spread"><div class="meta">01 · The sign matrix</div><strong id="dims"></strong></div>
+<canvas width="1120" height="1120" id="chart" role="img" aria-label="Sign matrix with selected column"></canvas>
+<small class="legend"><span><i class="swatch" style="background:#08786f"></i>Plus</span><span><i class="swatch" style="background:#ecb390"></i>Minus</span><span id="kept"></span></small>
+<p id="desc" class="meta" style="text-transform:none;letter-spacing:0;font-weight:500;font-size:.92rem"></p>
+</section>
+<section class="card">
+<div class="meta">02 · Choose a column</div>
+<h2 id="column"></h2>
+<div class="selector"><button id="prev" aria-label="Previous column">‹</button><input type="range" id="pick" min="1" value="8" aria-label="Column"><button id="next" aria-label="Next column">›</button></div>
+<div aria-live="polite">
+<div class="side"><div class="sum"><strong>Plus side</strong><b id="pTotal"></b></div><div class="weights" id="pSide"></div></div>
+<div class="side minus"><div class="sum"><strong>Minus side</strong><b id="mTotal"></b></div><div class="weights" id="mSide"></div></div>
+</div>
+<div id="versionBox" class="rule"><label for="version">Compare three 16-row examples</label><p><select id="version">
+<option value="16">1 to 16 · balance 68</option><option value="larger">Replace 9 by 17 · balance 72</option><option value="repeat">Repeat 10 and 15 · balance 68</option></select></p></div>
+<p id="idea" class="note"></p>
+</section></div>
+<section class="card">
+<div class="meta">03 · The missing corner at 16</div>
+<h2>Which splits can you complete?</h2>
+<div class="grid"><div>
+<p>Use the consecutive weights. Pick which of these eight fixed rows get a plus. Keep 3 positive so that reversing both sides counts just once.</p>
+<div class="row" id="choices"></div>
+<div class="row" style="margin:15px 0"><button id="alone">Only 3</button><button id="all">All eight</button><button id="example">Example split</button></div>
+<p id="answer" role="status"></p>
+</div><div>
+<p>The other weights are <strong>1, 2, 4, 8, 10, 11, 14 and 15</strong>. They make every sum from 0 to 65. Both sides need 68.</p>
+<p>With only 3 selected, all the other weights totalling 65 must join it. With all eight selected, their total of 71 already exceeds 68 by three. Every other choice can be completed.</p>
+<p class="num">127 possible cuts · 15 independent</p>
+<small>The 127 count only the split on the fixed rows. There are 657 ways to divide all 16 weights equally, counting a division and its reverse once.</small>
+</div></div>
+</section>
+<section class="card">
+<div class="meta">04 · Depth inside 401 switches</div>
+<h2>Change a sign outside the hierarchy</h2>
+<div class="grid"><div>
+<p>A single panel holds the six levels from 8 to 256. Each step changes one sign outside the 255 special columns. All six levels remain intact.</p>
+<label for="step">Depth <b id="depth">0</b> of 48</label><input type="range" min="0" max="48" value="0" id="step">
+</div><div>
+<p class="num">3<sup id="exp">0</sup> in the final Smith entry</p><div id="power" aria-live="polite"></div>
+<small>Each step triples the power of three dividing the final Smith entry. This is the path constructed on page 11 of the paper.</small>
+</div></div>
+</section>
+</main>
+<footer><span>Golden Spectrum · AI-assisted working paper for independent review</span><a href="https://github.com/tripptytrip/golden-spectrum/tree/v0.10.0/gs65">Source and verification</a></footer>
+<script>
+const data=@@DATA@@;
+const get=id=>document.getElementById(id),put=(id,v)=>get(id).textContent=v;
+let b,n,selected=8;
+const count=a=>a.reduce((s,x)=>s+x,0);
+const canvas=get('chart'),ctx=canvas.getContext('2d');
+const format=x=>x.toLocaleString('en-GB');
+let cell,left,topPad;
+function draw(){
+  const small=n<=20, prev=n===8?0:(n===12||n===20?n-4:n/2);
+  left=small?72:18;topPad=small?65:18;cell=(1100-topPad)/n;
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,1120,1120);
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  for(let i=0;i<n;i++){
+    const y=topPad+i*cell;
+    if(small){ctx.fillStyle='#193e3c';ctx.font='bold '+Math.min(32,.58*cell)+'px system-ui';ctx.fillText(b.w[i],30,y+cell/2)}
+    for(let j=0;j<n-1;j++){
+      const x=left+j*cell,plus=b.rows[i][j]==='+',active=j+1===selected;
+      if(i===0&&small){
+        ctx.fillStyle=active?'#9a340e':'#32534f';
+        ctx.font='bold '+Math.min(32,.55*cell)+'px system-ui';ctx.fillText(j+1,x+cell/2,29);
+      }
+      const gap=n>64?0:Math.min(3,cell*.05);
+      ctx.fillStyle=plus?(active?'#033b39':'#08786f'):(active?'#dc8150':'#ecb390');
+      ctx.fillRect(x+gap/2,y+gap/2,cell-gap,cell-gap);
+      if(small){
+        ctx.fillStyle=plus?'white':'#612109';ctx.font='600 '+cell*.56+'px system-ui';
+        ctx.fillText(plus?'+':'−',x+cell/2,y+cell*.48)
+      }
+    }
+  }
+  if(prev){
+    ctx.strokeStyle='#092727';ctx.lineWidth=6;
+    ctx.strokeRect(left-2,topPad-2,(prev-1)*cell+4,prev*cell+4)
+  }
+  ctx.strokeStyle='#f9bc05';ctx.lineWidth=Math.min(7,cell*.37);
+  ctx.strokeRect(left+(selected-1)*cell,topPad,cell,n*cell);
+  canvas.setAttribute('aria-label',n+' weights and '+(n-1)+' columns. Column '+selected+' selected.');
+  put('kept',prev?'Black border · '+prev+' earlier rows':'The original 7 balances')
+}
+function column(j){
+  selected=1+(j+n-2)%(n-1);
+  get('pick').value=selected;
+  put('column','Column '+selected+' of '+(n-1));
+  const plus=[],minus=[];
+  b.rows.forEach((r,i)=>(r[selected-1]==='+'?plus:minus).push(b.w[i]));
+  if(count(plus)!==count(minus))throw Error('Unbalanced column');
+  for(const [k,side] of [['p',plus],['m',minus]]){
+    put(k+'Total',format(count(side)));put(k+'Side',side.join(' + '));get(k+'Side').scrollTop=0
+  }
+  draw();
+}
+function choose(which){
+  b=data.examples[which]; n=b.w.length;
+  for(const btn of get('sizes').children)btn.setAttribute('aria-pressed',String(+btn.textContent===n));
+  get('versionBox').hidden=n!==16;
+  if(n===16)get('version').value=String(which);
+  get('pick').max=n-1;
+  put('dims',n+' × '+(n-1));
+  put('desc','Rows carry the weights. Select a column in the grid or use the slider. The selected column has a gold outline.');
+  const byFour=n===12||n===20;
+  put('idea',which==='larger'?'The 15 equations now force 9 to be replaced by 17. A larger balance is possible. The row of weight 3 can no longer balance against the other seven fixed rows by itself.':
+      which==='repeat'?'Two weights repeat. Even with 68 on each side and a gap of three the weights can differ if we drop distinctness.':
+      n===8?'These seven columns are every possible equal split of 1 through 8. The next doubling keeps this entire block.':
+      byFour?'This second construction grows by four rows at a time. At 20, the earlier block is the 16-row example from this second construction. The 16 button shows the doubling construction.':
+      'The first '+(n/2-1)+' columns keep the previous balances. Column '+(n/2)+' puts just 3 on the plus side among the fixed half of the rows.');
+  column(byFour?n-1:n/2)
+}
+for(const size of [8,12,16,20,32,64,128,256]){
+ const btn=document.createElement('button');btn.textContent=size;
+ btn.onclick=()=>choose(String(size));get('sizes').appendChild(btn)
+}
+canvas.onclick=e=>column(Math.max(1,Math.min(n-1,1+Math.floor(((e.clientX-canvas.getBoundingClientRect().left)*1120/canvas.clientWidth-left)/cell))));
+get('pick').oninput=e=>column(+e.target.value);
+get('prev').onclick=()=>column(selected-1);get('next').onclick=()=>column(selected+1);
+get('version').onchange=e=>choose(e.target.value);
+function solve(fixed){
+  let needed=68-count(fixed),free=[];
+  for(const w of [...data.G].reverse())if(needed>=w){needed-=w;free.push(w)}
+  return {ok:needed===0,free:free.reverse()}
+}
+function showCut(fixed){
+  const {ok,free}=solve(fixed);
+  for(const btn of get('choices').children)btn.setAttribute('aria-pressed',String(fixed.includes(+btn.textContent)));
+  get('answer').dataset.missing=ok?'no':'yes';
+  put('answer',ok?'The selected weights total '+count(fixed)+'. Add '+free.join(' + ')+' to reach 68. The other weights also add to 68.':
+      'Missing corner. All eight fixed weights add to 71. Removing 3 would leave 68, but this corner requires all eight.');
+}
+for(const w of data.F){
+  const btn=document.createElement('button');btn.textContent=w;btn.disabled=w===3;
+  btn.onclick=()=>showCut(Array.from(get('choices').children).filter(x=>(x.getAttribute('aria-pressed')==='true')!==(x===btn)).map(x=>+x.textContent));
+  get('choices').appendChild(btn)
+}
+get('all').onclick=()=>showCut(data.F);get('alone').onclick=()=>showCut([3]);get('example').onclick=()=>showCut([3,6,7,12]);
+function depth(){
+  const e=+get('step').value;put('depth',e);put('exp',e);put('power','Power of three = '+(3n**BigInt(e)).toLocaleString('en-GB'))
+}
+get('step').oninput=depth;
+choose('16');showCut([3]);depth();
+</script></html>

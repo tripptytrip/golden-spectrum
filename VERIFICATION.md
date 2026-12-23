@@ -1,8 +1,14 @@
 # Verification and limits
 
-[Golden Spectrum](README.md) · [Progress](PROGRESS.md) · [Hypothesis](HYPOTHESIS.md) · Study plans for [GS54](gs54/plan.md), [GS55](gs55/plan.md), [GS56](gs56/plan.md), [GS57](gs57/plan.md), [GS58](gs58/plan.md), [GS59](gs59/plan.md), [GS60](gs60/plan.md), [GS61](gs61/plan.md), [GS62](gs62/plan.md), [GS63](gs63/plan.md) and [GS64](gs64/plan.md)
+[Golden Spectrum](README.md) · [Progress](PROGRESS.md) · [Hypothesis](HYPOTHESIS.md) · Study plans for [GS54](gs54/plan.md), [GS55](gs55/plan.md), [GS56](gs56/plan.md), [GS57](gs57/plan.md), [GS58](gs58/plan.md), [GS59](gs59/plan.md), [GS60](gs60/plan.md), [GS61](gs61/plan.md), [GS62](gs62/plan.md), [GS63](gs63/plan.md), [GS64](gs64/plan.md) and [GS65](gs65/plan.md)
 
-The eleven folders include source, saved observations, checksums, papers and offline demonstrations. The finite checks require no prime distribution theorem. [GS56, page 17](gs56/local.pdf#page=17) gives the local reduction. GS57 addresses the arithmetic existence question raised on [page 10 of GS55](gs55/four.pdf#page=10).
+The twelve folders include source, saved observations, checksums, papers and offline demonstrations. The finite checks require no prime distribution theorem. [GS56, page 17](gs56/local.pdf#page=17) gives the local reduction. GS57 addresses the arithmetic existence question raised on [page 10 of GS55](gs55/four.pdf#page=10).
+
+## GS65 proof and verification
+
+* [The two constructions](gs65/doubling.py) use the same [triangular determinant argument](gs65/hierarchy.pdf#page=5). The [main checks](gs65/checks.py) compare old entries, new signs, minors, subset sums and projections. These finite calculations illustrate the general proof.
+* [Nine Lean declarations](gs65/lean/Doubling.lean) include the equivalence for the displayed sign matrix and the sorted-weight implication of the converse. The [dependency audit](gs65/lean/checks.txt) and [equation comparison](gs65/lean_model.py) cover those statements. The induction on sign matrices and the depth construction are outside this formalisation.
+* [Six paths](gs65/data/panels.txt) contain 636 panels. The [direct check](gs65/audit.py) computes full determinants and ranks modulo three with python-flint. Full replay reuses the GS62 input, reconstructs columns and counts the [recurrence decisions](gs65/data/observed.txt). The nested blocks are planted in a known order.
 
 ## GS64 proof and verification
 
@@ -92,6 +98,7 @@ The [GS56 enumeration and GS55 witness comparisons](wren/gs56-check/results.md) 
 | GS61 | Seven-bit comparison, distance bounds and smaller minors | The 397 fixed groups are essential to the conclusion. |
 | GS62 | All depths from 0 through 833, the joint tables, and two necessary candidates for 834 | GS63 eliminates one of the two for these fixed groups. |
 | GS63 | Recognition on 834 panels, the maximum profile, the quadratic exclusion and 24 target sums | The fixed maximum is 833 or 834. Other fixed groups can behave differently. |
+| GS65 | Nested balance matrices, the two counterexamples and tests through 256 weights on 401 switches | The converse assumes distinct positive integers, the specified sum, omission of 3 and the singleton split. |
 | GS64 | Missing value criterion, 7,506 exact witnesses and 912 paths of 130 sign changes | The boundary theorem assumes binary place values. The paths use different fixed groups. |
 
 The GS56 fit uses the distinct four-positive sets once each. The later interval contains primes strictly above 300,000,000 through 350,000,000. Summing the pattern counts is a count across three different catalogues. A prime can contribute to more than one catalogue.
@@ -115,6 +122,7 @@ The release manifests cover the files in each study. They were refreshed for the
 
 ## Priorities for independent review
 
+* Check the triangular minor and the unrestricted matching in [GS65, pages 5–8](gs65/hierarchy.pdf#page=5). Check the two projections separately and the row operation in the [depth construction](gs65/hierarchy.pdf#page=11).
 * Check the independence of the six oriented columns on [GS64 page 4](gs64/missing.pdf#page=4), the cofactor comparison, and the unit minor and compensation in the single-sign construction.
 * Check the [GS63 equivalence](gs63/structure.pdf#page=10) in both directions, in particular the common switch, the sign of the cofactor sum, the rank modulo three and the rounding directions in the inequality.
 * Reconstruct [GS62](gs62/through.pdf#page=4) from its primitive cofactor vector, check the signs of the residual minors and verify the two surviving patterns for 834. Compare all recovered exponents with the [larger scrambled table](gs62/data/ladder.json).
