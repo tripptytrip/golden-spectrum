@@ -1,0 +1,3 @@
+Baseline determinant -1
+Group values verified 4533
+Verified 834 Smith forms. Every quotient cyclic, 0 through 833.

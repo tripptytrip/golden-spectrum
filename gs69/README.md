@@ -41,6 +41,10 @@ bash replay.sh
 * Decode additionally compiles the [pair screen](prefix.cpp) and recomputes the complete [answer](data/decoded.json) and [report](data/report.txt) from the anonymous table in a temporary directory. Only the Python reader, column arithmetic, screen and anonymous table go into that calculation.
 * The default also [shuffles the observations](checks.py) and repeats the inference. The separate [scoring program](audit/check.py) then checks the result against the original construction, the digest of the previous [GS68 file](https://github.com/tripptytrip/golden-spectrum/blob/v0.13.0/gs68/data/quartets.json) and 5,466,798 recurrence decisions. See [permutation and error checks](data/checks.txt) and [scores](data/score.txt). The recurrence check is on the same primes and groups used before.
 
+### Optional second calculation
+
+With python-flint 0.9.0 available, run `python3 smith.py` from this directory. [The script](smith.py) shares the ternary relations with the main computation and uses different integer arithmetic. Panel 693 has determinant −1 in the observed basis. Its rows therefore give another integer basis. Once the 397 common rows are set to zero, the last four columns of the inverse suffice. The script solves for them, checks all group values from those four and computes every four-row Smith form directly. [The result](data/smith.txt) agrees at all 834 depths. The standard replay has no dependency on this library.
+
 ### File format
 
 [anonymous.json](inputs/anonymous.json) has just two fields. Each string in `groups` encodes the equal-answer classes in first-occurrence order across tests. Each entry in `panels` is a sorted list of group positions. With the full repository, regenerate it using `python3 prepare.py ../gs62/data/ladder.json copy.json` and compare using `cmp copy.json inputs/anonymous.json`.
