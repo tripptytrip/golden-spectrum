@@ -21,6 +21,12 @@ We kept the 401 catalogue factors and the same 402 testing primes. We chose new 
 
 > **Research status** · AI-assisted working paper for independent review. The local plan targeted 832. The additional depth and complete interval were exploratory. [Five Lean declarations](gs62/lean/Orientation.lean) verify parts of the argument. [Scope and verification](VERIFICATION.md#gs62-proof-and-verification)
 
+### A practical test for linear solvers
+
+[Try the GS62 benchmark](benchmarks/gs62/README.md) · [Known answers](benchmarks/gs62/probe.py) · [Mixed-precision results](benchmarks/gs62/variants.csv)
+
+A fixed right-hand side and just four changing columns give four exact answers that divide by three at each step. We checked all 834 systems in rational arithmetic. In a CPU trial, a mixed-precision solver switched to double precision on 39 of 54 selected GS62 cases and none of 54 matched controls. The [technical supplement](benchmarks/gs62/README.md) includes the generator and a check of the fallback rule. It was added after v0.7.0. Get it from the current branch.
+
 ## GS61 · Why the last four rows stop at 831
 
 **All eighteen remaining patterns are excluded.** With the [397 specified groups](gs61/ceiling.pdf#page=2) fixed, the largest depth is exactly **831**. This holds even when adding more than four groups. GS62 changes those fixed groups and raises the global lower bound to 833.

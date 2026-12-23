@@ -4,6 +4,10 @@
 
 The nine folders include source, saved observations, checksums, papers and offline demonstrations. The finite checks require no prime distribution theorem. [GS56, page 17](gs56/local.pdf#page=17) gives the local reduction. GS57 addresses the arithmetic existence question raised on [page 10 of GS55](gs55/four.pdf#page=10).
 
+## GS62 solver supplement
+
+Run `bash benchmarks/gs62/replay.sh` on the current branch. This separate check verifies the answer formula, the compact copies of the inputs and the recorded summaries. The [optional modes](benchmarks/gs62/README.md#reproduce) repeat rational and numerical experiments. The calculations use a single coordinate for scoring and 54 selected depths for the comparison. The local [follow-up plan](benchmarks/gs62/plan.md) fixed a test of reordered systems after seeing the first measurements. The variants share the underlying matrices. Results depend on the software and machine. The data do not measure accuracy on production workloads. The v0.7.0 release and the original GS62 files are unchanged.
+
 ## GS62 proof and verification
 
 * [The construction](gs62/through.pdf#page=3) uses the GS60 permutation and a new choice of signs. The [certificate](gs62/certificate.py) checks the cofactor scale, 834 exact sums and the signed minors giving the weights. [The bounds for 834](gs62/through.pdf#page=9) require the new common groups. The 841 upper bound applies to all 401-switch panels.

@@ -1,0 +1,10 @@
+All 834 systems are nonsingular and have the claimed four components.
+All four reduced denominators equal the chosen power of three.
+Full solution exceeds binary64 range in at least one coordinate at depths 0 through 183.
+residual within 1 ppm 20 over 1 percent 25 opposite signs 9
+comparison within 1 ppm 21 over 1 percent 26 opposite signs 8
+paired within 1 ppm 54 over 1 percent 0 opposite signs 0
+GS62 mixed precision, retries 39 misses at 1 ppm 33
+control mixed precision, retries 0 misses at 1 ppm 0
+216 variants {'exact_retry': 159, 'direct_miss': 136, 'policy_miss': 0}
+Largest relative error accepted without retry 2.769143760924384e-08

@@ -2,6 +2,10 @@
 
 [Project overview](README.md) · [Current paper](gs62/through.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
 
+## 23 December 2026 · GS62 supplement · Testing linear solvers
+
+[Four known outputs](benchmarks/gs62/README.md) follow from the digit identity on page 5 of GS62. A [small generator](benchmarks/gs62/probe.py) exports each binary system in Matrix Market format. Exact rational solves confirmed the 3,336 predicted coordinates. The study also compares a CPU mixed-precision routine on 54 pairs of systems and checks an exploratory decision rule on 216 reordered variants. The [scope](VERIFICATION.md#gs62-solver-supplement) describes the shared inputs and limits.
+
 ## 23 December 2026 · [v0.7.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.7.0) · Every depth through 833
 
 [GS62](gs62/README.md) answers the question left by GS61. Changing the signs before making the binary matrix gave us **832 and 833**. Keeping the new 397 groups and varying four others then gave us every smaller depth as well.
