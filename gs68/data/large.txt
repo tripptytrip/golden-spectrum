@@ -1,0 +1,15 @@
+401 699 groups 842994 recurrence answers checked
+First 552 groups. Only 150 independent four-term rows, need 151
+Groups 699 including 411 across panels. Independent short equations 298
+Depth 1 level sizes 626
+Depth 2 level sizes 658 615
+Depth 3 level sizes 658 647 605
+Depth 4 level sizes 658 647 636 595
+Depth 5 level sizes 658 647 636 625 585
+Depth 6 level sizes 658 647 636 625 614 575
+Depth 7 level sizes 658 647 636 625 614 603 565
+Depth 8 level sizes 658 647 636 625 614 603 592 555
+Depth 9 level sizes 658 647 636 625 614 603 592 581 545
+Depth 10 level sizes 658 647 636 625 614 603 592 581 570 535
+Depth 11 level sizes 658 647 636 625 614 603 592 581 570 559 532
+All lifts agree up to one unit per panel. 46134 group-level checks.

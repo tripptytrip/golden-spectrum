@@ -1,6 +1,14 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs67/visible.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs68/directions.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 23 December 2026 · [v0.13.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.13.0) · Successive directions from prime agreements
+
+[GS68](gs68/README.md) recovers a six-level chain of partial and complete responses on a deliberately selected 15-switch catalogue. A separate set of sixteen primes recovers the available directions. The [finite checks](gs68/data/six.txt) cover 16,384 groups.
+
+* Under a complete chain hypothesis, 21 pair counts determine the anonymous shape. [The two controls](gs68/directions.pdf#page=14) show that even a spanning sample can be ambiguous.
+* [An integer lifting certificate](gs68/directions.pdf#page=6) works directly on equality classes. It recovers all [eleven tripling depths](gs68/data/large.txt) in the GS66 construction with 699 measured groups.
+* On the larger [GS62 table](gs68/data/long.txt) the decoder locates all 800 unmarked references. It recovers the common coordinate of the deepest panel modulo 3 to the power 833 and identifies the minimum four weights in the first two quartets.
 
 ## 23 December 2026 · [v0.12.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.12.0) · What a prime sees at the missing corner
 

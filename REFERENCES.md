@@ -1,8 +1,12 @@
 # Related work and terminology
 
-[Golden Spectrum](README.md) · [GS67 paper](gs67/visible.pdf) · [GS66 paper](gs66/gap.pdf) · [GS65 paper](gs65/hierarchy.pdf) · [GS64 paper](gs64/missing.pdf) · [GS63 paper](gs63/structure.pdf) · [GS62 paper](gs62/through.pdf) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
+[Golden Spectrum](README.md) · [GS68 paper](gs68/directions.pdf) · [GS67 paper](gs67/visible.pdf) · [GS66 paper](gs66/gap.pdf) · [GS65 paper](gs65/hierarchy.pdf) · [GS64 paper](gs64/missing.pdf) · [GS63 paper](gs63/structure.pdf) · [GS62 paper](gs62/through.pdf) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
 
 This is a targeted comparison with established results. A full search for prior work on the combined theorem remains open.
+
+## Successive directions in GS68
+
+[GS68](gs68/directions.pdf) uses the [classification in GS67](gs67/visible.pdf#page=8), elementary rank and lifting arguments, and the Smith description of a finite integer cokernel. The large test recovers the [GS59 path](gs59/depth.pdf#page=6) from four-term relations and applies the [GS62 joint reduction](gs62/through.pdf#page=8). The experiments address identifiability on specified tables. Priority has not been established.
 
 ## Prime responses in GS67
 

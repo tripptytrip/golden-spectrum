@@ -1,0 +1,22 @@
+Seven shuffled prime rows. Pair totals only
+- 60 60 60 60 60 25
+60 - 1822 205 1822 608 25
+60 1822 - 205 5464 608 25
+60 205 205 - 205 205 25
+60 1822 5464 205 - 608 25
+60 608 608 205 608 - 25
+25 25 25 25 25 25 -
+Recovered support sizes and final overlap 16384 5464 1822 608 205 60 25
+Sign panel rank 14, index 729. Common groups 25
+Independent training. All 729 residues seen. Lift correct up to one unit.
+811 level 0 misses 0 same 5464 changed 10920
+919 level 1 misses 10920 same 1822 changed 3642
+21871 level 2 misses 14562 same 608 changed 1214
+2659879 level 3 misses 15776 same 205 changed 403
+18445159 level 4 misses 16179 same 60 changed 145
+101419939 level 5 misses 16324 same 25 changed 35
+Matched 98304 corrections and misses with one common sign for all six levels.
+GS67 recovered depth 1 sets 43
+GS67 recovered depth 2 sets 44 15
+Equal pair totals and hit counts for two inequivalent tables. Locus test rejects the impostor.
+Two spanning nine-group tables, depths 1 and 2, identical sets of 6561 full words.

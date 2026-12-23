@@ -1,8 +1,14 @@
 # Verification and limits
 
-[Golden Spectrum](README.md) · [Progress](PROGRESS.md) · [Hypothesis](HYPOTHESIS.md) · Study plans for [GS54](gs54/plan.md), [GS55](gs55/plan.md), [GS56](gs56/plan.md), [GS57](gs57/plan.md), [GS58](gs58/plan.md), [GS59](gs59/plan.md), [GS60](gs60/plan.md), [GS61](gs61/plan.md), [GS62](gs62/plan.md), [GS63](gs63/plan.md), [GS64](gs64/plan.md), [GS65](gs65/plan.md), [GS66](gs66/plan.md) and [GS67](gs67/plan.md)
+[Golden Spectrum](README.md) · [Progress](PROGRESS.md) · [Hypothesis](HYPOTHESIS.md) · Study plans for [GS54](gs54/plan.md), [GS55](gs55/plan.md), [GS56](gs56/plan.md), [GS57](gs57/plan.md), [GS58](gs58/plan.md), [GS59](gs59/plan.md), [GS60](gs60/plan.md), [GS61](gs61/plan.md), [GS62](gs62/plan.md), [GS63](gs63/plan.md), [GS64](gs64/plan.md), [GS65](gs65/plan.md), [GS66](gs66/plan.md), [GS67](gs67/plan.md) and [GS68](gs68/plan.md)
 
-The fourteen folders include source, saved observations, checksums, papers and offline demonstrations. The finite checks require no prime distribution theorem. [GS56, page 17](gs56/local.pdf#page=17) gives the local reduction. GS57 addresses the arithmetic existence question raised on [page 10 of GS55](gs55/four.pdf#page=10).
+The fifteen folders include source, saved observations, checksums, papers and offline demonstrations. The finite checks require no prime distribution theorem. [GS56, page 17](gs56/local.pdf#page=17) gives the local reduction. GS57 addresses the arithmetic existence question raised on [page 10 of GS55](gs55/four.pdf#page=10).
+
+## GS68 proof and verification
+
+* The [pair-count theorem](gs68/directions.pdf#page=4) needs a complete strict chain. Located partitions carry more information. The [Lean checks](gs68/lean/Agreement.lean) cover parts of the count theorem, the four signs and a local lifting identity. The general reconstruction and computation are outside the [audit](gs68/lean/checks.txt).
+* [The targeted catalogue](gs68/find.cpp) was selected to make six levels appear together. The [recurrence check](gs68/collect.py) regenerates all 23 rows covering the 16,384 groups. [The decoder](gs68/blind.py) recovers the quotient coordinate with all seven chain records withheld, given the panel positions and equality partitions from the other primes.
+* [The smaller 401-switch run](gs68/large.py) loses one required equation on the first 552 groups. After additional measurements the 699 groups pass. [The larger run](gs68/long.py) reconstructs the signs internally after discovering references. Only the first seven layers have individual representatives in the sample. Signed sums of four measured values witness each of the 833 layers in the recovered coordinate.
 
 ## GS67 proof and verification
 
@@ -110,6 +116,7 @@ The [GS56 enumeration and GS55 witness comparisons](wren/gs56-check/results.md) 
 | GS61 | Seven-bit comparison, distance bounds and smaller minors | The 397 fixed groups are essential to the conclusion. |
 | GS62 | All depths from 0 through 833, the joint tables, and two necessary candidates for 834 | GS63 eliminates one of the two for these fixed groups. |
 | GS63 | Recognition on 834 panels, the maximum profile, the quadratic exclusion and 24 target sums | The fixed maximum is 833 or 834. Other fixed groups can behave differently. |
+| GS68 | Chain counts, integer lifting, unmarked path, signed sums | A spanning sample alone can be ambiguous. The weight minimum concerns two specific quartets. |
 | GS67 | Index-three support test, higher levels and 255 relation counts | The agreement fraction depends on the lost direction. The optimal query bound assumes a known cyclic panel and all levels populated. |
 | GS66 | Pairing theorem, gap census, 255 panels and prime observations | The identity with the gap requires the closest column and the specified cofactor scale. |
 | GS65 | Nested balance matrices, the two counterexamples and tests through 256 weights on 401 switches | The converse assumes distinct positive integers, the specified sum, omission of 3 and the singleton split. |
@@ -136,6 +143,7 @@ The release manifests cover the files in each study. They were refreshed for the
 
 ## Priorities for independent review
 
+* Check the [rank certificate](gs68/directions.pdf#page=6), [pair counterexample](gs68/directions.pdf#page=4) and the exact [weight search](gs68/directions.pdf#page=13).
 * Check the [index-three converse](gs67/visible.pdf#page=4) and the classification for a [cyclic quotient](gs67/visible.pdf#page=8). The lower bound on observation count concerns the finite model.
 * Check the first-hole argument and the count of partitions on [GS66 pages 3–6](gs66/gap.pdf#page=3). Verify the minor in the [multiplier construction](gs66/gap.pdf#page=11).
 * Check the triangular minor and the unrestricted matching in [GS65, pages 5–8](gs65/hierarchy.pdf#page=5). Check the two projections separately and the row operation in the [depth construction](gs65/hierarchy.pdf#page=11).

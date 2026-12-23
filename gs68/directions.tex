@@ -1,0 +1,361 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Successive directions from prime agreements},pdfsubject={What survives when the coordinates and member names disappear}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 68}
+\fancyhead[R]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_3}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\mathsf{T}}
+\newcommand{\old}[2]{\href{https://github.com/tripptytrip/golden-spectrum/blob/v0.12.0/gs#1/#2.pdf}{GS#1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\abs}[1]{\left|#1\right|}
+
+\newcommand{\sums}{\mathcal{S}}
+\tagline{01 \quad AN INVERSE PROBLEM \quad / \quad ROWAN}
+\headline{Successive directions from prime agreements}
+Suppose we erase the prime values, the names of the three sequences in every group and the switch coordinates. Can we recover the successive directions that disappeared when we looked at just one panel of groups?
+
+\lead{\textbf{Yes, with enough comparisons.} Seven primes on a deliberately chosen catalogue show six consecutive layers. The 21 pairwise agreement totals recover their order and sizes under a precise sampling condition. A separate set of sixteen full prime responses recovers the directions themselves, with one common choice of sign across the six layers.}
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+Prime & Groups reached & Agrees with 19 & Differs from 19\\\midrule
+19 & 16,384 & 16,384 & 0\\
+811 & 16,384 & 5,464 & 10,920\\
+919 & 5,464 & 1,822 & 3,642\\
+21,871 & 1,822 & 608 & 1,214\\
+2,659,879 & 608 & 205 & 403\\
+18,445,159 & 205 & 60 & 145\\
+101,419,939 & 60 & 25 & 35\\\bottomrule
+\end{tabular}
+\end{center}
+
+Each new prime reaches \emph{exactly} the groups on which its predecessor agrees with 19. At the other groups it misses all three sequences. The table counts differences only where both primes choose a member. We checked all 16,384 groups by recurrence.
+
+\topic{Two larger tests}
+On 401 switches, four-group relations suffice to recover eleven successive directions without reconstructing the switch coordinates. On a different table we infer the coordinates internally and recover one direction modulo $3^{833}$. Only the first seven layers are individually represented among those measured groups. Signed sums of four measured groups distinguish all 833 layers.
+
+\remark{23 December 2026. AI-assisted working paper for independent review. The large examples reuse the GS62 testing primes. The depth-833 result is a reconstruction from their joint answers. It does not require or exhibit 833 different partial primes.}
+
+\startpage{02 \quad WHAT REMAINS AFTER ERASURE}{Three kinds of observation}
+In the independent catalogues of \old{57}{maximum}, a group contains three sequences with recurrence $v_{k+2}=18v_{k+1}-v_k$. Each group is indexed by a sign row $s\in\{\pm1\}^n$, with $s$ and $-s$ identified. Reversal changes the member name $u$ to $-u$ in $\F$. We use primes choosing at most one member of each group. A choice means that the prime divides a term. A miss means it divides no term in any member.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}p{29mm}XX@{}}\toprule
+Data & Information supplied & What we infer\\\midrule
+Pair totals & For each pair, how often they choose the same member. No group identities. & Layer sizes and test order under the chain hypothesis on page 3.\\[2pt]
+Located agreements & At each group, which tests miss and which give equal answers. & The actual nested sets and where each first change occurs.\\[2pt]
+Full comparisons & At each group, the partition of a spanning set of full tests by equality. A panel is specified by its group positions. & The depth and a common coordinate for every layer, with the certificate on page 6.\\\bottomrule
+\end{tabularx}
+\end{center}
+A full test chooses a member everywhere. In the last experiment, the observer is told which groups to study and can track the same anonymous tests between groups. No adjacency, distances, signs, original group order or labelled reference groups are supplied.
+
+\topic{The geometric object being recovered}
+The lattice $L_0$ generated by all sign rows consists of integer rows with common parity, since it contains all $2e_i$ and the all-ones row. Let $L$ be the lattice generated by the rows of a nonsingular square panel $M$. First suppose
+\[
+               L_0/L\simeq\Z/3^a,\qquad a\ge1 .
+\]
+Write $\lambda$ for any such quotient coordinate. For each $j$ from 0 to $a-1$ the invisible direction at level $j$ is the next digit on the part where the preceding digits vanish,
+\[
+ K_j=\{[s]:3^j\mid\lambda(s)\},\qquad
+ d_j(s)=\lambda(s)/3^j\bmod3\quad([s]\in K_j).
+\]
+Define $K_a$ in the same way. Every panel row lies in $K_a$. The zero set of $d_j$ in $K_j$ is $K_{j+1}$. We use the same notation for the restriction to measured groups.
+
+\startpage{03 \quad WHAT THE PRIMES REVEAL}{The chain hypothesis}
+Fix one full prime response $F$. Consider distinct responses agreeing with $F$ on the panel. From \old{67}{visible}, pages 2 and 8, they have a particularly simple description. Besides $F$ itself there are at most two alternatives at each level $j=0,\ldots,a-1$. They miss outside $K_j$. On $K_j$ their answers are
+\[
+                           F(s)+\delta\,d_j(s),\qquad \delta=\pm1 .
+\]
+
+\topic{Reason}
+For a prime choosing a unique member somewhere there is an additive map $f:L_0\to C$ into a cyclic group and an element $b$ of order three. A hit at $u$ means $f(s)=bu$. A full word is linear in $s$ modulo three since it is linear on the doubled coordinate vectors and two is invertible modulo three.
+
+Thus $f-bF$ vanishes on $L$. Its value $\Delta$ on a generator of $L_0/L$ has order dividing $3^a$. If it is nonzero, write its order as $3^{j+1}$. Then $3^j\Delta=b\delta$ since $\av b$ is the whole subgroup killed by three. The value $\lambda(s)\Delta$ lies in $\av b$ precisely when $3^j$ divides $\lambda(s)$. This proves the displayed rule. The argument concerns each actual response and needs no density theorem.
+
+\topic{Which tests must be present?}
+Take $F$ and one alternative $P_j$ per level. Both $F$ and $P_0$ are full. Assume the measured groups include at least one member of each $K_j\setminus K_{j+1}$. Put $m_j=|K_j|$, so $m_0>m_1>\cdots>m_a$. The observer knows the number $m_0$ of groups and gets these $a+1$ records in an unknown order.
+
+\lead{At a group of height $h<a$, meaning it lies in $K_h\setminus K_{h+1}$, all earlier records agree with $F$, record $P_h$ gives a different answer, and every later one misses. On $K_a$ all agree.}
+
+\remark{This is a sampling condition. Some collections of primes omit levels. Other samples contain both alternatives at a level or come from different panel words. The next theorem assumes the stated sampling condition. Later sections need no partial witnesses.}
+
+\startpage{04 \quad PAIR TOTALS}{What 21 numbers determine}
+Number $F$ by 0 and $P_j$ by $j+1$. For $i<k$, let $T_{ik}$ count the groups where both choose the same member. Joint misses do not count. In a chain as on page 3,
+\[
+                         T_{ik}=m_k\quad(i<k).
+\]
+Indeed the later record misses below height $k-1$, differs at that height and agrees with every earlier one above it. Thus the distinct totals in decreasing order are $m_1,\ldots,m_a$. The largest off-diagonal entry in each row is $m_{\max(i,1)}$. This recovers the order up to swapping the two full records.
+
+Here is the actual shuffled input. The letters are arbitrary test identifiers.
+\begin{center}\small
+\begin{tabular}{@{}crrrrrrr@{}}\toprule
+ & A & B & C & D & E & F & G\\\midrule
+A & -- & 60 & 60 & 60 & 60 & 60 & 25\\
+B & 60 & -- & 1822 & 205 & 1822 & 608 & 25\\
+C & 60 & 1822 & -- & 205 & 5464 & 608 & 25\\
+D & 60 & 205 & 205 & -- & 205 & 205 & 25\\
+E & 60 & 1822 & 5464 & 205 & -- & 608 & 25\\
+F & 60 & 608 & 608 & 205 & 608 & -- & 25\\
+G & 25 & 25 & 25 & 25 & 25 & 25 & --\\\bottomrule
+\end{tabular}
+\end{center}
+C and E are the two full records. The remaining order is B, F, D, A, G. Subtract successive sizes to recover the counts at exact heights. Each height determines a unique pattern of equality and misses up to renaming the members. Consequently the totals recover the anonymous table up to permutations of groups and local names. They cannot place a particular group at a height. Located agreements do that directly, by the rule on page 3.
+
+\topic{Why the hypothesis matters}
+Compare the three words \texttt{0000}, \texttt{0011}, \texttt{01--} with \texttt{0000}, \texttt{0011}, \texttt{0-2-}. Both have hit counts $4,4,2$ and agreement totals $2,1,1$. The first follows the chain rule. In the second the third row hits a group where the first two disagree. No renaming changes that fact.
+
+\lead{Pair totals recover the shape of a complete chain. Even adding the hit counts cannot certify the chain assumption against an arbitrary table.}
+
+\startpage{05 \quad THE SECOND EXPERIMENT}{Recovering a direction without partial primes}
+Now withhold every record from page 1. Use a separate set of full responses and the positions of the panel. We will predict the entire sequence of directions. The first step is to recover integer equations from equality alone.
+
+\topic{From partitions to ternary columns}
+At each group assign the classes of equal answers numbers in order of first appearance. Complete any unused names arbitrarily. Every permutation of three names is affine, $u\mapsto\alpha_i u+\beta_i$, with $\alpha_i=\pm1$. Subtract the first full response from all the others. Translation disappears. If the true sign rows are $s_i$, the observed column at group $i$ now has the form
+\[
+                       c_i=Vt_i^\tr,\qquad t_i=\alpha_i s_i.
+\]
+Here $V$ stacks the full coefficient differences. Assume the columns $c_i$ span dimension $n$, the panel size and switch count. Thus $V$ has rank $n$ and is injective. This is directly testable on the response table under the stated dimension assumption.
+
+\topic{Why exactly four works}
+Look for four distinct groups and signs $\eta_i=\pm1$ such that $\sum\eta_i c_i=0$ modulo three. Injectivity forces the same modular equation on the unknown $t_i$. In each coordinate a signed sum of four signs can only be
+\[
+                                -4,\ -2,\ 0,\ 2,\ 4 .
+\]
+Only zero is divisible by three. Consequently
+\[
+                     \sum\eta_i c_i=0\pmod3
+                     \quad\Longleftrightarrow\quad
+                     \sum\eta_i t_i=0\quad\text{over }\Z.
+\]
+Six signs would allow a sum of six. A modular dependence of arbitrary length cannot be promoted this way.
+
+\topic{Finding the equations}
+Compare all $c_i+c_j$ and $c_i-c_j$ for distinct pairs, identifying a vector with its negative and retaining the sign used. Matching pairs give the equations. For one bucket of equal sums it suffices to subtract its first entry from each other entry to span all pairwise differences.
+
+\lead{The decoder on pages 6--10 only works with the partitions, the resulting equations and the panel positions. It neither receives nor computes the sign matrix.}
+
+\startpage{06 \quad AN EXACT CERTIFICATE}{When the equations suffice}
+Suppose there are $m$ measured groups. Let $S$ be their unknown $m\times n$ matrix of oriented rows $t_i$. Let $R$ have the observed signed four-term relations as rows. We require the two observable ranks
+\[
+             \rk_{\F}\{c_i\}=n,\qquad \rk_{\F} R=m-n .
+\]
+Select $m-n$ independent relations. For every $q=3^k$ the solutions of $Rx=0\bmod q$ are exactly the vectors $Su\bmod q$, each for a unique $u$.
+
+\topic{Proof}
+The matrix $S$ has an $n$-row minor prime to three, so the map $u\mapsto Su$ is injective modulo every $q$. Each image belongs to the kernel by the integer identity $RS=0$. The kernel has exactly $q^n$ elements since a unit minor of $R$ allows $m-n$ variables to be solved uniquely from the rest. The two sizes coincide. \hfill$\square$
+
+\topic{Add the panel}
+Append the equations $x_i=0$ at the $n$ panel positions, giving a square matrix $B$ of size $m$. Its solutions modulo $q$ are in bijection with the kernel of the panel matrix $M$ modulo $q$. The individual orientations do not affect these zero conditions. Assume $B$ has rank $m-1$ modulo three and the panel is nonsingular. This means exactly one Smith entry of $M$ is divisible by three. Write $a$ for its exponent.
+
+For $k\le a$ the kernel is cyclic of order $3^k$, generated by a vector that is nonzero modulo three. For $k>a$ all solutions vanish modulo three. To see this, put $M$ in Smith form. All but one coordinate vanish. The remaining coordinate $y$ satisfies $3^a y=0\bmod 3^k$, after removing a unit.
+
+\lead{Choose an index $b$ where a nonzero solution modulo three is nonzero. Add $x_b=1$. Precisely one solution exists at each power through $3^a$, and none at $3^{a+1}$. The first failed extension certifies the depth.}
+
+\remark{The rank certificate works for the three-primary part even if the index has other factors. For the full prime-response interpretation on page 3 we use the pure cyclic index hypothesis. A shortfall of four-term equations leaves this test inconclusive.}
+
+\startpage{07 \quad THE SUCCESSIVE DIRECTIONS}{What an agreement can carry}
+Suppose $x$ is the current normalised vector modulo $q=3^k$. Use any integer representatives. All extensions to $3q$ have the form $x+qz$. They satisfy
+\[
+                    Bz=-Bx/q\pmod3,\qquad
+                    z_b=(1-x_b)/q\pmod3 .
+\]
+The right sides are integral. This follows by substituting and dividing by $q$. The coefficient matrix never changes. A single elimination modulo three therefore serves all steps. The equality classes contain the extra information through the integer equations on page 5.
+
+\topic{Why the answer has just one scale}
+The final $x$ is the evaluation of a homomorphism $L_0/L\to\Z/3^a$ on the oriented rows. Indeed $x=Su$ and the panel equations say this linear form vanishes on $L$. Conversely a homomorphism on $L_0$ to an odd cyclic group extends to $\Z^n$ by assigning $e_i$ half the image of $2e_i$. With the pure cyclic hypothesis, primitivity makes the homomorphism an isomorphism.
+
+Two quotient coordinates differ by multiplication by one unit $v$ modulo $3^a$. If $3^j\mid x_i$ then
+\[
+                 (v x_i)/3^j\bmod3=(v\bmod3)(x_i/3^j\bmod3).
+\]
+The same sign multiplies \emph{every} direction. Changing the local labelling also changes the orientation of that group. All comparisons are made in the chosen equality classes.
+
+\topic{What cannot be recovered}
+At a group with nonzero next digit the two possible adjustments are opposites. The training table determines this pair. It cannot choose which adjustment a newly arriving prime will make from the panel alone. One observation where the adjustments differ settles that choice if the level is known.
+
+\lead{The unit is a freedom in choosing a generator. Individual primes can independently choose either sign. The fact that a single sign matches all six particular witnesses on page 1 is a feature of their construction.}
+
+\remark{As an optional extension step, an extra column joined to three solved columns by a four-term relation inherits its value immediately by the integer identity. This supports recovery over thousands of groups without one large elimination.}
+
+\startpage{08 \quad SIX ACTUAL LAYERS}{How the catalogue was selected}
+We designed the factors to make consecutive levels observable simultaneously. First a five-level pilot worked. We added a sixth condition and searched again. This is an existence example, with no implication about typical catalogues or frequencies.
+
+\topic{A reproducible prescription}
+For the six testing primes $p_j$ below set $p_j-1=6h_j 3^{j+1}$. Choose a square root of five in the field and a phase $z_j$ of order $3^{j+1}$. The integers used are in \code{find.cpp}. For each potential factor $Q=t^2-5r^2$ look for a single $A$ modulo 729 satisfying, at all six primes,
+\[
+       (t+r\sqrt5)^{6h_j}=z_j^A(t-r\sqrt5)^{6h_j}\pmod{p_j}.
+\]
+The search tests three lifts of the preceding residue at each step. It uses positive $t,r$ of opposite parity with $3r\le t$ and keeps distinct prime norms. Of 18 successful factors we use the first 15. The columns of \code{inputs/factors.txt} give $Q,t,r,A$. The six $(p_j,h_j)$ are
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+811 & 919 & 21,871 & 2,659,879 & 18,445,159 & 101,419,939\\
+45 & 17 & 135 & 5,473 & 12,651 & 23,187\\\bottomrule
+\end{tabular}
+\end{center}
+For a sign row $s$ write $t(s)=\sum_i A_i s_i$. The prescribed record at $p_j$ is a miss unless $3^j\mid t(s)$ and otherwise the choice $-t(s)/3^j\bmod3$. We check those prescriptions against the actual recurrence on every group. Thus the proof of the finite example does not rely on the design formula.
+
+\topic{Certify the index}
+The 25 common groups are exactly the zeros of $t$ modulo 729. A selection of 15 of these has determinant magnitude $2^{14}3^6$ and rank 14 modulo three. The indices are in \code{collect.py}. We checked the first six reproducibly drawn subsets in order, accepting the sixth. The all-sign lattice has index $2^{14}$. As some $A_i$ is a unit, evaluation of $t$ on $2e_i$ shows surjectivity. Hence the panel lattice is exactly the kernel of $t$ modulo 729.
+
+\lead{The power $3^6$ is present in both the prime responses and the integer panel. The decoder receives neither the coefficients $A_i$ nor the index.}
+
+\startpage{09 \quad THE HELD-OUT COMPARISON}{Six directions from sixteen other primes}
+For clarity, the recurrence check uses $\epsilon=2+\sqrt5$ and
+\[
+  z=\Big(\prod_i(t_i+s_i r_i\sqrt5)\Big)^3 h_u,\quad
+  (h_0,h_1,h_2)=(1,1+\sqrt5,3+\sqrt5),\quad
+  U(t+r\sqrt5)=t^2+5tr+5r^2 .
+\]
+Start at $(U(z),U(\epsilon z))$. The forward map on consecutive terms is $(x,y)\mapsto(y,18y-x)$. Iterate the inverse from the line of $(0,1)$ modulo $p$ until it returns. An initial pair gives a hit exactly when its line belongs to this orbit. This checks all three members of each group using the recurrence alone.
+
+\topic{Keep the two prime samples separate}
+Sixteen full primes from 1,279 to 13,591 were selected greedily for affine independence, excluding all seven on page 1. Their full status was checked on every group. We shuffled groups and permuted the names independently in each group. Then we retained only the equality partitions of these sixteen tests and the fifteen panel positions.
+
+For efficiency the calculation starts with the panel and the first 512 shuffled groups. The four-term certificate passes. Every remaining group has a four-term relation to three solved groups. The recovered depth is six. The coordinate agrees with $t(s)$ on all 16,384 groups up to the chosen local orientations and a single unit modulo 729. Every residue occurs in the normalised output.
+
+We then opened the seven reserved rows. Subtract prime 19's choice at each group and compare the resulting corrections and misses with the successive directions. The six records give $6\cdot16{,}384=98{,}304$ matches with a single common sign. There were $23\cdot3\cdot16{,}384=1{,}130{,}496$ yes-or-no recurrence checks in total.
+
+\topic{Control on the earlier catalogue}
+On the two eight-switch panels of \old{67}{visible}, nine full prime responses alone recover depths one and two, respectively. At depth one there are 43 zeros. At depth two there are 44 and then 15. The withheld partial prime $117{,}753{,}211$ gives exactly the second correction up to sign on those 44 groups.
+
+\lead{The sixteen other primes supplied no partial records at all. In this example, knowing how complete responses agree suffices to predict which corrections are available to partial responses.}
+
+\startpage{10 \quad ELEVEN LAYERS}{How much evidence is enough?}
+We reused the 402 complete testing primes and the gap-three tripling panels on 401 switches from \old{66}{gap} and \old{67}{visible}. Each step changes one sign. The eleven panels together contain 411 groups. We gave the decoder all eleven lists in scrambled order. It received just the equality partitions of the full responses, including some additional measured groups without labels indicating their role.
+
+\topic{A failed certificate}
+The original measurement design had 552 groups. It added selected single switches around an anchor and partial flips building the panel groups on the active coordinates of the tripling path. Only 150 independent four-term equations were found. The certificate requires $552-401=151$. The decoder abstained. This shortfall proves no general impossibility.
+
+\topic{Closing the equations}
+For each inactive multiplier block of GS66 the support defining its controller and the support defining its next power cover that step's positions disjointly. Include the groups obtained on successively reversing these disjoint sets, the padding positions, and finally the active singletons. The last row reverses the entire anchor and thus represents the same group. This construction selected the measurements. The sets, order and anchor were hidden from the decoder.
+
+There are now 699 groups. The decoder finds 298 independent short equations, precisely $699-401$. All eleven depths, from one through eleven, are recovered by the lifting algorithm. We compared every value with the independent coefficient calculation in \code{large.py}, which uses the support equations and the original 15-column balanced block. All 46,134 group-level entries agree up to one unit per panel.
+
+\begin{center}\small
+\begin{tabular}{@{}r|rrrrrrrrrrr@{}}\toprule
+$j$ &1&2&3&4&5&6&7&8&9&10&11\\\midrule
+$|K_j|$ &658&647&636&625&614&603&592&581&570&559&532\\\bottomrule
+\end{tabular}
+\end{center}
+These are the counts on the measured groups for the last panel. Starting with 699, every decrease is strict. The full replay checked $699\cdot402\cdot3=842{,}994$ recurrence decisions.
+
+\lead{Every successive direction has a nonzero entry on a measured group in this experiment. The sample was designed to have useful relations. At the inference stage the groups were anonymous.}
+
+\startpage{11 \quad THE LONG EXPERIMENT}{Removing the 800 reference labels}
+The depth-833 example of \old{62}{through} poses a different problem. The table has 4,533 groups, 402 full testing primes and 834 unordered lists of 401 groups. All lists have 397 groups in common. We kept the partitions and lists, dropping all other labels including the 800 reference markers. We asked for the quotient coordinate of the deepest panel.
+
+\topic{Recover the path}
+Search the entire table for the four-term equations of page 5, ignoring the panel lists for this step. Of all pair comparisons, exactly 399 distinct four-group supports survive. Their union contains 800 groups. One group occurs in all 399. Removing it leaves a path of triples, each sharing one vertex with the next. We check this structure by following the equations and counting the resulting forms.
+
+To recall the method of \old{59}{depth}, take linear combinations of the centred full words that are nowhere zero on this union. Fix the common group's value to $+1$. On the first triple try all eight sign assignments and retain those satisfying its equation. Each successive triple introduces two unknown signs. Try all four extensions. The count grows from 3 to 401. The 399 relations are independent since each introduces new entries. The restricted rank is 401, so these equations describe all restrictions of the difference space. Each form extends uniquely through the whole observation table.
+
+The coordinate sign functions necessarily occur among these nowhere-zero lines. There are 401 distinct such coordinates by the rank check, so this enumeration identifies exactly those lines. The recovered orientations are determined by the partition encoding. We can now use the GS62 integer calculation, with arbitrary column signs and ordering.
+
+\topic{Why this is a separate experiment}
+The 399 equations cover only a small part of the table. They fall far short of the $4{,}533-401$ required by page 6. Here the decoder infers sign coordinates internally. It starts from equality alone and uses the panel lists to specify the matrices. It receives no planted reference labels, coefficient vectors or intended exponents.
+
+\lead{Only after decoding did we compare the 800 discovered positions with the old reference key. All matched. This path is a property of the selected table. An arbitrary collection of groups need not contain one.}
+
+\startpage{12 \quad A COMMON COORDINATE}{Lifting through 833 powers}
+Normalise the inferred signs at one common group, make the last sign of each group positive and convert the remaining 400 coordinates to bits. The anchor becomes zero. Subtracting the original anchor row and removing a factor of two per row justifies this conversion over odd moduli.
+
+After permuting columns put the 396 common binary rows in the form $[P\mid Q]$ with $P$ a square of determinant $\delta$ prime to three. This is verified by elimination. For each additional binary row $[y\mid z]$ compute its four residual coordinates
+\[
+       r=\delta z-yX,\qquad X=\delta P^{-1}Q.
+\]
+For a panel put the four residual rows into $R_*$. Block elimination gives the absolute binary determinant $|\det R_*|/|\delta|^3$. We also check a three-row minor of $R_*$ is a unit modulo three. Thus the whole power of three belongs to one Smith entry. The recovered exponents run once through 0 to 833 and all remaining factors are one.
+
+\topic{Find the direction on the deepest panel}
+Choose three residual rows there with a unit minor. Their four signed minors form a column $u$ annihilating the three. The fourth row pairs to $\pm\det R_*$. Hence $ru$ modulo $3^{833}$ gives a primitive coordinate annihilating the deepest panel. Indeed the term $\delta z$ has a unit coefficient somewhere, and the binary conversion is invertible at three after removing the anchor. Restore the orientation of each group by undoing its row reversal.
+
+We checked all 4,533 recovered values against a separate computation using the original GS62 cofactor vector and three special column differences. A single unit aligns every entry modulo $3^{833}$. Here are the counts classified by the number of initial zero digits.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+Height & 0&1&2&3&4&5&6&833\\\midrule
+Groups &2,762&918&296&112&32&10&2&401\\\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{There is no measured individual group of height 7 through 832. Recovering a coordinate to 833 digits does not mean there are 833 successive changes among these single groups. We need a different observation to see each change.}
+
+\startpage{13 \quad THE FOUR WEIGHTS RETURN}{One scale for all 833 layers}
+Each panel has four groups outside the common 397. For the panel at depth $e$ let $X_e$ be their four values in the \emph{same} coordinate of the deepest panel, in an arbitrary order. Put $D=3^{833}$. A signed sum of those values represents a formal combination of group rows. It need not itself be a group.
+
+\topic{Infer a starting unit}
+Search for integer vectors $v,w$ with
+\[
+       v X_0^\tr\not\equiv0\pmod3,\qquad
+       w X_1^\tr\equiv 3v X_0^\tr\pmod D .
+\]
+Try all entries from $-8$ through 8, including zeros and repetitions. There are $17^4=83{,}521$ choices per vector. A table of sums on each side suffices. Each table has 83,521 distinct values before multiplying by three. Exactly two pairs solve the problem, simultaneous negatives of one another. Both vectors have absolute entries $1,2,4,8$ in some order.
+
+This proves the minimum possible largest absolute coefficient for these two quartets is eight, and gives uniqueness at the minimum up to sign. The bound eight was suggested by GS62. No ordering or restriction to powers of two was imposed. We used the depths from page 12 to choose the first two quartets.
+
+\topic{Check the remaining panels}
+Choose either sign of the unit $U=vX_0^\tr$. In each quartet try all $4!\,2^4=384$ signed arrangements of those absolute weights. Compare the results with the list
+\[
+                      U,\ 3U,\ 3^2U,\ \ldots,\ 3^{832}U\pmod D.
+\]
+For every nonterminal quartet there is exactly one matching signed arrangement and the matched power is its previously recovered depth. On the terminal quartet all four entries vanish. That ordering cannot be inferred from the coordinate. A new choice of global unit scales both sides and preserves the test.
+
+\lead{Each power on the list is zero through its first $e$ digits and nonzero at the next. Thus all 833 successive directions are represented by short combinations. The individual observations on page 12 populate only seven layers.}
+
+\remark{The comparison is an exact finite result for the GS62 design. The design used these weights originally. Recovering their order and scale after erasure is a reconstruction test. The minimum need not be eight in other tables.}
+
+\startpage{14 \quad LIMITS AND REPRODUCTION}{When the observations cannot decide}
+\topic{Even a spanning sample can be ambiguous}
+Take the two eight-row panels on pages 5 and 9 of \old{67}{visible}. Their indices are three and nine. Modulo three the same weighted relation is their only restriction on full answers. In each case append one group whose row is outside the ternary span of the panel. The new answer is then free. Both nine-group tables contain precisely the same set of $3^8=6{,}561$ full words, each once when we retain one representative per coefficient vector. Each table has full rank eight.
+
+No observer of these anonymous full words alone can decide which panel has depth two. Indeed the only independent relation involves six groups. Page 5 cannot certify it as an integer equation. Frequencies, partial records and extra groups are different inputs.
+
+\topic{What can be reproduced}
+The local plan preceded the targeted search. The six-level construction, pair-count formula, short-equation test and signed ordering experiment were exploratory. Files in the study folder include all catalogue and design inputs, the new responses, output counts and executable checks.
+\begin{itemize}
+\item \code{six.py} checks the new examples, both counterexamples and the two earlier panels. \code{collect.py} regenerates all 23 new rows. \code{find.cpp} repeats the longer factor search.
+\item \code{large.py} checks the eleven smaller depths. \code{long.py} uses \code{prefix.cpp} to screen candidate four-term identities on a prefix of the tests, then verifies them on all tests. The full depth-833 replay checks 5,466,798 yes-or-no decisions by recurrence.
+\item Ten declarations in \code{lean/Agreement.lean} cover the agreement rule, its count, row maxima, four signs and parts of the lifting calculation. The full lattice proof, identifiability arguments, construction and finite searches remain outside Lean.
+\end{itemize}
+
+\topic{A distinction worth preserving}
+The chain and the two large tests ask different questions. A chain uses actual partial witnesses to display where a layer changes. A spanning table of full responses can instead determine the directions available to such witnesses. Neither calculation guarantees that a prime in a given range will realise a prescribed record.
+
+\lead{The geometry can be inferred when the relationships supply a certificate. Pair totals alone give only a shape under a sampling hypothesis. The calibration of successive directions comes from equations shared across groups.}
+\end{document}

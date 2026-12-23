@@ -1,0 +1,12 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Agreement.reach' depends on axioms: [propext]
+'Golden.Agreement.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Agreement.first_change' depends on axioms: [propext, Quot.sound]
+'Golden.Agreement.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Agreement.largest' depends on axioms: [propext, Quot.sound]
+'Golden.Agreement.attain' depends on axioms: [propext, Quot.sound]
+'Golden.Agreement.four' depends on axioms: [propext, Quot.sound]
+'Golden.Agreement.carry' depends on axioms: [propext]
+'Golden.Agreement.next' depends on axioms: [propext]
+'Golden.Agreement.triple' depends on axioms: [propext, Quot.sound]
+All 10 declarations passed the dependency audit.

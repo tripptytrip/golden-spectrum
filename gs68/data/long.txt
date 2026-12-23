@@ -1,0 +1,8 @@
+Exact four-term circuits 399 groups 800 largest degrees [399, 2, 2]
+Individual order counts [(0, 2762), (1, 918), (2, 296), (3, 112), (4, 32), (5, 10), (6, 2), (833, 401)]
+Two initial quartets. 83521 vectors per quartet, 2 opposite solutions.
+Least maximum coefficient 8 absolute weights 1 2 4 8
+Unordered panels 834 depths 0 through 833
+833 unique signed orderings at one common scale. Top quartet vanishes.
+4533 anonymous groups. All values agree up to one unit modulo 3^833.
+401 4533 groups 5466798 recurrence answers checked
