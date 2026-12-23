@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many answers belong together? · GS78</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:system-ui,sans-serif;color:#123637;background:#f5f4ee;--teal:#006d68;--rust:#a24023;--line:#c8d5ce;--mint:#e3f3ee;--peach:#f8e6da}
+body{margin:0;padding:0 18px 30px}
+main,header,footer{max-width:1070px;margin:auto}
+header,footer{padding:22px 0 15px;display:flex;justify-content:space-between;border-bottom:1px solid #9ab7ae;align-items:center;gap:12px}
+footer{margin-top:26px;border:0;align-items:flex-start}
+p{line-height:1.5;margin:.55em 0}
+small,.meta,footer{font-size:.84rem;line-height:1.5;color:#45635f}
+a{color:#00625c;text-underline-offset:3px}
+.tag,.meta{font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.105em;color:var(--teal)}
+.rust{color:var(--rust)}
+h1,h2{font-weight:500;letter-spacing:-.035em;font-family:Georgia,serif;margin:0;line-height:1.08}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);margin:25px 0 12px}
+h2{font-size:clamp(1.6rem,3.2vw,2.1rem);margin:8px 0 14px}
+.lead{max-width:770px;font-size:1.09rem}
+nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+nav{margin:22px 0 14px}
+button,select{border:1px solid #a6bdb4;background:#fffeff;color:#133b39;font:inherit;cursor:pointer;font-size:.93rem;font-weight:600;min-height:38px;border-radius:7px;padding:7px 13px}
+button:hover,select:hover{border-color:#005c57}
+button[aria-pressed=true]{color:white;background:#075d57;border-color:#075d57}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d58127;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+
+.grid{grid-template-columns:1.1fr 1fr;gap:16px}
+.box{background:#fffefa;border:1px solid var(--line);border-radius:15px;min-width:0;padding:20px}
+nav button{font-size:.9rem}
+h3{font-size:1.02rem;margin:15px 0 5px}
+h1{font-size:clamp(2.1rem,4.7vw,3.65rem)}
+#subtitle{margin:0 0 14px;color:#415e59}
+.stepper{display:flex;gap:8px;margin:12px 0 16px}
+.level{border-radius:9px;padding:8px 4px;flex:1;text-align:center;background:#f1f2ec;color:#69817e;border:1px solid #e5e9e3}
+.level.past{background:var(--mint);color:var(--teal)}
+.level.now{background:var(--teal);color:white;border:1px solid var(--teal)}
+.level strong{display:block;font-size:1.36rem}
+.level span{font-size:.78rem}
+.row{margin-bottom:10px}
+#vote{margin:16px 0 13px;border-radius:10px;background:var(--peach);padding:14px}
+#vote.safe{background:var(--mint)}
+#vote h3{margin-top:0;font-size:1.18rem}
+#vote p{line-height:1.38;margin:3px 0 0}
+#counts{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+#counts>div{border-left:3px solid #98bbb2;padding-left:9px}
+#counts b{font-size:1.6rem;display:block}
+#counts small{display:block}
+#advance{background:var(--teal);color:white;border-color:var(--teal)}
+#advance:disabled{background:#d7e9e3;color:#365953;border-color:#ccded9}
+button:disabled{opacity:.76;cursor:default}
+table{border-collapse:collapse;width:100%;text-align:center;font-size:.94rem;font-variant-numeric:tabular-nums}
+td,th{padding:7px 2px;border-bottom:1px solid #e0e8e5}
+th{color:#324e4b;font-size:.83rem}
+tr.win{background:var(--mint)}
+strong.winner,.win td:last-child{color:var(--teal);font-weight:740}
+tr td:last-child{color:var(--rust)}
+.inactive{color:#778a86}
+#columns{font-weight:650;margin-bottom:8px}
+table button{padding:0;min-width:35px;min-height:28px}
+#note{margin:17px 0 0}
+select{max-width:100%}
+[hidden]{display:none!important}
+#custom{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#custom label{font-size:.9rem}
+#eligible{margin-bottom:11px}
+#eligible button{min-height:32px;padding:5px 10px}
+footer{flex-wrap:wrap}
+small{display:inline-block}
+@media(max-width:750px){.grid{grid-template-columns:1fr}body{padding:0 12px 22px}.box{padding:14px}header{padding:12px 0 10px}header small{font-size:.74rem}h1{margin:20px 0 10px;font-size:2.18rem}.lead{font-size:1rem}nav{gap:6px;margin:16px 0 12px}nav button{padding:7px 10px;font-size:.84rem}table{font-size:.9rem}.row button{font-size:.86rem}#custom{gap:6px}#custom select{padding:5px 7px}#custom label{font-size:.85rem}#counts b{font-size:1.4rem}}
+</style>
+<header><span class="tag">Golden Spectrum &nbsp;/&nbsp; 78</span><small>23 December 2026</small></header>
+<main>
+<h1>How many answers belong together?</h1>
+<p class="lead">Two systems give identical counts for every group of up to five questions. They need different opening moves. Step through the evidence and see when the frozen network can choose.</p>
+<nav id="tabs" aria-label="Choose a pair of systems"></nav>
+<p id="subtitle"></p>
+<div class="grid">
+<section class="box">
+<div class="meta">Calibration evidence</div>
+<h2 id="order"></h2>
+<div class="stepper" id="steps"></div>
+<div class="row"><span>Hidden system</span><button id="left" type="button">A</button><button id="right" type="button">B</button></div>
+<p id="columns"></p>
+<div id="counts"></div>
+<p><small id="clue"></small></p>
+<div id="vote" role="status"><h3 id="choice"></h3><p id="why"></p></div>
+<div class="row"><button id="advance" type="button">Reveal next order</button><button id="reset" type="button">Start over</button></div>
+<small>Each step reveals the joint counts for every group of that size. The highlighted count is one example. You can change the hidden system or the allowed openings at any time.</small>
+</section>
+<section class="box">
+<div class="meta">What the decision costs</div>
+<h2>Which openings are allowed?</h2>
+<div class="row" id="eligible"><button id="all">Every question</button><button id="pair">Choose two</button></div>
+<div id="custom" hidden><label>First <select id="a"></select></label><label>Second <select id="b"></select></label></div>
+<p><small id="worlds"></small></p>
+<table><thead><tr><th>Start</th><th>Cost A</th><th>Cost B</th><th>Worst extra</th></tr></thead><tbody id="costs"></tbody></table>
+<p><small>Costs count requests over all reports with optimal follow-up choices. A zero in the last column means this opening is best in every remaining system. Tied openings count.</small></p>
+</section>
+</div>
+<section class="box" id="note">
+<div class="meta">Try changing the problem</div>
+<h2>Same evidence, different question</h2>
+<p>Select <b>Change the choice</b>. With every opening allowed, several are already optimal in both systems. Select <b>Choose two</b> to compare questions 4 and 5. The system now needs a four-way count to decide. No weight has changed.</p>
+<p>The network was trained on opening rankings for six to eight questions and up to six hidden patterns. A separate routine lists the tables consistent with the released counts. In this replay, the network’s earlier calculations are saved as costs. Its final comparison runs in your browser.</p>
+<p>Each calibration sweep contains the clean answers for each condition and every possible single error. The number of columns combined in a count is its <strong>order</strong>. A six-way count describes the archive. It does not mean six questions must be asked of a new case.</p>
+</section></main>
+<footer><span>GS78 · Synthetic experiments · Frozen weights</span><a href="https://github.com/tripptytrip/golden-spectrum/tree/v0.23.0/gs78">Paper, proofs and replay ↗</a></footer>
+<script>
+const input={"panels":[{"d":9,"k":7,"n":70,"levels":[{"order":2,"cols":[2,7],"even":[32,32]},{"order":3,"cols":[2,7,8],"even":[49,33]}],"cost":[[328,328,328,328,337,328,334,322,344],[322,328,334,328,336,328,322,328,344]],"pair":[1,8]},{"d":9,"k":14,"n":140,"levels":[{"order":3,"cols":[1,2,4],"even":[66,66]},{"order":4,"cols":[1,2,4,6],"even":[82,66]}],"cost":[[837,846,839,845,853,836,848,843,846],[838,846,840,841,849,844,849,843,850]],"pair":[1,6]},{"d":10,"k":23,"n":253,"levels":[{"order":3,"cols":[1,2,4],"even":[129,129]},{"order":4,"cols":[1,2,4,6],"even":[128,128]},{"order":5,"cols":[1,2,4,6,8],"even":[135,119]}],"cost":[[1748,1751,1752,1751,1746,1748,1751,1749,1748,1792],[1746,1748,1752,1748,1745,1749,1748,1746,1743,1792]],"pair":[5,9]},{"d":12,"k":39,"n":507,"levels":[{"order":3,"cols":[1,2,4],"even":[250,250]},{"order":4,"cols":[1,2,4,6],"even":[261,261]},{"order":5,"cols":[1,2,4,6,8],"even":[246,246]},{"order":6,"cols":[1,2,4,6,8,10],"even":[270,238]}],"cost":[[3962,3965,3968,3978,3968,3970,3968,3961,3966,3979,3968,4148],[3962,3967,3967,3981,3962,3969,3970,3964,3965,3976,3972,4148]],"pair":[1,8]},{"d":9,"k":9,"n":90,"levels":[{"order":2,"cols":[1,2],"even":[48,48]},{"order":3,"cols":[1,2,4],"even":[43,43]},{"order":4,"cols":[1,2,4,6],"even":[52,36]}],"cost":[[463,463,463,475,469,463,463,503,503],[463,463,463,469,475,463,463,503,503]],"pair":[4,5]}],"head":[-1,1,0,0,0,0,-1,0]};
+const names=['GS77 · Three','Four','Five','Six','Change the choice'];
+const $=id=>document.getElementById(id);
+const press=(id,on)=>$(id).setAttribute('aria-pressed',String(on));
+let p,tab=3,pos=0,side=0,all=true;
+function select(k){
+ tab=k;p=input.panels[k];pos=0;side=0;all=true;
+ [...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===tab)));
+ $('subtitle').textContent=p.d+' questions · '+p.k+' hidden patterns · '+p.n+' reports in each archive';
+ for(const [j,id] of ['a','b'].entries()){
+   $(id).replaceChildren();
+   for(let i=1;i<=p.d;i++)$(id).add(new Option('Q'+i,String(i)));
+   $(id).value=p.pair[j];
+ }
+ return render();
+}
+function menu(){
+ return all?Array.from({length:p.d},(_,i)=>i):[Number($('a').value)-1,Number($('b').value)-1].sort((a,b)=>a-b);
+}
+function compare(worlds,options,j){
+ // Active entries of the fitted comparison layer operate on negative opening costs.
+ const w=input.head;
+ const pool=worlds.flatMap(h=>options.filter(k=>k!==j).map(k=>{
+    const v=-p.cost[h][j],u=-p.cost[h][k];
+    return w[0]*v+w[1]*u+w[2]*Math.abs(v-u);
+ }));
+ return w[6]*Math.max(...pool)+w[7];
+}
+function render(){
+ const step=p.levels[pos],last=pos===p.levels.length-1,worlds=last?[side]:[0,1],options=menu();
+ const ok=options.filter(i=>compare(worlds,options,i)>=0);
+ press('left',!side);press('right',!!side);press('all',all);press('pair',!all);$('custom').hidden=all;
+ $('order').textContent='Counts through order '+step.order;
+ $('steps').innerHTML=p.levels.map((s,i)=>'<div class="level '+(i===pos?'now':i<pos?'past':'')+'"><strong>'+s.order+'</strong><span>'+(i===pos?'Visible':i<pos?'Checked':'Hidden')+'</span></div>').join('');
+ $('columns').textContent='An even number of yes answers on '+step.cols.map(c=>'Q'+c).join(', ');
+ $('counts').innerHTML=step.even.map((n,k)=>'<div><small>In system '+(k?'B':'A')+'</small><b>'+n+' <small>of '+p.n+'</small></b></div>').join('');
+ $('clue').textContent=last?'The two counts differ. The archive reports '+step.even[side]+', identifying system '+(side?'B.':'A.'):'All counts agree through this order. Both systems still fit the archive.';
+ $('worlds').textContent=last?'Only system '+(side?'B':'A')+' still fits. The other cost is shown for comparison.':'Both systems still fit. The network must allow for either one.';
+ $('vote').classList.toggle('safe',!!ok.length);
+ $('choice').textContent=ok.length?'Open with '+ok.map(i=>'Q'+(i+1)).join(' or '):'Ask for order '+(step.order+1);
+ $('why').textContent=ok.length?(last?'The revealed count settles the decision.':'These choices are already optimal in both systems. No further count is needed.'):'Every available opening costs extra in at least one possible system.';
+ $('advance').disabled=!!ok.length;$('advance').textContent=ok.length?'Decision reached':'Reveal order '+(step.order+1);
+ $('reset').disabled=pos===0;
+ $('costs').innerHTML=options.map(i=>{
+    const extra=-compare(worlds,options,i);
+    const cells=p.cost.map((c,h)=>'<td class="'+(worlds.includes(h)?'':'inactive')+'">'+(worlds.includes(h)&&c[i]===Math.min(...options.map(j=>c[j]))?'<strong class="winner">'+c[i]+'</strong>':c[i])+'</td>').join('');
+    return '<tr class="'+(ok.includes(i)?'win':'')+'"><th scope="row">Q'+(i+1)+'</th>'+cells+'<td>'+(extra>0?'+'+extra:'✓ 0')+'</td></tr>';
+ }).join('');
+ return ok;
+}
+names.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>select(i);$('tabs').appendChild(b)});
+$('advance').onclick=()=>{pos++;render()};$('reset').onclick=()=>{pos=0;render()};
+$('left').onclick=()=>{side=0;render()};$('right').onclick=()=>{side=1;render()};
+$('all').onclick=()=>{all=true;pos=0;render()};$('pair').onclick=()=>{all=false;pos=0;render()};
+for(const id of ['a','b'])$(id).onchange=()=>{if($('a').value===$('b').value)$(id==='a'?'b':'a').value=String(Number($(id).value)%p.d+1);pos=0;render()};
+select(3);
+</script></html>

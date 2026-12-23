@@ -1,0 +1,10 @@
+Stored trials, complete decision sets and first sufficient levels agree
+original recomputed [[2, 37, 2], [3, 7, 1]]
+partner recomputed [[2, 37, 2], [3, 7, 1]]
+known4a recomputed [[2, 37, 2], [3, 1, 2], [4, 1, 1]]
+known4b recomputed [[2, 37, 2], [3, 1, 2], [4, 1, 1]]
+fano recomputed [[2, 22, 30]]
+singles recomputed [[1, 22, 15], [2, 11, 1]]
+All-question example 4 orders agree through 3 winners [[6], [1]]
+All-question example 5 orders agree through 4 winners [[5], [9]]
+All-question example 6 orders agree through 5 winners [[8], [1, 5]]

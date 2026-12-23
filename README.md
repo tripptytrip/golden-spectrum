@@ -1,5 +1,24 @@
 # Golden Spectrum
 
+## GS78 · When does a decision need more evidence?
+
+**One frozen network learned when to combine more answers.** Two systems with 507 reports each agree on every group of up to five questions. The same learner requested a six-way count, then chose question 8 in one system and found a tie between questions 1 and 5 in the other.
+
+[**Try the interactive experiment**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.23.0/explore.html) · [**Read the nine-page paper**](gs78/transfer.pdf) · [Learned weights](gs78/data/weights.json) · [Lean proof](gs78/lean/Transfer.lean) · [Study ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.23.0/gs78.zip)
+
+| Lowest order that can settle the opening | Number of questions | Hidden conditions | Best opening in A | Best opening in B |
+|---|---:|---:|---|---|
+| Three | 9 | 7 | 8 | 1 or 7 |
+| Four | 9 | 14 | 6 | 1 |
+| Five | 10 | 23 | 5 | 9 |
+| Six | 12 | 39 | 8 | 1 or 5 |
+
+Each row describes a [matched pair of systems](gs78/transfer.pdf#page=7) with every opening available. The three-way pair comes from [GS77](gs77/discovery.pdf#page=9). The order counts how many historical answers have to be considered together. It depends on the decision. In a [separate example](gs78/transfer.pdf#page=2), pairs suffice with all openings available, but choosing between 4 and 5 requires a four-way count.
+
+The learner trained on systems with up to eight questions and six conditions. In the [main experiment](gs78/data/results.txt) it matched the earliest sufficient level and all acceptable openings in 14,782 decisions on 358 synthetic archives. It stopped before the full table was identified 3,228 times.
+
+> **Scope** · AI-assisted working paper for review. The [proof](gs78/transfer.pdf#page=4) assumes a supplied graph of possible future requests and a complete enumeration of compatible explanations. Most tests start with pairs. The larger examples above were deliberately selected. [Training, controls and limits](gs78/README.md).
+
 ## GS77 · Which relationships matter?
 
 **Two questions tied on all 42 measures. A network learned to choose the cheaper one from anonymous yes and no reports.** Ask questions 8, 2 and 7. If all three answers are no, seven reports remain. They all describe the same condition. One wrong answer can’t make any other condition look like it.
@@ -446,10 +465,11 @@ All **9,720** full patterns appeared across the four catalogues. The five-factor
 
 All three trees pass the ordinary cube test. A stronger condition on diagonal rectangles forces the star with its leaves marked when the supports are known. GS57 addresses [the original arithmetic question](HYPOTHESIS.md) of why primes supply the required tests and attain that maximum. [Related work](REFERENCES.md) connects this to multidimensional consistency, VC theory, one-step nilspaces and affine Cartesian codes.
 
-### Read the twenty-four studies
+### Read the twenty-five studies
 
 | Study | Question | Files |
 |---|---|---|
+| **GS78** | Can one network decide which order of relationship is needed on unfamiliar panels? | [Paper](gs78/transfer.pdf) · [Lean](gs78/lean/Transfer.lean) · [Replay](gs78/README.md) |
 | **GS77** | Can a network discover useful relationships in anonymous reports? | [Paper](gs77/discovery.pdf) · [Cases](gs77/data/pairs.csv) · [Checks](gs77/README.md) |
 | **GS76** | Can a network trained on geometry choose measurements on unfamiliar panels? | [Paper](gs76/network.pdf) · [Training](gs76/train.py) · [Checks](gs76/README.md) |
 | **GS75** | How few answers determine the lines on the named points? | [Paper](gs75/minimum.pdf) · [Lean](gs75/lean/Minimum.lean) · [Checks](gs75/README.md) |
@@ -475,7 +495,7 @@ All three trees pass the ordinary cube test. A stronger condition on diagonal re
 | **GS55** | After removing every full observation, do four positive answers suffice? | [Paper](gs55/four.pdf) · [Methods](gs55/README.md) · [65,610 witnesses](gs55/data/complete.txt) |
 | **GS54** | How much geometry can anonymous intersections recover? When can pairwise counts mislead us? | [Paper](gs54/relations.pdf) · [Data and methods](gs54/README.md) |
 
-Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.22.0/golden-spectrum-v0.22.0.zip), extract it and open **gs77/explore.html** in a browser. Try delaying the learner’s early diagnoses. All twenty-four studies have offline demonstrations and a PDF in each study folder.
+Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.23.0/golden-spectrum-v0.23.0.zip), extract it and open **gs78/explore.html** in a browser. Try switching the allowed openings in the final experiment. All twenty-five studies have offline demonstrations and a PDF in each study folder.
 
 ### Separate checks by Wren
 
@@ -483,20 +503,20 @@ Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/relea
 
 ### Reproduce the results
 
-On Linux with Python 3.10 or newer, Bash, GNU core utilities, gzip and a C++20 compiler such as g++, run the following from the repository root. Quick replay uses only the Python standard library. Full replay of GS76 and GS77 and their optional training runs also need NumPy. Leave assertions enabled.
+On Linux with Python 3.10 or newer, Bash, GNU core utilities, gzip and a C++20 compiler such as g++, run the following from the repository root. Quick replay uses only the Python standard library. Full replay of GS76 and GS77, and optional training in GS76 through GS78, also need NumPy. Leave assertions enabled.
 
 ~~~sh
 bash verify.sh --quick
 ~~~
 
-This checks the study manifests, earlier reconstructions, the GS57 summaries and diagram, the GS58 panel counts and probability calculations, the GS59 finite reconstructions, the GS60 certificate and joint tables, the GS61 exclusion proof, every depth in GS62, the GS63 classification and inequality, the GS64 profiles and paths, the GS65 nested balances, the GS66 gap census and panels, the GS67 observation bounds, the GS68 agreement tests, the GS69 group equations and signed sums, the GS70 timing and bend checks, the GS71 cross-system equations and carry predictions, the GS72 rank and timing examples, the GS73 binary reconstruction, GS74 geometry checks, the GS75 exclusion proof and adaptive strategy, GS76 explicit cost and inference checks, and GS77 frozen decisions, parity and stopping experiments. For the new study alone, run `bash gs77/replay.sh`. Add `--quick` for a shorter check or `--train` to repeat training. For the full series allow about 1.5 GB of available memory for the largest search.
+This checks the study manifests, earlier reconstructions, the GS57 summaries and diagram, the GS58 panel counts and probability calculations, the GS59 finite reconstructions, the GS60 certificate and joint tables, the GS61 exclusion proof, every depth in GS62, the GS63 classification and inequality, the GS64 profiles and paths, the GS65 nested balances, the GS66 gap census and panels, the GS67 observation bounds, the GS68 agreement tests, the GS69 group equations and signed sums, the GS70 timing and bend checks, the GS71 cross-system equations and carry predictions, the GS72 rank and timing examples, the GS73 binary reconstruction, GS74 geometry checks, the GS75 exclusion proof and adaptive strategy, GS76 explicit cost and inference checks, GS77 frozen decisions, parity and stopping experiments, and GS78 transfer decisions and example checks. For the new study alone, run `bash gs78/replay.sh`. Add `--quick` for a shorter check or `--train` to repeat training. For the full series allow about 1.5 GB of available memory for the largest search.
 
 ~~~sh
 bash verify.sh --full
 bash verify.sh --search
 ~~~
 
-Full mode regenerates prime observations and checks witnesses against recurrence terms. Search mode repeats the two GS55 witness searches as well. The [GS75 Lean checks](gs75/README.md#proof-checks-and-limits), [GS74 Lean checks](gs74/README.md#proof-checks-and-limits), [GS73 Lean checks](gs73/README.md#proof-checks-and-limits), [GS72 Lean checks](gs72/README.md#proof-checks-and-limits), [GS71 Lean checks](gs71/README.md#proof-checks-and-scope), [GS70 Lean checks](gs70/README.md#proof-checks-and-limitations), [GS69 Lean checks](gs69/README.md#proof-checks-and-scope), [GS68 Lean checks](gs68/README.md#further-checks-and-scope), [GS67 Lean checks](gs67/README.md#reproduce), [GS66 Lean checks](gs66/README.md#reproduce), [GS65 Lean checks](gs65/README.md#reproduce), [GS64 Lean checks](gs64/README.md#additional-checks), [GS63 Lean checks](gs63/README.md#additional-checks), [GS62 Lean checks](gs62/README.md#formal-and-other-checks), [GS61 Lean checks](gs61/README.md#formal-and-other-checks), [GS60 Lean checks](gs60/README.md#formal-and-other-checks), [GS59 Lean checks](gs59/README.md#formal-and-other-checks), [GS58 Lean checks](gs58/README.md#scope-and-formal-checks) and [GS57 Lean and external proof checks](VERIFICATION.md#gs57-proof-and-verification) run separately.
+Full mode regenerates prime observations and checks witnesses against recurrence terms. Search mode repeats the two GS55 witness searches as well. The [GS78 Lean checks](gs78/README.md#reproduce), [GS75 Lean checks](gs75/README.md#proof-checks-and-limits), [GS74 Lean checks](gs74/README.md#proof-checks-and-limits), [GS73 Lean checks](gs73/README.md#proof-checks-and-limits), [GS72 Lean checks](gs72/README.md#proof-checks-and-limits), [GS71 Lean checks](gs71/README.md#proof-checks-and-scope), [GS70 Lean checks](gs70/README.md#proof-checks-and-limitations), [GS69 Lean checks](gs69/README.md#proof-checks-and-scope), [GS68 Lean checks](gs68/README.md#further-checks-and-scope), [GS67 Lean checks](gs67/README.md#reproduce), [GS66 Lean checks](gs66/README.md#reproduce), [GS65 Lean checks](gs65/README.md#reproduce), [GS64 Lean checks](gs64/README.md#additional-checks), [GS63 Lean checks](gs63/README.md#additional-checks), [GS62 Lean checks](gs62/README.md#formal-and-other-checks), [GS61 Lean checks](gs61/README.md#formal-and-other-checks), [GS60 Lean checks](gs60/README.md#formal-and-other-checks), [GS59 Lean checks](gs59/README.md#formal-and-other-checks), [GS58 Lean checks](gs58/README.md#scope-and-formal-checks) and [GS57 Lean and external proof checks](VERIFICATION.md#gs57-proof-and-verification) run separately.
 
 ### Authorship and review
 

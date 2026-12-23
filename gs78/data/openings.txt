@@ -1,0 +1,12 @@
+Order 4 questions 9 patterns 14 reports 140 revealed from 2
+ First differing product 1 2 4 6 observed 24 -8
+ Side 0 costs 837 846 839 845 853 836 848 843 846 path [[2, 11, []], [3, 2, []], [4, 1, [6]]]
+ Side 1 costs 838 846 840 841 849 844 849 843 850 path [[2, 11, []], [3, 2, []], [4, 1, [1]]]
+Order 5 questions 10 patterns 23 reports 253 revealed from 3
+ First differing product 1 2 4 6 8 observed 17 -15
+ Side 0 costs 1748 1751 1752 1751 1746 1748 1751 1749 1748 1792 path [[3, 2, []], [4, 2, []], [5, 1, [5]]]
+ Side 1 costs 1746 1748 1752 1748 1745 1749 1748 1746 1743 1792 path [[3, 2, []], [4, 2, []], [5, 1, [9]]]
+Order 6 questions 12 patterns 39 reports 507 revealed from 3
+ First differing product 1 2 4 6 8 10 observed 33 -31
+ Side 0 costs 3962 3965 3968 3978 3968 3970 3968 3961 3966 3979 3968 4148 path [[3, 2, []], [4, 2, []], [5, 2, []], [6, 1, [8]]]
+ Side 1 costs 3962 3967 3967 3981 3962 3969 3970 3964 3965 3976 3972 4148 path [[3, 2, []], [4, 2, []], [5, 2, []], [6, 1, [1, 5]]]

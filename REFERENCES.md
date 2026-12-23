@@ -1,8 +1,12 @@
 # Related work and terminology
 
-[Golden Spectrum](README.md) · [GS77 paper](gs77/discovery.pdf) · [GS76 paper](gs76/network.pdf) · [GS75 paper](gs75/minimum.pdf) · [GS74 paper](gs74/geometry.pdf) · [GS73 paper](gs73/binary.pdf) · [GS72 paper](gs72/native.pdf) · [GS71 paper](gs71/universal.pdf) · [GS70 paper](gs70/clock.pdf) · [GS69 paper](gs69/balanced.pdf) · [GS68 paper](gs68/directions.pdf) · [GS67 paper](gs67/visible.pdf) · [GS66 paper](gs66/gap.pdf) · [GS65 paper](gs65/hierarchy.pdf) · [GS64 paper](gs64/missing.pdf) · [GS63 paper](gs63/structure.pdf) · [GS62 paper](gs62/through.pdf) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
+[Golden Spectrum](README.md) · [GS78 paper](gs78/transfer.pdf) · [GS77 paper](gs77/discovery.pdf) · [GS76 paper](gs76/network.pdf) · [GS75 paper](gs75/minimum.pdf) · [GS74 paper](gs74/geometry.pdf) · [GS73 paper](gs73/binary.pdf) · [GS72 paper](gs72/native.pdf) · [GS71 paper](gs71/universal.pdf) · [GS70 paper](gs70/clock.pdf) · [GS69 paper](gs69/balanced.pdf) · [GS68 paper](gs68/directions.pdf) · [GS67 paper](gs67/visible.pdf) · [GS66 paper](gs66/gap.pdf) · [GS65 paper](gs65/hierarchy.pdf) · [GS64 paper](gs64/missing.pdf) · [GS63 paper](gs63/structure.pdf) · [GS62 paper](gs62/through.pdf) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
 
 This is a targeted comparison with established results. A full search for prior work on the combined theorem remains open.
+
+## Learning a decision rule in GS78
+
+[Hyafil and Rivest](https://www.sciencedirect.com/science/article/abs/pii/0020019076900958) studied optimal binary decision trees. [Veličković and colleagues](https://arxiv.org/abs/1910.10593) trained graph neural networks to perform algorithmic steps. [GS78](gs78/transfer.pdf#page=3) fits ternary coefficients on binary diagnostic decisions. The resulting rule composes a standard dynamic programming recurrence with a comparison across possible systems.
 
 ## Anonymous one-error reports in GS77
 

@@ -1,0 +1,4 @@
+Random 96 panels accepted before stress selection
+Stress 3 draws 28 eligible trials evaluated 28 retained 24
+Stress 4 draws 135 eligible trials evaluated 122 retained 24
+Tables 166 archives 358 [('fano', 1), ('fresh', 96), ('known4a', 1), ('known4b', 1), ('order3', 24), ('order4', 24), ('original', 1), ('partner', 1), ('shuffle', 16), ('singles', 1)]

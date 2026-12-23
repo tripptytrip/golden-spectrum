@@ -1,0 +1,326 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={When does a decision need more evidence?},pdfsubject={A frozen network for choosing the order of binary relationships}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 78}
+\fancyhead[R]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_p}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+
+\tagline{01 \quad ONE TRAINING RUN ACROSS DIFFERENT SYSTEMS}
+\headline{When does a decision need more evidence?}
+
+Two anonymous archives have 507 reports each. Every individual answer count agrees. Every pair agrees. So do all triples, all groups of four and all groups of five. Yet no opening question is optimal in both archives.
+
+\lead{One frozen network waited for a six-way count. It then selected question 8 for archive A and found a tie between questions 1 and 5 for B. All twelve questions were available. The network had trained on at most eight questions and six hidden patterns. These systems have 39 patterns each.}
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Archive & Start 1 & Start 5 & Start 8 & Best of the other nine\\
+\midrule
+A &3,962&3,968&\textbf{3,961}&3,965\\
+B &\textbf{3,962}&\textbf{3,962}&3,964&3,965\\
+\bottomrule
+\end{tabular}
+\end{center}
+\remark{Total diagnostic requests across the archive assuming optimal continuation. The difference can be one request. No uncertainty margin is used in this exact synthetic model.}
+
+\topic{What the learner was asked to do}
+
+Each hidden condition has a distinctive binary answer pattern. A reading can contain a mistake. From a historical calibration sweep we release counts on small groups of questions. The learner can request the next order of counts or choose an opening that is optimal in every system still consistent with the evidence.
+
+In GS77 we fitted new weights for each system. Here we trained a small network once on examples of opening rankings and choices, froze it and reused it without adjustment. It has five nonzero weights. They implement a familiar dynamic programming rule and a comparison across the remaining possibilities.
+
+\topic{Evidence and scope}
+
+In the main study the network agreed with an independent solver on all 14,782 decisions from 358 archives, counting both when to stop and the entire set of acceptable openings. These are related decisions. The larger examples on this page were selected in a follow-up search and are outside that total.
+
+The network was given a substantial structure. A separate algorithm constructs the possible tables, and we explicitly represent the future questions and answers. The result establishes transfer across finite diagnostic problems with this representation. It leaves open how to learn or avoid the enumeration itself.
+
+\remark{AI-assisted working paper for independent review. The interactive file \code{explore.html} includes the example above. Pages 3--4 give the learning rule and proof. Pages 7--8 give the higher-order constructions.}
+
+\startpage{02 \quad DEFINE THE EVIDENCE BEFORE SCORING}{The same system can need two orders}
+
+A table has $K$ distinct rows in $d$ binary columns. Each row names a condition. It differs from every other row in at least three positions. A complete calibration sweep records each row and its $d$ one-bit changes, once each. All reports are anonymous. Each belongs to exactly one row by the distance assumption.
+
+A new case costs one per answer, and a question cannot be repeated. Stop as soon as all remaining reports belong to one condition. We minimise total requests across the calibration cases, which have equal weight. In the GS77 examples a prior missing tenth answer has already been paid for.
+
+\topic{Two different kinds of question}
+
+A diagnostic request reads one answer from the present case. A request for \emph{order} $r$ reveals the joint counts of all groups of $r$ columns in the historical archive. The counts are cumulative across orders. For example an order-two view shows how often each pair was 00, 01, 10 or 11. There is no cross-pair record identifier.
+
+Let $H_r$ be all tables consistent with the released counts and the prior. For an allowed set $M$ of openings, write $C_h(j)$ for the optimal total cost on table $h$ if question $j$ must come first. All remaining questions are available afterwards. The admissible answers at this order are
+\[
+      S_r(M)=\bigcap_{h\in H_r}\arg\min_{j\in M} C_h(j).
+\]
+We seek the first available $r$ for which $S_r(M)$ is nonempty. Subsequent decisions may use the true table. Requiring a single common continuation for all tables would define a different problem.
+
+\topic{A case you can check by hand}
+
+Two tables have nine patterns each. Both give precisely the same counts through order three. These are the only two tables fitting the pair counts. Their exact opening costs are
+
+\begin{center}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Question &1&2&3&4&5&6&7&8&9\\
+\midrule
+A&463&463&463&475&469&463&463&503&503\\
+B&463&463&463&469&475&463&463&503&503\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+With every question available there are already five common optimal openings at order two. Restrict the first choice to 4 or 5. Now a four-way count is essential. The costs come from the order-four family on page 8 with the extra row replaced by 000100011.
+
+\lead{The order needed belongs to the decision and the evidence together. Recovering the entire table can require strictly more information than choosing an optimal first action.}
+
+\startpage{03 \quad TRAINING WITH DISCRETE WEIGHTS}{What was learned, and what was supplied}
+
+We designed a recurrent graph network with max pooling. Its computation follows the graph of all possible partial interviews. Nodes with a known condition send zero. Other nodes have one outgoing action for each unasked column. For each action we build its two children by splitting the still-possible reports on the next answer. Equivalent states reuse the same computation.
+
+\topic{Learn a message from rankings}
+
+For answers $b=0,1$ let $n_b$ count the records remaining, $g_b$ count their possible conditions, $t_b$ be one if $g_b\le1$ and zero otherwise, and $v_b$ be the message received from the child. The eight inputs to a linear unit are
+\[
+ (1,\ n_0+n_1,\ |n_0-n_1|,\ g_0+g_1,\ |g_0-g_1|,\ t_0+t_1,\
+                   v_0+v_1,\ |v_0-v_1|).
+\]
+Its output scores that action. A maximum over available actions gives the message of the node. The coefficients are shared at every depth. The training labels give only the ordering of the openings, including equal ranks. There is no numerical cost target and no target for any intermediate message.
+
+The training set comprised 214 pair views and 228 possible tables with six to eight questions and three to six patterns. We searched all $3^8$ choices of coefficients in $\{-1,0,1\}$. Six reproduced every ranking. Selecting the fewest nonzero coefficients gave the unique sparsest rule
+\[
+                  w=(0,-1,0,0,0,0,1,0).
+\]
+
+\topic{Learn when to ask for more}
+
+For candidate $i$ and rival $j$ in each possible table, the second layer reads the two scores, their absolute difference, the two absolute branch imbalances in report counts, and the difference of the two $g_0+g_1$ sums. It forms a linear output, pools by maximum over all tables and rivals, then applies a sign and a bias. An opening is accepted at nonnegative output. If none qualify, request more evidence.
+
+There are $3^6\cdot2\cdot3=4,374$ candidate heads. We trained on the common winners in each nominated pair and the unrestricted menu. Of 5,564 training menus, only eight lacked a common winner. Nine heads fitted. Again the sparsest choice was unique. Its six coefficients, sign and bias are
+\[
+                (-1,1,0,0,0,0),\qquad -1,\qquad 0.
+\]
+\remark{The search is supervised, finite and exact. The graph structure, features, pooling operations, possible coefficients and simplicity preference were supplied. The dynamic programming interpretation was anticipated. No weight is changed on a test panel.}
+
+\startpage{04 \quad THE TRANSFER RESULT}{Why the same weights keep working}
+
+\lead{For any finite collection of compatible tables with the stated decision trees, the fitted rule returns exactly the common optimal openings. If the reader is given the complete collection at each level, it stops at the first sufficient level whenever one exists.}
+
+\topic{Proof}
+
+A finished node costs zero. Suppose an unfinished node represents $n$ cases and an action has children with optimal total costs $C_0,C_1$. Asking this question costs one per case. The two continuations may be chosen independently, so $n+C_0+C_1$ is attainable and no policy with this opening can do better.
+
+Assume inductively that each child sends the negative of its optimal cost. With the first set of fitted weights the score of the action is
+\[
+                    z=-n+v_0+v_1=-(n+C_0+C_1).
+\]
+Taking the maximum over the actions gives the negative of the minimum achievable cost at this node. This proves the induction, also when one answer has zero reports. At the root of each candidate table $h$ we therefore have $z_h(i)=-C_h(i)$.
+
+The fitted comparison layer produces, for each opening $i$ in a menu of size at least two,
+\[
+       L_i=-\max_{\substack{h\in H_r\\j\in M,\ j\ne i}}
+          (-z_h(i)+z_h(j))
+          =-\max_{\substack{h\in H_r\\j\in M,\ j\ne i}}
+          (C_h(i)-C_h(j)).
+\]
+This is nonnegative exactly when no rival beats $i$ in any compatible table. Hence the accepted openings are precisely $S_r(M)$. Scanning in increasing order and stopping on the first nonempty set gives the claim. A singleton menu is trivial.
+
+\topic{Why this is transfer}
+
+The proof uses no bound on the number of questions, conditions, records, possible tables or levels seen during training. The weights never receive the order number. They test whether enough is known at the current level. The familiar optimality recurrence is often called a Bellman equation. The second operation tests for a common minimiser. These two operations explain the exact matches in this model.
+
+\topic{What Lean checks}
+
+The seven declarations in \code{lean/Transfer.lean} prove attainability and the lower bound on arbitrary finite trees of requests and choices, the rival comparison, pooling, acceptance, readiness and the first successful level. They take the learned coefficients as given. The calibration inversion, table enumeration, training search and Python implementation are separate from the formal proof.
+
+\startpage{05 \quad THE READER'S ASSUMPTIONS}{How to hide the higher-order evidence}
+
+The network needs the set of possible explanations of the released counts. Giving it only the true table would reveal information it has yet to earn. We use a separate, exact enumeration at the lowest available order and remove incompatible tables when a new order is requested.
+
+\topic{Undoing calibration noise}
+
+Encode each binary answer $x_i$ by $(-1)^{x_i}$. For a column subset $J$ let $m_J$ be the sum of their sign products over the clean patterns. Each clean pattern generates $d+1$ reports. Exactly $|J|$ of them reverse the product, so the corresponding observed sum is
+\[
+                             (d+1-2|J|)m_J.
+\]
+For the test giving five copies of the clean report, the factor becomes $d+5-2|J|$. For an error-free sweep with one clean record per pattern the factor is one. All divisors used here are positive. A zero divisor would erase that order's product information and invalidate this inversion.
+
+The counts through order $r$ determine the product sums up to $r$ by addition and subtraction. Conversely, expand the indicator of any specified sign pattern as a product of factors $(1\pm z_i)/2$. Thus these sums contain precisely the released marginals. The empty product recovers the pattern count.
+
+\topic{Enumerating possible systems}
+
+Extend columns left to right, maintaining the clean rows in lexical order. The one-column counts prescribe the number of ones to place in each new column. Among rows with identical earlier prefixes the new entries must be nondecreasing. Check every available product involving this column and reject any impossible partial choice. At completion enforce minimum distance three. Every admissible sorted table passes these checks on all its prefixes. Conversely every surviving table has the requested marginals and satisfies the prior.
+
+The independent benchmark orders columns differently and checks intersections of subsets of rows. It computes costs directly on sets of labelled reports. During main inference the reader receives an anonymous calibration file, the known noise convention and the starting level. The function exposing counts is the only interface from the reports to the decision procedure. Predictions are saved before comparison with the key.
+
+\topic{Where the work is}
+
+Table enumeration can grow rapidly. Even for one table the transcript graph may require exponentially many states. We make no speed claim over a direct exact solver. The gain in these tests concerns evidence order. It does not measure the cost of assembling a calibration sweep or of computing a complete level of counts.
+
+\startpage{06 \quad WHAT WAS TESTED}{New widths and changed observations}
+
+Before generating the main test panels we fixed the two weight vectors and a test plan. For each $d\in\{9,10\}$ and $K\in\{7,8,9\}$ we drew sixteen new panels. We excluded earlier training fingerprints and repeated groups. Every pair of openings and the unrestricted choice were tested. These decisions share calibration data and should be counted as related.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+ & Archives & Decisions & At 2 & At 3 & At 4\\
+\midrule
+Fresh, one possible error &96&3,984&3,911&73&0\\
+Same patterns, error free &96&3,984&3,984&0&0\\
+Same patterns, clean weight five &96&3,984&3,911&73&0\\
+Selected three-way examples &24&1,005&874&131&0\\
+Selected four-way examples &24&1,041&891&85&65\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The selected examples come from parity changes with common additional rows. We retained 24 of 28 eligible trials in the first search and 24 of 122 in the second. Each selected panel has a pair of questions with a strict reversal. These cohorts test capability. Their proportions do not estimate the prevalence of high-order decisions.
+
+\topic{A change that matters}
+
+On fresh panel 18 with all nine openings available, the one-error model accepts 7 and 9. Removing errors changes the best choices to 6 and 8. Across the fresh panels, removing errors changed the required order for 73 menus and produced disjoint acceptable choices in 72. Increasing the weight of the clean report alone left all 3,984 orders unchanged.
+
+\topic{What the perfect score includes}
+
+A further 22 archives cover GS77, a known four-way pair, the seven-point Fano plane, a small test starting from singles, and sixteen relabellings. In all there are 358 archives with 14,782 decisions. The network matched every reference order and every complete set of acceptable openings. It stopped before identifying the whole table 3,228 times.
+
+Of the 14,782 decisions, 11 stopped on singles, 14,264 on pairs, 432 on triples and 75 on quartets. The main experiment starts at pairs except for 22 decisions on the small control. A stop on pairs may mean singles were already enough. We certify a minimum starting at singles in 3,590 cases, including all decisions going beyond pairs. For a strict two-choice comparison with equally balanced columns up to reversal, swapping them and compensating their signs gives matching singles with the opposite answer.
+
+\remark{The 96 ordinary panels had 89 unique pair reconstructions, six with two possibilities and one with three. Only three of the 96 unrestricted openings needed triples. The deeper results on pages 7--8 are separate follow-ups.}
+
+\startpage{07 \quad WHEN EVEN FIVE-WAY COUNTS FAIL}{All openings allowed}
+
+After freezing the network, we searched for pairs of systems in which no opening is optimal on both sides, even with all questions available. The following examples are deliberately selected. The code in \code{openings.py} reconstructs them and checks both the network and an exact decision solver.
+
+\begin{center}
+\begin{tabular}{rrrrll}
+\toprule
+Required order & Questions & Patterns & Reports & Best in A & Best in B\\
+\midrule
+4 &9&14&140&6&1\\
+5 &10&23&253&5&9\\
+6 &12&39&507&8&1 or 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Construction}
+
+For required order $t$, choose binary vectors of length $t$ of even parity for A and odd parity for B. Repeat each bit as a block with the lengths in the table below. Append one zero. Then add the same extra rows to both tables. Integers encode fixed-width binary rows, with the most significant bit at the left.
+
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+$t$ & Block lengths & Extra rows in decimal\\
+\midrule
+4 &1, 2, 2, 3&166, 485, 431, 107, 137, 83\\
+5 &1, 2, 2, 2, 2&717, 559, 327, 177, 283, 951, 881\\
+6 &1, 2, 2, 2, 2, 2&421, 351, 3575, 885, 2539, 2331, 1831\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every selection of fewer than $t$ columns misses a whole block. Flipping that unobserved bit pairs every even vector with an odd one while preserving the selected answers. The extra rows coincide. The calibration sweep preserves these equalities by the sign-product identity on page 5. Because the exact optimal opening sets are disjoint, no rule restricted to these lower counts can be optimal for both systems.
+
+\topic{The separating count}
+
+For the largest pair, take columns 1, 2, 4, 6, 8 and 10, one per block. Among 507 reports, 270 have an even number of yes answers in A, against 238 in B. The observed signed sums are $33$ and $-31$. All smaller groups have identical distributions.
+
+The order-four run began at pairs with eleven possible tables. Triples reduced that to two. The larger two runs began at triples with two possible tables each, using the reduction on page 8. In all three examples the network requested each further order and stopped at exactly $t$. The matching construction proves the lower bound even if the reader were allowed to start with singles.
+
+\startpage{08 \quad HOW TO CHECK THE LARGE EXAMPLES}{Why only two tables survive}
+
+To prove sufficiency we must exclude a third explanation with another optimum. For the four-way example, direct enumeration with the triple counts leaves just the displayed two tables. For the five- and six-way examples, use the last column as a marker.
+
+\topic{Separate the marker rows using only triples}
+
+All seven extra rows have marker one. The parity blocks have marker zero. If $j$ is the marker column, the clean signed sum on a set $S$ of at most two other coordinates within the slice $x_j=b$ is
+\[
+         \tfrac12\left(m_S+(-1)^b m_{S\cup\{j\}}\right).
+\]
+These are available from triples by page 5. In the slice with marker one, column enumeration from its pair counts gives exactly one possible seven-row table in each case. Within this slice the last bit is constant, so removing it preserves distances.
+
+In the slice with marker zero, pair counts say which columns agree identically. Collapse each such block. The six-way example leaves six bits, and the five-way example leaves five. Each block has at most two columns. Two distinct projected rows cannot be adjacent in the new cube, since that would make their original distance at most two.
+
+\topic{A half cube without neighbours}
+
+There are $2^{t-1}$ projected rows. They occupy half the cube. All edges from these vertices must cross to the other half. Since the two halves have the same number of vertices and every vertex has degree $t$, these edges use up all degrees in the other half as well. The whole cube is connected, so the chosen half is precisely one of its two parity classes. Both expansions pass the distance and count checks.
+
+\topic{A second test beginning with pairs}
+
+Take $t$ blocks of lengths $1,2,\ldots,2$, append two zeros and add one row beginning 010, ending 11 and zero everywhere else. The final singleton column and its pair counts reveal this row. After subtraction, pair counts again reveal the blocks and the same half-cube argument applies. In \code{ladder.py} we start at order two and allow only questions 2 and 3 as openings.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$t$ & Patterns & Start 2 in A & Start 3 in A & Stop at order\\
+\midrule
+3&5&170&170&2\\
+4&9&475&469&4\\
+5&17&1,302&1,288&5\\
+6&33&3,487&3,463&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+\remark{In B the two costs exchange. At $t=3$ the systems differ but the comparison ties. The construction gives indistinguishable lower marginals in general. A strict decision reversal for every larger $t$ remains open.}
+
+\startpage{09 \quad WHAT THE CONTROLS SAY}{What to trust, and what to test next}
+
+\topic{Picking a simple fit mattered}
+
+We reran each of the six message rules consistent with all training rankings, holding the selected comparison layer fixed. Three, including the sparsest, scored perfectly. Each of the remaining three returned an incorrect set of winners on four decisions. All nine surviving comparison layers with the chosen message rule passed the test suite. The data alone do not uniquely identify every coefficient.
+
+Zeroing the input from future branches left just 3,028 of 14,782 decisions fully correct and stopped too early on all 518 decisions requiring an additional level. Reversing the final pooling sign also stopped early on all 518. These are interventions on the fitted model.
+
+\topic{Why simpler baselines can look good}
+
+Taking a cheapest opening in just the first compatible table was optimal on the actual table 14,459 times. It was guaranteed optimal across all initially possible tables only 14,138 times. Always reconstructing the whole table would have demanded a higher order than necessary on 3,228 decisions.
+
+The number of surviving hypotheses alone cannot determine the necessary order. In the seven-point Fano control, thirty labelled tables agree on all pairs. The same questions are optimal across all thirty, so the learner can stop. In the original GS77 example there are only two candidate tables, yet seven of the 37 menus need triples.
+
+\topic{Relation to prior work}
+
+The first layer executes a dynamic programming recurrence on binary decision trees. Finite decision trees with test counts have a long history, including \href{https://www.sciencedirect.com/science/article/abs/pii/0020019076900958}{Hyafil and Rivest on optimal binary decision trees}. \href{https://arxiv.org/abs/1910.10593}{Veli\v{c}kovi\'c and colleagues} studied training graph networks to execute algorithms using aggregation over neighbours. GS78 studies a small, quantised architecture on the order of evidence needed for a robust opening. We make no priority claim for either mechanism.
+
+\topic{The remaining challenge}
+
+Can a network find a short witness to disagreement without generating every compatible table? That question matters more for scale than expanding the weight space. With incomplete sweeps, inconsistent sensor models or unequal unknown frequencies, the upper and lower bounds on possible costs may matter more than an exact tie.
+
+\lead{The experiment demonstrates transfer of a decision rule across structured finite systems. It does not show that a general-purpose network learns the observation model, discovers arbitrary physical laws or eliminates the cost of search.}
+\remark{Replay and file guide in \code{README.md}. Standard-library checks in \code{replay.sh}. Full training requires NumPy. The optional Lean check uses the pinned Lean toolchain and its standard library.}
+\end{document}

@@ -1,0 +1,5 @@
+Panel 1 order 3 showing from 2 counts [49, 33] openers [[8], [1, 7]]
+Panel 2 order 4 showing from 3 counts [82, 66] openers [[6], [1]]
+Panel 3 order 5 showing from 3 counts [135, 119] openers [[5], [9]]
+Panel 4 order 6 showing from 3 counts [270, 238] openers [[8], [1, 5]]
+Panel 5 order 4 showing from 2 counts [52, 36] openers [[1, 2, 3, 6, 7], [1, 2, 3, 6, 7]]

@@ -1,0 +1,16 @@
+Order family 3 patterns 5 questions 7 reports 40
+ Side 0 2 vs 3 170 170 gap 0 path [[2, [2, 3]]] optimal openers 1 4 5
+ Side 1 2 vs 3 170 170 gap 0 path [[2, [2, 3]]] optimal openers 1 4 5
+ Signed count at order 3 on columns 1 2 4 is 6 or -10
+Order family 4 patterns 9 questions 9 reports 90
+ Side 0 2 vs 3 475 469 gap 6 path [[2, []], [3, []], [4, [3]]] optimal openers 1 4 5 6 7
+ Side 1 2 vs 3 469 475 gap 6 path [[2, []], [3, []], [4, [2]]] optimal openers 1 4 5 6 7
+ Signed count at order 4 on columns 1 2 4 6 is 14 or -18
+Order family 5 patterns 17 questions 11 reports 204
+ Side 0 2 vs 3 1302 1288 gap 14 path [[2, []], [3, []], [4, []], [5, [3]]] optimal openers 1 4 5 6 7 8 9
+ Side 1 2 vs 3 1288 1302 gap 14 path [[2, []], [3, []], [4, []], [5, [2]]] optimal openers 1 4 5 6 7 8 9
+ Signed count at order 5 on columns 1 2 4 6 8 is 30 or -34
+Order family 6 patterns 33 questions 13 reports 462
+ Side 0 2 vs 3 3487 3463 gap 24 path [[2, []], [3, []], [4, []], [5, []], [6, [3]]] optimal openers 1 4 5 6 7 8 9 10 11
+ Side 1 2 vs 3 3463 3487 gap 24 path [[2, []], [3, []], [4, []], [5, []], [6, [2]]] optimal openers 1 4 5 6 7 8 9 10 11
+ Signed count at order 6 on columns 1 2 4 6 8 10 is 62 or -66

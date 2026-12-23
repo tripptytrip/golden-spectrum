@@ -1,0 +1,19 @@
+Surviving message rules 6 heads with selected message 9
+Training menus 5564 requiring more than pairs 8
+Last training view reducing the message set 170
+message1 alternate 14778 0 0 4 0
+message2 alternate 14778 0 0 4 0
+message3 alternate 14782 0 0 0 0
+message4 alternate 14778 0 0 4 0
+message5 selected 14782 0 0 0 0
+message6 alternate 14782 0 0 0 0
+head1 alternate 14782 0 0 0 0
+head3 alternate 14782 0 0 0 0
+head4 alternate 14782 0 0 0 0
+head5 alternate 14782 0 0 0 0
+head6 alternate 14782 0 0 0 0
+head7 alternate 14782 0 0 0 0
+head8 alternate 14782 0 0 0 0
+head9 alternate 14782 0 0 0 0
+no recursion alternate 3028 518 0 11236 0
+positive pool sign alternate 3028 518 0 11236 0

@@ -1,6 +1,14 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs77/discovery.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs78/transfer.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 23 December 2026 · [v0.23.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.23.0) · When does a decision need more evidence?
+
+[GS78](gs78/README.md) trains a quantised recurrent graph network once on 214 pair views. It decides whether any available opening is optimal in every remaining explanation. The [five nonzero weights](gs78/data/weights.json) implement an optimal future cost and a comparison across possible tables.
+
+* [Main tests](gs78/data/results.txt) matched all decision sets and first sufficient available orders on 358 synthetic archives. The 14,782 decisions include overlapping menus and repeated systems under different reporting conventions.
+* [Matched examples](gs78/data/openings.txt) force orders four, five and six even with every question available. Two separate [families of tests](gs78/transfer.pdf#page=8) show how the decision can be easier than recovering the full table.
+* [Lean](gs78/lean/Transfer.lean) checks the transfer rule assuming the tree and candidate list. The next question is how to find two conflicting explanations or exclude every conflict without listing all plausible tables.
 
 ## 23 December 2026 · [v0.22.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.22.0) · Which relationships matter?
 

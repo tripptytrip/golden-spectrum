@@ -1,0 +1,56 @@
+All archives 358 decisions 14782 orders 11 14264 432 75 matched 14782 actual optimal 14782
+  less than table 3228 absolute certified 3590 first hypothesis safe 14138 first right 14459 low right 8920
+  premature 0 late 0 extra requests 0
+fresh-1 archives 96 decisions 3984 orders 0 3911 73 0 matched 3984 actual optimal 3984
+  less than table 204 absolute certified 1323 first hypothesis safe 3898 first right 3949 low right 2198
+  premature 0 late 0 extra requests 0
+  unrestricted orders 0 93 3 0
+fresh-0 archives 96 decisions 3984 orders 0 3984 0 0 matched 3984 actual optimal 3984
+  less than table 277 absolute certified 9 first hypothesis safe 3984 first right 3984 low right 2862
+  premature 0 late 0 extra requests 0
+  unrestricted orders 0 96 0 0
+fresh-5 archives 96 decisions 3984 orders 0 3911 73 0 matched 3984 actual optimal 3984
+  less than table 204 absolute certified 1323 first hypothesis safe 3898 first right 3949 low right 2196
+  premature 0 late 0 extra requests 0
+  unrestricted orders 0 93 3 0
+order3 archives 24 decisions 1005 orders 0 874 131 0 matched 1005 actual optimal 1005
+  less than table 874 absolute certified 346 first hypothesis safe 836 first right 947 low right 575
+  premature 0 late 0 extra requests 0
+  unrestricted orders 0 18 6 0
+order4 archives 24 decisions 1041 orders 0 891 85 65 matched 1041 actual optimal 1041
+  less than table 976 absolute certified 312 first hypothesis safe 855 first right 904 low right 570
+  premature 0 late 0 extra requests 0
+  unrestricted orders 0 18 6 0
+original archives 1 decisions 37 orders 0 30 7 0 matched 37 actual optimal 37
+  less than table 30 absolute certified 13 first hypothesis safe 28 first right 37 low right 27
+  premature 0 late 0 extra requests 0
+  unrestricted orders 0 0 1 0
+partner archives 1 decisions 37 orders 0 30 7 0 matched 37 actual optimal 37
+  less than table 30 absolute certified 16 first hypothesis safe 28 first right 28 low right 27
+  premature 0 late 0 extra requests 0
+  unrestricted orders 0 0 1 0
+known4a archives 1 decisions 37 orders 0 36 0 1 matched 37 actual optimal 37
+  less than table 36 absolute certified 11 first hypothesis safe 36 first right 37 low right 32
+  premature 0 late 0 extra requests 0
+  unrestricted orders 0 1 0 0
+known4b archives 1 decisions 37 orders 0 36 0 1 matched 37 actual optimal 37
+  less than table 36 absolute certified 11 first hypothesis safe 36 first right 36 low right 33
+  premature 0 late 0 extra requests 0
+  unrestricted orders 0 1 0 0
+fano archives 1 decisions 22 orders 0 22 0 0 matched 22 actual optimal 22
+  less than table 22 absolute certified 0 first hypothesis safe 22 first right 22 low right 22
+  premature 0 late 0 extra requests 0
+  unrestricted orders 0 1 0 0
+singles archives 1 decisions 22 orders 11 11 0 0 matched 22 actual optimal 22
+  less than table 11 absolute certified 22 first hypothesis safe 11 first right 17 low right 17
+  premature 0 late 0 extra requests 0
+  unrestricted orders 0 1 0 0
+shuffle archives 16 decisions 592 orders 0 528 56 8 matched 592 actual optimal 592
+  less than table 528 absolute certified 204 first hypothesis safe 506 first right 549 low right 361
+  premature 0 late 0 extra requests 0
+  unrestricted orders 0 8 8 0
+1 vs 0 changed order 73 disjoint safe menus 72 of which unrestricted 1
+1 vs 5 changed order 0 disjoint safe menus 0 of which unrestricted 0
+Total number of compatible tables evaluated including repeats 519
+Fresh baseline ambiguity [(1, 89), (2, 6), (3, 1)]
+Cases requiring more counts 518
