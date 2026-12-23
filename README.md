@@ -1,5 +1,13 @@
 # Golden Spectrum
 
+## GS70A · Which relations survive the clocks?
+
+**A genuine square stays within one tick of the fourth-corner prediction. For a false square, only finitely many eligible primes can keep the discrepancy within any fixed tolerance.** The [proposed proof](clock-relations/separation.pdf#page=3) extends to arbitrary fixed integer relations on an independent catalogue.
+
+[Read the five-page supplement](clock-relations/separation.pdf) · [Reproduce the check](clock-relations/README.md) · [Results](clock-relations/results.txt)
+
+On the 3,733 known long equations, two saved clocks detected every single sign reversal tested. [Page 4](clock-relations/separation.pdf#page=4) explains why one sufficiently large eligible clock would determine all 833 layers in principle. No practical one-prime decoding of that table is claimed. This working note follows v0.15.0 and awaits independent review.
+
 ## GS70 · First hits and the bent grid
 
 **One prime can reveal all 32,640 distances in a nine-switch catalogue.** The [one-clock reader](gs70/clock.pdf#page=4) receives 256 anonymous first-hit positions and their repeat interval. It recovered the entire folded cube for 15 of 33 eligible primes in a second batch. For the others it left extra edges and declined to choose.
@@ -15,7 +23,7 @@
 
 The [product setting](gs70/clock.pdf#page=9) moves the prediction by 257 ticks. Across 30 fresh primes, the first-hit positions detected the bend on all 960 oriented squares. The sequence choices detected it on 96. In a [different experiment](gs70/clock.pdf#page=8) 188 of 200 primes distinguished all five known fold gaps by their offsets.
 
-> **Research status** · AI-assisted working paper for independent review. On the sparse 401-switch table the same 399 short relations required [31 ordinary tests or four clocks](gs70/clock.pdf#page=7) in the tested order. The cost per prime differs. Recovering all 833 layers from a smaller set of primes is open. [Ten Lean statements](gs70/lean/Clock.lean) check local parts of the argument.
+> **Research status** · AI-assisted working paper for independent review. On the sparse 401-switch table the same 399 short relations required [31 ordinary tests or four clocks](gs70/clock.pdf#page=7) in the tested order. The cost per prime differs. Practical recovery of all 833 layers from a smaller set of primes is open. [Ten Lean statements](gs70/lean/Clock.lean) check local parts of the argument.
 
 ## GS69 · All 833 layers from prime agreements
 

@@ -2,6 +2,10 @@
 
 [Project overview](README.md) · [Current paper](gs70/clock.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
 
+## 23 December 2026 · [GS70A supplement](clock-relations/README.md) · Which relations survive the clocks?
+
+The [finite-exception argument](clock-relations/separation.pdf#page=3) concerns exact integer relations and bounded errors in ticks. It gives the same explanation for a nonzero fold gap and for a bent square. On the earlier table, 37,330 timing checks passed. After reversing any one coefficient on the right, 8,751 of 765,193 changes passed the first clock and none passed both of the first two. The supplement is separate from the tagged release.
+
 ## 23 December 2026 · [v0.15.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.15.0) · First hits and the bent grid
 
 [GS70](gs70/README.md) records where the prime first divides a term. The [clock identity](gs70/clock.pdf#page=3) gives the exact sum rule and the tolerance when member labels are erased.

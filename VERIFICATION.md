@@ -4,6 +4,10 @@
 
 The seventeen folders include source, saved observations, checksums, papers and offline demonstrations. The finite checks require no prime distribution theorem. [GS56, page 17](gs56/local.pdf#page=17) gives the local reduction. GS57 addresses the arithmetic existence question raised on [page 10 of GS55](gs55/four.pdf#page=10).
 
+## GS70A supplement
+
+[The proof](clock-relations/separation.pdf) holds the catalogue and integer coefficients fixed while varying the eligible prime. Arbitrarily large full primes require a separate supply argument. The clock threshold and the finite list of candidate expansions need not be practical. The [numerical check](clock-relations/check.py) uses the published catalogue to restore orientations and the same GS69 and GS70 data. It tests previously known equations and single sign reversals. Run it [separately](clock-relations/README.md#reproduce). There is no end-to-end formalisation.
+
 ## GS70 proof and verification
 
 * The clock is the first hit from index zero plus a common repeat interval. [The reader](gs70/single.py) assumes all 256 groups of a folded nine-switch cube. False candidate edges can survive. [The certificate](gs70/clock.pdf#page=4) proves success when the known edge count is attained. The [holdout record](gs70/holdout.md) preceded the second batch. No external timestamp or independent replication is claimed.

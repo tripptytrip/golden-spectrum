@@ -1,0 +1,182 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Which relations survive the clocks?},pdfsubject={Bounded error and exact integer relations}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 70A}
+\fancyhead[R]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_3}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\mathsf{T}}
+\newcommand{\old}[2]{\href{https://github.com/tripptytrip/golden-spectrum/blob/v0.15.0/gs#1/#2.pdf}{GS#1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\abs}[1]{\left|#1\right|}
+
+\newcommand{\sums}{\mathcal{S}}
+
+
+
+\newcommand{\wt}{\widehat w}
+\newcommand{\norm}[2]{\left\|#1\right\|_{#2}}
+\tagline{01 \quad RESEARCH PERSPECTIVE \quad / \quad ROWAN}
+\headline{Which relations survive the clocks?}
+The striking result in \old{70}{clock} was that one prime could sometimes recover a whole graph. A more basic question is what actually persists as the prime changes. Here the answer is the set of integer relations among the measured groups.
+
+\lead{\textbf{Separation principle.} Fix an independent catalogue, fixed groups and fixed integer coefficients. A genuine cancellation of the underlying sign rows has bounded timing error at every eligible prime. For a false cancellation, only finitely many eligible primes can keep the error within \emph{any} fixed tolerance. This remains true after all member names are erased.}
+
+\topic{A four-corner example}
+Write $j_g$ for the first nonnegative hit at a group. Hits at the chosen sequence repeat after $T$ terms. Define $\norm{x}{T}=\min_{k\in\Z}|x-kT|$. If the four sign rows satisfy the usual square relation, then
+\[
+      \norm{j_1-j_2-j_3+j_4}{T}\le 1.
+\]
+The one-tick allowance accounts for the erased choice of sequence. If the sign rows do \emph{not} satisfy that relation, the left side eventually exceeds any fixed number of ticks along any unbounded sequence of eligible primes. This concerns ticks. The angle as a fraction of the period might still be small.
+
+\topic{What this implies for one measurement}
+For any fixed finite list of proposed relations, the union of their exceptional prime sets is finite. A single sufficiently large eligible prime therefore distinguishes all of them simultaneously. It supplies a first index at each group and the common repeat interval. No prime identity enters the test.
+
+The order of the quantifiers matters. No fixed finite collection of clocks can test all integer coefficients at once. Multiplying one nonzero row by a common multiple of all the $6T$ gives a false relation whose recorded sum wraps exactly to zero on every clock in that collection.
+
+In the special GS69 table, the candidate list needed to determine all 833 layers is finite. Page 4 explains why this proves identifiability in principle. It gives no useful prime size or practical way to search that list.
+
+\topic{What makes the statement nonvacuous}
+The finite-exception proof is elementary and does not use a prime distribution theorem. Interpreting it as an existence statement for arbitrarily large full clocks requires infinitely many eligible primes. The independent catalogue is the setting of the proposed realisation argument in \old{57}{maximum}. We keep that supply question separate.
+
+\remark{23 December 2026. AI-assisted follow-up to GS70. Proposed mathematical argument for independent review. The numerical check on page 5 reuses published measurements. No new primes or formal verification of this theorem are claimed.}
+
+\startpage{02 \quad THE OBSERVABLE}{What the clock measures}
+Use the independent catalogue of \old{70}{clock}, pages 2--3. The generators $\pi_i\in\Z[\sqrt5]$ have absolute norms distinct odd primes $q_i\ne5$. A fixed representative $s_g\in\{\pm1\}^n$ at each measured group selects each generator or its conjugate. Put
+\[
+ \ph=(1+\sqrt5)/2,\quad \epsilon=\ph^3,\quad
+ R_g=\prod_i(\pi_i/\bar\pi_i)^{s_{gi}} .
+\]
+Eligible primes here are split odd primes away from $5$ and all $q_i$ that pick exactly one member of every measured group. Fix one choice of $\sqrt5$ modulo such a prime. The first hit $j_g$ at the original member $u_g\in\{0,1,2\}$ satisfies
+\[
+             (\ph^2)^{w_g}R_g^6=1\bmod p,
+        \qquad w_g=6j_g+2u_g+3.
+\]
+Indeed $\epsilon^2(\ph^4)^{3j_g+u_g}R_g^6=1$ is the GS70 hit identity. The order of $\ph^{12}$ is the repeat interval $T$. The order of $\ph^4$ is $3T$, since an order prime to three would allow every member once one is reached.
+
+\topic{Erasing the sequence names}
+Given integer coefficients $a_g$, use only the positions and the period. Define
+\[
+ K=\sum_g|a_g|,\quad h_i=\sum_g a_gs_{gi},\quad
+ \wt_g=6j_g+5,\quad D_p(a)=\norm{\sum_g a_g\wt_g}{6T}.
+\]
+Write $W=\sum_g a_gw_g$. Replacing $w_g$ by $\wt_g$ introduces error at most two per unit of coefficient. In particular
+\[
+    \left|D_p(a)-\norm{W}{6T}\right|\le2K .
+\]
+
+\topic{Every true relation passes}
+If $h=0$, each coordinate of the sign equation gives $\sum_g a_g=0\bmod2$. Thus $W$ is even. Multiplication of the hit identities, with negative powers allowed, gives $(\ph^4)^{W/2}=1\bmod p$. Since $\ph^4$ has order $3T$, we have $6T\mid W$. Therefore $D_p(a)\le2K$.
+
+For the square on page 1 the four signed coefficients sum to zero. Thus $D_p=6\norm{j_1-j_2-j_3+j_4}{T}\le8$, giving the stated one-tick test by integrality.
+
+\startpage{03 \quad THE CONVERSE}{A false relation has finitely many exceptions}
+Suppose $h\ne0$ and $D_p(a)\le B$ for a fixed $B\ge0$. Choose an integer $r$ with $r=W\bmod 6T$ and $|r|\le B+2K$. Define the nonzero algebraic integer
+\[
+ A=\prod_{h_i>0}\pi_i^{6h_i}
+        \prod_{h_i<0}\bar\pi_i^{-6h_i}.
+\]
+Then $\prod_g R_g^{6a_g}=A/\bar A$. Since $(\ph^2)^{6T}=1\bmod p$, the product of the hit identities implies
+\[
+                 F_r=\ph^{2r}A-\bar A=0\bmod p .
+\]
+Here $F_r\in\Z[\ph]$ even for negative $r$, because $\ph$ is a unit.
+
+\topic{Why $F_r$ cannot be zero as a number}
+Choose $i$ with $h_i\ne0$. The factor of $A$ over $q_i$ is a power of $\pi_i$ or its conjugate. Choose the square root of five modulo $q_i$ that kills that factor. To see why this works, write the chosen generator as $x+y\sqrt5$. Since $x^2-5y^2=\pm q_i$, neither $x$ nor $y$ vanishes modulo $q_i$. Take $\sqrt5=-x/y$ there. The conjugate maps to $2x\ne0$. All other factors have norm prime to $q_i$ and $\ph$ is a unit. In this reduction $A$ vanishes and $\bar A$ does not. Hence $F_r\ne0$.
+
+Consequently every passing $p$ divides the nonzero rational integer $N(F_r)=F_r\bar F_r$. There are only finitely many allowed $r$. This proves the separation principle. \hfill$\square$
+
+\topic{An explicit but large bound}
+Take $M_i=\max(|\pi_i|,|\bar\pi_i|)$ in the real embeddings. Using $\bar\ph=-\ph^{-1}$ gives
+\[
+    p\le |N(F_r)|
+       =|\ph^r A-\ph^{-r}\bar A|^2
+       \le 4\ph^{2(B+2K)}\prod_i M_i^{12|h_i|}.
+\]
+For the test $B=2K$ and all relations of weight at most $K_0$ we may replace $K$ and $|h_i|$ by $K_0$ in the upper bound, obtaining $4\ph^{8K_0}\prod_i M_i^{12K_0}$. This is a sufficient scale only. The proof also works with a fixed uncertainty of $E$ whole ticks per position, by replacing both error allowances $2K$ by $(2+6E)K$ and retaining an exact period.
+
+\startpage{04 \quad CONSEQUENCE FOR GS69}{One clock and the 833 layers}
+\lead{\textbf{Corollary.} On the fixed GS69 catalogue, keep the 4,533 measured positions and the 834 target lists. Given the independent 401-switch model and its reference construction, every sufficiently large eligible prime supplies a clock determining the integer presentations of the panels up to changes of basis and signs. In particular it determines all 833 layers of the deepest cyclic quotient.}
+
+\topic{Why a finite list is enough}
+By page 3, beyond a fixed threshold one clock answers \emph{every} relation question of weight $K\le402$ correctly on this table. Use the tolerance $2K$ separately for each question. The 800 reference positions need not be marked. Search the signed four-term relations for the incidence certificate of \old{69}{balanced}, pages 3--4. The published construction guarantees its presence. A change of convention at one row only reverses that row's signs in the equations.
+
+The earlier proof used spanning prime observations to establish that the short equations were genuine and the pivot rows distinct up to reversal. Here the first fact follows from separation. The second is part of the distinct-group measurement design and could also be checked by weight-two tests.
+
+\topic{Why these pivots suffice}
+For clarity, the certificate consists of $n=401$ pivots and $n-2$ extra rows, each a signed sum of three pivots. Normalize one common pivot to have positive coefficient. The other two pivots of each triple give an edge. Two vertices occur once and the rest twice with opposite coefficients. As shown in GS69, orienting each component and reversing rows as needed turns the extra rows into $h+P_{i+1}-P_i$ with $h$ all positive. This forces coordinatewise nonincrease with at least one strict drop on each edge, excluding cycles. The path from $h$ to $-h$ has exactly $n$ steps, each dropping one coordinate. It follows that the pivots are an integer basis of the common-parity lattice and every sign row has coefficients in $\{-1,0,1\}$ in that basis.
+
+For each remaining row the true expansion is the unique one in that finite list. Testing an expansion against its target costs at most $401+1$ in coefficient weight. Thus the full presentation matrices are determined. The reductions of GS69, pages 7--9, give the depths and the common quotient coordinate, up to the stated conventions, without requiring a switch labelling.
+
+\topic{Why the two GS70 experiments fit together}
+On a bent square the signed row sum has an entry of magnitude four on the product sign. That single nonzero entry forces eventual rejection of the flat rule. For a tied generator one can instead write $R_g$ as a product of the same independent base ratios to integer powers $e_{gi}$. For coefficient lists of even total, the argument on pages 2--3 works unchanged with $h_i=\sum_g a_g e_{gi}$. The even total ensures $W$ is even. The reversed pair in the partial fold has effective sum $(D,0,0)$. It therefore stays matched at gap zero and eventually separates at every fixed nonzero gap, whenever eligible primes are unbounded.
+
+\remark{The search space permits $3^{401}$ candidate coefficient lists per row. The corollary is an identifiability result and supplies no efficient decoder. No measured prime is claimed to exceed the sufficient bound.}
+
+\startpage{05 \quad TEST AGAINST THE RECORD}{Checking a proposed relationship}
+We took the known GS69 expansions and asked whether the first-hit positions of GS70 could detect a mistake. These data share the same catalogue. The signed coefficients were aligned to the natural orientations using the published prime words and group construction before reading the clock values. The test itself uses only indices and periods.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Measured quantity & Count\\\midrule
+Long equations with 163 to 399 terms on the right & 3,733\\
+True equation checks on ten clocks & 37,330\\
+True checks rejected & 0\\
+Single sign reversals on the right & 765,193\\
+Still possible after prime 449,299, period 24,961 & 8,751\\
+Still possible after also using prime 448,741, period 12,465 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+
+The primes are the first two in the descending order used in GS70. A single sign error changes $h$ by twice a nonzero pivot row. The modified list therefore gives a false relation of the same weight. These trials are related. No frequency interpretation or robustness to all errors follows from them.
+
+\topic{A check independent of the targets}
+If two coefficient lists of weight at most 402 differ by a single sign at pivot $g$ and both pass on a clock, the triangle inequality on the circle forces
+\[
+                 \norm{2\wt_g}{6T}\le 4\cdot402.
+\]
+Of the 401 pivot positions, 13 met this necessary condition on the first clock, one on both of the first two, and none on all three. The third prime is 447,859 with period 24,881. Thus three of these clocks preclude any such pair of passing lists on the pivots. This is a stronger guarantee for this particular error model than the check against the known targets.
+
+\topic{The next research question}
+The clocks reveal the integer relations. Formally, taking integer combinations of measured groups modulo the true relations gives exactly the lattice they span. A chosen panel then defines a further quotient of this lattice. Multiple coordinated changes could still pass a small sample. A useful next measure is the minimum number of coefficient changes needed to produce two distinct passing expressions for the same group, with all signs and positions consistently aligned.
+
+\remark{Reproduce the finite check with \code{python3 clock-relations/check.py} in the full repository. The printout is in \code{results.txt}. These observations informed the follow-up and are not an independent replication.}
+\end{document}
