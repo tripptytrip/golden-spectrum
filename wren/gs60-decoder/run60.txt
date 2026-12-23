@@ -1,0 +1,21 @@
+== observations.json (sha256 8f37f85a44216d1b): 402 tests, 1602 groups, 800 references, 3 panels
+   tests 402, groups 1602, references 800, so d = 401; rank of the differences on the references 401, on all groups 401
+   dependencies of four reference columns: 399 (expected d - 2 = 399); columns common to all: 1
+   choices of +-1 on the references satisfying every dependency (anchor +1): 401 (expected d = 401); most partial choices at any step: 401
+   panel of 401 groups: rank 401, positive exponents [831], |det| = 2^400 x 3^831 x 1; own elimination modulo 3^1000: [831], agrees: True
+   panel of 401 groups: rank 401, positive exponents [234, 318], |det| = 2^400 x 3^552 x 1; own elimination modulo 3^1000: [234, 318], agrees: True
+   panel of 401 groups: rank 401, positive exponents [552], |det| = 2^400 x 3^552 x 1; own elimination modulo 3^1000: [552], agrees: True
+   tests in the recovered coordinates against the words from the 402 primes alone: 1 matching combinations; base prime [178831]
+== family.json (sha256 9f94a567c03b7549): 402 tests, 1600 groups, 800 references, 2 panels
+   tests 402, groups 1600, references 800, so d = 401; rank of the differences on the references 401, on all groups 401
+   dependencies of four reference columns: 399 (expected d - 2 = 399); columns common to all: 1
+   choices of +-1 on the references satisfying every dependency (anchor +1): 401 (expected d = 401); most partial choices at any step: 401
+   panel of 401 groups: rank 401, positive exponents [831], |det| = 2^400 x 3^831 x 1
+   panel of 401 groups: rank 401, positive exponents [831], |det| = 2^400 x 3^831 x 1
+   tests in the recovered coordinates against the words from the 402 primes alone: 1 matching combinations; base prime [178831]
+
+F1 observations.json: [(401, [831], (400, 831, 1)), (401, [234, 318], (400, 552, 1)), (401, [552], (400, 552, 1))]: held
+F2 family.json: [(401, [831], (400, 831, 1)), (401, [831], (400, 831, 1))]: held
+F3 the two panels share 2 groups; the others pair off one to one at distance one switch: True; distinct switches used by the pairs: 1: held
+F4 random mixtures with the single exponent 831: 20 of 20 (groups taken from the first panel, exponents): [(212, [831]), (192, [831]), (212, [831]), (191, [831]), (192, [831]), (196, [831])] ...: held
+F5 tests equal the word differences from the primes alone: [1, 1] matching combinations: held

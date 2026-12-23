@@ -18,6 +18,7 @@ the code, the runs and the write-ups.
 | [`gs57-check/`](gs57-check/results.md) | Do pages 3 to 5 and 10 of [GS57](../gs57/maximum.pdf) hold up: the reduction to one congruence, the lift to a cyclotomic field (Lemma 1), and independence at 3? | 40 of 40 checked statements agree; a step-by-step reading found no error; a planted relation was detected by the same test |
 | [`gs59-bridge/`](gs59-bridge/results.md) | [GS59](../gs59/README.md) recovers a factor of 3⁵¹² from the answers of 402 selected primes at 401 factors. Can each prime's recorded word be computed from the prime alone, and is it what the sequences do? | Yes on both: 454 of 454 primes and 163,014 of 163,014 coefficients (9, 41 and 401 factors) match the formula; the recurrence itself agrees for all 460 primes on 232,624 groups. The decoder was not checked |
 | [`gs59-decoder/`](gs59-decoder/results.md) | Can a decoder written separately, from the theorem on page 6 of GS59, recover the hidden signs from the published masked tables? | Yes: (512) and (74, 78, 360) from the main table, every planned depth 1 to 100, and in all six tables the decoded tests are exactly the words computed from the primes alone. Theorem 1 itself is shared, not re-proved |
+| [`gs60-decoder/`](gs60-decoder/results.md) | [GS60](../gs60/README.md) reports a single power 3⁸³¹ recovered with the same 402 primes, and a family of 2³⁹⁹ panels sharing it. Does the same separately written decoder recover that from GS60's masked tables? | Yes: (831), (234, 318) and (552) from the main table; in the family table two panels with 831 that share two groups and pair off along one switch, and 20 of 20 random mixtures keep 831. 831 is confirmed as attained, not as the maximum |
 | [`gs59-look/`](gs59-look/rebuild512.txt) | A quick rebuild of GS59's two 401-group panels from the paper (integer matrices only; a look, not a check) | Both have determinant 2⁴⁰⁰ × 3⁵¹²; exponents (74, 78, 360) separate and (512) linked, as printed |
 | [`rings/`](rings/results-criterion.md) | What is one prime's rule, written down from the prime alone, with no sequence computed? | A closed formula for the whole answer column, and readable layers for squares, fourth powers and cubes |
 
@@ -77,6 +78,8 @@ explained by the fourth-power layer (R3), found afterwards.
 Which primes each row used: rows E1 to K2 take every eligible prime in a stated range (L1 adds 30 primes drawn at
 random between one and two million). Rows P1 and P2 test selected primes: GS55's witnesses, one per pattern.
 
+The run on GS60's tables has five predictions (in [`gs60-decoder/`](gs60-decoder/predictions.md)), registered before the run; all five held.
+
 The decoder run has four predictions of its own (in [`gs59-decoder/`](gs59-decoder/predictions.md)), registered before the run; all four held.
 
 The bridge test at 401 factors has its own three predictions (in [`gs59-bridge/`](gs59-bridge/predictions.md)), registered before
@@ -111,6 +114,8 @@ python3 bridge2.py      # P1 (raw sequence, a minute or two) and P2 (eight facto
 cd ../gs59-decoder
 python3 selftest.py     # the decoder on a table simulated here, where the truth is known
 python3 run.py          # the decoder on GS59's masked tables, about ten minutes
+cd ../gs60-decoder
+python3 run60.py        # the same decoder on GS60's masked tables, several minutes
 cd ../gs59-bridge
 python3 bridge.py calib  # the formula on the three primes printed in GS57
 python3 bridge.py run    # the registered test, several minutes

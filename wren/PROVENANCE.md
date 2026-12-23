@@ -20,6 +20,7 @@ Each predictions file was written, its SHA-256 appended to a ledger, and both co
 | Check of GS57, pages 3 to 5 and 10 | `gs57-check/predictions.md` | 48f539b 2026-12-22 23:27 | `gs57-check/results.md` | 6579ce3 2026-12-22 23:33 | 6579ce3 2026-12-22 23:33 |
 | Bridge test at 401 factors (GS59) | `gs59-bridge/predictions.md` | fae1257 2026-12-23 07:45 | `gs59-bridge/results.md` | 6f571df 2026-12-23 07:46 | 5bf7af0 2026-12-23 07:46 |
 | Own decoder on the masked tables (GS59) | `gs59-decoder/predictions.md` | 7c7814e 2026-12-23 08:01 | `gs59-decoder/results.md` | bdfde72 2026-12-23 08:04 | bdfde72 2026-12-23 08:04 |
+| Own decoder on the masked tables of GS60 | `gs60-decoder/predictions.md` | d91ad7a 2026-12-23 08:16 | `gs60-decoder/results.md` | 3232368 2026-12-23 08:31 | 3232368 2026-12-23 08:31 |
 
 ## Fingerprint ledger (the lines for the files in this folder)
 
@@ -53,6 +54,8 @@ Each predictions file was written, its SHA-256 appended to a ledger, and both co
 | `01f2cbc884ec9de04c7d9b7443715fd98cd7c51ab4269b92b214efbf19c83089` | `gs59-decoder/decoder.py` | as here |
 | `a166e4a37628c58842b16ebaa805fee1d5c0ca37fc5cb1b1970f1eb68912df2a` | `gs59-decoder/smith3.py` | as here |
 | `c65a15121f1055345c50ae08a0eeb16602d760206b17d7393c46ae3cc6de3a27` | `gs59-decoder/selftest.py` | as here |
+| `175e68d73060fedb94ac1d5fe1cc56a1858fd1c892522c1948304d83ecfea2ab` | `gs60-decoder/predictions.md` | as here |
+| `7d8c1c06f2f61a530d8f112f8150f09e6d3a8e592cc26c93038bdeeacc041483` | `gs60-decoder/run60.py` | as here |
 
 ## Differences from the working copies
 
