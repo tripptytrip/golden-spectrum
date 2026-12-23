@@ -1,0 +1,7 @@
+blocks of size [242, 80, 78], total 400
+  block a = 3, r = 120: |det| = 3^360 x 1; nullity modulo 3: 1   (the note: one exponent 360)
+  block a = 2, r = 39: |det| = 3^78 x 1; nullity modulo 3: 1   (the note: one exponent 78)
+  block a = 2, r = 37: |det| = 3^74 x 1; nullity modulo 3: 1   (the note: one exponent 74)
+separate: binary matrix nullity modulo 3 = 3; sign panel of 401 groups: |det| = 2^400 x 3^512 x 1, rank modulo 3 = 398; distinct rows: True
+linked: binary matrix nullity modulo 3 = 1; sign panel of 401 groups: |det| = 2^400 x 3^512 x 1, rank modulo 3 = 400; distinct rows: True
+upper bound (4) at r = 401: 3^e <= 401^(401/2) / 2^400 gives e <= 841

@@ -1,0 +1,16 @@
+primes5.txt: sha256 4f26d20d3d1660a4
+primes9.txt: sha256 3c8adcd953178a1f
+primes41.txt: sha256 2a7afa02f22aee68
+primes401.txt: sha256 1b0b8d108c7f06c8
+C  five factors, 6 primes: recorded word equals the formula's word: True; equals its negative: False  ->  convention: as recorded
+   primes5.txt: 6 primes, 5 factors, 16 groups each for the recurrence; coefficients equal to the record: 30 of 30; primes with the whole word equal: 6 of 6
+   primes9.txt: 10 primes, 9 factors, 256 groups each for the recurrence; coefficients equal to the record: 90 of 90; primes with the whole word equal: 10 of 10
+   primes41.txt: 42 primes, 41 factors, 192 groups each for the recurrence; coefficients equal to the record: 1,722 of 1,722; primes with the whole word equal: 42 of 42
+   primes401.txt: 100 primes done
+   primes401.txt: 200 primes done
+   primes401.txt: 300 primes done
+   primes401.txt: 400 primes done
+   primes401.txt: 402 primes, 401 factors, 552 groups each for the recurrence; coefficients equal to the record: 161,202 of 161,202; primes with the whole word equal: 402 of 402
+P1 word from the prime alone equals the recorded word (9, 41 and 401 factors): 454 of 454 primes, 163,014 of 163,014 coefficients: held
+P2 the recurrence itself, all four files: 460 primes, 232,624 groups; exactly one member in 232,624 groups; the member equals w.s in 232,624; the word read off the recurrence equals the formula's for 460 primes; primes right on everything: 460: held
+P3 every recorded prime has a full word by the formula: 460 with a word, 0 without: held; layers k (count): {0: 4, 1: 456}

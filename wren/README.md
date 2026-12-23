@@ -16,6 +16,8 @@ the code, the runs and the write-ups.
 | [`gs56-check/`](gs56-check/results.md) | Do pages 4 to 7 of [GS56](../gs56/local.pdf) hold up when checked by direct enumeration, from the paper alone? | 16 of 16 checked statements agree |
 | [`gs56-check/`](gs56-check/results.md) | Bridge test: does a formula from the prime alone give the same one-third pattern that [GS55](../gs55/README.md) records for each witness prime? | 59,049 of 59,049 at ten factors; 6,531 of 6,531 at eight factors after fixing eight signs on 30. The witnesses are GS55's selected primes, one per pattern, not every prime in a range |
 | [`gs57-check/`](gs57-check/results.md) | Do pages 3 to 5 and 10 of [GS57](../gs57/maximum.pdf) hold up: the reduction to one congruence, the lift to a cyclotomic field (Lemma 1), and independence at 3? | 40 of 40 checked statements agree; a step-by-step reading found no error; a planted relation was detected by the same test |
+| [`gs59-bridge/`](gs59-bridge/results.md) | [GS59](../gs59/README.md) recovers a factor of 3⁵¹² from the answers of 402 selected primes at 401 factors. Can each prime's recorded word be computed from the prime alone, and is it what the sequences do? | Yes on both: 454 of 454 primes and 163,014 of 163,014 coefficients (9, 41 and 401 factors) match the formula; the recurrence itself agrees for all 460 primes on 232,624 groups. The decoder was not checked |
+| [`gs59-look/`](gs59-look/rebuild512.txt) | A quick rebuild of GS59's two 401-group panels from the paper (integer matrices only; a look, not a check) | Both have determinant 2⁴⁰⁰ × 3⁵¹²; exponents (74, 78, 360) separate and (512) linked, as printed |
 | [`rings/`](rings/results-criterion.md) | What is one prime's rule, written down from the prime alone, with no sequence computed? | A closed formula for the whole answer column, and readable layers for squares, fourth powers and cubes |
 
 How it was done: the raw object first (my own generator for the 1,536 sources, checked against the catalogue in
@@ -74,6 +76,9 @@ explained by the fourth-power layer (R3), found afterwards.
 Which primes each row used: rows E1 to K2 take every eligible prime in a stated range (L1 adds 30 primes drawn at
 random between one and two million). Rows P1 and P2 test selected primes: GS55's witnesses, one per pattern.
 
+The bridge test at 401 factors has its own three predictions (in [`gs59-bridge/`](gs59-bridge/predictions.md)), registered before
+its run; all three held. It also tests selected primes: the ones GS59 kept.
+
 The check of GS57 is separate from these 18: what would count as agreement was written and fingerprinted before the
 run ([`gs57-check/predictions.md`](gs57-check/predictions.md)), and all of it was met.
 
@@ -100,6 +105,9 @@ cd wren/gs56-check
 python3 check.py        # standard library only, about ten seconds
 python3 bridge.py       # 59,049 witnesses, formula against the recorded word
 python3 bridge2.py      # P1 (raw sequence, a minute or two) and P2 (eight factors)
+cd ../gs59-bridge
+python3 bridge.py calib  # the formula on the three primes printed in GS57
+python3 bridge.py run    # the registered test, several minutes
 cd ../gs57-check
 python3 check.py reduce # page 3 against the recurrence, the printed primes, the algebra: a few minutes
 python3 check.py lemma  # Lemma 1 and independence on sampled primes: several minutes
