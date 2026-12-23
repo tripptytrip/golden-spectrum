@@ -1,5 +1,23 @@
 # Golden Spectrum
 
+## GS69 · All 833 layers from prime agreements
+
+**None of the four numbers at the last layer is divisible by three. Their weighted sum has 832 trailing zeros in base three.** Reverse any one sign and even the first division fails.
+
+[**Try the equations**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.14.0/explore.html) · [**Read the proof**](gs69/balanced.pdf) · [Reproduce GS69](gs69/README.md#reproduce) · [Progress](PROGRESS.md) · [Latest release](https://github.com/tripptytrip/golden-spectrum/releases/latest)
+
+At each group of three sequences, keep only which of 402 primes chose the same sequence. Keep the lists of groups we want to study. Can we read all 833 layers without ever building the hidden switch settings?
+
+| What the comparisons give us | What follows |
+|---|---|
+| 401 independent groups and 399 short equations | [Every coefficient is −1, 0 or 1](gs69/balanced.pdf#page=4) in the resulting basis |
+| 3,733 further groups | [Exact depths](gs69/data/report.txt) from 0 through 833, one panel at each depth |
+| Four group values per layer | [Weights 1, 2, 4 and 8](gs69/balanced.pdf#page=9) in different orders and signs expose all 833 powers at one scale |
+
+**Why the measurements matter.** The [sharp minimum is 800 groups](gs69/balanced.pdf#page=5) for guaranteeing that these pivots work on every possible extra group in every compatible linear sign model. Fewer might suffice for the particular depths. In a [seven-switch example](gs69/balanced.pdf#page=10) the very same observations allow depths one and two.
+
+> **Research status** · AI-assisted working paper for independent review. GS69 reuses the designed GS62 observations. We need to know where each agreement occurred. The 833 sums are combinations of measured group values. Only the first seven layers appear individually. [Nine Lean declarations](gs69/lean/Balanced.lean) check local steps. [Recurrence checks](gs69/data/score.txt) cover all 5,466,798 decisions.
+
 ## GS68 · Successive directions from prime agreements
 
 **Seven primes reveal six layers.** Erase the prime values and the names of the sequences. Under the [chain condition](gs68/directions.pdf#page=3), just 21 pairwise agreement counts recover the order up to the first pair and give the size of every layer.
@@ -272,10 +290,11 @@ All **9,720** full patterns appeared across the four catalogues. The five-factor
 
 All three trees pass the ordinary cube test. A stronger condition on diagonal rectangles forces the star with its leaves marked when the supports are known. GS57 addresses [the original arithmetic question](HYPOTHESIS.md) of why primes supply the required tests and attain that maximum. [Related work](REFERENCES.md) connects this to multidimensional consistency, VC theory, one-step nilspaces and affine Cartesian codes.
 
-### Read the fifteen studies
+### Read the sixteen studies
 
 | Study | Question | Files |
 |---|---|---|
+| **GS69** | Can we recover all 833 layers without reconstructing the switches? | [Paper](gs69/balanced.pdf) · [Lean](gs69/lean/Balanced.lean) · [Results](gs69/data/report.txt) |
 | **GS68** | How far can prime agreements reveal hidden directions? | [Paper](gs68/directions.pdf) · [Lean](gs68/lean/Agreement.lean) · [Six layers](gs68/data/six.txt) |
 | **GS67** | What does the rank loss tell a prime? | [Paper](gs67/visible.pdf) · [Lean](gs67/lean/Visible.lean) · [Prime examples](gs67/data/eight.txt) |
 | **GS66** | Why is three the threshold? | [Paper](gs66/gap.pdf) · [Lean](gs66/lean/Gap.lean) · [Exact counts](gs66/data/checks.txt) |
@@ -292,7 +311,7 @@ All three trees pass the ordinary cube test. A stronger condition on diagonal re
 | **GS55** | After removing every full observation, do four positive answers suffice? | [Paper](gs55/four.pdf) · [Methods](gs55/README.md) · [65,610 witnesses](gs55/data/complete.txt) |
 | **GS54** | How much geometry can anonymous intersections recover? When can pairwise counts mislead us? | [Paper](gs54/relations.pdf) · [Data and methods](gs54/README.md) |
 
-Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.13.0/golden-spectrum-v0.13.0.zip), extract it and open **gs68/explore.html** in a browser. Order the seven primes by their agreements and try reversing a weight at any of 833 layers. All fifteen studies have offline demonstrations and a PDF in each study folder.
+Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.14.0/golden-spectrum-v0.14.0.zip), extract it and open **gs69/explore.html** in a browser. Check the 399 short equations and try reversing a weight at any of 833 layers. All sixteen studies have offline demonstrations and a PDF in each study folder.
 
 ### Separate checks by Wren
 
@@ -306,14 +325,14 @@ On Linux with Python 3.10 or newer, Bash and GNU core utilities, run the followi
 bash verify.sh --quick
 ~~~
 
-This checks the study manifests, earlier reconstructions, the GS57 summaries and diagram, the GS58 panel counts and probability calculations, the GS59 finite reconstructions, the GS60 certificate and joint tables, the GS61 exclusion proof, every depth in GS62, the GS63 classification and inequality, the GS64 profiles and paths, the GS65 nested balances, the GS66 gap census and panels, the GS67 observation bounds and the GS68 agreement tests and signed sums. For the new study alone, run `bash gs68/replay.sh` with g++ and C++20, or add `--quick` to check the saved records with Python. For the full series install g++ with C++20 support and allow about 1.5 GB of available memory for the largest search.
+This checks the study manifests, earlier reconstructions, the GS57 summaries and diagram, the GS58 panel counts and probability calculations, the GS59 finite reconstructions, the GS60 certificate and joint tables, the GS61 exclusion proof, every depth in GS62, the GS63 classification and inequality, the GS64 profiles and paths, the GS65 nested balances, the GS66 gap census and panels, the GS67 observation bounds, the GS68 agreement tests and the GS69 group equations and signed sums. For the new study alone, run `bash gs69/replay.sh` with g++ and C++20, or add `--quick` to check the saved records with Python. For the full series install g++ with C++20 support and allow about 1.5 GB of available memory for the largest search.
 
 ~~~sh
 bash verify.sh --full
 bash verify.sh --search
 ~~~
 
-Full mode regenerates prime observations and checks witnesses against recurrence terms. Search mode repeats the two GS55 witness searches as well. The [GS68 Lean checks](gs68/README.md#further-checks-and-scope), [GS67 Lean checks](gs67/README.md#reproduce), [GS66 Lean checks](gs66/README.md#reproduce), [GS65 Lean checks](gs65/README.md#reproduce), [GS64 Lean checks](gs64/README.md#additional-checks), [GS63 Lean checks](gs63/README.md#additional-checks), [GS62 Lean checks](gs62/README.md#formal-and-other-checks), [GS61 Lean checks](gs61/README.md#formal-and-other-checks), [GS60 Lean checks](gs60/README.md#formal-and-other-checks), [GS59 Lean checks](gs59/README.md#formal-and-other-checks), [GS58 Lean checks](gs58/README.md#scope-and-formal-checks) and [GS57 Lean and external proof checks](VERIFICATION.md#gs57-proof-and-verification) run separately.
+Full mode regenerates prime observations and checks witnesses against recurrence terms. Search mode repeats the two GS55 witness searches as well. The [GS69 Lean checks](gs69/README.md#proof-checks-and-scope), [GS68 Lean checks](gs68/README.md#further-checks-and-scope), [GS67 Lean checks](gs67/README.md#reproduce), [GS66 Lean checks](gs66/README.md#reproduce), [GS65 Lean checks](gs65/README.md#reproduce), [GS64 Lean checks](gs64/README.md#additional-checks), [GS63 Lean checks](gs63/README.md#additional-checks), [GS62 Lean checks](gs62/README.md#formal-and-other-checks), [GS61 Lean checks](gs61/README.md#formal-and-other-checks), [GS60 Lean checks](gs60/README.md#formal-and-other-checks), [GS59 Lean checks](gs59/README.md#formal-and-other-checks), [GS58 Lean checks](gs58/README.md#scope-and-formal-checks) and [GS57 Lean and external proof checks](VERIFICATION.md#gs57-proof-and-verification) run separately.
 
 ### Authorship and review
 

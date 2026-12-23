@@ -1,8 +1,12 @@
 # Related work and terminology
 
-[Golden Spectrum](README.md) · [GS68 paper](gs68/directions.pdf) · [GS67 paper](gs67/visible.pdf) · [GS66 paper](gs66/gap.pdf) · [GS65 paper](gs65/hierarchy.pdf) · [GS64 paper](gs64/missing.pdf) · [GS63 paper](gs63/structure.pdf) · [GS62 paper](gs62/through.pdf) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
+[Golden Spectrum](README.md) · [GS69 paper](gs69/balanced.pdf) · [GS68 paper](gs68/directions.pdf) · [GS67 paper](gs67/visible.pdf) · [GS66 paper](gs66/gap.pdf) · [GS65 paper](gs65/hierarchy.pdf) · [GS64 paper](gs64/missing.pdf) · [GS63 paper](gs63/structure.pdf) · [GS62 paper](gs62/through.pdf) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
 
 This is a targeted comparison with established results. A full search for prior work on the combined theorem remains open.
+
+## Balanced coefficients in GS69
+
+[GS69](gs69/balanced.pdf#page=4) uses the four-sign argument of GS68 to certify exact integer coefficients in a basis of measured groups. The proof of necessity first shows that universal balance forces uniqueness of the nowhere-zero coordinate lines. The count then uses the [affine covering argument in GS59](gs59/depth.pdf#page=7). The [joint reduction](gs62/through.pdf#page=8) works in this basis by elementary elimination and Smith form. The [rotation study](wren/rotation/results.md) uses the same divisibility principle for a different matrix acting on the switches.
 
 ## Successive directions in GS68
 

@@ -1,0 +1,16 @@
+Four-group participation and group count [(0, 3733), (1, 401), (2, 398), (399, 1)]
+Independent observed groups 401 short checks 399
+Remaining groups 3733 nonzero coefficients 163 to 399
+Common groups 397 remaining expressions per group 4
+834 panels, depths from 0 to 833
+Radius 1 vectors per quartet 81 matches 0
+Radius 2 vectors per quartet 625 matches 0
+Radius 3 vectors per quartet 2401 matches 0
+Radius 4 vectors per quartet 6561 matches 0
+Radius 5 vectors per quartet 14641 matches 0
+Radius 6 vectors per quartet 28561 matches 0
+Radius 7 vectors per quartet 50625 matches 0
+Radius 8 vectors per quartet 83521 matches 2
+Recovered magnitudes 1 2 4 8
+Individual group counts by height [(0, 2762), (1, 918), (2, 296), (3, 112), (4, 32), (5, 10), (6, 2), (833, 401)]
+833 unique signed sums at one scale. Terminal quartet all zero.

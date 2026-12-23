@@ -1,0 +1,11 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Balanced.exact_four' depends on axioms: [propext, Quot.sound]
+'Golden.Balanced.monotone_step' depends on axioms: [propext, Quot.sound]
+'Golden.Balanced.unique_lift' depends on axioms: [propext, Quot.sound]
+'Golden.Balanced.first_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Balanced.diff_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Balanced.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Balanced.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Balanced.disjoint_update' depends on axioms: [propext, Quot.sound]
+'Golden.Balanced.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 9 declarations passed the dependency audit.

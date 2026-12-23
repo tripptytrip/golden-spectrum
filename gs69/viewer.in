@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>833 layers from prime agreements · GS69</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:system-ui,sans-serif;color:#123637;background:#f5f4ee;--teal:#006d68;--rust:#a24023;--line:#c8d5ce;--mint:#e3f3ee;--peach:#f8e6da}
+body{margin:0;padding:0 18px 30px}
+main,header,footer{max-width:1070px;margin:auto}
+header,footer{padding:22px 0 15px;display:flex;justify-content:space-between;border-bottom:1px solid #9ab7ae;align-items:center;gap:12px}
+footer{margin-top:26px;border:0;align-items:flex-start}
+p{line-height:1.5;margin:.55em 0}
+small,.meta,footer{font-size:.84rem;line-height:1.5;color:#45635f}
+a{color:#00625c;text-underline-offset:3px}
+.tag,.meta{font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.105em;color:var(--teal)}
+.rust{color:var(--rust)}
+h1,h2{font-weight:500;letter-spacing:-.035em;font-family:Georgia,serif;margin:0;line-height:1.08}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);margin:25px 0 12px}
+h2{font-size:clamp(1.6rem,3.2vw,2.1rem);margin:8px 0 14px}
+.lead{max-width:770px;font-size:1.09rem}
+nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+nav{margin:22px 0 14px}
+button,select{border:1px solid #a6bdb4;background:#fffeff;color:#133b39;font:inherit;cursor:pointer;font-size:.93rem;font-weight:600;min-height:38px;border-radius:7px;padding:7px 13px}
+button:hover,select:hover{border-color:#005c57}
+button[aria-pressed=true]{color:white;background:#075d57;border-color:#075d57}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d58127;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+.box{background:#fffefa;border-radius:15px;padding:22px;border:1px solid var(--line);min-width:0}
+h1{max-width:900px}
+nav{margin:15px 0}
+button{font-size:.86rem;min-height:40px}
+.note{border-left:3px solid var(--rust);padding:10px 12px;background:#fcf2e9;line-height:1.5;margin:10px 0}
+#layers{margin-top:16px}
+#layers .grid{margin-top:13px}
+input{font:inherit;accent-color:var(--teal)}
+input[type=range]{width:100%;min-height:25px}
+input[type=number]{width:80px;background:white;border:1px solid #90b6a8;border-radius:5px;padding:7px}
+button:disabled{color:#677b73;cursor:default}
+#weights{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+#weights button{display:block;width:100%;font-size:1.2rem;padding:8px 2px;background:#e0f0ea}
+#weights button.modified{background:var(--peach);color:var(--rust)}
+#weights small{display:block;font-weight:400;margin-bottom:4px}
+#result{background:var(--mint);padding:15px 17px;border-radius:12px}
+#result.changed{background:#f9e5d9}
+#result h2{margin:9px 0}
+#trits{font-family:ui-monospace,monospace;font-size:1.1rem;letter-spacing:.14em;overflow-wrap:anywhere}
+#trits b{color:#a04020;text-decoration:underline}
+details{margin-top:15px;font-size:.94rem}
+summary{color:var(--teal);cursor:pointer;font-weight:600}
+#raw{overflow-wrap:anywhere;font-family:ui-monospace,monospace;font-size:.83rem}
+footer{flex-wrap:wrap}
+#proof{margin:22px 0 15px}
+#equation{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+#equation button[aria-pressed=true]{background:var(--peach);color:var(--rust);border-color:var(--rust)}
+#dots{display:grid;grid-template-columns:repeat(34,1fr);gap:3px;list-style:none;padding:0;margin:15px 0 4px}
+#dots i{aspect-ratio:1;border-radius:2px;background:#097567;display:block}
+#dots i.err{background:#bc461d;border-radius:50%}
+#count{display:block;font-family:Georgia,serif;font-size:1.5rem;color:var(--teal);margin-top:12px}
+#count.rust{color:var(--rust)}
+#proof .info{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:15px 0}
+.info div{border-top:3px solid #327973;padding:12px 0;}
+.info b{font-size:clamp(1.35rem,4vw,2rem);font-family:Georgia,serif;font-weight:500;display:block;margin-bottom:6px}
+.info small{display:block}
+#trace{font-size:.91rem;line-height:1.45}
+#individual{font-size:.89rem;line-height:1.45;color:#36534e;margin-top:12px}
+#result{min-height:190px}
+#result p{min-height:2.4em}
+#summary{max-width:915px}
+footer{flex-wrap:wrap}
+@media(max-width:890px){.grid{grid-template-columns:1fr}.box{padding:19px}#dots{max-width:510px}}
+@media(max-width:570px){body{padding:0 10px 20px}.box{padding:14px}h1{margin-top:17px;font-size:2.25rem}.lead{font-size:1rem}button{font-size:.81rem;padding:6px 9px}.tag,.meta{font-size:.7rem}#weights small{font-size:.69rem}#trits{letter-spacing:.06em}#equation{font-size:.84rem;gap:4px}#equation button{padding:6px;font-size:.75rem}#dots{gap:2px}#proof .info small{font-size:.76rem}}
+</style>
+<header><div class="meta">Golden Spectrum &nbsp; / &nbsp; 69</div><div class="meta rust">23 Dec 2026</div></header>
+<main>
+<h1>833 layers from prime agreements</h1>
+<p id="summary" class="lead">Erase the primes and the switch settings. At each group of three sequences, record which primes chose the same sequence. Those comparisons let us read every layer on the 834 panels we studied.</p>
+<div class="grid" id="proof">
+<section class="box">
+<div class="tag rust">01 &nbsp; / &nbsp; Check the comparisons</div>
+<h2>Four groups, 402 primes</h2>
+<p>Give the first answer at each group the name 0 and the next two new answers 1 and 2. Each square checks one prime’s part of the equation modulo three.</p>
+<div class="row"><label for="eq">Equation</label><input id="eq" type="number" min="1" max="399" value="1" onchange="show(Number(this.value)-1)"> of 399 <button onclick="show((current+1)%399)">Next</button><button onclick="show(current)">Reset</button></div>
+<div id="equation"></div><small>Tap a term to reverse its sign. G gives its position in the anonymous table.</small>
+<div id="dots" aria-hidden="true"></div>
+<strong id="count" aria-live="polite"></strong>
+<div id="trace"></div>
+</section>
+<section class="box">
+<div class="tag rust">02 &nbsp; / &nbsp; Read the integers</div>
+<h2>Why the short equations help</h2>
+<p>Each of these four-group equations adds four hidden signs after moving all the terms to one side. The only possible totals are −4, −2, 0, 2 and 4. Only zero is divisible by three.</p>
+<div class="info"><div><b>401</b><small>Independent measured groups</small></div><div><b>+ 399</b><small>Groups giving short equations</small></div><div><b>3,733</b><small>Other groups we can now read</small></div></div>
+<p>All 399 equations share group 3073. Among the other independent groups, two appear once and the rest twice with opposite signs after fixing the shared term’s sign.</p>
+<div class="note">Together these checks force every coefficient of every group to lie between −1 and 1. A remainder of 2 must mean −1. This works even for equations with 399 terms.</div>
+<p><small>The calculation stays in measured groups throughout. Pages 3–4 of the paper explain the proof.</small></p>
+</section></div>
+<section class="box" id="layers">
+<div class="tag rust">03 &nbsp; / &nbsp; Test the cancellation</div>
+<h2>Four values can reveal the last layer</h2>
+<p>On their own, the nonzero group values have at most six trailing zeros in base three. Now combine four at a time. The first two panels by depth give us the weights 1, 2, 4 and 8. Every subsequent layer uses them in some order with its own signs.</p>
+<div class="grid">
+<div><div class="row"><label for="e">Layer</label><input id="e" type="number" min="0" max="832" value="832" onchange="choose(this.value)"><button onclick="choose(0)">First</button><button onclick="choose(832)">Last</button></div>
+<input type="range" aria-label="Layer from 0 through 832" min="0" max="832" value="832" id="slider" oninput="choose(this.value)">
+<div id="weights"></div>
+<div class="row"><button onclick="choose(level)">Reset weights</button><small>Tap a weight to reverse its sign.</small></div>
+<div id="individual"></div>
+</div>
+<div id="result" aria-live="polite"></div>
+</div>
+<details><summary>Inspect the four exact values</summary><p>Multiply each value by its signed weight, add, then take the remainder modulo 3 to the power 833. A single choice of scale makes the first combination one.</p><div id="raw"></div></details>
+<p><small>The 833 combinations are sums in the quotient. They do not represent 833 different observed primes. The final panel at depth 833 has four zero values.</small></p>
+</section>
+</main>
+<footer><span>GS69 · Working paper for independent review · Offline demonstration</span><a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.14.0/gs69/balanced.pdf">Read the proof ↗</a></footer>
+<script>
+const data=@@DATA@@,q=data.quartets,el=x=>document.getElementById(x);
+let current=0,signs=[],level=832,weights=[];
+function show(i){
+ current=Math.min(398,Math.max(0,Math.round(i)||0));
+ el('eq').value=current+1;signs=[1,1,1];paint();
+}
+function reverse(i){signs[i]*=-1;paint()}
+function paint(){
+ const [id,terms]=data.short[current],g=data.groups;
+ el('equation').innerHTML='<b>G'+id+' =</b>'+terms.map(([a,b],i)=>'<button aria-label="Reverse sign at group '+a+'" aria-pressed="'+(signs[i]<0)+'" onclick="reverse('+i+')">'+(signs[i]*b<0?'−':'+')+' G'+a+'</button>').join('');
+ let pass=0,trace='',sum='';
+ el('dots').innerHTML=[...g[id]].map((answer,j)=>{
+  const parts=terms.map(([a,b],i)=>signs[i]*b*Number(g[a][j]));
+  const r=(parts.reduce((v,t)=>v+t,0)+6)%3,ok=r===Number(answer);
+  if(ok)pass++;else if(!trace)trace='First mismatch at test '+(j+1)+'. The left side is '+answer+' and the right side gives '+r+' modulo three.';
+  if(j===1)sum='For example, test 2 gives '+answer+' ≡ '+parts.map(v=>v<0?'('+v+')':v).join(' + ')+' modulo three.';
+  return '<i class="'+(ok?'':'err')+'"></i>';
+ }).join('');
+ el('count').textContent=pass+' of 402 agree';
+ el('count').classList.toggle('rust',pass!==402);
+ el('trace').textContent=trace||sum;
+ return pass;
+}
+function zeros(x){
+ let h=0;while(h<833&&x%3n===0n){h++;x/=3n}return h;
+}
+const modulus=3n**833n;
+function choose(i){
+ level=Math.min(832,Math.max(0,Math.round(Number(i)||0)));
+ el('slider').value=el('e').value=level;
+ weights=q[level][1].slice();compute();
+}
+function flip(i){weights[i]*=-1;compute()}
+function compute(){
+ const [ids,w,x]=q[level];
+ el('individual').textContent='The individual counts of trailing zeros are '+x.map(t=>zeros(BigInt(t))).join(', ')+'. Their equations use '+q[level][3].join(', ')+' terms respectively.';
+ const raw=x.reduce((n,y,i)=>n+BigInt(y)*BigInt(weights[i]),0n);
+ const v=((raw%modulus)+modulus)%modulus;
+ const good=v===3n**BigInt(level);
+ let h=0,r=v;
+ while(h<833 && r%3n===0n){h++;r/=3n}
+ el('weights').innerHTML=ids.map((id,i)=>'<button class="'+(weights[i]!==w[i]?'modified':'')+'" aria-label="Reverse weight at group '+id+'" onclick="flip('+i+')"><small>G '+id+'</small>'+(weights[i]>0?'+':'−')+Math.abs(weights[i])+'</button>').join('');
+ el('result').classList.toggle('changed',!good);
+ const tail=r===0n?'0':r.toString(3);
+ el('result').innerHTML='<div class="tag">'+(good?'Exact match':'Changed weights')+'</div><h2>'+h+' trailing zero'+(h===1?'':'s')+'</h2><div id="trits">'+(tail.length>9?'…':'')+tail.slice(-9,-1)+'<b>'+tail.slice(-1)+'</b>'+'0'.repeat(Math.min(8,h))+(h>8?'…':'')+'</div><p>'+(good?'The sum is exactly 3<sup>'+level+'</sup> modulo 3<sup>833</sup>.':(h===833?'The sum vanishes.':'The first nonzero ternary digit is now at layer '+h+'.'))+'</p><small>Base three · The underline marks the first nonzero digit from the right. Long runs of zeros are shortened.</small>';
+ el('raw').innerHTML=x.map((t,i)=>'<p><strong>G '+ids[i]+'</strong> · '+t+'</p>').join('');
+ return [h,good];
+}
+show(0);choose(832);
+</script></html>

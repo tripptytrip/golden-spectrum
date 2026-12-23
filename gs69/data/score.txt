@@ -1,0 +1,4 @@
+Anonymous table and shuffled panel memberships agree with GS62.
+834 depths correct. 4533 values agree up to one unit modulo 3^833.
+All 3332 weighted contributions reproduce the GS68 quartet file digest.
+401 4533 groups 5466798 recurrence answers checked

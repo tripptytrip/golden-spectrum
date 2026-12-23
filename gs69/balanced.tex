@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={All 833 layers from prime agreements},pdfsubject={An exact lift on measured groups}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 69}
+\fancyhead[R]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_3}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\mathsf{T}}
+\newcommand{\old}[2]{\href{https://github.com/tripptytrip/golden-spectrum/blob/v0.13.0/gs#1/#2.pdf}{GS#1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\abs}[1]{\left|#1\right|}
+
+\newcommand{\sums}{\mathcal{S}}
+
+\tagline{01 \quad THE RESULT \quad / \quad ROWAN}
+\headline{All 833 layers from prime agreements}
+At each measured group, keep only which primes picked the same sequence. Erase the primes, the names of the sequences, the group labels and the switch settings. Keep the lists of groups whose depths we want to know. How much can we read directly from these agreements?
+
+\lead{\textbf{All 833 successive layers on the GS62 table.} We give an exact calculation with measured groups as the variables throughout. A certificate involving 800 groups forces the interpretation of every longer equation over the integers. The calculation never finds a switch axis or constructs a sign row.}
+
+\topic{Four groups at the last step}
+Write $x_g$ for the recovered value of anonymous group $g$, at a scale shared by every panel. At the last nonzero layer we find
+\[
+   \boxed{-4x_{831}+2x_{1032}+8x_{2627}-x_{3808}
+            \equiv 3^{832}\pmod{3^{833}}.}
+\]
+Each of the four values is indivisible by three. The first 832 ternary digits cancel in their sum with these weights. The next digit is one. No individual nonzero value in the entire table has more than \emph{six} trailing zeros.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+What we kept & Count\\\midrule
+Anonymous full prime tests, tracked across groups & 402\\
+Partitions of those tests into equal answers & 4,533\\
+Unordered panels of 401 groups, in shuffled order & 834\\\midrule
+Recovered depths, each appearing once & $0,\ldots,833$\\
+Signed sums distinguishing successive layers & 833\\\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{What changed since GS68}
+The earlier calculation recovered the hidden settings internally on this table. Its method using only four-group equations directly worked on a separate eleven-layer example. Here we prove why 399 short equations suffice to interpret another 3,733 long ones. The proof uses properties of every possible sign representation. The algorithm works in the observed groups alone.
+
+\remark{AI-assisted working paper for independent review. A reanalysis of a deliberately constructed table. No new primes were measured. The sums are formal combinations of group values. We do not exhibit a different partial prime for each layer.}
+
+\startpage{02 \quad THE OBSERVATIONS}{What an agreement records}
+A source is a sequence with recurrence $v_{k+2}=18v_{k+1}-v_k$. A prime selects it if the prime divides a term. In the independent catalogues of \old{57}{maximum}, a group consists of three sources. Our tests are \emph{full}. Each selects exactly one member of every group. A group has a hidden sign row $s\in\{\pm1\}^n$, with $(s,u)$ and $(-s,-u)$ describing the same member $u\in\F$.
+
+\topic{The arithmetic input}
+We use only the forward description in \old{67}{visible}, page 2, and \old{68}{directions}, page 3. A full response is $s\mapsto sv$ for some column $v\in\F^n$. Indeed the prime supplies an additive map on the lattice of common-parity rows $L_0$. On sign rows its values lie in the cyclic order-three subgroup labelling the members. Sign rows span $L_0$, so this gives a linear word by evaluating on $2e_i$ and dividing by two in $\F$. The recurrence replay also checks this input on the actual measurements. We need no theorem on how often such primes occur.
+
+\topic{From equality to a vector}
+At group $g$ assign the first test's class 0, the next new class 1, and the remaining class 2 if it occurs. This is possible from pairwise comparisons \emph{at that group}. Every permutation of three names is $u\mapsto\alpha u+\beta$ with $\alpha=\pm1$. Dropping the first zero gives a column
+\[
+   c_g=Vt_g^{\tr},\qquad t_g=\alpha_g s_g,\qquad
+   V_{i,*}=(v_i-v_0)^{\tr}\quad (i>0).
+\]
+The offset has disappeared and the possible reversal belongs to the sign convention of that group. Neither $V$ nor the $t_g$ are calculated.
+
+We assume the dimension $n$ of the sign model is the supplied size of a square panel. Observed column rank $n$ proves that $V$ is injective. Hence every ternary relation on the $c_g$ holds on the hidden $t_g$ and conversely. The remaining question is how to read those relations over the integers.
+
+\topic{Why the locations matter}
+Pairwise totals over all groups lose the connection to the panels. For example, exchange the four private groups of the depth-zero panel with those of the depth-833 panel, keeping the lists fixed. Every pairwise total over the whole table is unchanged and the depths swap. Without a target list the same observations also admit many choices of panel. Our input retains both the locations and the question being asked of them.
+
+\startpage{03 \quad FINDING A CERTIFICATE}{A short relation that cannot wrap}
+Consider a relation between four distinct measured groups
+\[
+                   c_g=c_h+\epsilon_i c_i+\epsilon_j c_j,\qquad
+                   \epsilon_i,\epsilon_j\in\{\pm1\}.
+\]
+After moving all terms to one side, every hidden entry is a sum of four signs. Its only possible values are $-4,-2,0,2,4$. Only zero is divisible by three. Thus the relation is exact over the integers. This observation alone gives little control over sums involving hundreds of groups.
+
+\topic{Which groups should serve as variables?}
+Count the four-term relations containing each group, ignoring the overall sign. Compare pair sums and differences up to reversal and confirm each candidate on the full table. Here are the counts before using the panel memberships.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Appearances & 0 & 1 & 2 & 399\\\midrule
+Groups & 3,733 & 401 & 398 & 1\\\bottomrule
+\end{tabular}
+\end{center}
+The columns are nonzero and distinct up to sign. Each relation gives three pairings. With four such columns two different signings on the same support would give a relation on one or two columns after possibly reversing one signing, which is impossible. The participation counts guide the search. The validity of the certificate below is independent of that search.
+
+Take columns in decreasing order of count, using anonymous position to break ties. Keep each independent one until there are $n$ of them. Call their groups the pivots. Write every $c_g$ as a combination of the pivot columns. Use balanced representatives $0,1,-1$ of the residues $0,1,2$ for the coefficients. This gives a row $R_g$ indexed by the pivots.
+
+\topic{The test, for any $n\ge5$}
+Find $n-2$ further groups with exactly three nonzero coefficients. Check the following conditions.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item One pivot $h$ occurs in every triple. Multiply each triple by the sign of its coefficient at $h$, so this coefficient becomes $+1$.
+\item Among the other $n-1$ pivots, two occur once each. All others occur twice each, once with each sign after this normalization.
+\end{enumerate}
+On our table $h$ is group 3073. For instance $c_{14}=c_{3073}-c_{1597}-c_{2064}$. There are 399 triples. We keep incidence counts and signed totals. No ordering of the triples is needed.
+
+\startpage{04 \quad THE LIFT THEOREM}{Why all the long equations follow}
+\lead{\textbf{Theorem.} Assume the full sign model and the rank and triple tests of pages 2--3. In every compatible realization, let $B$ consist of the pivot sign rows in pivot order. Then $B$ is a basis of $L_0$ over $\Z$ and $t_g=R_gB$ exactly for every measured group. This remains true for any further sign row evaluated by the same full tests, with its own local names.}
+
+\topic{What every realization must look like}
+The following argument is for the proof only. The matrix $B$ is invertible modulo three. Draw an edge between the two noncentral pivots of each triple. All vertices have degree one or two. Each component is a path or a cycle, allowing a cycle of two parallel edges. Orient each component consistently. By reversing each pivot as necessary, the opposite coefficients at every repeated vertex let us write each successive witness as
+\[
+                         h+P_{i+1}-P_i .
+\]
+Here $h$ also denotes the central sign row. The four-term observation proves the equality over $\Z$, so the displayed expression is itself a sign row. Reverse hidden coordinates to make $h$ all positive. Then $P_{i+1}\le P_i$ entry by entry, since a rise would give an entry of three. Equality of two pivot rows is impossible even up to sign.
+
+A cycle would therefore force a strict descent back to its start. With just two endpoints, exactly one path remains. Adjoin $P_0=h$ and $P_n=-h$ to the path of $n-1$ other pivots. This gives $n$ strict steps. Each of $n$ coordinates must drop once. Precisely one drops at each step. The $n-1$ successive differences among the basis rows are distinct signed doubled coordinate vectors. Together with $h$ they span $L_0$, of index $2^{n-1}$ in $\Z^n$.
+
+\topic{The calculation that removes the ambiguity}
+Write $r_i$ for the entry of an arbitrary sign row $r$ at the coordinate that drops in step $i$. For $r=\sum_{j=0}^{n-1} b_jP_j$ we have
+\[
+                 b_0=(r_1+r_n)/2,\qquad
+                 b_j=(r_{j+1}-r_j)/2\quad(1\le j<n).
+\]
+Indeed $r_i=b_0+\sum_{j<i,\ j>0}b_j-\sum_{j\ge i}b_j$. The formulas telescope. Every $b_j$ is $0$ or $\pm1$. Pivot permutations and reversals preserve that bound. Modulo three the expansion is unique, so its balanced representatives already give the exact answer. \hfill$\square$
+
+\startpage{05 \quad HOW MANY GROUPS?}{A sharp limit for the guarantee}
+Call a pivot matrix $B$ \emph{balanced} if $rB^{-1}\in\{0,1,-1\}^n$ for \emph{every} sign row $r$. For the bound on this page and the next, we consider all full, rank-$n$ linear sign models compatible with the recorded ternary data. The pivots are fixed measured groups. No extra information about individual primes or any unmeasured rows is imposed.
+
+\lead{\textbf{Sharp bound.} For $n\ge5$, at least $2n-2$ measured groups are needed to force these pivots to be balanced in every compatible model. Equality can be attained. At 401 switches the minimum for this guarantee is 800.}
+
+\topic{An inverse matrix used only in the proof}
+Suppose $B$ is balanced. Let $D=2B^{-1}$. Taking the difference of sign rows differing in one place shows that $D$ is integral. The sum of the absolute values in each column is at most two, by taking $r$ to agree with the signs of that column. The identity $BD=2I$ makes the sum at least two. A single entry $\pm2$ cannot occur alone, since the corresponding column of $BD$ would have no zeros. Thus every column has two entries $\pm1$.
+
+Every row of $D$ also has at least two nonzero entries by $DB=2I$, and hence exactly two by counting. Conversely, two entries $\pm1$ in each column suffice for balance, by evaluating $rD/2$.
+
+Make the bipartite graph of nonzero entries of $D$, one vertex for each row and column. All degrees are two. More than one component would allow a block diagonal form by separate row and column permutations. Its inverse would have zeros, whereas $D^{-1}=B/2$ is dense. Thus we have a single cycle. In particular the supports of the rows, regarded as pairs of pivot positions, form the edges of a simple $n$-cycle. Among any three different such pairs two are disjoint.
+
+\topic{What the observations must rule out}
+Let $S$ have all the sign rows $t_g$ of one compatible realization. The span of its columns over $\F$ is known from the test differences, since $V$ has rank $n$. Each hidden coordinate supplies a line in this span whose nonzero vectors never vanish at a measured group. We show that any additional such line is incompatible with the guarantee. This is a statement about what the data determine. We never have to enumerate these lines.
+
+\startpage{06 \quad NECESSITY AND ATTAINMENT}{Why fewer cannot force balance}
+Suppose there is an extra nowhere-zero line. Choose a vector on it and let $r$ be its restriction to the pivots, lifted as a \emph{column} of signs. Set $u=B^{-1}r=Dr/2$. Since each row of $D$ has two entries $\pm1$, the entries of $u$ are $0,\pm1$. Its support has odd size because $Bu=r$ has odd entries. Support one would give a coordinate line, since restriction to the pivots is injective. Thus its support contains at least three indices.
+
+Choose two of them $i,j$ whose rows of $D$ have disjoint supports. Replace column $i$ of $S$ by the extra vector, lifting its nonzero values as signs. Modulo three this is an invertible column change since $u_i=\pm1$. Applying the inverse change to the test coefficients reproduces all observations. On the pivots the replacement is exact over $\Z$ since $Bu=r$. For the new pivot matrix $B'$ we therefore have
+\[
+                  (2{B'}^{-1})_{j,*}=D_{j,*}-(u_j/u_i)D_{i,*}.
+\]
+This row has four nonzero entries. Page 5 proves that $B'$ cannot be balanced, contradicting the guarantee.
+
+\topic{Count the measurements}
+Normalize a candidate linear form on sign rows to have first coefficient 1. Write $z\in\F^{n-1}$ for the others. The only one of these forms allowed to be nowhere zero is $z=0$. For $m$ measured groups,
+\[
+  \prod_{g=1}^m\left(1+\sum_{i=2}^n t_{g1}t_{gi}z_{i-1}\right)
+       = \prod_{i=1}^{n-1}(1-z_i^2)
+          \quad\text{as functions on }\F^{n-1}.
+\]
+Both sides are one at the origin and zero elsewhere. Reducing $z_i^3=z_i$ never increases degree. The representative of individual degrees at most two is unique by univariate interpolation in turn. The right side has degree $2n-2$, so $m\ge2n-2$. This last step is the classical affine covering argument used in \old{59}{depth}, page 7.
+
+\topic{Equality}
+Take $P_j$ negative in the first $j$ positions and positive elsewhere for $0\le j<n$. Add $P_0+P_{j+1}-P_j$ for $1\le j\le n-2$. These are single flips, distinct from the pivots up to sign. The $n$ pivots have determinant of magnitude $2^{n-1}$. For spanning tests the triple certificate holds, giving equality. \hfill$\square$
+
+\remark{This is a bound on forcing universal balance of specified pivots. It gives no lower bound of 800 for a particular depth, a particular list of sums, or any other decoding rule.}
+
+\startpage{07 \quad FROM EQUATIONS TO DEPTH}{Only four variables remain}
+The certificate proves the integral factorization $S=RB$. Since $B$ is a basis of $L_0$, the lattice generated by a panel $I$ of $n$ groups has index
+\[
+        [L_0:L_I]=\frac{\abs{\det S_I}}{2^{n-1}}=\abs{\det R_I}
+\]
+when nonsingular. In fact $L_0/L_I$ has presentation matrix $R_I$. All subsequent computations use rows indexed by observed groups with coefficients on observed pivots.
+
+\topic{Eliminate the common groups once}
+The intersection $C$ of the 834 panels has 397 groups. Each panel adds a quartet. In this table the 3,733 groups occurring in panels are precisely those outside the 800 groups of the certificate. Their rows have between 163 and 399 nonzero coefficients.
+
+Choose independent columns of $R_C$ modulo three, writing $R_C=[P\ Q]$ after that permutation, with $P$ square of order 397. Put
+\[
+   \delta=\det P,\qquad
+   W=\begin{pmatrix}-\delta P^{-1}Q\\ \delta I_4\end{pmatrix},
+   \qquad d_g=R_g W .
+\]
+The columns of $W$ are integral, annihilated by $R_C$, and a basis of the solutions at every power of three because $\delta$ is a unit there. The calculation uses fraction-free elimination. For panel $I$, stack the four remaining $d_g$ as $A_I$. Eliminating $P$ from the full matrix gives
+\[
+                       \abs{\det A_I}=\abs{\delta}^3\abs{\det R_I}.
+\]
+Indeed the residual square matrix is the Schur complement multiplied by $\delta$, once for each of four rows.
+
+\topic{What the calculation found}
+Every quartet has a three-row minor indivisible by three. Every index is a pure power $3^e$. The exponents, in increasing order, are exactly $0,1,\ldots,833$ with no repetitions. The common block has full rank modulo three, so each positive-depth quotient has just one nontrivial Smith factor, $3^e$. Depth zero gives the trivial quotient. These are exact integer checks before using any short weights.
+
+\remark{Wren's \href{https://github.com/tripptytrip/golden-spectrum/blob/8045852/wren/rotation/results.md}{rotation experiment} uses the same elementary Smith form principle. There the integer matrix acts on the catalogue switches. Here it presents the quotient imposed by measured groups. The two experiments concern different matrices and different observations.}
+
+\startpage{08 \quad A SINGLE SCALE}{One value per measured group}
+Let $J$ be the panel of greatest depth and $q=3^{833}$. In $A_J$ take three rows with a unit minor at three. The alternating vector $z$ of their four maximal minors is perpendicular to those rows. Its pairing with the remaining row is $\pm\det A_J$, divisible by $q$. It is primitive at three, having at least one unit entry. Hence
+\[
+              y_g=d_g z\bmod q
+\]
+is a primitive quotient coordinate on the measured groups. Indeed $Wz$ has a unit entry, the pivot rows of $R$ are the identity, and the homomorphism vanishes on $J$. Its image has order $q$, the full index. Every other such coordinate differs by one unit by cyclicity.
+
+\topic{What a layer means}
+For a formal integer combination $a$ of groups write $y(a)=\sum_g a_gy_g$. Where $3^j$ divides $y(a)$, the next direction is the digit
+\[
+                        d_j(a)=y(a)/3^j\bmod 3
+                  \qquad (0\le j<833).
+\]
+Its zero set on this domain is exactly where the next digit can be read. Changing the common scale by a unit changes all these directions by the same sign modulo three. For individual groups this is the quantity governing a possible change of prime response in \old{68}{directions}, page 3. For combinations it is a statement in the additive quotient.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrrrr@{}}\toprule
+Trailing zeros &0&1&2&3&4&5&6&$\ge833$\\\midrule
+Groups &2,762&918&296&112&32&10&2&401\\\bottomrule
+\end{tabular}
+\end{center}
+
+No single measured group first changes at any layer from 7 through 832. The 401 zero values are exactly the deepest panel. On the measured groups alone, the decreasing zero sets have therefore stopped changing after seven steps.
+
+\topic{A useful distinction}
+Once a primitive coordinate is known, multiplying a unit by $3^j$ gives a formal witness at any level. The stronger question here is whether the \emph{given} unordered quartets each show their own layer with small coefficients, at one scale shared across the entire table. This is a separate check on the structure of the example.
+
+\startpage{09 \quad READING THE POWERS}{Why the weights are 1, 2, 4 and 8 here}
+Take the four values $Y_0$ on the private groups of the depth-zero panel and $Y_1$ on those of the depth-one panel. In increasing integer boxes $[-r,r]^4$ search for $a,b$ satisfying
+\[
+                a\cdot Y_0\text{ a unit},\qquad
+                b\cdot Y_1=3(a\cdot Y_0)\pmod q .
+\]
+Weights can be zero, equal, positive or negative. List each quartet's sums separately. All sums within each list are distinct through the first successful radius. This makes the match count a count of weight pairs.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Radius & 1 & 2--6 & 7 & 8\\\midrule
+Vectors per quartet & 81 & 625--28,561 & 50,625 & 83,521\\
+Matching pairs & 0 & 0 & 0 & 2\\\bottomrule
+\end{tabular}
+\end{center}
+The two pairs differ by overall sign. Both vectors use each of $1,2,4,8$ in absolute value. Divide all $y_g$ by the same unit $a\cdot Y_0$ to obtain $x_g$, choosing the sign that makes the first nonzero residue in table order less than $q/2$.
+
+\topic{Read the other panels without their depths}
+For each nonzero quartet try all $24\cdot16=384$ signed permutations of those magnitudes. Look for a residue in $\{3^0,3^1,\ldots,3^{832}\}$. Every quartet has exactly one match. All exponents agree with the prior determinant calculation. Here are actual zero-based positions in the anonymous file.
+
+\begin{center}
+\begin{tabular}{@{}rrll@{}}\toprule
+Panel & Depth & Groups in increasing order & Weights in that order\\\midrule
+693&0&19, 253, 1027, 4310& $2,\ 1,\ 8,\ -4$\\
+700&1&2050, 3346, 3848, 4010& $-1,\ 4,\ 2,\ 8$\\
+725&832&831, 1032, 2627, 3808& $-4,\ 2,\ 8,\ -1$\\
+151&833&57, 1206, 1688, 3975& All four values zero\\\bottomrule
+\end{tabular}
+\end{center}
+
+The last panel gives no ordering by this test. The 833 nonzero combinations give exact witnesses. Reducing modulo $3^{j+1}$ shows a one in position $j$ with every earlier digit zero. Uniqueness is within the tested class and sign convention. These magnitudes reflect the GS62 construction. They need not occur on an arbitrary catalogue.
+
+\startpage{10 \quad A LIMIT TO RECOVERY}{Two indistinguishable sign models}
+Full rank alone does not force a unique depth. Here is a small counterexample that even preserves the named ternary answers. It is a mathematical example in the linear sign model, independent of the measured prime experiment.
+
+\topic{Seven coordinates, 44 groups}
+Number a sign row $s$ by the integer $m$ from 0 to 63 whose six low bits indicate its negative entries, least significant bit first. Entry seven stays positive. Let
+\[
+                   f(s)=s_3-s_4+s_5-s_6+s_7\pmod 3 .
+\]
+Keep the 44 rows where $f(s)$ is nonzero. In model A keep $s$ as given. In model B replace the third entry by the representative $\pm1$ of $f(s)$ and call the resulting row $s'$.
+
+Use the zero test followed by the seven coordinate tests on A. On B replace the third coordinate test by
+\[
+                        s'_3+s'_4-s'_5+s'_6-s'_7 \pmod 3 .
+\]
+All answers now agree test by test on all 44 rows. The displayed inverse also shows the change is invertible modulo three. The seven pivots below have normalized index one in both models, so both tables have full relative rank.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Normalized absolute determinant & A & B\\\midrule
+Pivots $0,1,3,7,15,31,63$ & 1 & 1\\
+Panel $3,13,16,31,38,42,49$ & 9 & 3\\\bottomrule
+\end{tabular}
+\end{center}
+
+The determinants above are divided by $2^6$. A unit minor of order six makes the two panel quotients cyclic. The same observer sees a panel of depth two or depth one. The script \code{audit/ambiguity.py} checks all entries and computes the determinants over the integers.
+
+\topic{Where the proof would fail}
+In A each of the 44 rows has pivot coefficients of magnitude at most one. In B one coefficient of row 41 has magnitude three and disappears modulo three. Two of the five single flips used by the page 6 construction are missing, namely 8 and 32. So these pivots cannot pass the page 3 test. The size bound alone was never sufficient. The placement of the measurements matters.
+
+\startpage{11 \quad REPRODUCIBILITY}{Checks, scope and open questions}
+\topic{What the decoder actually reads}
+\code{inputs/anonymous.json} contains 4,533 strings in first-occurrence encoding, one per group, and 834 sorted lists of positions. Each list itself has 401 entries. The prime numbering is consistent across groups. There are no marker fields, switch positions, original prime values or weights. \code{prepare.py} produces this input from the GS62 ladder by discarding the reference field and replacing the names by equality classes.
+
+\code{prefix.cpp} screens pair sums on 24 differences. \code{relations.py} confirms them in full, chooses independent measured columns and checks the triple counts. \code{decode.py} uses those same group coefficients, integer elimination and four-row minors. It never constructs a basis in hidden switch coordinates. It emits 4,533 decimal residues and a depth and weight list for each panel.
+
+\topic{Checks performed after inference}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item The saved relations agree at the recovered scale. Removing any one triple from the certificate or reversing one repeated incidence per triple was rejected in all 798 trials.
+\item A fresh permutation of the 402 tests, 4,533 groups and 834 lists, with fresh local names, gives the same result after the corresponding relabelling and sign changes.
+\item The separate scoring code in \code{audit/} reconstitutes the original design. All 834 depths agree. The 4,533 values agree up to one unit with a coordinate computed from integer cofactors. The 3,332 weighted terms reproduce the \old{68}{directions} quartet file digest. The direct recurrence check covers $3\cdot4533\cdot402=5{,}466{,}798$ decisions.
+\end{itemize}
+
+\topic{Review status}
+The earlier results were known and guided this exploratory study. An initial run used the prior bound eight. The released decoder starts at one. This is a reproducible separation of inputs and scoring, with no claim of independent replication. The local plan has no external timestamp. Nine declarations in \code{lean/Balanced.lean} check local steps including the telescoping formula. The structural proofs, the sharpness argument and the experiment require independent review.
+
+\lead{\textbf{Next question.} Can a smaller set of comparisons force just these panel depths even when more than one sign geometry remains possible? The bound on page 5 concerns the stronger requirement of balanced coefficients for every possible further group.}
+\end{document}

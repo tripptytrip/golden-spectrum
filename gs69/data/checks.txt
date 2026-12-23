@@ -1,0 +1,2 @@
+399 deletions and 399 incidence errors rejected. All 4533 relations and 833 sums agree.
+Fresh permutations of tests, groups and panels reproduce all depths, values and signed weights.

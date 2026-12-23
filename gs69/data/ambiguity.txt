@@ -1,0 +1,1 @@
+Same 44 responses per test. Panel indices 9 and 3. Largest coefficients 1 and 3.

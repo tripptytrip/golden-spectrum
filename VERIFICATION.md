@@ -1,8 +1,15 @@
 # Verification and limits
 
-[Golden Spectrum](README.md) · [Progress](PROGRESS.md) · [Hypothesis](HYPOTHESIS.md) · Study plans for [GS54](gs54/plan.md), [GS55](gs55/plan.md), [GS56](gs56/plan.md), [GS57](gs57/plan.md), [GS58](gs58/plan.md), [GS59](gs59/plan.md), [GS60](gs60/plan.md), [GS61](gs61/plan.md), [GS62](gs62/plan.md), [GS63](gs63/plan.md), [GS64](gs64/plan.md), [GS65](gs65/plan.md), [GS66](gs66/plan.md), [GS67](gs67/plan.md) and [GS68](gs68/plan.md)
+[Golden Spectrum](README.md) · [Progress](PROGRESS.md) · [Hypothesis](HYPOTHESIS.md) · Study plans for [GS54](gs54/plan.md), [GS55](gs55/plan.md), [GS56](gs56/plan.md), [GS57](gs57/plan.md), [GS58](gs58/plan.md), [GS59](gs59/plan.md), [GS60](gs60/plan.md), [GS61](gs61/plan.md), [GS62](gs62/plan.md), [GS63](gs63/plan.md), [GS64](gs64/plan.md), [GS65](gs65/plan.md), [GS66](gs66/plan.md), [GS67](gs67/plan.md), [GS68](gs68/plan.md) and [GS69](gs69/plan.md)
 
-The fifteen folders include source, saved observations, checksums, papers and offline demonstrations. The finite checks require no prime distribution theorem. [GS56, page 17](gs56/local.pdf#page=17) gives the local reduction. GS57 addresses the arithmetic existence question raised on [page 10 of GS55](gs55/four.pdf#page=10).
+The sixteen folders include source, saved observations, checksums, papers and offline demonstrations. The finite checks require no prime distribution theorem. [GS56, page 17](gs56/local.pdf#page=17) gives the local reduction. GS57 addresses the arithmetic existence question raised on [page 10 of GS55](gs55/four.pdf#page=10).
+
+## GS69 proof and verification
+
+* The [lift theorem](gs69/balanced.pdf#page=4) requires a full linear sign model of the stated dimension, observed relative rank equal to that dimension and the signed incidence check. The proof reasons about all realizations. The [reader](gs69/relations.py) computes coefficients on measured groups without constructing a realization.
+* The [minimum](gs69/balanced.pdf#page=5) of twice the dimension minus two is for universal balance of fixed pivots. It does not count the minimum for reading a particular panel. [An ambiguity](gs69/audit/ambiguity.py) verifies two different depths with identical complete data in the linear model.
+* The [anonymous input](gs69/inputs/anonymous.json) retains located partitions and panel lists. [The inference](gs69/decode.py) uses only those data. [The score](gs69/audit/check.py) uses the known GS62 answers and the GS68 file digest afterwards. The default [replay](gs69/replay.sh) also repeats [the shuffle](gs69/data/checks.txt) and [5,466,798 recurrence decisions](gs69/data/score.txt). All tests reuse published measurements. Earlier results guided the analysis, including an initial prototype with weight bound eight.
+* The [Lean statements](gs69/lean/Balanced.lean) and [dependency audit](gs69/lean/checks.txt) cover nine local facts. Proving the structural theorems in Lean and independently reviewing the full computation remain open.
 
 ## GS68 proof and verification
 

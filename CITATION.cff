@@ -5,10 +5,10 @@ type: software
 authors:
   - name: "Michael (tripptytrip)"
     website: "https://github.com/tripptytrip"
-version: "0.13.0"
+version: "0.14.0"
 date-released: 2026-12-23
 repository-code: "https://github.com/tripptytrip/golden-spectrum"
-url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.13.0"
+url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.14.0"
 abstract: >-
   Working papers, observations from prime divisibility tests on recurrence
   sequences, and software for replaying reconstructions of a ternary code
@@ -36,6 +36,9 @@ abstract: >-
   GS68 recovers successive directions from equality partitions of full
   prime responses, exhibits a six-level chain of actual primes and finds
   signed combinations for all 833 layers of the GS62 example.
+  GS69 recovers the same layers directly from located prime agreements
+  and panel lists without constructing hidden signs. It proves a sharp
+  bound for universal balanced coefficients on fixed pivots.
 keywords:
   - number theory
   - combinatorics

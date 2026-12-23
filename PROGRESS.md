@@ -1,6 +1,14 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs68/directions.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs69/balanced.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 23 December 2026 · [v0.14.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.14.0) · All 833 layers from prime agreements
+
+[GS69](gs69/README.md) recovers every depth and all 833 weighted sums in the GS62 table from located comparisons and the target lists. No switch axes or hidden settings are computed.
+
+* The [lift theorem](gs69/balanced.pdf#page=4) makes 399 short equations sufficient to interpret 3,733 other groups in a basis of 401 measured groups. [Pages 5–6](gs69/balanced.pdf#page=5) prove the sharp minimum for a universal guarantee on fixed pivots.
+* A fresh permutation of the data reproduces all results. Separate [checks](gs69/data/score.txt) reproduce the 834 panel depths and the GS68 quartet file digest. The [counterexample](gs69/balanced.pdf#page=10) gives identical observations with different indices.
+* The [open question](gs69/balanced.pdf#page=11) is how many comparisons suffice for just the target depths. Nine Lean checks support the argument. The full result awaits independent review.
 
 ## 23 December 2026 · [v0.13.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.13.0) · Successive directions from prime agreements
 
