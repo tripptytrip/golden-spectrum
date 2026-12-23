@@ -2,6 +2,12 @@
 
 [Project overview](README.md) · [Current paper](gs80/evidence.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
 
+## 23 December 2026 · Detecting a missing explanation
+
+The [new experiment](benchmarks/missing-law/README.md) trained a separate detector on growth questions with two candidate laws. Across 13,800 tests it found 2,204 of 3,000 familiar omissions and 819 of 2,880 unfamiliar exponents with 29 alarms in 6,000 present cases. On the actual stopping paths, widening the search improved 756 of 800 forecasts flagged on unfamiliar exponents. A [fresh comparison](benchmarks/missing-law/data/additional.json) found that a simple explicit third-law test matched the network on familiar cases and a free exponent detected many more novel ones.
+
+Under a supplied affine doubling rule, the [number of unobserved target classes](benchmarks/missing-law/doubling.md) gives the exact number of additional noiseless settings needed once the rule’s coefficients are known. Two [matched tests](benchmarks/missing-law/methods.md) looked at noisy measurements. At lower noise, testing the reading at half the target reduced mean absolute log error by 56% on hidden changes. At higher noise it increased error. The network did not discover the doubling rule.
+
 ## 23 December 2026 · Combining measurements or requesting another
 
 [GS80 applied benchmark](benchmarks/gs80/README.md) asks when a network should finish with two measurements or spend more. On 4,800 fresh synthetic questions it used 527,200 runs against Research Loop’s 576,000, returning 3,176 correct answers and seven errors against 3,175 and five before the fragility check.

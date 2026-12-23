@@ -11,6 +11,11 @@ The twenty-seven folders include source, saved observations, checksums, papers a
 * [Eleven Lean declarations](gs80/lean/Evidence.lean) check the policy after the structural reduction, local arithmetic and logical implications. The reduction, training and data checks remain outside Lean.
 * Quick mode checks the target policy, cell counts, verification witnesses and viewer. Full mode adds all transfer trials and feedback controls. Run `bash gs80/replay.sh --train` to refit the four units. Only the Python standard library is needed.
 
+## Missing laws and targeted measurements
+
+* The [study](benchmarks/missing-law/README.md) uses a fixed measurement schedule and Research Loop’s native judge. The [methods](benchmarks/missing-law/methods.md) separate training, calibration, test data and later experiments. Calibration bounds the marginal false-alarm probability for matched new draws. The [exact measurement count](benchmarks/missing-law/doubling.md) assumes an affine doubling rule and noiseless observations.
+* Run `python3 benchmarks/missing-law/verify.py` to recount the 13,800 main cases, 11,520 additional cases, both sets of 2,400 matched triples and four forward passes. The [full replay](benchmarks/missing-law/replay.py) regenerates the model, Research Loop verdicts and all four studies with [pinned dependencies](benchmarks/missing-law/requirements.txt). Both checks run separately from the numbered papers.
+
 ## GS80 applied benchmark
 
 * The [growth experiment](benchmarks/gs80/README.md) uses a separately trained neural network, a fixed initial candidate pair and a budget of three held-out settings. The connection to GS80 is the stopping question. The empirical results concern synthetic data.

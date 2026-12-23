@@ -20,6 +20,8 @@ The [four trained units](gs80/evidence.pdf#page=6) handled both selection goals.
 
 **[Applied benchmark · When should a network ask for another measurement?](benchmarks/gs80/README.md)** A new network used 28.2% fewer held-out runs than a three-setting batch on 4,800 synthetic growth questions. Including the initial fit, it saved 8.5%. A simple schedule got more answers right in a fresh comparison. Both methods struggled when the true law was missing. [Methods and checks](VERIFICATION.md#gs80-applied-benchmark)
 
+**[Can a network tell when the right explanation is missing?](benchmarks/missing-law/README.md)** It detected 73% of familiar omissions and 28% of unseen ones on synthetic growth questions. A [worked example and proof](benchmarks/missing-law/doubling.md) show when one carefully chosen reading at 88 can settle a prediction at 176, even when every original measurement leaves the answer open.
+
 ## GS79 · One group out of 924
 
 **Two trained neurons and a grouping rule found all 32 useful six-way measurements without scoring all 924 possibilities.** Take question 1 and one question from each of five pairs. Every one of those choices reveals the same hidden bit.
