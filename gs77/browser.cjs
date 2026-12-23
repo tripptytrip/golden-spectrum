@@ -15,15 +15,23 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),assert=requi
    assert.match(await page.innerText('#situation'),/Identified A in 3 answers. 7 compatible reports/);
    if(process.argv[3])await page.screenshot({path:path.resolve(process.argv[3],'gs77_'+width+'.png'),fullPage:true});
    await page.click('#reset');
+   await page.click('#modes button:nth-child(6)');
+   if(process.argv[3])await page.screenshot({path:path.resolve(process.argv[3],'pairs_'+width+'.png'),fullPage:true});
    await page.click('#modes button:nth-child(2)');
    await page.click('#step');
    assert.match(await page.innerText('#situation'),/31 reports across 7 conditions. Ask question 5 next/);
    const result=await page.evaluate(()=>{
      let trials=0,total=0,overflow=0;
      function check(z){if(!z)throw Error("Policy replay failed")}
-     for(let k=0;k<5;k++){
+     for(let k=0;k<6;k++){
        $('modes').children[k].click();
        check(active===k);
+       if(k===5){
+         check(!$('pairs').hidden);
+         for(let p=0;p<36;p++){
+           $('whichpair').selectedIndex=p;check(compare());
+         }
+       }
        for(let i=0;i<70;i++){
          $('report').selectedIndex=i;
          $('report').dispatchEvent(new Event('change'));
@@ -41,7 +49,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),assert=requi
      }
      return {trials,total,overflow}
    });
-   assert.deepEqual(result,{trials:350,total:1617,overflow:0});
+   assert.deepEqual(result,{trials:420,total:1939,overflow:0});
    assert.deepEqual(errors,[]);
    console.log(width,result);
   }

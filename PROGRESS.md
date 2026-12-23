@@ -6,6 +6,7 @@
 
 [GS77](gs77/README.md) starts with the two questions that tied on all 42 measures in GS76. From an archive with the condition labels erased, a competitive network reconstructed the patterns and a neural policy learned to ask question 8. The procedure includes exhaustive replay of its current choices.
 
+* Two [matched archives](gs77/data/twins.txt) agree on all 36 pair distributions and have disjoint optimal opening choices. The [proof](gs77/discovery.pdf#page=10) determines exactly which tables fit the pair counts. One extra three-way count distinguishes them. This follow-up was added after the first full study replay.
 * [Two different triples](gs77/discovery.pdf#page=3) allow the same early diagnosis. Requiring another answer on both raises the optimum from 322 to 328 requests. Retraining with either intervention alone recovers the optimum of 322.
 * At nine bits, [any 63 of the 70 original reports](gs77/discovery.pdf#page=6) identify this panel. One changed bit gives a second explanation sharing 62 reports with the opposite preference between 1 and 8.
 * Of the [238 earlier pairs](gs77/data/pairs.csv) with equal inputs and unequal costs, the fitted networks ordered 212 correctly. All 11 pairs containing the unique optimum were ordered correctly. Twice the policy preferred a third option.

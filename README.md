@@ -4,7 +4,9 @@
 
 **Two questions tied on all 42 measures. A network learned to choose the cheaper one from anonymous yes and no reports.** Ask questions 8, 2 and 7. If all three answers are no, seven reports remain. They all describe the same condition. One wrong answer can’t make any other condition look like it.
 
-[**Play the five experiments**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.22.0/explore.html) · [**Read the eight-page paper**](gs77/discovery.pdf) · [Training and replay](gs77/README.md) · [GS77 ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.22.0/gs77.zip)
+[**Play the six experiments**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.22.0/explore.html) · [**Read the ten-page paper**](gs77/discovery.pdf) · [Training and replay](gs77/README.md) · [GS77 ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.22.0/gs77.zip)
+
+**Even all 36 pairwise answer tables together can miss the right opening.** We found two archives with identical pair counts. Question 8 saves six requests over 1 in the original, and 1 saves six over 8 in the other. One [three-way count](gs77/discovery.pdf#page=9) separates them. All three final network fits reversed the ranking. Choose **Match every pair** in the interactive replay to try it.
 
 | Stop rule | Shortest route found to condition A | Total requests over 70 cases |
 |---|---|---:|

@@ -73,6 +73,13 @@ footer{flex-wrap:wrap}
 <p class="lead">Questions 1 and 8 looked identical on all 42 measures. A network learned from 70 anonymous reports. Follow the questions it chose, then change the rules to see which relationships it relies on.</p>
 <nav aria-label="Experiment" id="modes"></nav>
 <div id="summary" aria-live="polite"></div>
+<section class="box" id="pairs" style="margin-bottom:15px" hidden>
+<div class="meta">An identical view through any pair</div>
+<div class="grid" style="margin-top:9px">
+<div><label for="whichpair">Compare any two questions</label><select id="whichpair"></select>
+<table aria-label="Joint report counts in two archives" style="table-layout:auto"><thead><tr><th>Panel</th><th>00</th><th>01</th><th>10</th><th>11</th></tr></thead><tbody id="two"></tbody></table></div>
+<div><h3>Now combine questions 2, 7 and 8</h3><p>Count the reports with three “no” answers.</p><div id="three"></div></div>
+</div></section>
 <div class="grid">
 <section class="box">
 <div class="meta">Exact cost · 70 cases</div>
@@ -99,7 +106,7 @@ footer{flex-wrap:wrap}
 <p id="explain"></p>
 <div class="meta" style="margin-top:20px">What did the network know?</div>
 <p>Each pattern generated a clean report and nine ways to change one answer. We removed all labels before fitting. A competitive network grouped the reports. A second network practised asking questions until all remaining reports belonged to one group. We supplied the error model, stopping rule and equal costs. An independent search calculated the minimum totals above.</p>
-<p>Each scenario uses a separate fit. The first four use identical observations. Delaying a route means one more answer is required before stopping on those three questions in any order. The fifth changes an underlying answer and generates a new archive.</p>
+<p>Each scenario uses a separate fit. The first four use identical observations. Delaying a route means one more answer is required before stopping on those three questions in any order. The fifth changes one underlying answer. The sixth preserves all pair counts while changing four patterns.</p>
 <p>On 48 new synthetic panels fitted separately the policy chose an optimal opening on all 48 and matched the total optimum on 41. These numbers count diagnostic questions only. Calibration and computation cost extra.</p>
 </section>
 </main>
@@ -107,22 +114,24 @@ footer{flex-wrap:wrap}
 <script>
 const data=@@DATA@@;
 const $=id=>document.getElementById(id);
-const labels=['Original','Delay 8 · 2 · 7','Delay 8 · 5 · 7','Delay both','Change one bit'];
+const labels=['Original','Delay 8 · 2 · 7','Delay 8 · 5 · 7','Delay both','Change one bit','Match every pair'];
 const summary=[
 'Answer “no” to 8, 2 and 7. Seven reports remain, all from condition A. Starting with 1 always takes at least four answers.',
 'Require a fourth answer on the first route. The network changes its second question. The answers “no, yes, no” on 8, 5 and 7 identify A just as early.',
 'Delay only the substitute route. The original sequence still works and the network returns to 8, 2 and 7.',
 'Require a fourth answer on both routes. The six-request advantage disappears. Six questions are now equally good openings, including 1 and 8.',
-'Change only answer 7 of pattern A. The two complete archives have 62 reports in common, yet the better opening in our pair reverses. The network chooses another equally good opener.'];
+'Change only answer 7 of pattern A. The two complete archives have 62 reports in common, yet the better opening in our pair reverses. The network chooses another equally good opener.',
+'This new panel matches every one-question and two-question count in the original. Now 1 saves six requests over 8. Try any pair below, then compare the three answers together.'];
 let active=0,d,idx,step;
 const nameOf=i=>'ABCDEFG'[i];
 function show(k){
  active=k;d=data[k];
  $('modes').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(k===i)));
  $('summary').textContent=summary[k];
+ $('pairs').hidden=k!==5;
  const same=k===0||k===2;
- $('rule').textContent=same?'Answer 8 tells us whether 2 and 7 differ.':k===4?'Changing A breaks the parity rule.':k===1?'Another route reaches the same conclusion.':'Two early finishes explain the difference.';
- $('explain').textContent=same?'In the seven recovered patterns, 8 is yes exactly when 2 and 7 disagree. Among the 70 anonymous reports, 49 show an even number of yes answers on these three questions and 21 show an odd number. A single error can change this parity in only three of the ten reports per pattern. The split is as strong as it could be.':k===4?'The even and odd counts on 8, 2 and 7 change from 49 and 21 to 45 and 25. One report instead of seven now gives three no answers. Try the new shortest path with questions 6, 1 and 7.':k===1?'Only A gives the answers no, yes, no on 8, 5 and 7. Every other pattern differs in at least two of those places. One error cannot bridge that distance. This route works even though the three answers have no shared parity.':'The network now needs at least four answers. All 70 reports are still identifiable. With either route available, seven reports can finish after just three answers. Reordering the rest of the decisions brings the net saving to six.';
+ $('rule').textContent=k===5?'Every pair agrees. A triple gives it away.':same?'Answer 8 tells us whether 2 and 7 differ.':k===4?'Changing A breaks the parity rule.':k===1?'Another route reaches the same conclusion.':'Two early finishes explain the difference.';
+ $('explain').textContent=k===5?'Exchange bits 6 and 7 on patterns A, C, D and E. All pair counts survive. The count of three no answers to 2, 7 and 8 falls from seven to three. The final networks all reversed their preference. The network received the full reports and we extracted this count afterwards.':same?'In the seven recovered patterns, 8 is yes exactly when 2 and 7 disagree. Among the 70 anonymous reports, 49 show an even number of yes answers on these three questions and 21 show an odd number. A single error can change this parity in only three of the ten reports per pattern. The split is as strong as it could be.':k===4?'The even and odd counts on 8, 2 and 7 change from 49 and 21 to 45 and 25. One report instead of seven now gives three no answers. Try the new shortest path with questions 6, 1 and 7.':k===1?'Only A gives the answers no, yes, no on 8, 5 and 7. Every other pattern differs in at least two of those places. One error cannot bridge that distance. This route works even though the three answers have no shared parity.':'The network now needs at least four answers. All 70 reports are still identifiable. With either route available, seven reports can finish after just three answers. Reordering the rest of the decisions brings the net saving to six.';
  const best=Math.min(...d.opt),diff=d.opt[0]-d.opt[7];
  $('verdict').textContent=diff===0?'The two openings tie.':'Question '+(diff>0?8:1)+' saves '+Math.abs(diff)+'.';
  $('comparison').innerHTML=[0,7].map(i=>'<div class="metric '+(d.opt[i]===best?'good':'')+'"><span>Start with '+(i+1)+'</span><b>'+d.opt[i]+'</b><span>requests</span></div>').join('');
@@ -138,10 +147,21 @@ function render(){
  let n=counts.filter(Boolean).length,done=step===r.path.length;
  $('strip').innerHTML=qs.map(q=>'<span class="card">Q'+q+'<b>'+(r.w[q-1]==='1'?'Yes':'No')+'</b></span>').join('')+(done?'':'<span class="card next">Q'+r.path[step]+'<b>?</b></span>');
  $('situation').textContent=done?'Identified '+nameOf(r.y)+' in '+step+' answers. '+pool.length+' compatible report'+(pool.length===1?'':'s')+'.':pool.length+' reports across '+n+' conditions. Ask question '+r.path[step]+' next.';
- $('grid').innerHTML=d.words.map((w,i)=>'<tr class="'+(counts[i]?'':'off')+'"><th scope="row">'+nameOf(i)+'</th>'+[...w].map((v,j)=>'<td class="'+(qs.includes(j+1)?(r.w[j]===v?'asked':'different'):'')+(active===4&&i===0&&j===6?' flip':'')+'">'+v+'</td>').join('')+'<td>'+counts[i]+'</td></tr>').join('');
+ $('grid').innerHTML=d.words.map((w,i)=>'<tr class="'+(counts[i]?'':'off')+'"><th scope="row">'+nameOf(i)+'</th>'+[...w].map((v,j)=>'<td class="'+(qs.includes(j+1)?(r.w[j]===v?'asked':'different'):'')+((active===4&&i===0&&j===6)||(active===5&&[0,2,3,4].includes(i)&&[5,6].includes(j))?' flip':'')+'">'+v+'</td>').join('')+'<td>'+counts[i]+'</td></tr>').join('');
  $('step').disabled=$('finish').disabled=done;$('reset').disabled=step===0;
  return {left:pool.length,n,done,correct:counts[r.y]>0};
 }
+for(let i=1;i<9;i++)for(let j=i+1;j<=9;j++)$('whichpair').add(new Option('Questions '+i+' and '+j,String(i)+j));
+function compare(){
+ const [i,j]=[...$('whichpair').value].map(Number);
+ const hist=k=>['00','01','10','11'].map(v=>data[k].paths.filter(r=>r.w[i-1]+r.w[j-1]===v).length);
+ const tally=k=>data[k].paths.filter(r=>r.w[1]+r.w[6]+r.w[7]==='000').length;
+ const panes=[0,5],title=k=>k?'Changed':'Original';
+ $('two').innerHTML=panes.map(k=>'<tr><th>'+title(k)+'</th>'+hist(k).map(n=>'<td>'+n+'</td>').join('')+'</tr>').join('');
+ $('three').innerHTML=panes.map(k=>'<div class="bar" style="grid-template-columns:5.2rem 1fr 2rem;margin-top:10px"><span>'+title(k)+'</span><div class="track"><div class="fill" style="width:'+tally(k)*10+'%;background:'+(k?'#a24023':'#006d68')+'"></div></div><b>'+tally(k)+'</b></div>').join('');
+ return hist(0).join()===hist(5).join() && tally(0)===7 && tally(5)===3;
+}
+$('whichpair').value='27';$('whichpair').onchange=compare;compare();
 labels.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>show(i);$('modes').appendChild(b)});
 $('step').onclick=()=>{step++;render()};$('finish').onclick=()=>{step=d.paths[idx].path.length;render()};$('reset').onclick=()=>select(idx);
 $('report').onchange=e=>select(Number(e.target.value));show(0);

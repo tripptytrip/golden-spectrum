@@ -27,17 +27,19 @@ else
         mkdir "$tmp/fit"
         cp train.py learn.py pool.py ablate.py "$tmp/fit/"
         python3 evidence.py "$tmp" "$tmp/fit/alternative.json"
+        python3 twins.py "$tmp" "$tmp/fit/partner.json"
         cp "$tmp/"{history,extra-history}.json "$tmp/fit/"
         (
           cd "$tmp/fit"
           python3 pool.py history.json fits.jsonl "$jobs" >train.log
           python3 pool.py extra-history.json extra.jsonl "$jobs" >extra.log
           python3 pool.py alternative.json alternative.jsonl "$jobs" >alternative.log
+          python3 pool.py partner.json partner.jsonl "$jobs" >partner.log
           python3 ablate.py history.json interventions.jsonl
-          for f in fits extra alternative interventions;do gzip -nc9 "$f.jsonl" >"../$f.jsonl.gz";done
+          for f in fits extra alternative interventions partner;do gzip -nc9 "$f.jsonl" >"../$f.jsonl.gz";done
         )
         cmp data/training.txt "$tmp/fit/train.log"
-        for f in fits extra alternative interventions;do
+        for f in fits extra alternative interventions partner;do
             if cmp -s <(gzip -dc "data/$f.jsonl.gz") <(gzip -dc "$tmp/$f.jsonl.gz");then
                 echo "Identical fitted weights for $f"
             else echo "Weights differ for $f. Checking decisions.";fi
@@ -51,6 +53,8 @@ python3 evidence.py "$input" >"$tmp/evidence.txt"
 python3 expanded.py "$input" "$tmp" >"$tmp/extra.txt"
 python3 parity.py "$input" >"$tmp/parity.txt"
 cmp data/parity.txt "$tmp/parity.txt"
+python3 twins.py "$input" >"$tmp/twins.txt"
+cmp data/twins.txt "$tmp/twins.txt"
 python3 build.py "$input" "$tmp/explore.html" >"$tmp/viewer.txt"
 for f in scores.csv results.txt evidence.txt pairs.csv extra.txt viewer.txt;do cmp "data/$f" "$tmp/$f";done
 cmp explore.html "$tmp/explore.html"

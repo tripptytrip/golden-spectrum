@@ -8,6 +8,8 @@ This is a targeted comparison with established results. A full search for prior 
 
 Two different centre sets giving the same union of disjoint radius-one neighbourhoods yield a 1-perfect bitrade after removing common centres. [Valyuzhenich, section 5.3](https://arxiv.org/pdf/2102.11142#page=16) describes the binary minimum-size result and the work of Etzion and Vardy and of Solov’eva. [GS77 page 7](gs77/discovery.pdf#page=7) derives the binary bound in the terminology of anonymous reports. The [63-report guarantee](gs77/discovery.pdf#page=6) concerns a particular incomplete archive.
 
+[Ghorbani, Kamali, Khosrovshahi and Krotov](https://arxiv.org/abs/1810.02296) give the terminology and background for the minimum volume of a trade. [GS77 pages 9–10](gs77/discovery.pdf#page=9) use that result to establish the marginal order sufficient to choose a diagnostic question with seven underlying patterns and give an explicit pair for the lower bound.
+
 ## Adaptive measurement in GS76
 
 Covert et al., [Learning to Maximize Mutual Information for Dynamic Feature Selection](https://proceedings.mlr.press/v202/covert23a.html), ICML 2023, provide context for sequentially acquiring information. GS76 trains with finite optimal costs under a bounded damage model. The cooler example uses grouped results and two temperature changes derived from Helwig, Pignanelli and Schütze (2015), [Condition monitoring of hydraulic systems](https://doi.org/10.24432/C5CW21), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [changes and scope](gs76/README.md#prior-work-and-data-credit).

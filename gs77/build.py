@@ -1,18 +1,19 @@
-"""Render an offline walk through the five fitted policies for seed 17."""
+"""Render an offline walk through the six fitted policies for seed 17."""
 import json,sys
 from pathlib import Path
 from evidence import witness,audit,frozen,replay
 from score import predictor,tree,play,models,read
 from reference import examples
+from twins import parity_swap
 
 def build(folder,out):
     original,other=witness(read(folder/"key.json")["original"])
     regular=[r for r in models(folder) if r["name"]=="original"]
-    runs=regular+frozen(folder/"interventions.jsonl.gz")+frozen(folder/"alternative.jsonl.gz")
+    runs=regular+frozen(folder/"interventions.jsonl.gz")+frozen(folder/"alternative.jsonl.gz")+frozen(folder/"partner.jsonl.gz")
     panels=[]
     for r in runs:
         if r["seed"]!=17 or r["mode"]!="greedy":continue
-        words=original if set(original)==set(r["centers"]) else other
+        words,=[x for x in (original,other,parity_swap(original)) if set(x)==set(r["centers"])]
         labels=examples(words)
         t=tree(predictor(r['weights'])[0],labels)
         mask=r.get('suppressed',[])
@@ -27,7 +28,7 @@ def build(folder,out):
         default=min(range(len(paths)),key=lambda i:len(paths[i]["path"]))
         print("View",len(panels)+1,"first",first,"records",len(paths),"requests",cost,"example",paths[default]['path'])
         panels.append(dict(words=words,paths=paths,opt=opt,cost=cost,first=first,default=default))
-    assert len(panels)==5
+    assert len(panels)==6
     markup=Path(__file__).with_name("viewer.in").read_text()
     out.write_text(markup.replace("@@DATA@@",json.dumps(panels,separators=(",",":"))))
 

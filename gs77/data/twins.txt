@@ -1,0 +1,24 @@
+Clean Gram rank 7 candidates 11 subsets tested 330 solutions 2
+Candidates 000110111 000111011 001000110 011100111 011101011 100110101 100111001 110000011 111001100 111100101 111101001
+Order 1 different histograms 0 of 9
+Order 2 different histograms 0 of 36
+Order 3 different histograms 12 of 84
+Common reports 46
+Original 100111001 110000011 011101011 000110111 111100101 001000110 111001100
+Observed 278, 000 to 111 7 5 5 14 5 14 14 6
+Optima 328 328 328 328 337 328 334 322 344
+soft 17 pair preference 8 forced costs 328 322 first 3 total 328
+soft 49 pair preference 8 forced costs 328 323 first 4 total 328
+soft 83 pair preference 8 forced costs 328 322 first 3 total 328
+greedy 17 pair preference 8 forced costs 328 322 first 8 total 322
+greedy 49 pair preference 8 forced costs 328 322 first 8 total 322
+greedy 83 pair preference 8 forced costs 328 322 first 8 total 322
+Partner 100110101 110000011 011100111 000111011 111101001 001000110 111001100
+Observed 278, 000 to 111 3 9 9 10 9 10 10 10
+Optima 322 328 334 328 336 328 322 328 344
+soft 17 pair preference 1 forced costs 328 328 first 7 total 322
+soft 49 pair preference 1 forced costs 322 329 first 2 total 328
+soft 83 pair preference 1 forced costs 322 328 first 2 total 328
+greedy 17 pair preference 1 forced costs 322 328 first 1 total 322
+greedy 49 pair preference 1 forced costs 322 328 first 7 total 322
+greedy 83 pair preference 1 forced costs 328 328 first 7 total 322

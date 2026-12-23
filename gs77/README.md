@@ -1,10 +1,23 @@
 # GS77 · Which relationships matter?
 
-[Eight-page working paper](discovery.pdf) · [Interactive replay](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.22.0/explore.html) · [Study ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.22.0/gs77.zip) · [Earlier question](https://github.com/tripptytrip/golden-spectrum/blob/v0.21.0/gs76/network.pdf#page=4)
+[Ten-page working paper](discovery.pdf) · [Interactive replay](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.22.0/explore.html) · [Study ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.22.0/gs77.zip) · [Earlier question](https://github.com/tripptytrip/golden-spectrum/blob/v0.21.0/gs76/network.pdf#page=4)
 
 **Two questions agreed on all 42 measures in GS76. Given only an anonymous history and the rules of the task, a learner found the cheaper one.** We then changed the stopping rule to see which relationships the choice depended on.
 
-Open `explore.html` locally, press **Finish**, then select **Delay 8 · 2 · 7** and press **Finish** again. The network reaches the same conclusion on the same clean example, with a different second question. Try **Delay both** and **Change one bit**.
+Open `explore.html` locally, press **Finish**, then select **Delay 8 · 2 · 7** and press **Finish** again. The network reaches the same conclusion on the same clean example, with a different second question. Try **Delay both**, **Change one bit** and **Match every pair**.
+
+## The minimum order of relationship
+
+We found two archives matching on **all 36 two-column distributions**. No procedure limited to those distributions can choose an optimal opening on both. Three-column distributions suffice for every complete one-error sweep with seven patterns on nine questions. The proof uses the established [minimum volume of a trade](https://arxiv.org/abs/1810.02296). [Construction and proof](discovery.pdf#page=9)
+
+| Anonymous archive | All no on 2, 7 and 8 | Best after opening with 1 | Best after opening with 8 | Learned openings |
+|---|---:|---:|---:|---|
+| Original | 7 | 328 | 322 | 8, 8, 8 |
+| Same pair counts | 3 | 322 | 328 | 1, 7, 7 |
+
+The 42 measures tie between questions 1 and 8 within each panel. The two panels can differ on those measures. All three fits using the final procedure preferred the cheaper member in both panels. All six reached 322. The second panel has two optimal openings, 1 and 7.
+
+[Exact integer enumeration](twins.py) leaves precisely these two tables consistent with the original pair counts. Just one three-way count distinguishes them. The networks received full anonymous reports. The count is a way to explain the difference after testing. [Checks and forced choices](data/twins.txt)
 
 ## The case
 
@@ -30,7 +43,7 @@ Every optimal policy on the original problem must use one of those early stops. 
 
 Second, an 18-input, 48-hidden-unit, nine-output policy scores the unasked columns. Its inputs are the observed yes and no flags. Each panel has its own weights. We replay its current choices on every unfinished transcript and favour cheaper continuations. The updates use a softened distribution over the measured costs. The [exact baseline](reference.py) minimises over all choices separately. This training uses a substantial planning calculation. There is no demonstrated speed advantage over direct optimisation on these small tables.
 
-The [first plan](plan.md) records prior knowledge of this example. Probabilistic replay throughout ranked 8 above 1 but opened with 3, 4 and 3 across three seeds. We aligned the final 70 of 200 training rounds with maximum-score deployment and got three optimal policies. The [second plan](test-plan.md) separates this development from follow-up tests. These are local records. The stopping interventions, changed table, explicit parity explanation and extension to all 238 comparisons are subsequent analyses.
+The [first plan](plan.md) records prior knowledge of this example. Probabilistic replay throughout ranked 8 above 1 but opened with 3, 4 and 3 across three seeds. We aligned the final 70 of 200 training rounds with maximum-score deployment and got three optimal policies. The [second plan](test-plan.md) separates this development from follow-up tests. These are local records. The stopping interventions, changed table, explicit parity explanation extension to all 238 comparisons and matched pair tables are subsequent analyses.
 
 ## Results and limits
 
@@ -63,10 +76,10 @@ bash replay.sh
 GS77_JOBS=2 bash replay.sh --train
 ~~~
 
-* Quick replay executes the saved weights with an independent implementation, verifies all complete diagnoses, solves the finite cost problems, tests the two sharp limits, recomputes the parity counts and rebuilds the offline page.
+* Quick replay executes the saved weights with an independent implementation, verifies all complete diagnoses, solves the finite cost problems, tests the identification limits and matching pair counts, recomputes the parity counts and rebuilds the offline page.
 * Full replay also regenerates the archives using [the GS76 generator](previous.py), reselects the difficult cases and checks the 670 incomplete samples. Training mode repeats the fits in a separate working directory. It compares the weights, reports numerical differences and requires the recorded outcomes. Floating point training can vary across systems.
 * The inputs to [the fitter](train.py) are [anonymous reports](data/history.json) and [additional anonymous reports](data/extra-history.json). Keys are used separately for evaluation and for generating the deliberate one-bit change. Files ending in `.jsonl.gz` include centres, weights and training metadata. [The scoring program](score.py) performs forward passes with scalar arithmetic. [The intervention program](ablate.py) changes only when a follow-up answer is required during training.
 * Columns in the CSV files are numbered from one after deleting the gap. Key metadata uses zero-based indices. Column names in the permutation results are mapped back in `original_col`. The sample CSV records zero-based positions in the sorted original archive.
-* To rebuild the paper, run `pdflatex discovery.tex` twice. To regenerate the viewer run `python3 build.py data explore.html`. The optional `node browser.cjs` check uses Playwright Core and Chrome. Set `CHROME` for another executable. Each of three viewport widths exercises 350 paths.
+* To rebuild the paper, run `pdflatex discovery.tex` twice. To regenerate the viewer run `python3 build.py data explore.html`. The optional `node browser.cjs` check uses Playwright Core and Chrome. Set `CHROME` for another executable. Each of three viewport widths exercises 420 paths and checks all 36 matching pair tables.
 
 The next test is to learn one rule for selecting follow-up questions on new panels without retraining on each panel's full history.

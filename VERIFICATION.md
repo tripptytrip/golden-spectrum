@@ -8,6 +8,7 @@ The twenty-four folders include source, saved observations, checksums, papers an
 
 * The [development example](gs77/plan.md) was known. The [test plan](gs77/test-plan.md) followed a change to the training rule. The complete set of 238 tied pairs, parity analysis and interventions are follow-ups. The learner uses anonymous records and a specified error model. Each archive has its own fit.
 * [Independent inference](gs77/score.py) and the [decision solver](gs77/reference.py) check the saved weights. The [stopping controls](gs77/evidence.py) recompute the original optimum using explicit reports. [Partial samples](gs77/data/samples.txt) separate ambiguous data from optimiser failures.
+* The [matched pair check](gs77/twins.py) reconstructs a clean Gram matrix from two-column counts and tests rank by integer operations. Eleven possible rows leave just two seven-row explanations. The networks received full anonymous histories. The three-way count was extracted afterwards.
 * Quick mode covers the saved fits and the finite identification witnesses. Full mode regenerates the sample experiments and the cohorts. Use `bash gs77/replay.sh --train` to fit the models again. Read the [model assumptions](gs77/README.md) before interpreting the costs.
 
 ## GS76 pilot and verification

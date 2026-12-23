@@ -70,6 +70,8 @@ Trained policy, each of three final fits &\textbf{322}&\textbf{4.600}\\
 
 The current gap by itself tells us nothing about the choice. Interchanging the names 1 and 8 in a possible world leaves that observation unchanged and moves the uniquely optimal opening. A method using only the gap cannot be right in both worlds. The historical records give the questions stable identities through their relationships to the other answers.
 
+\textbf{How much interaction is necessary?} On pages 9--10 we give two archives that match on every pair of questions but require opposite choices. Adding a single three-way count to all the pair counts settles this case.
+
 On 48 new synthetic panels fitted separately, the method chose an optimal first question on all 48 and achieved the entire optimum on 41. Two of the more difficult selected tests on page 5 show why the first result has limits.
 
 \remark{AI-assisted working paper for independent review. The starting case was known. Pages 2--3 explain the learned behaviour, page 4 describes the fitting procedure and pages 5--8 examine generalisation and ambiguity. All costs omit calibration and training.}
@@ -328,5 +330,69 @@ For 28 observations, twelve unique samples defeated the fit. Among the 56 ambigu
 
 A learner with a specified observation model and an explicit cost can discover choices that rely on relationships omitted by a fixed summary. The full archive also permits direct exact optimisation. On these small tables that calculation is a simple alternative to neural training. The experiments establish no advantage in computation, no validation on field measurements and no guarantee for other error processes.
 
-\remark{Reproduce with \code{bash replay.sh -{}-quick} in the GS77 folder. Omit the flag for the sample and archive checks, or use \code{-{}-train} to repeat training. The accompanying \code{explore.html} plays all five policies for seed 17.}
+\remark{Reproduce with \code{bash replay.sh -{}-quick} in the GS77 folder. Omit the flag for the sample and archive checks, or use \code{-{}-train} to repeat training. The accompanying \code{explore.html} plays all six policies for seed 17.}
+
+\startpage{09 \quad A STRONGER TEST AFTER THE FIRST REPLAY}{Every pair agrees. The choice reverses.}
+
+A tie on a list of expert features leaves open whether another pairwise statistic could separate the choices. So we allowed every possible pair count. For each of the 36 pairs, keep the number of times the answers were 00, 01, 10 or 11. Discard which observations on different pairs came from the same report.
+
+\lead{There are two possible archives with precisely these counts. The first requires 8 for the optimum. In the second, 1 and 7 are optimal and 8 is worse. No rule given only those pair tables can be optimal on both archives.}
+
+\topic{A construction in four rows}
+
+In the table on page 2, exchange the sixth and seventh entries of rows A, C, D and E. Leave every other entry alone. Both original and changed tables still have minimum distance four with the same tenth column as on page 6.
+
+\begin{center}
+\begin{tabular}{cllcc}
+\toprule
+ & Original & Changed & $x_1$ & $x_2$\\
+\midrule
+A &\texttt{100111001}&\texttt{100110101}&1&0\\
+C &\texttt{011101011}&\texttt{011100111}&0&1\\
+D &\texttt{000110111}&\texttt{000111011}&0&0\\
+E &\texttt{111100101}&\texttt{111101001}&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Set $u=x_1$, $v=x_2$, $w=u\oplus v$. The four rows run over all choices of $u,v$ and have the form
+\[
+                (u,v,v,1,1-v,w,1-w,1-u,1).
+\]
+The exchange complements $w$. Each of $u,v,w$ is balanced and each pair is independent on these four rows. Within a repeated or complemented group of columns the joint counts also stay fixed. The complete one-error sweep preserves equality of the pair counts, since each projected pair contributes eight unchanged copies and one flip of each coordinate.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Archive & Start 1 & Start 8 & Optimal openings & Learned openings\\
+\midrule
+Original &328&322&8&8, 8, 8\\
+Changed &322&328&1, 7&1, 7, 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All three final fits on each archive attained 322 and ranked the cheaper member of the designated pair above its rival. On the changed panel seed 83 would spend 328 if forced to open with 1 and then follow its own choices. It actually opened with 7. The two cost columns assume optimal continuation.
+
+\remark{Questions 1 and 8 agree on all 42 measures within each table. The 42 measures can themselves change between tables. The matching condition across tables is equality of all single-column and two-column counts.}
+
+\startpage{10 \quad THE ORDER OF THE EVIDENCE}{Pairs and one more count}
+
+\topic{Why there are exactly two explanations here}
+
+For a clean pattern $x$ write $y=(1,(-1)^{x_1},\ldots,(-1)^{x_9})^\mathsf{T}$ with coordinates numbered 0 to 9. Every entry of the matrix $G=\sum yy^\mathsf{T}$ can be recovered from the pair tables of the anonymous archive. Form the corresponding sum on the reports, then divide the diagonal by ten, the off-diagonal entries involving the constant by eight and the other entries by six. A product on $s$ different bits reverses sign in $s$ reports per pattern and keeps its sign in the other $10-s$.
+
+If $y$ belongs to the clean table, then $G-yy^\mathsf{T}$ sums six outer products, so its rank is at most six. In \code{twins.py}, integer row reduction leaves eleven of the 512 candidates. Of their $\binom{11}{7}=330$ seven-element subsets, exactly two reproduce $G$. These are the tables on page 9. This finite calculation uses no clean labels to choose candidates.
+
+\lead{Count reports saying no to 2, 7 and 8 together. The original archive gives seven and the other gives three. One additional three-way count therefore suffices, and the pair tables alone fail. Twelve of the 84 three-column distributions differ.}
+
+\topic{Why triples always suffice for seven patterns}
+
+For every subset of at most three columns the signed product sum can be recovered from its observed sum by dividing by $10-2s$. Knowing all these products determines all clean marginal counts on at most three columns. Indeed the indicator of a prescribed sign pattern on a set $S$ expands as $\prod_{i\in S}(1+\epsilon_i y_i)/2^{|S|}$, where $\epsilon_i$ is the desired sign.
+
+Suppose two different clean tables have identical marginal counts up to order $t$. Cancel common rows. The two remaining sides must each have at least $2^t$ rows. For $t=0$ both sides have the same positive size. For $t>0$, split on a coordinate that varies among the remaining rows. In each slice both sides have the same positive size, matching marginals up to order $t-1$ and disjoint supports. Induction gives at least $2^{t-1}$ on each side of each slice.
+
+With seven rows this is impossible for $t=3$. Thus the worst-case marginal order for the opening decision is exactly three in this seven-pattern setting. The network received whole reports. The theorem concerns the information sufficient for a decision, leaving its internal implementation open.
+
+\remark{The induction is the classical minimum volume bound for a $[t]$-trade. See E. Ghorbani, S. Kamali, G. B. Khosrovshahi and D. S. Krotov, \href{https://arxiv.org/abs/1810.02296}{On the volumes and affine types of trades}. The pair of decision problems and the finite count above are included for direct verification.}
 \end{document}
