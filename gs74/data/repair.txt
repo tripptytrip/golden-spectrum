@@ -1,0 +1,5 @@
+q 2 deletions 0,1,2 1 49 441
+q 3 deletions 0,1,2 1 169 6084
+q 4 deletions 0,1,2 1 441 44100
+q 5 deletions 0,1,2 1 961 216225
+Total 268474

@@ -1,0 +1,416 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Can we recover the geometry?},pdfsubject={Projective coordinates and completion of anonymous fourth-hit tables}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 74}
+\fancyhead[R]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_p}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\mathsf{T}}
+\newcommand{\old}[2]{\href{https://github.com/tripptytrip/golden-spectrum/blob/v0.18.0/gs#1/#2.pdf}{GS#1}}
+
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\B}{\mathbb F_2}
+\newcommand{\ok}{\textcolor{teal}{\textsf{yes}}}
+\newcommand{\miss}{\textcolor{rust}{\textsf{no}}}
+\newcommand{\Fq}{\mathbb F_q}
+
+\newcommand{\PG}{\operatorname{PG}}
+\newcommand{\K}{K^\times}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\rowpair}[1]{{\sffamily\bfseries\color{teal}#1}}
+\tagline{01 \quad THE MISSING LINE \quad / \quad ROWAN}
+\headline{Can we recover the geometry?}
+
+Here are the successes from a binary grid. The letters name rows. Each numbered column lists the rows where a prediction worked. We set aside the all-success row and column. We know neither the numerical readings nor how to match rows to columns.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{@{}rl@{\hspace{19mm}}rl@{}}\toprule
+Test & Successful rows & Test & Successful rows\\\midrule
+1 & B E H & 7 & B C K L\\
+2 & D G K & 8 & F H J K\\
+3 & B D I J & 9 & F I L\\
+4 & C D E F & 10 & A C J\\
+5 & A D H L & 11 & E G J L\\
+6 & C G H I & 12 & A B F G\\\bottomrule
+\end{tabular}
+\end{center}
+
+A and E never succeed together. Neither do A and I, or E and K. Yet we can show that \textbf{A, E, I and K belong to one line}. The test that would have revealed it is missing. So is a point, which we will call M.
+
+\lead{\textbf{The recovered geometry is a projective plane with 13 points and 13 lines.} Each line contains four points. Each point lies on four lines. The missing line is A E I K. The missing point M lies on lines 1, 2, 9 and 10. It does not lie on the missing line.}
+
+The plane is forced by the pattern and the recurrence assumptions. The counts on pages 3--4 explain the repair. Page 14 exhibits actual coordinates. This grid came from a recurrence of effective order five over the three-element field.
+
+\topic{How far does this go?}
+We give a reconstruction theorem in every higher dimension too. The directions that cannot be tested can be placed in the same geometry as those that can. A separate ambiguity concerns which hyperplane belongs to which point.
+
+\remark{AI-assisted working paper for independent review. This is a result for a specified family of exact, complete measurements. A partial sample can hide even whether three points lie on one line.}
+
+\startpage{02 \quad THE THEOREM}{What the experiment determines}
+Work over a finite field $K$ of unknown size $q$. For a monic polynomial $f$ of degree $d$ with nonzero constant term let $A=K[z]/(f)$, with $\beta$ the class of $z$. A state advances by multiplication by $\beta$. A nonzero linear functional $L$ reads the state. Call an invertible state a \emph{hit} if it reads zero.
+
+Fix a hit $X$. Take every pair $Y,Z$ of hits, including repeats. Record just
+\[
+                    \text{success}\quad\Longleftrightarrow\quad
+                    L(YX^{-1}Z)=0.
+\]
+This is the exact fourth-corner test of \old{72}{native}. Keep the rectangular arrangement. Merge repeated patterns and permute the axes independently. Neither the field nor a correspondence between the axes is supplied.
+
+Let $r$ be the rank of the $d$-by-$d$ Hankel matrix with entries $L(\beta^{i+j})$ starting at zero. By \old{73}{binary}, the maximum number of strict cuts by success sets is $k=r-2$. We call $k$ the quotient dimension. The associated projective space has dimension $k-1$.
+
+\lead{\textbf{Theorem 1.} The pattern determines $q$ for $k\ge2$. For $k\ge3$ it determines the points, hyperplanes and all subspaces of $\PG(k-1,q)$, including where the observed rows and columns belong, up to one projective semilinear change of coordinates with its dual on the other side.}
+
+In other words, every observed nonzero row can be given a coordinate vector up to nonzero scale and every observed nonzero column a linear equation up to scale. Success means the vector satisfies the equation. Any two such descriptions in this dimension over this field differ by a change of basis and a common field automorphism. This determines which points are collinear, which lie in a plane, and every rank of a set of points.
+
+\topic{What the two axes mean}
+The rows give points and the columns give hyperplanes. Identifying each point with its \emph{own} hyperplane is extra information. If the matching of the two axes is available, the symmetric form is recovered up to scale in the chosen coordinates. Page 11 shows what goes wrong without the matching. Pages 5--10 prove the theorem. We first illustrate it in a plane.
+
+\startpage{03 \quad PROJECTIVE PLANES}{Why there can be at most two holes}
+Here is the algebra used throughout. Normalise $Y=Xu,\ Z=Xv$ and put $\ell(u)=L(Xu)$. The form $B(u,v)=\ell(uv)$ has an ideal as its radical. Divide by that ideal to obtain an algebra $R$ of dimension $r$ with perfect product pairing. Write $e=1$ and
+\[
+             W=\ker\ell=e^\perp,\qquad V=W/Ke,\qquad \dim V=k .
+\]
+Indeed multiplication by $X$ preserves the Hankel rank, and $\ell(e)=0$ makes $Ke$ the radical on $W$. A cell tests whether $B(u,v)=0$ on $V$. The class of zero gives the all-success row and column.
+
+Factor $R=\prod_i R_i$ into local rings $R_i=K[z]/(q_i^{m_i})$ for distinct irreducibles $q_i\ne z$. Write $d_i=\deg q_i$ and let $\rho_i$ be reduction to the residue field of size $q^{d_i}$. A class of $u\in W$ is usable when $u+ce$ is a unit for some $c\in K$. This requires avoiding exactly the scalars $-\rho_i(u_i)$ that belong to $K$. Units lift back to $A$ since a retained residue stays nonzero and a discarded factor may be set to 1.
+
+\topic{For a plane, $\dim R=5$}
+A missing point needs at least $q$ factors to forbid every shift. There are at most $q-1$ distinct linear factors. Write $J=\prod_i\ker\rho_i$. If $J\ne0$, then $\ell(J)=K$, since an ideal killed by $\ell$ belongs to the radical. Thus fixed residues leave exactly $q^{\dim J-1}$ lifts in $W$ when $J\ne0$, and at most one otherwise.
+\begin{itemize}
+\item For $q\ge5$, even the minimum degree for $q$ factors is $q+1>5$. There are no holes.
+\item For $q=4$ the only possibility is degrees $1,1,1,2$. The four residues must be the four scalars. Translation and scaling fix the first two at 0 and 1. Two orders remain for the other two.
+\item For $q=3$ there must be exactly three factors, with degree sum at least four. The same normalisation fixes the third residue as well. Since $\dim J\le1$ there is at most one hole.
+\item For $q=2$ there must be exactly two factors. Three require degrees at least $1,2,3$ since there is only one irreducible quadratic. Normalise the two residues to 0 and 1. Now $\dim J\le2$ gives at most two holes.
+\end{itemize}
+Distinct directions give distinct patterns by pages 5--8, so these bounds apply after merging copies. The separate \code{stress.py} test checks 5,294 effective order-five grids, including every possible missing case at these field sizes. Of those grids, 314 have holes.
+
+\startpage{04 \quad REPAIR BY COUNTING}{Drawing a line that was never tested}
+\lead{\textbf{Plane repair.} Given only incidence in a projective plane of order $q\ge2$ after equally many points and lines have been erased, at most two of each, one can restore every incidence up to names of the erased objects.}
+
+Write $n$ for the number of remaining points. The full count is $q^2+q+1$, so $q=\lfloor\sqrt{n-1}\rfloor$. Thus the number $t$ missing is known. Each point is incident with $q+1$ lines. Its deficit is $q+1$ less the number of visible lines through it. Use the analogous deficit for a line.
+
+\topic{First recover the two borders}
+For $t=1$, the points of deficit one are exactly the visible points of the missing line. Transpose to locate the missing point on visible lines. This explains the four short columns and the four short rows of page 1.
+
+For $t=2$, a point of deficit two is on both missing lines. Among the points of deficit one, two distinct points belong to the same missing line exactly when they have no common visible line. Every two distinct points lie on exactly one line, which proves this rule. The resulting groups give the missing lines on visible points. Allow an empty group when necessary. Transposing gives the missing points on visible lines.
+
+\topic{Then recover the corner}
+For $t=1$ the line size decides the last cell. With two deletions, suppose a missing line $D$ has a visible point $x$ of deficit one. For any missing point $P$, the incidence $P\in D$ holds exactly when $P$ and $x$ have no visible line in common. That information is already on the borders.
+
+If there is no such $x$, every visible point on $D$ lies on the other missing line too. Hence there is at most one. The line size is at least three and only two points were deleted. Both missing points must lie on $D$. This covers the smallest plane as well.
+
+\topic{A finite stress test}
+The program \code{repair.py} rebuilds the borders and the missing corner from incidences alone. We tried every deletion of zero, one or two points and the same number of lines independently in the planes over the fields of size $2,3,4,5$. All \textbf{268,474} damaged or intact tables agreed with their original planes. The last field tests damage beyond the recurrence restriction on page 3.
+
+\startpage{05 \quad THE GENERAL PROOF}{Finding axes within the allowed states}
+Pages 5--7 handle $q\ge3$. Regard the column space as the linear dual of the row space using $B$. With dual bases the cell equation is $x\cdot y=0$. The support of a coordinate vector is the set of indices with nonzero entries. A mixed point on axes $i,j$ has support exactly $\{i,j\}$ and is specified by a nonzero ratio.
+
+\lead{\textbf{Lemma 2.} There are dual bases of $V$ consisting of usable directions on both sides with the following properties on each side.
+\begin{itemize}
+\item For each pair of axes all $q-1$ mixed points occur if $q\ge4$. At least one occurs if $q=3$.
+\item For any three axes the number of observed directions supported on exactly those three is $(q-1)^2$ for $q\ge5$, at least six for $q=4$, and at least one for $q=3$.
+\end{itemize}}
+
+\topic{Choosing local bases}
+In two perfectly paired spaces of dimension $n\ge2$ over $K$, one can choose dual bases avoiding a given proper subspace on each side. Enlarge the forbidden spaces to hyperplanes. Let $\alpha$ be a nonzero functional cutting out the row hyperplane and let the column hyperplane be given by evaluation on a nonzero row vector $z$.
+
+We want coordinates with every entry of $\alpha$ and $z$ nonzero. Prescribe all entries of $\alpha$ to be 1 and choose $n$ nonzero entries of $z$ summing to $\alpha(z)$. This is possible since every scalar is a sum of two nonzero scalars for $q\ge3$. Such coordinates exist because two nonzero functional-vector pairs with the same evaluation are related by a basis change. Map their kernels isomorphically, taking $z$ to its target within the kernel if the evaluation vanishes. Extend by vectors of evaluation one, using the rescaled $z$ if its evaluation is nonzero. In dimension one proper subspaces are zero and the assertion is immediate.
+
+\topic{An application to residues}
+On any factor of residue degree at least two use this lemma to choose dual bases with residues outside $K$. The forbidden space is $\rho_i^{-1}(K)$. Two such basis vectors in one component have at most one nonzero ratio of combination for which the residue becomes scalar, by taking residues modulo the subspace $K$. On three or more vectors we can always choose nonzero coefficients keeping the result nonscalar, by varying the last coefficient.
+
+\startpage{06 \quad BUILDING THE BASES}{When a correction stays in one factor}
+Write $\ell=\sum_i\ell_i$, $a_i=\ell_i(e_i)$ for local identities $e_i$ and $B_i(x,y)=\ell_i(xy)$. All local forms are perfect, their components are mutually orthogonal and $\sum_i a_i=0$. We work in $W$ before taking classes in $V$.
+
+\topic{Case 1. A repeated linear factor}
+In such a factor 0, choose $t$ representing the scalar residue, so $B_0(t,u)=\rho_0(u)$. Then $\ell_0(t)=1$. Also $t\ker\rho_0=0$ by perfection, so $t$ is a nonunit, with $\rho_0(t)=B_0(t,t)=0$. Split off the perfect plane on $e_0,t$. Its perpendicular $U_0$ has zero residue. Use dual bases there. Use every other component on both sides via
+\[
+                           u\longmapsto u-\ell_i(u)t .
+\]
+These lifts lie in $W$ and preserve all pairings. Together they give $k$ dual axes. On every nonlinear residue factor choose the bases of page 5. At most $q-2$ other linear factors remain.
+
+The correcting term forbids no shift beyond zero. Two axes block at most three shifts including zero. Three block at most four. For $q=4$, three distinct active factors cannot all be linear, so three axes still block at most three shifts. For $q=3$, at most one other linear factor remains. For each support of size two or three choose coefficients so every active nonlinear factor stays nonscalar as on page 5. Now at most two shifts are blocked. This proves the claimed coverage.
+
+\topic{Case 2. All $a_i=0$ and no repeated linear factor}
+There is no linear factor. In component 0 choose $t$ with $\ell_0(t)=1$ and nonscalar residue. In a field this is automatic. In a repeated component adjust within the maximal ideal, on which $\ell_0$ is onto. Put $t'=t-B_0(t,t)e_0$. Then $\ell_0(t')=1$, $B_0(t,t')=0$ and both residues are nonscalar.
+
+Use $U_0=\langle e_0,t\rangle^\perp$ and the same lifts as above with $t$ on the row side and $t'$ on the column side. If no $U_0$ coordinate occurs, the correction is zero or nonscalar. If one occurs, component 0 can block one extra shift but there is one fewer other active component. For $q\ge4$, two or three axes therefore block at most three shifts, since a singleton in another component is nonscalar. For $q=3$, keep every other active component nonscalar by choosing the coefficients, leaving at most two blocked shifts.
+
+\startpage{07 \quad BUILDING THE BASES}{When two components balance the rest}
+\topic{Case 3. Some $a_i\ne0$ and no repeated linear factor}
+Choose distinct $P,Q$ with $a_P,a_Q\ne0$, possible because the sum is zero. Give priority to scalar factors. There are at most $q-1$ of these and each has nonzero $a_i$. Let $H_i=\ker\ell_i$.
+
+The restrictions to $H_P,H_Q$ are perfect. Take dual bases there, with nonscalar residues whenever these spaces are nonzero. This is possible in a field since no nonzero scalar is in the kernel. In a repeated nonlinear component the kernel maps onto the residue field by adjustment in the maximal ideal, so page 5 applies.
+
+For each remaining component take local dual bases, avoiding scalar residues for nonlinear factors. Lift the basis vectors by
+\[
+       u\longmapsto u-\ell_i(u)e_P/a_P
+       \quad\text{on rows},\qquad
+       v\longmapsto v-\ell_i(v)e_Q/a_Q
+       \quad\text{on columns}.
+\]
+All corrections use disjoint components across the two sides, and they pair to zero with the corresponding kernels. We get $k$ dual axes after projection. In all three cases, perfect pairing of the lifted axes proves independence modulo $Ke$.
+
+\topic{Counting the shifts which can be forbidden}
+Consider rows. Besides zero and a possible value at $P$, the only possible obstructions come from active scalar factors or from at least two coordinates within one nonlinear factor. The added scalar at $P$ cannot turn a nonscalar residue into a scalar one. The same argument works on columns with $Q$.
+
+\begin{itemize}
+\item For $q\ge6$, even three axes and one correction forbid at most five shifts. For $q=5$ at most two scalar factors remain outside the pivots. Thus at most two further values can occur with three axes, totalling at most four.
+\item For $q=4$ at most one scalar factor remains. On a pair there is at most one further value. On a triple, two further values require both the scalar factor and two coordinates of one nonlinear factor. That pair can be scalar for at most one ratio. Thus of nine mixed triples at most three are lost.
+\item For $q=3$ no scalar factors remain outside the pivots. For each support of size at most three, choose coefficients preserving nonscalar residues on every active nonlinear factor. At most two shifts are excluded. Moreover every pair from different blocks allows both ratios.
+\end{itemize}
+Each single axis in all cases is usable. This completes Lemma 2.
+
+\startpage{08 \quad READING THE FIELD}{How many scalars are there?}
+For $q\ge3$, the axes detect support. The mixed tests on $i,j$ distinguish any two ratios of a row with both coordinates nonzero. If $q=3$, one mixed test is enough to distinguish the two possibilities. Thus every distinct usable projective point has its own pattern, and likewise for hyperplanes. For $q=2$, the bit table is the actual pairing. Both sides span by the length-$k$ witness of \old{73}{binary}, giving the same separation.
+
+\topic{The binary field can be recognised}
+Take $k\ge2$. Let $b$ be the rank of the failure bits over $\B$. We claim $b=k$ exactly for $q=2$. Equality is clear then. Otherwise the axis submatrix is the $k$-by-$k$ identity. If $b=k$, a row is determined by its entries on the axis columns. Any pair with two visible mixed rows contradicts this, since their supports agree. This settles $q\ge4$.
+
+For $q=3$ in Cases 1 and 2 of page 6, all pairs are full. In Case 1 a single other linear factor and nonscalar singletons in distinct factors can forbid at most two shifts. In Case 2 the correction alone has nonscalar or zero residue, and a single coordinate elsewhere has nonscalar residue. A pair confined to one factor in either case also forbids at most two shifts.
+
+In Case 3 a pair in different blocks is full, as is a pair inside $H_P$ or $H_Q$. The remaining possibility has only two scalar pivots and a single nonlinear factor of dimension $k$. For $k\ge3$ its nonscalar residues alone give at least $3^{k-1}>2^k-1$ distinct projective rows, impossible at binary rank $k$.
+
+For $k=2$ this factor is a quadratic field. If any direction is missing, the three residues must be distinct. Normalise them to $(1,-1,0)$, with the quadratic component last. Then $a_P=a_Q\ne0$ and this unique missing direction pairs with itself to $2a_P\ne0$. Removing its row and column from the four-direction table leaves a $3$-by-$3$ failure matrix of ones with two zeros in distinct rows and columns. Its binary rank is three.
+
+\topic{The remaining count}
+For $b>k$ let $m$ be the largest number of surviving rows, including the zero row, after $k-2$ strict cuts by columns. The cutting forms are independent, so $m\le q+2$. If $q\ge4$, the axes attain equality by leaving two coordinates. Hence
+\[
+                         q=\max(3,m-2).
+\]
+
+\startpage{09 \quad COORDINATES}{Reading ratios without values}
+Suppose $k\ge3$ and $q\ge3$. Compare any two descriptions of the same anonymous table by points and linear equations in dimension $k$ over $K$. We have identified the two fields of size $q$ by an isomorphism. Use the axes from Lemma 2 in the first description. Their incidence pattern forces dual bases in the second as well. Indeed the pairing matrix on these axes is diagonal with all diagonal entries nonzero. Rescale to make it the identity in both descriptions.
+
+\topic{One coordinate pair}
+Write $e_i,e_j$ for coordinate vectors here. A row with $x_i,x_j\ne0$ has ratio $t=x_j/x_i$. The mixed column supported on $i,j$ with ratio $y_j/y_i=-1/t$ is exactly the test for that ratio,
+\[
+                    x_i y_i + x_j y_j = 0 .
+\]
+If $q\ge4$ all these columns occur. If $q=3$ one suffices, because a failed test forces the other ratio. Thus the second description assigns to every ratio $t$ a new ratio $\sigma_{ij}(t)$ by a permutation of $\K$. This is true even if a two-coordinate row is missing. With two levels a partially specified bijection has a unique extension. The corresponding column ratios change from $-1/t$ to $-1/\sigma_{ij}(t)$. The row probes justify the latter assertion for columns of larger support too.
+
+\topic{Three axes impose consistency}
+On a row with three nonzero entries $i,j,l$, put $a=x_j/x_i$ and $b=x_l/x_j$. The third ratio is $ab$, hence
+\[
+               \sigma_{il}(ab)=\sigma_{ij}(a)\,\sigma_{jl}(b). \tag{1}
+\]
+This identity holds for \emph{all} nonzero $a,b$. For $q\ge5$, every such row on these three axes is present. For $q=3$, each permutation is a scalar times the identity on $\K$, so just one instance suffices.
+
+For $q=4$ the three nonzero elements form a cyclic group. Every permutation has the form $x\mapsto c x^s$ with $s=1$ or $2$. Substitution in (1) gives a monomial equation in $a,b$. If either exponent after division is nonzero modulo three, there are just three solutions, since the other variable determines that one. Otherwise there are zero or nine. Lemma 2 supplies at least six, forcing all nine.
+
+\remark{When both ratios are present the argument simply identifies a ratio by the unique mixed column on which the row succeeds. No numerical label is attached to that column by the observer.}
+
+\startpage{10 \quad THE FIELD OPERATIONS}{Why a single arithmetic survives}
+First evaluate (1) at $a=b=1$. The scale factors $\sigma_{ij}(1)$ multiply consistently along paths. Reversing a pair inverts the ratio, so $\sigma_{ji}(1)=1/\sigma_{ij}(1)$. Divide the coordinates in the second description by the diagonal factors $d_j=\sigma_{1j}(1)$, taking $d_1=1$ and the inverse coordinate change on the dual side. All the new permutations take 1 to 1.
+
+Set $a=1$ or $b=1$ in (1). The three maps in a triple agree. Permuting the indices and taking overlapping triples shows there is one common permutation $\sigma$. Now (1) reads
+\[
+                           \sigma(ab)=\sigma(a)\sigma(b).
+\]
+Put $\sigma(0)=0$. For each observed row the new projective coordinates are exactly the old ones with $\sigma$ applied componentwise, since all pairwise ratios transform this way. This holds on the column side as well, since $\sigma(-1)=-1$ by multiplicativity and bijectivity.
+
+\topic{A line supplies addition}
+For $q\ge5$ pick three axes and the column with entries $(1,1,1)$ on them. For $a,b$ not both zero, the row
+\[
+                             (a,b,-a-b)
+\]
+on these axes is present by Lemma 2. The column succeeds there, so its transformed version gives $\sigma(a)+\sigma(b)=\sigma(a+b)$. The all-zero case is automatic. For $q=3$ the normalised map is the identity. For $q=4$ it is the identity or squaring, both additive in characteristic two.
+
+\lead{Thus $\sigma$ is a field automorphism. The only choices were the axes, their scales and a common relabelling preserving the field operations. The entire projective space can now be filled in by taking all directions and all linear equations in the recovered coordinates.}
+
+This is also an existence algorithm. Search for the axis pattern of Lemma 2, assign field names to the ratio tests and retain a labelling that reproduces all cells. A true labelling exists. The comparison proof shows all valid fits give the same incidence geometry on the observed labels. The proof needs the coverage in just one fit. Computation can stop at the first verified fit.
+
+\remark{For the classical theorem about maps of an entire projective space, see \href{https://euclides.ugent.be/fgaf/resources2019/notes/FGaF-complete-lecture-notes.pdf\#page=52}{Finite Geometry \& Friends, Part II, Theorem 1.3.8}. Here the coupling of ratios must be proved on a possibly incomplete set of points and equations.}
+
+\startpage{11 \quad WHAT IS STILL HIDDEN}{Matching a point with its own test}
+\topic{The remaining field in Theorem 1}
+Over $\B$ every direction has a unique nonzero vector. Select $k$ independent columns of the failure matrix. A row's bits on these columns are its coordinates. Express each column as a binary sum of the selected columns to obtain its equation. This works even with missing directions, since rank is $k$. Every other full-rank factorisation differs by an invertible basis change. This finishes Theorem 1.
+
+\topic{A matching recovers the form}
+Suppose the original row-to-column correspondence is now supplied. It matches a point $x$ to the equation with coefficient vector proportional to $Gx$ for some invertible symmetric matrix $G$ in the recovered coordinates. If $G'$ is another choice, $G^{-1}G'$ fixes every observed point projectively. It is diagonal on the row axes. One mixed row for each pair forces the two diagonal entries equal. Over $\B$, all nonzero diagonal entries are already 1. Hence $G$ is unique up to a nonzero scalar. A field automorphism still acts on a change of coordinates.
+
+\topic{Why anonymous axes cannot generally do this}
+Use $R=\B[t]/(t^6)$, $\beta=1+t$ and the identity anchor. Take the two outputs
+\[
+      \ell_1(u)=[t^5]u,\qquad \ell_2(u)=[t^5]u+[t^2]u .
+\]
+Both product forms are perfect by the nonzero top coefficient. Every direction is usable since there is only one residue. Both reduced tables, once the all-success row and column are removed, are the full incidence of 15 points and 15 planes in $\PG(3,2)$.
+
+For the first output $[t^5]u^2=0$ always, so every point pairs to zero with itself. For the second, $t$ is a hit representative in $W$ and $\ell_2(t^2)=1$. The self-pairing is a nonzero linear functional over $\B$, with seven nonzero vectors in its kernel. The two forms therefore have different types.
+
+\lead{With independently shuffled axes the grids are identical up to permutation. Restoring the matching distinguishes \textbf{15} self-successes from \textbf{7}. The recovered geometry alone does not select the matching.}
+
+\startpage{12 \quad BOUNDARIES}{When collinearity can be ambiguous}
+\topic{A smaller sample, even with matching}
+Over $\mathbb F_3$ take $R=K[t]/(t^5)$, $\beta=1+t$, $L=[t^4]$, and anchor 1. A triple $x$ represents the unit hit $1+x_1t+x_2t^2+x_3t^3$. The fourth-output pairing is
+\[
+                 B(x,y)=x_1 y_3+x_2 y_2+x_3 y_1 .
+\]
+Use four points A, B, C, D, keeping even the matching across the two axes.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+Point & Sample I & Sample II\\\midrule
+A & $(0,0,1)$ & $(0,0,1)$\\
+B & $(0,1,0)$ & $(0,1,0)$\\
+C & $(1,0,2)$ & $(1,0,2)$\\
+D & $(1,1,0)$ & $(1,1,2)$\\\bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}{@{}lcccc@{}}\toprule
+ & A & B & C & D\\\midrule
+A&\ok&\ok&\miss&\miss\\
+B&\ok&\miss&\ok&\miss\\
+C&\miss&\ok&\miss&\miss\\
+D&\miss&\miss&\miss&\miss\\\bottomrule
+\end{tabular}
+\end{center}
+The right-hand table is the same for both. Adding the anchor contributes an all-success row and column. In Sample I no three of the four points are collinear. In Sample II, D is B plus C. Both sets span the whole three-dimensional vector space. Even fixing the prime, order, recurrence, anchor and matching does not remove the ambiguity on a restricted sample.
+
+\topic{The small dimensions}
+For $k=0$ there is just the zero class. For $k=1$ there is one nonzero direction, failing against itself. These patterns occur over every field, for instance using $K[t]/(t^{k+2})$ with the top coefficient output and $\beta=1+t$.
+
+For $k=2$ the field size is known, and the incidence is that of a projective line with possible omissions. A full table gives a bijection between points and their vanishing tests. Every simultaneous permutation of these matched incidences is allowed. Take the full line over $\mathbb F_5$ in the same top-coefficient construction. Fix $\infty,0,1$ and interchange 2 and 3, moving the tests with their vanishing points. No projective semilinear transformation does this. A fractional linear map fixing the first three is the identity, and the prime field has no nontrivial automorphism.
+
+\remark{The requirement $k\ge3$, equivalently $r\ge5$, is sharp as a uniform guarantee for projective coordinates.}
+
+\startpage{13 \quad FROM PATTERNS TO ARITHMETIC}{How to name the field elements}
+The change-of-coordinates proof has a constructive version. Here is a direct way to read an addition and multiplication table when $q\ge5$. It uses three axes satisfying Lemma 2. No numerical output of the recurrence is required.
+
+\topic{Choose a unit on each of two scales}
+Find $k$ rows and $k$ columns with failures exactly on their diagonal and check the support counts of Lemma 2. Supports are the failures on the opposite axes. Use axes 1, 2 and 3. A mixed row on the pair 1,2 is now a name for a nonzero element. Choose one to call 1. Independently choose 1 on the pair 1,3. This amounts to fixing the relative scales of three basis vectors.
+
+For each three-coordinate row look up its three ratio names from the vanishing mixed tests on the pairs 1,2 and 1,3 and 2,3. All possibilities occur. Keep a table of the three names
+\[
+                  (a,b,c)=(x_2/x_1,\ x_3/x_1,\ x_3/x_2).
+\]
+There is a unique entry with $a=b=1$. Use its third name for 1 on the pair 2,3. In entries with $c=1$, the first and second names identify the same element. In entries with $a=1$, the second and third names agree. This puts all three lists on a common scale.
+
+\topic{Read the operations}
+For inputs $a,c$, the middle name in their entry is the product $ac$. Include the zero symbol in the usual way. The element $-1$ is the nonidentity solution of $u^2=1$ when it exists, and is 1 otherwise.
+
+Find the column on the three axes with entries proportional to $(1,1,1)$. This can be done by its successes on the mixed rows with ratio $-1$. For each $a$ the row $(1,a,b)$ succeeds there for exactly one $b$. It gives $1+a=-b$. This includes zero coordinates by the axis and pair tests. For $u\ne0$, recover $u+v$ as $u(1+v/u)$.
+
+\lead{The same data thus determine an abstract arithmetic. The names of its elements are a choice. Their addition and multiplication are constrained by the successes.}
+
+\remark{The file \code{operations.py} reads both operations directly from grids 9--11. The field sizes are five, seven and nine. In the last case adding 1 three times gives zero. Separately, \code{recover.py} constructs a field of the inferred size, tries names for the ratio tests, propagates products and verifies the entire table.}
+
+\startpage{14 \quad A WORKED EXAMPLE}{Coordinates of the thirteen points}
+Return to page 1. The strict cut count is three. Tests 7, 10 and 12 successively leave B C K L, then C, then no nonzero point. The all-success row survives throughout. The three tests also supply the coordinate axes. Among A, B, C they fail exactly on A, B, C in that order.
+
+The reader finds this coordinate assignment over $\mathbb F_3$. The triple 102 represents $(1,0,2)$ up to scale. Columns are equations. A point is on a line precisely when the two triples have dot product zero modulo three.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lcl@{\qquad}rcl@{}}\toprule
+Point & Vector & & Test & Equation & Points\\\midrule
+A&100&&1&102&B E H \rowpair{M}\\
+B&010&&2&112&D G K \rowpair{M}\\
+C&001&&3&101&B D I J\\
+D&112&&4&120&C D E F\\
+E&111&&5&011&A D H L\\
+F&110&&6&110&C G H I\\
+G&120&&7&100&B C K L\\
+H&121&&8&121&F H J K\\
+I&122&&9&122&F I L \rowpair{M}\\
+J&102&&10&010&A C J \rowpair{M}\\
+K&011&&11&111&E G J L\\
+L&012&&12&001&A B F G\\
+\rowpair{M}&\rowpair{101}&&\rowpair{13}&\rowpair{012}&\rowpair{A E I K}\\\bottomrule
+\end{tabular}
+\end{center}
+The missing equation is $x_2+2x_3=0$, or $x_2=x_3$. The four recovered points A, E, I, K satisfy it. The missing point has vector $(1,0,1)$ and fails that test.
+
+\topic{What generated this grid?}
+After decoding, the numerical key identifies the recurrence polynomial and output on the power basis,
+\[
+              f=z^5+z^3+z^2+z+2,\qquad L=(0,0,1,1,1).
+\]
+In the original basis on the quotient the absent direction was written $(1,2,0)$. The comparison found a single invertible change of coordinates carrying the observed points, their equations and the recovered missing direction to the original ones. The different names for the missing point are compatible.
+
+\startpage{15 \quad CHECKS}{Comparison with the hidden geometry}
+The first check reuses the independently shuffled \old{73}{binary} grids. All 20,596 dimensions agree. In all 14,756 cases with $k\ge2$ the inferred field size equals the hidden prime. In all 1,022 cases with $k\ge3$, necessarily binary in this census, the recovered coordinate descriptions reproduce every cell.
+
+\topic{New recurrence examples}
+We selected 15 further coordinate tests to include missing points, different forms and both prime and extension fields. These examples were explored during development. Two additional records test the projective line. A separate process receives just a file of zero and nonzero patterns. Only after inference does the scorer load the hidden coordinates.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+Grid&$q$&$k$&Seen&Missing&Lines&Planes\\\midrule
+1, 2 &3&3&12&1&13&1\\
+3&3&4&35&5&130&40\\
+4&3&5&103&18&1,210&1,210\\
+5&3&4&37&3&130&40\\
+6&3&4&39&1&130&40\\
+7&4&3&19&2&21&1\\
+8&4&4&83&2&357&85\\
+9&5&4&154&2&806&156\\
+10&7&3&57&0&57&1\\
+11&9&3&91&0&91&1\\
+12&2&4&9&6&35&15\\
+13&2&7&73&54&2,667&11,811\\
+14, 15&2&4&15&0&35&15\\\bottomrule
+\end{tabular}
+\end{center}
+
+For each grid the scorer found one simultaneous coordinate change on points and equations. In grid 7 the change used squaring in the field of size four. The comparison covers 754 observed points, 95 missing points, 5,730 lines and 13,432 planes, summed across the 15 grids. Subspaces were enumerated by reduced row echelon bases.
+
+\lead{All 31,307 pairs of observed points gave the right visible line membership. Simply keeping every point that passed all the tests shared by the pair failed on 135 pairs, adding 534 spurious memberships.}
+
+\remark{Counts for grouped grids are per grid. No estimate of frequency in a random recurrence population is intended.}
+
+\startpage{16 \quad VERIFICATION AND LIMITS}{What has been recovered}
+\topic{Three levels of information}
+\begin{itemize}
+\item With a complete grid and $k\ge3$, incidence determines a finite projective space with the observed points and equations located in it. Any subspace spanned by observed points, any dependence and every missing incidence can be computed after a single choice of coordinates.
+\item With the matching, a symmetric form is determined up to scale in those coordinates. This is extra information because testing a point against itself requires knowing which column represents it.
+\item Even then the choice of a generator for time, the original scalar output and a preferred basis are separate data. For example, changing the algebra generator while retaining the same algebra and output leaves the fourth-hit table unchanged whenever both choices generate and are units.
+\end{itemize}
+
+\topic{What is checked}
+The mathematical inputs from \old{73}{binary} are the equality $k=r-2$ for the strict cut count on complete grids and its consequence that the two sides span. The quotient construction is recalled on page 3. The local constructions and recognition argument on pages 5--10 are written proofs for independent review.
+
+The Lean file checks the ratio test, normalised multiplicativity on a triple, the inference of additivity from a zero-sum test and the equality of two diagonal scales. It does not formalise the full theorem. The replay checks the incidence reconstructions and the two types of ambiguity. The experiments use exact finite arithmetic. The search for axes and compatible names can be expensive.
+
+\topic{A question for smaller samples}
+Lemma 2 is a sufficient condition on observed points and equations. Some much smaller sets may already force every ratio. The counterexample on page 12 shows why span alone cannot be the right condition.
+
+\lead{\textbf{Next question.} Starting from one of these complete grids, how many whole tests can be hidden before a second geometry becomes possible on the remaining points?}
+
+\remark{Working paper dated 23 December 2026. The accompanying files include the study plan, data definitions, source, formal checks and an interactive plane. The classical full-space result is cited on page 10. No claim of priority or inference from an arbitrary grid is made.}
+\end{document}

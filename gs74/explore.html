@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The missing line · GS74</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:system-ui,sans-serif;color:#123637;background:#f5f4ee;--teal:#006d68;--rust:#a24023;--line:#c8d5ce;--mint:#e3f3ee;--peach:#f8e6da}
+body{margin:0;padding:0 18px 30px}
+main,header,footer{max-width:1070px;margin:auto}
+header,footer{padding:22px 0 15px;display:flex;justify-content:space-between;border-bottom:1px solid #9ab7ae;align-items:center;gap:12px}
+footer{margin-top:26px;border:0;align-items:flex-start}
+p{line-height:1.5;margin:.55em 0}
+small,.meta,footer{font-size:.84rem;line-height:1.5;color:#45635f}
+a{color:#00625c;text-underline-offset:3px}
+.tag,.meta{font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.105em;color:var(--teal)}
+.rust{color:var(--rust)}
+h1,h2{font-weight:500;letter-spacing:-.035em;font-family:Georgia,serif;margin:0;line-height:1.08}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);margin:25px 0 12px}
+h2{font-size:clamp(1.6rem,3.2vw,2.1rem);margin:8px 0 14px}
+.lead{max-width:770px;font-size:1.09rem}
+nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+nav{margin:22px 0 14px}
+button,select{border:1px solid #a6bdb4;background:#fffeff;color:#133b39;font:inherit;cursor:pointer;font-size:.93rem;font-weight:600;min-height:38px;border-radius:7px;padding:7px 13px}
+button:hover,select:hover{border-color:#005c57}
+button[aria-pressed=true]{color:white;background:#075d57;border-color:#075d57}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d58127;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+.box{background:#fffefa;border-radius:15px;padding:22px;border:1px solid var(--line);min-width:0}
+
+body{font-variant-numeric:tabular-nums}
+h1{margin-top:22px}
+h3{margin:0;font-size:1.1rem}
+.lead{max-width:820px}
+#matrix{display:grid;gap:3px;margin:12px 0 13px}
+#matrix>*{display:grid;place-items:center;padding:0;min-width:0;border-radius:4px;font-size:.85rem;font-weight:600;height:clamp(24px,2.9vw,32px);min-height:0}
+#matrix button:hover{border-color:var(--teal)}
+#matrix .label{background:#fafaf5}
+#matrix .selected{background:#004d4b;color:white;border-color:#004d4b}
+#matrix .new.label{border:1px dashed var(--rust);color:#963814}
+#matrix .new.selected{background:var(--rust);color:white}
+#matrix .yes,.key.yes{background:#d0eee5;color:#004841}
+#matrix .no,.key.no{background:#efefea;color:#87918d}
+#matrix .new.yes,.key.new{color:#943c1c;background:#f8dac4}
+#matrix .new.no{background:#f7eee7;color:#a67556}
+#matrix .focus.yes{color:white;background:#007065}
+#matrix .focus.new.yes{background:var(--rust)}
+#matrix .focus.no{background:#d7e1db;color:#526963}
+#matrix .picked{box-shadow:inset 0 0 0 1px #347870}
+#matrix .short{border-bottom:3px solid #d1804e}
+.key{font-weight:650;display:inline-grid;place-content:center;width:21px;height:21px;border-radius:4px}
+.legend{font-size:.86rem;gap:12px}
+#readout{margin:16px 0 0;padding:14px;border-radius:10px;background:#e4f1ed;line-height:1.53}
+#readout.gap{background:#fbebdf}
+#readout p{font-size:.94rem;margin:5px 0 0}
+.box>.row{justify-content:space-between}
+#diagram{display:block;width:100%;max-height:394px;margin:0 auto}
+svg text{font-family:system-ui,sans-serif;fill:#234a49;pointer-events:none}
+svg g[role=button]{cursor:pointer;outline:none}
+svg g[role=button]:focus circle,svg g[role=button]:hover circle{stroke:#d0993b;stroke-width:3.8}
+#points{letter-spacing:.13em;white-space:pre;font-size:1.6rem;font-weight:550;color:var(--teal)}
+.pointLabel{font-size:17px;font-weight:650}
+.smallLabel{font-size:13px;font-weight:580}
+#math{background:var(--mint);border-radius:9px;padding:11px;overflow-wrap:anywhere;font-size:.95rem;margin:9px 0}
+nav{margin:16px 0 12px}
+aside{margin-top:16px}
+.trio{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}
+.trio p{font-size:.96rem}
+.trio b{display:block;color:#914019;margin-bottom:6px}
+.pair{display:grid;grid-template-columns:1.1fr 1fr;align-items:start;gap:28px}
+#sample{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;max-width:310px;margin:12px auto 0}
+#sample span{text-align:center;padding:3px;border-radius:4px;font-weight:600}
+#sample .yes{color:#005954;background:#d8eee7}#sample .no{background:#eeeee8;color:#62736e}
+#status{font-size:1rem;background:#f9e9db;padding:14px;border-radius:9px}
+#mini{font-family:ui-monospace,monospace;white-space:pre-wrap;line-height:1.65;font-size:.96rem}
+@media(max-width:840px){
+.grid,.pair{grid-template-columns:1fr}.box{padding:16px}.trio{grid-template-columns:1fr;gap:4px}
+#matrix>*{height:clamp(22px,6vw,34px)}#diagram{max-width:430px}
+header,footer{flex-wrap:wrap}
+}
+@media(max-width:490px){
+body{padding:0 10px 16px}.box{padding:12px;border-radius:12px}header{padding:14px 0 10px}
+h1{margin:15px 0 9px}.lead{font-size:1rem}
+nav{margin:12px 0}button{min-height:35px;font-size:.83rem;padding:6px 8px}
+#matrix{gap:2px}#matrix>*{font-size:.7rem;height:clamp(20px,6vw,27px);border-radius:3px}
+.legend{font-size:.8rem;gap:6px}.key{height:18px;width:18px}
+#points{font-size:1.3rem}.tag{font-size:.69rem}#mini{font-size:.85rem}
+}
+</style>
+<header><span class="tag">Golden Spectrum &nbsp; / &nbsp; 74</span><a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.19.0/gs74/geometry.pdf">Read the proof ↗</a></header>
+<main>
+<h1>The missing line</h1>
+<p class="lead">A and E never succeed together in the twelve recorded tests. Yet the pattern tells us exactly which line connects them. It even tells us where to put a point that never appeared.</p>
+<nav aria-label="Choose an example">
+<button id="gap">Missing line</button><button id="hole">Missing point</button><button id="wrap">A line that wraps</button><button id="infty">Line at infinity</button>
+</nav>
+<div class="grid">
+<section class="box">
+<div class="row"><span class="tag" id="source"></span><button id="toggle">Show repair</button></div>
+<p><small>Pick a test number or two row letters. Each tick means three hits correctly predicted a fourth zero.</small></p>
+<div id="matrix" aria-label="Binary incidence table"></div>
+<div class="row legend"><span><b class="key yes">✓</b> Success</span><span><b class="key no">·</b> Failure</span><span><b class="key new">✓</b> Recovered</span></div>
+<div id="readout" aria-live="polite"></div>
+</section>
+<section class="box">
+<div class="row"><span class="tag" id="test"></span><span id="points"></span></div>
+<svg id="diagram" viewBox="0 0 380 358" aria-label="Projective plane over the three-element field. Pick any two points."></svg>
+<div class="row"><button id="coords" aria-pressed="false">Show coordinates</button><small>Pick two circles to trace a line</small></div>
+<div id="math" hidden></div>
+<p><small id="explanation"></small></p>
+</section>
+</div>
+<aside class="box">
+<span class="tag">The counting argument</span>
+<h2>How the answers fill the gaps</h2>
+<div class="trio">
+<p><b>1 &nbsp; Count the points</b>Three strict cuts in the original grid give a projective plane. Twelve visible points fit a plane of thirteen. Every point belongs to four lines.</p>
+<p><b>2 &nbsp; Find the short rows</b>Only A, E, I and K have three ticks each. The missing test must succeed on precisely those four points. They form line 13.</p>
+<p><b>3 &nbsp; Find the short columns</b>Tests 1, 2, 9 and 10 each have only three ticks. The missing point M belongs on all four lines. It has no room left for line 13.</p>
+</div>
+<small>The all-success row and column stand for zero and have been set aside. The model guarantees at most two absent points in a plane. The visible counts determine the field size here.</small>
+</aside>
+<aside class="box">
+<span class="tag rust">A partial sample</span>
+<h2>When four points can fool us</h2>
+<div class="pair">
+<section>
+<p>Keep only four selected points from another recurrence and match each row to its own column. Move D between two positions. The answers stay identical.</p>
+<div id="sample"></div>
+</section>
+<section>
+<div class="row" style="justify-content:flex-start"><button id="one">Position 1</button><button id="two">Position 2</button></div>
+<pre id="mini"></pre><p id="status"></p>
+<small>The test multiplies the first coordinate by the third, the second by the second and the third by the first across the two points. It succeeds when the sum is a multiple of three.</small>
+</section>
+</div>
+</aside>
+</main>
+<footer><span>Working paper for independent review · 23 December 2026</span><a href="https://github.com/tripptytrip/golden-spectrum/tree/v0.19.0/gs74">Methods and data ↗</a></footer>
+<script>
+'use strict';
+const [P,H]=[[[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 2], [1, 1, 1], [1, 1, 0], [1, 2, 0], [1, 2, 1], [1, 2, 2], [1, 0, 2], [0, 1, 1], [0, 1, 2], [1, 0, 1]], [[1, 0, 2], [1, 1, 2], [1, 0, 1], [1, 2, 0], [0, 1, 1], [1, 1, 0], [1, 0, 0], [1, 2, 1], [1, 2, 2], [0, 1, 0], [1, 1, 1], [0, 0, 1], [0, 1, 2]]],observed=[2576, 2117, 616, 30, 1033, 2440, 3106, 177, 292, 1668, 194, 1360];
+const $=id=>document.getElementById(id),letters='ABCDEFGHIJKLM',name=i=>letters[i];
+const dot=(x,y)=>x.reduce((s,v,i)=>s+v*y[i],0)%3;
+const count=r=>[...r.toString(2)].filter(i=>i==='1').length;
+const matrix=observed.map(r=>r+(count(r)===3?4096:0));
+matrix.push(Array.from({length:12},(_,i)=>observed.filter(r=>r&(1<<i)).length===3?1<<i:0).reduce((a,b)=>a+b,0));
+const yes=(i,j)=>!!(matrix[i]&(1<<j)),line=j=>P.map((x,i)=>i).filter(i=>yes(i,j));
+let repaired=false,coords=false,picks=[0,4],active=12,mode='gap';
+function select(j,label=''){
+ active=j;picks=[];mode=label;draw()
+}
+function pick(i){
+ mode='';
+ if(picks.length!==1){picks=[i];active=-1}
+ else if(picks[0]!==i){
+  picks.push(i);active=H.findIndex((h,j)=>picks.every(p=>yes(p,j)))
+ }
+ draw();
+}
+function cell(text,classes,handler,label){
+ const el=document.createElement(handler?'button':'div');
+ el.className=classes;el.textContent=text;
+ if(handler)el.onclick=handler;
+ if(label)el.setAttribute('aria-label',label);
+ $('matrix').append(el)
+}
+function board(){
+ const m=$('matrix'),n=repaired?13:12;
+ m.replaceChildren();m.style.gridTemplateColumns='repeat('+(n+1)+',minmax(0,1fr))';
+ $('source').textContent=repaired?'Completed grid':'Recorded grid';
+ $('toggle').textContent=repaired?'Hide repair':'Show repair';$('toggle').setAttribute('aria-pressed',repaired);
+ cell('','');
+ for(let j=0;j<n;j++)cell(j+1,'label'+(j===12?' new':'')+(j===active?' selected':'')+(!repaired&&yes(12,j)?' short':''),()=>select(j),'Test '+(j+1));
+ for(let i=0;i<n;i++){
+  cell(name(i),'label'+(i===12?' new':'')+(picks.includes(i)?' selected':'')+(!repaired&&yes(i,12)?' short':''),()=>pick(i),'Point '+name(i));
+  for(let j=0;j<n;j++){
+   const y=yes(i,j);
+   cell(y?'✓':'·',(y?'yes':'no')+(i===12||j===12?' new':'')+(j===active?' focus':'')+(picks.includes(i)?' picked':''),null,name(i)+' test '+(j+1)+(y?' yes':' no'))
+  }
+ }
+}
+function picture(){
+ const on=i=>active>=0&&yes(i,active);
+ const pos=(x,y)=>[65+125*x,214-86*y];
+ let s='<rect x="11" y="8" width="358" height="240" rx="12" fill="#f1f4ef"/>';
+ for(let j=0;j<3;j++)s+='<path d="M 25 '+pos(0,j)[1]+' H 355 M '+pos(j,0)[0]+' 20 V 236" stroke="#c8d3cc" stroke-dasharray="2 5"/>';
+ const col=active===12?'#aa451c':'#007469';
+ const stroke='stroke="'+col+'" stroke-width="5" stroke-linecap="round" '+(active===12?'stroke-dasharray="8 7"':'');
+ if(active>=0&&active!==11){
+  const [a,b,c]=H[active].map(x=>x===2?-1:x);
+  for(let m=-2;m<=2;m++){
+   const h=3*m-c,ends=[];
+   function push(x,y){
+    if(x>=-.34&&x<=2.34&&y>=-.34&&y<=2.34&&!ends.some(t=>Math.abs(t[0]-x)<.0001&&Math.abs(t[1]-y)<.0001))ends.push([x,y])
+   }
+   for(let e of [-.335,2.335]){
+    if(b)push(e,(h-a*e)/b);
+    if(a)push((h-b*e)/a,e)
+   }
+   if(ends.length===2)s+='<path d="M'+ends.map(t=>pos(...t).join(' ')).join(' L')+'" '+stroke+'/>'
+  }
+ }
+ s+='<text x="190" y="271" text-anchor="middle" class="smallLabel">Four directions at infinity</text>';
+ if(active===11)s+='<path d="M22 306 H358" '+stroke+'/>';
+ const dirs=[0,1,5,6];
+ P.forEach((p,i)=>{
+  const [x,y,z]=p,d=dirs.indexOf(i);
+  const [cx,cy]=z?pos(x*z%3,y*z%3):[49+d*94,306];
+  const filled=on(i),edge=i===12?'#a24023':col;
+  const fill=filled?edge:'#fffefa';
+  s+='<g role="button" tabindex="0" data-id="'+i+'" aria-label="Point '+name(i)+'" transform="translate('+cx+' '+cy+')">';
+  if(picks.includes(i))s+='<circle r="23.5" fill="none" stroke="#dba444" stroke-width="2.5"/>';
+  s+='<circle r="18" fill="'+fill+'" stroke="'+(filled||i===12?edge:'#9cbbb0')+'" stroke-width="2" '+(i===12?'stroke-dasharray="4 3"':'')+'/>';
+  s+='<text class="pointLabel" text-anchor="middle" y="6" style="fill:'+(filled?'white':i===12?'#9a3815':'#143637')+'">'+name(i)+'</text>';
+  if(coords||d>=0)s+='<text text-anchor="middle" y="36" class="smallLabel">'+(coords?p.join(' '):['→','↑','↗','↘'][d])+'</text>';
+  s+='</g>'
+ });
+ $('diagram').innerHTML=s;
+ $('diagram').querySelectorAll('g').forEach(g=>{
+  g.onclick=()=>pick(+g.dataset.id);
+  g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();const i=+g.dataset.id;pick(i);$('diagram').querySelector('[data-id="'+i+'"]').focus()}}
+ });
+}
+function draw(){
+ board();picture();
+ for(const id of ['gap','hole','wrap','infty'])$(id).setAttribute('aria-pressed',mode===id);
+ const reading=active<0,absent=active===12;
+ const pts=reading?picks:line(active);
+ $('test').textContent=reading?'One point':absent?'Recovered line 13':'Line '+(active+1);
+ $('points').textContent=pts.map(name).join('  ');
+ $('points').style.color=absent?'var(--rust)':'var(--teal)';
+ $('readout').className=absent?'gap':'';
+ let title,note;
+ if(reading){title='Point '+name(picks[0])+' selected';note='Choose any other point to see the one line through both.'}
+ else if(absent){title='No recorded test joins the pair.';note='Rows A, E, I and K each lack a fourth success. One extra line through those four points repairs all four rows.'}
+ else if(pts.includes(12)){title='Test '+(active+1)+' has a missing success.';note='Three recorded points lie here. The fourth must be M, the missing point. It also belongs to tests '+[1,2,9,10].filter(x=>x!==active+1).join(', ')+'.'}
+ else{title='All four successes were recorded.';note='Column '+(active+1)+' gives the entire line through '+pts.map(name).join(', ')+'.'}
+ $('readout').innerHTML='<h3>'+title+'</h3><p>'+note+'</p>';
+ $('coords').textContent=coords?'Hide coordinates':'Show coordinates';$('coords').setAttribute('aria-pressed',coords);
+ $('math').hidden=!coords;$('math').textContent=reading?'The triple labels a direction. Twice that triple names the same point modulo three.':'Test '+(active+1)+' uses ('+H[active].join(', ')+'). Multiply its entries by the matching point entries and add. A multiple of three gives a tick.';
+ $('explanation').textContent=active===11?'All four directions lie on one extra line. None of the nine ordinary points belongs to it.':'Each ordinary line contains three points in the grid and one direction below. Diagonals wrap around the edges because the coordinates repeat every three steps. M is the recovered point.';
+}
+$('toggle').onclick=()=>{repaired=!repaired;draw()};
+$('coords').onclick=()=>{coords=!coords;draw()};
+$('gap').onclick=()=>{active=12;mode='gap';picks=[0,4];draw()};
+$('hole').onclick=()=>select(0,'hole');
+$('wrap').onclick=()=>select(1,'wrap');
+$('infty').onclick=()=>select(11,'infty');
+function sample(move){
+ const V=[[0,0,1],[0,1,0],[1,0,2],[1,1,move?2:0]];
+ $('one').setAttribute('aria-pressed',!move);$('two').setAttribute('aria-pressed',move);
+ $('mini').textContent=V.map((v,i)=>name(i)+' = ('+v.join(', ')+')').join('\n');
+ $('status').textContent=move?'B + C = D. Three points now lie on the same line.':'No three of the four points lie on the same line.';
+ let s='<span></span>'+[...'ABCD'].map(a=>'<span>'+a+'</span>').join('');
+ V.forEach((x,i)=>{s+='<span>'+name(i)+'</span>';V.forEach(y=>{s+=dot(x,y.slice().reverse())?'<span class="no">·</span>':'<span class="yes">✓</span>'})});
+ $('sample').innerHTML=s;
+}
+$('one').onclick=()=>sample(false);$('two').onclick=()=>sample(true);
+draw();sample(false);
+</script></html>

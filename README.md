@@ -1,5 +1,22 @@
 # Golden Spectrum
 
+## GS74 · Can we recover the geometry?
+
+**A and E never succeed together on a recorded test. Yet the pattern tells us which line connects them.** In the [first grid](gs74/README.md) the reader finds a plane with thirteen points and thirteen lines. Twelve of each are visible. Each should have four successes.
+
+| What the reader sees | What it recovers |
+|---|---|
+| A, E, I and K have only three successes each | One missing line through those four points |
+| Tests 1, 2, 9 and 10 have only three successes each | One missing point M on those four lines |
+
+[**Try the interactive plane**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.19.0/explore.html) · [**Read the 16-page paper**](gs74/geometry.pdf) · [Methods and results](gs74/README.md) · [Release](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.19.0)
+
+[The proposed theorem](gs74/geometry.pdf#page=2) starts with the complete GS73 experiment and keeps only the grid of successes and failures. From effective order five onwards it determines the projective points, lines, planes and higher subspaces up to a change of coordinates and field automorphism. The grid can even reveal [addition and multiplication](gs74/geometry.pdf#page=13). On fifteen new grids, all [31,307 pairs of observed points](gs74/data/results.txt) gave the correct visible line membership.
+
+**What is lost?** With independently shuffled axes, [two systems](gs74/geometry.pdf#page=11) have identical incidence patterns. In one every nonzero direction succeeds against itself. In the other just seven of fifteen do. Keeping the matching recovers the pairing up to scale in the chosen coordinates.
+
+> **Research status** · AI-assisted working paper for independent review. The global reconstruction is a written proof. [Lean checks four algebraic steps](gs74/lean/Incidence.lean). The guarantee needs all invertible hits. [A partial sample](gs74/geometry.pdf#page=12) can hide whether three points are collinear.
+
 ## GS73 · Can yes and no reveal dimension?
 
 **A complete grid of successes and failures gives the effective order of a linear recurrence.** Erase the prime, every numerical value and all labels. Shuffle the two axes separately and merge repeated patterns. The following example still gives order four.
@@ -367,10 +384,11 @@ All **9,720** full patterns appeared across the four catalogues. The five-factor
 
 All three trees pass the ordinary cube test. A stronger condition on diagonal rectangles forces the star with its leaves marked when the supports are known. GS57 addresses [the original arithmetic question](HYPOTHESIS.md) of why primes supply the required tests and attain that maximum. [Related work](REFERENCES.md) connects this to multidimensional consistency, VC theory, one-step nilspaces and affine Cartesian codes.
 
-### Read the twenty studies
+### Read the twenty-one studies
 
 | Study | Question | Files |
 |---|---|---|
+| **GS74** | Can the binary pattern determine projective coordinates and missing incidences? | [Paper](gs74/geometry.pdf) · [Lean](gs74/lean/Incidence.lean) · [Checks](gs74/README.md) |
 | **GS73** | What dimension survives when every numerical value is erased? | [Paper](gs73/binary.pdf) · [Lean](gs73/lean/Staircase.lean) · [Checks](gs73/README.md) |
 | **GS72** | When do ordinary recurrence hits force a fourth, and when can a smaller family still work? | [Paper](gs72/native.pdf) · [Lean](gs72/lean/Native.lean) · [Checks](gs72/README.md) |
 | **GS71** | When do different recurrences give the same equations, and how many positions recover the labels? | [Paper](gs71/universal.pdf) · [Lean](gs71/lean/Universality.lean) · [Checks](gs71/README.md) |
@@ -392,7 +410,7 @@ All three trees pass the ordinary cube test. A stronger condition on diagonal re
 | **GS55** | After removing every full observation, do four positive answers suffice? | [Paper](gs55/four.pdf) · [Methods](gs55/README.md) · [65,610 witnesses](gs55/data/complete.txt) |
 | **GS54** | How much geometry can anonymous intersections recover? When can pairwise counts mislead us? | [Paper](gs54/relations.pdf) · [Data and methods](gs54/README.md) |
 
-Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.18.0/golden-spectrum-v0.18.0.zip), extract it and open **gs73/explore.html** in a browser. Choose rows, shuffle both axes and reveal the terms behind the ambiguous pair. All twenty studies have offline demonstrations and a PDF in each study folder.
+Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.19.0/golden-spectrum-v0.19.0.zip), extract it and open **gs74/explore.html** in a browser. Choose any two points, see their line and restore the missing test. All twenty-one studies have offline demonstrations and a PDF in each study folder.
 
 ### Separate checks by Wren
 
@@ -406,14 +424,14 @@ On Linux with Python 3.10 or newer, Bash and GNU core utilities, run the followi
 bash verify.sh --quick
 ~~~
 
-This checks the study manifests, earlier reconstructions, the GS57 summaries and diagram, the GS58 panel counts and probability calculations, the GS59 finite reconstructions, the GS60 certificate and joint tables, the GS61 exclusion proof, every depth in GS62, the GS63 classification and inequality, the GS64 profiles and paths, the GS65 nested balances, the GS66 gap census and panels, the GS67 observation bounds, the GS68 agreement tests, the GS69 group equations and signed sums, the GS70 timing and bend checks, the GS71 cross-system equations and carry predictions, the GS72 rank and timing examples and the GS73 binary reconstruction. For the new study alone, run `bash gs73/replay.sh` with g++ and C++20, or add `--quick` to check the saved records with Python. For the full series install g++ with C++20 support and allow about 1.5 GB of available memory for the largest search.
+This checks the study manifests, earlier reconstructions, the GS57 summaries and diagram, the GS58 panel counts and probability calculations, the GS59 finite reconstructions, the GS60 certificate and joint tables, the GS61 exclusion proof, every depth in GS62, the GS63 classification and inequality, the GS64 profiles and paths, the GS65 nested balances, the GS66 gap census and panels, the GS67 observation bounds, the GS68 agreement tests, the GS69 group equations and signed sums, the GS70 timing and bend checks, the GS71 cross-system equations and carry predictions, the GS72 rank and timing examples, the GS73 binary reconstruction and the GS74 geometry checks. For the new study alone, run `bash gs74/replay.sh` with Python 3.10 or later. Add `--quick` for a shorter check. For the full series install g++ with C++20 support and allow about 1.5 GB of available memory for the largest search.
 
 ~~~sh
 bash verify.sh --full
 bash verify.sh --search
 ~~~
 
-Full mode regenerates prime observations and checks witnesses against recurrence terms. Search mode repeats the two GS55 witness searches as well. The [GS73 Lean checks](gs73/README.md#proof-checks-and-limits), [GS72 Lean checks](gs72/README.md#proof-checks-and-limits), [GS71 Lean checks](gs71/README.md#proof-checks-and-scope), [GS70 Lean checks](gs70/README.md#proof-checks-and-limitations), [GS69 Lean checks](gs69/README.md#proof-checks-and-scope), [GS68 Lean checks](gs68/README.md#further-checks-and-scope), [GS67 Lean checks](gs67/README.md#reproduce), [GS66 Lean checks](gs66/README.md#reproduce), [GS65 Lean checks](gs65/README.md#reproduce), [GS64 Lean checks](gs64/README.md#additional-checks), [GS63 Lean checks](gs63/README.md#additional-checks), [GS62 Lean checks](gs62/README.md#formal-and-other-checks), [GS61 Lean checks](gs61/README.md#formal-and-other-checks), [GS60 Lean checks](gs60/README.md#formal-and-other-checks), [GS59 Lean checks](gs59/README.md#formal-and-other-checks), [GS58 Lean checks](gs58/README.md#scope-and-formal-checks) and [GS57 Lean and external proof checks](VERIFICATION.md#gs57-proof-and-verification) run separately.
+Full mode regenerates prime observations and checks witnesses against recurrence terms. Search mode repeats the two GS55 witness searches as well. The [GS74 Lean checks](gs74/README.md#proof-checks-and-limits), [GS73 Lean checks](gs73/README.md#proof-checks-and-limits), [GS72 Lean checks](gs72/README.md#proof-checks-and-limits), [GS71 Lean checks](gs71/README.md#proof-checks-and-scope), [GS70 Lean checks](gs70/README.md#proof-checks-and-limitations), [GS69 Lean checks](gs69/README.md#proof-checks-and-scope), [GS68 Lean checks](gs68/README.md#further-checks-and-scope), [GS67 Lean checks](gs67/README.md#reproduce), [GS66 Lean checks](gs66/README.md#reproduce), [GS65 Lean checks](gs65/README.md#reproduce), [GS64 Lean checks](gs64/README.md#additional-checks), [GS63 Lean checks](gs63/README.md#additional-checks), [GS62 Lean checks](gs62/README.md#formal-and-other-checks), [GS61 Lean checks](gs61/README.md#formal-and-other-checks), [GS60 Lean checks](gs60/README.md#formal-and-other-checks), [GS59 Lean checks](gs59/README.md#formal-and-other-checks), [GS58 Lean checks](gs58/README.md#scope-and-formal-checks) and [GS57 Lean and external proof checks](VERIFICATION.md#gs57-proof-and-verification) run separately.
 
 ### Authorship and review
 

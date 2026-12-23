@@ -1,8 +1,14 @@
 # Verification and limits
 
-[Golden Spectrum](README.md) · [Progress](PROGRESS.md) · [Hypothesis](HYPOTHESIS.md) · Study plans for [GS54](gs54/plan.md), [GS55](gs55/plan.md), [GS56](gs56/plan.md), [GS57](gs57/plan.md), [GS58](gs58/plan.md), [GS59](gs59/plan.md), [GS60](gs60/plan.md), [GS61](gs61/plan.md), [GS62](gs62/plan.md), [GS63](gs63/plan.md), [GS64](gs64/plan.md), [GS65](gs65/plan.md), [GS66](gs66/plan.md), [GS67](gs67/plan.md), [GS68](gs68/plan.md), [GS69](gs69/plan.md), [GS70](gs70/plan.md), [GS71](gs71/plan.md), [GS72](gs72/plan.md) and [GS73](gs73/plan.md)
+[Golden Spectrum](README.md) · [Progress](PROGRESS.md) · [Hypothesis](HYPOTHESIS.md) · Study plans for [GS54](gs54/plan.md), [GS55](gs55/plan.md), [GS56](gs56/plan.md), [GS57](gs57/plan.md), [GS58](gs58/plan.md), [GS59](gs59/plan.md), [GS60](gs60/plan.md), [GS61](gs61/plan.md), [GS62](gs62/plan.md), [GS63](gs63/plan.md), [GS64](gs64/plan.md), [GS65](gs65/plan.md), [GS66](gs66/plan.md), [GS67](gs67/plan.md), [GS68](gs68/plan.md), [GS69](gs69/plan.md), [GS70](gs70/plan.md), [GS71](gs71/plan.md), [GS72](gs72/plan.md), [GS73](gs73/plan.md) and [GS74](gs74/plan.md)
 
-The twenty folders include source, saved observations, checksums, papers and offline demonstrations. The finite checks require no prime distribution theorem. [GS56, page 17](gs56/local.pdf#page=17) gives the local reduction. GS57 addresses the arithmetic existence question raised on [page 10 of GS55](gs55/four.pdf#page=10).
+The twenty-one folders include source, saved observations, checksums, papers and offline demonstrations. The finite checks require no prime distribution theorem. [GS56, page 17](gs56/local.pdf#page=17) gives the local reduction. GS57 addresses the arithmetic existence question raised on [page 10 of GS55](gs55/four.pdf#page=10).
+
+## GS74 proof and verification
+
+* [Theorem 1](gs74/geometry.pdf#page=2) uses the GS73 dimension theorem for all invertible hits. The geometry is that of the quotient, with projective dimension three less than the effective order. [Lean](gs74/lean/Incidence.lean) verifies four algebraic implications. The axes, field detection, extension of ratios and recovered incidence are written arguments.
+* [The decoder](gs74/recover.py) reads only anonymous patterns. [The scorer](gs74/check.py) uses hidden numerical data to find a simultaneous semilinear coordinate change for each of the fifteen new coordinate cases. [Matching tests](gs74/paired.py) receive the additional correspondence only after recovery.
+* Full replay adds fresh recurrence generation for the new examples, [all deletion pairs through plane order five](gs74/data/repair.txt) and [5,294 effective order-five grids](gs74/data/stress.txt). The GS73 census is reused. The implementation tests explicit fields of sizes 2, 3, 4, 5, 7 and 9. This is a selected sample of geometries.
 
 ## GS73 proof and verification
 
@@ -180,6 +186,7 @@ The release manifests cover the files in each study. They were refreshed for the
 
 ## Priorities for independent review
 
+* Check the [local dual bases](gs74/geometry.pdf#page=5), the [three-element field exception](gs74/geometry.pdf#page=8) and the [ratio argument](gs74/geometry.pdf#page=9) when only six of nine triple directions are visible.
 * Verify the [two-sided quotient and normal forms](gs73/binary.pdf#page=8), read each binary witness directly from the paper and check the rank multiplication in the [single-trajectory example](gs73/binary.pdf#page=12).
 
 * Check the [rank certificate](gs68/directions.pdf#page=6), [pair counterexample](gs68/directions.pdf#page=4) and the exact [weight search](gs68/directions.pdf#page=13).
@@ -202,4 +209,4 @@ The release manifests cover the files in each study. They were refreshed for the
 
 ## Rebuilding the reading material
 
-Follow the study README for the HTML build. For GS73 use `python3 build.py explore.html` in its directory and run pdfLaTeX twice on [binary.tex](gs73/binary.tex). For GS54–62 the optional `node browser.cjs` checks require Playwright Core and Chrome. The PDFs are built with two passes of pdfLaTeX on [relations.tex](gs54/relations.tex), [four.tex](gs55/four.tex), [local.tex](gs56/local.tex), [maximum.tex](gs57/maximum.tex), [frequency.tex](gs58/frequency.tex), [depth.tex](gs59/depth.tex), [concentration.tex](gs60/concentration.tex), [ceiling.tex](gs61/ceiling.tex) and [through.tex](gs62/through.tex), respectively. Run `python3 check_witnesses.py --build` in the repository root to regenerate the GS57 diagram. Build in a separate copy when comparing the published hashes, since toolchain differences can change PDF bytes.
+Follow the study README for the HTML build. For GS73 and GS74 use `python3 build.py explore.html` in each study directory and run pdfLaTeX twice on [binary.tex](gs73/binary.tex) and [geometry.tex](gs74/geometry.tex), respectively. For GS54–62 the optional `node browser.cjs` checks require Playwright Core and Chrome. The PDFs are built with two passes of pdfLaTeX on [relations.tex](gs54/relations.tex), [four.tex](gs55/four.tex), [local.tex](gs56/local.tex), [maximum.tex](gs57/maximum.tex), [frequency.tex](gs58/frequency.tex), [depth.tex](gs59/depth.tex), [concentration.tex](gs60/concentration.tex), [ceiling.tex](gs61/ceiling.tex) and [through.tex](gs62/through.tex), respectively. Run `python3 check_witnesses.py --build` in the repository root to regenerate the GS57 diagram. Build in a separate copy when comparing the published hashes, since toolchain differences can change PDF bytes.

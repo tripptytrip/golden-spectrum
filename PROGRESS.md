@@ -1,6 +1,16 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs73/binary.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs74/geometry.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 23 December 2026 · [v0.19.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.19.0) · Can we recover the geometry?
+
+[GS74](gs74/README.md) recovers the projective geometry of a complete fourth-hit pattern when the effective order is at least five. With the row-to-column matching it also determines the symmetric pairing up to scale in the recovered coordinates. [Two-coordinate ratios and three-coordinate constraints](gs74/geometry.pdf#page=9) force one arithmetic even when some directions cannot be tested.
+
+* [The missing line](gs74/geometry.pdf#page=1) comes from the four short rows. The missing point comes from the four short columns. [Every one of 268,474 repairs](gs74/data/repair.txt) matched the original plane.
+* The reader recovered the field in all 14,756 eligible GS73 cases. [Fifteen further grids](gs74/data/results.txt) give 754 observed and 95 omitted points. Grid 7 used the squaring automorphism over the four-element field.
+* [The operation tables](gs74/data/operations.jsonl) were read directly from incidences over fields of sizes five, seven and nine. [The partial counterexample](gs74/geometry.pdf#page=12) keeps the field, recurrence and matching fixed while changing collinearity.
+
+Next question. How many tests can disappear before the remaining points admit a second geometry?
 
 ## 23 December 2026 · [v0.18.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.18.0) · Can yes and no reveal dimension?
 
