@@ -19,6 +19,7 @@ the code, the runs and the write-ups.
 | [`gs59-bridge/`](gs59-bridge/results.md) | [GS59](../gs59/README.md) recovers a factor of 3⁵¹² from the answers of 402 selected primes at 401 factors. Can each prime's recorded word be computed from the prime alone, and is it what the sequences do? | Yes on both: 454 of 454 primes and 163,014 of 163,014 coefficients (9, 41 and 401 factors) match the formula; the recurrence itself agrees for all 460 primes on 232,624 groups. The decoder was not checked |
 | [`gs59-decoder/`](gs59-decoder/results.md) | Can a decoder written separately, from the theorem on page 6 of GS59, recover the hidden signs from the published masked tables? | Yes: (512) and (74, 78, 360) from the main table, every planned depth 1 to 100, and in all six tables the decoded tests are exactly the words computed from the primes alone. Theorem 1 itself is shared, not re-proved |
 | [`gs60-decoder/`](gs60-decoder/results.md) | [GS60](../gs60/README.md) reports a single power 3⁸³¹ recovered with the same 402 primes, and a family of 2³⁹⁹ panels sharing it. Does the same separately written decoder recover that from GS60's masked tables? | Yes: (831), (234, 318) and (552) from the main table; in the family table two panels with 831 that share two groups and pair off along one switch, and 20 of 20 random mixtures keep 831. 831 is confirmed as attained, not as the maximum |
+| [`folds/`](folds/results-saving.md) | A new direction (Michael's idea): can the model be *folded*, so that different switch settings become the same thing to the primes, and is that useful? | Folds can be built by tying switches together, and a decoder not told about them finds them from ten primes on twelve switches, twists included (4 of 4 predictions). The saving equals the drop in dimension, so designing folds is no free lunch. In the [first check](folds/results.md) one prediction failed: a fold glues settings with members 1 and 2 exchanged |
 | [`gs59-look/`](gs59-look/rebuild512.txt) | A quick rebuild of GS59's two 401-group panels from the paper (integer matrices only; a look, not a check) | Both have determinant 2⁴⁰⁰ × 3⁵¹²; exponents (74, 78, 360) separate and (512) linked, as printed |
 | [`rings/`](rings/results-criterion.md) | What is one prime's rule, written down from the prime alone, with no sequence computed? | A closed formula for the whole answer column, and readable layers for squares, fourth powers and cubes |
 
@@ -116,6 +117,9 @@ python3 selftest.py     # the decoder on a table simulated here, where the truth
 python3 run.py          # the decoder on GS59's masked tables, about ten minutes
 cd ../gs60-decoder
 python3 run60.py        # the same decoder on GS60's masked tables, several minutes
+cd ../folds
+python3 folds.py         # the first check: the fold already in the model, and one built on purpose
+python3 saving.py        # twelve switches with three hidden folds, and an unfolded control
 cd ../gs59-bridge
 python3 bridge.py calib  # the formula on the three primes printed in GS57
 python3 bridge.py run    # the registered test, several minutes

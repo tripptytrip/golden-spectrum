@@ -21,6 +21,8 @@ Each predictions file was written, its SHA-256 appended to a ledger, and both co
 | Bridge test at 401 factors (GS59) | `gs59-bridge/predictions.md` | fae1257 2026-12-23 07:45 | `gs59-bridge/results.md` | 6f571df 2026-12-23 07:46 | 5bf7af0 2026-12-23 07:46 |
 | Own decoder on the masked tables (GS59) | `gs59-decoder/predictions.md` | 7c7814e 2026-12-23 08:01 | `gs59-decoder/results.md` | bdfde72 2026-12-23 08:04 | bdfde72 2026-12-23 08:04 |
 | Own decoder on the masked tables of GS60 | `gs60-decoder/predictions.md` | d91ad7a 2026-12-23 08:16 | `gs60-decoder/results.md` | 3232368 2026-12-23 08:31 | 3232368 2026-12-23 08:31 |
+| Folding, first check | `folds/predictions.md` | c9f56cb 2026-12-23 10:21 | `folds/results.md` | fa1f75e 2026-12-23 10:22 | fa1f75e 2026-12-23 10:22 |
+| Folding: do folds save measurements? | `folds/predictions-saving.md` | 86d5b6c 2026-12-23 10:31 | `folds/results-saving.md` | 6e95c8a 2026-12-23 10:32 | 6e95c8a 2026-12-23 10:32 |
 
 ## Fingerprint ledger (the lines for the files in this folder)
 
@@ -56,6 +58,10 @@ Each predictions file was written, its SHA-256 appended to a ledger, and both co
 | `c65a15121f1055345c50ae08a0eeb16602d760206b17d7393c46ae3cc6de3a27` | `gs59-decoder/selftest.py` | as here |
 | `175e68d73060fedb94ac1d5fe1cc56a1858fd1c892522c1948304d83ecfea2ab` | `gs60-decoder/predictions.md` | as here |
 | `7d8c1c06f2f61a530d8f112f8150f09e6d3a8e592cc26c93038bdeeacc041483` | `gs60-decoder/run60.py` | as here |
+| `e822b1d1cc12943acc5f8fed1223d1d77ce08de7b3a472b3bc5ffd63a61ab430` | `folds/predictions.md` | as here |
+| `89942b4b3e30d9f99ffe51940951b152bfcb646109333df240997c7abe8a999e` | `folds/folds.py` | as here |
+| `cfd2928ebe16d7fd2a72d74610196c87c632bbe96981b20a13470dbb82f9c1ed` | `folds/predictions-saving.md` | as here |
+| `e1321338cb5b65c56b958a6ae755fb3b7687bf6b52f6898250eb628af5211cc0` | `folds/saving.py` | as here |
 
 ## Differences from the working copies
 

@@ -1,0 +1,10 @@
+factors [1109, 1129, 1151, 1171, 1181, 1201, 1229, 1231, 1249]
+A  nine switches: 512 settings, 256 groups; greatest distance unfolded 9, folded 4 (mean folded distance 3.28): held
+B  primes below 200,000 with a non-zero full word (from the prime alone): 322; rank modulo 3: 9; groups answered alike by all of them: 0: held
+C  tenth switch = product of the generators of 1109 and 1129: (1072, 693)
+   (1) distinct groups 448 of 512; pairs with exactly the same starting numbers: 64; switches in which the two settings of a pair differ (shorter way round): {(1, 2, 10): 64}: held
+   primes below 9,000 giving exactly one member in all 512 groups (from the recurrence): 124, first few [19, 31, 61, 79, 109, 181, 241, 271]
+   (2) tenth coefficient = first + second for every such prime: True: held
+   (3) both settings of every pair answered alike by every such prime: False: FAILED
+   (4) rank of the answers of these primes: 9: held
+   look: ten switches folded once: greatest distance 5, mean 3.777; with the designed fold as well: 448 groups, greatest distance 5, mean 3.572

@@ -1,0 +1,15 @@
+== folded catalogue (nine factors, three tied switches): 312 listed settings; first primes [19, 541, 811, 1279, 1999, 2251, 3331, 4051, 4159, 4231]; 30 held-back primes up to 34651
+   rank of the ten primes' answers: 9; consistent orientations found by the decoder: 1
+   relations among switches read off: dimension 3; smallest number of switches in a relation: 3; relations among at most three switches (+ / - signs): [(1, 2, -10), (3, 4, -11), (5, 6, -12)]
+   same-group pairs: predicted 45 (Counter({'plain': 29, 'twisted': 16})), true 45 (Counter({'plain': 29, 'twisted': 16})); missing 0, extra 0, wrong twist 0
+   held-back primes predicted from 9 answers: every other answer right for 30 of 30 primes; mean share of held-out answers right 1.000 (lowest 1.000)
+== control (twelve independent factors): 300 listed settings; first primes [19, 811, 1999, 2251, 3331, 4051, 4159, 4231, 4861, 5059]; 30 held-back primes up to 34651
+   rank of the ten primes' answers: 9; consistent orientations found by the decoder: 1
+   relations among switches read off: dimension 3; smallest number of switches in a relation: 5; relations among at most three switches (+ / - signs): []
+   same-group pairs: predicted 7 (Counter({'plain': 5, 'twisted': 2})), true 0 (Counter()); missing 0, extra 7, wrong twist 0
+   held-back primes predicted from 9 answers: every other answer right for 0 of 30 primes; mean share of held-out answers right 0.366 (lowest 0.265)
+
+F1 one orientation and exactly the three planted relations: held
+F2 same-group pairs and twists match the truth: held
+F3 folded, held-back primes from nine answers: 30 of 30 fully right: held
+F4 control: smallest relation involves 5 switches; 0 of 30 fully right; mean 0.366: held

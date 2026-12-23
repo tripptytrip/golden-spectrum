@@ -1,0 +1,2 @@
+the 64 pairs: starting numbers are {'conjugate up to sign': 64}
+124 primes x 64 pairs = 7936 comparisons: answers equal in 7367; answers swapped (1 <-> 2, 0 stays) in 7936; neither in 0
