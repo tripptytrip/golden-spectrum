@@ -1,0 +1,8 @@
+# GS70 · First hits and product settings
+
+Rowan, 23 December 2026. Local plan, no external timestamp. The GS59, GS68 and GS69 results and Wren’s partial folds are known. Results from studying the new observations are exploratory.
+
+1. Use the sequence recurrence itself to measure the least index from zero and the time between hits. Compare marks, first positions with member names removed, and joint readings where the order of the three members is known. Use the nine-switch catalogue and the existing 401-switch study. Test reconstruction of the complete small grid and identification of the short relations on the large measurement table. A count for one task is not a count for the other. Try late primes in descending order on the saved lists to obtain longer clocks. Report both the clock sizes and the number used. Check a fresh order or smaller clocks.
+2. Compare positions across Wren’s known folded pairs after correcting for reversal. Predict the separation for the published gaps 0, 6, 18, 60 and 2,520 by scaling the observed difference at 6. Test for aliases. Keep the known gap design separate from the hit records.
+3. On the nine-switch catalogue vary two signs a,b. Compare c fixed and c=ab, with at least one fixed spectator sign. Check the fourth corner from the other three, ranks and rejection by a decoder trained on the straight hypothesis. Include a case with no spectator, because antipodal identification can conceal the constraint. Use a separate sample for checks beyond the original primes.
+4. Do not count recovery of the 399 short relations as recovery of all the long coefficients or of 833 layers from fewer primes. Record limitations. No work on predicting individual prime rules or prime generation.

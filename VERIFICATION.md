@@ -1,8 +1,15 @@
 # Verification and limits
 
-[Golden Spectrum](README.md) · [Progress](PROGRESS.md) · [Hypothesis](HYPOTHESIS.md) · Study plans for [GS54](gs54/plan.md), [GS55](gs55/plan.md), [GS56](gs56/plan.md), [GS57](gs57/plan.md), [GS58](gs58/plan.md), [GS59](gs59/plan.md), [GS60](gs60/plan.md), [GS61](gs61/plan.md), [GS62](gs62/plan.md), [GS63](gs63/plan.md), [GS64](gs64/plan.md), [GS65](gs65/plan.md), [GS66](gs66/plan.md), [GS67](gs67/plan.md), [GS68](gs68/plan.md) and [GS69](gs69/plan.md)
+[Golden Spectrum](README.md) · [Progress](PROGRESS.md) · [Hypothesis](HYPOTHESIS.md) · Study plans for [GS54](gs54/plan.md), [GS55](gs55/plan.md), [GS56](gs56/plan.md), [GS57](gs57/plan.md), [GS58](gs58/plan.md), [GS59](gs59/plan.md), [GS60](gs60/plan.md), [GS61](gs61/plan.md), [GS62](gs62/plan.md), [GS63](gs63/plan.md), [GS64](gs64/plan.md), [GS65](gs65/plan.md), [GS66](gs66/plan.md), [GS67](gs67/plan.md), [GS68](gs68/plan.md), [GS69](gs69/plan.md) and [GS70](gs70/plan.md)
 
-The sixteen folders include source, saved observations, checksums, papers and offline demonstrations. The finite checks require no prime distribution theorem. [GS56, page 17](gs56/local.pdf#page=17) gives the local reduction. GS57 addresses the arithmetic existence question raised on [page 10 of GS55](gs55/four.pdf#page=10).
+The seventeen folders include source, saved observations, checksums, papers and offline demonstrations. The finite checks require no prime distribution theorem. [GS56, page 17](gs56/local.pdf#page=17) gives the local reduction. GS57 addresses the arithmetic existence question raised on [page 10 of GS55](gs55/four.pdf#page=10).
+
+## GS70 proof and verification
+
+* The clock is the first hit from index zero plus a common repeat interval. [The reader](gs70/single.py) assumes all 256 groups of a folded nine-switch cube. False candidate edges can survive. [The certificate](gs70/clock.pdf#page=4) proves success when the known edge count is attained. The [holdout record](gs70/holdout.md) preceded the second batch. No external timestamp or independent replication is claimed.
+* The [large comparison](gs70/clock.pdf#page=7) counts short equations only. [The score](gs70/score.py) checks their signs, supports and the small-catalogue distances. The position and ordered views convey more information per prime than a mark. The alphabet counts on page 7 are necessary conditions for labelling arbitrary groups.
+* [The controls](gs70/controls.py) reuse Wren’s known partial folds and distinguish a product of settings from a product of generators. The 32 backgrounds in the grid test repeat a linked prediction for each prime. [The results](gs70/data/controls.txt) include a case without a spectator and a case where the fresh marks have insufficient rank.
+* [Ten Lean results](gs70/lean/Clock.lean) and their [audit](gs70/lean/checks.txt) cover local facts. The complete proofs and computations require review.
 
 ## GS69 proof and verification
 

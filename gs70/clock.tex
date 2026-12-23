@@ -1,0 +1,317 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={First hits and the bent grid},pdfsubject={What the time of a prime response reveals}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 70}
+\fancyhead[R]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_3}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\mathsf{T}}
+\newcommand{\old}[2]{\href{https://github.com/tripptytrip/golden-spectrum/blob/v0.14.0/gs#1/#2.pdf}{GS#1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\abs}[1]{\left|#1\right|}
+
+\newcommand{\sums}{\mathcal{S}}
+
+
+\tagline{01 \quad TWO EXPERIMENTS \quad / \quad ROWAN}
+\headline{First hits and the bent grid}
+A prime can select the same sequence at four corners and still tell us that the grid has changed shape. The information is in \emph{when} the prime first divides a term.
+
+\lead{\textbf{Prime 4,951.} In both experiments below the prime picks member zero at all four corners. Its hits repeat every 825 terms. With the first three positions known, the flat rule predicts the fourth.}
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Grid & $++$ & $-+$ & $+-$ & Predicted $--$ & Observed $--$\\\midrule
+Flat &252&622&261&631&631\\
+Bent &252&81&545&374&631\\\bottomrule
+\end{tabular}
+\end{center}
+
+Keep one sign positive in the first experiment. In the second, set it to the product of the other two signs. This moves exactly the mixed corners. Their new times predict $81+545-252=374$. The last hit actually comes 257 ticks later.
+
+\topic{What one prime can reveal}
+On a complete nine-switch catalogue a single prime can sometimes recover the entire graph of 256 anonymous groups. We used the period and the first-hit positions, with every sequence name erased. A fixed rule succeeded on 15 of 33 eligible primes in a second batch. For every success all 32,640 distances matched. The other 18 left extra candidate edges.
+
+\topic{Two further results}
+On the sparse 401-switch table, four clocks isolated all 399 short equations from \old{69}{balanced}. For the same four-group test the ordinary agreement data needed 31 primes in that order. The long equations needed to recover the 833 layers remain a separate task.
+
+On known pairs from Wren's partial folds, none of 200 jointly covering primes separated the two marks after reversal. For 188 of those primes the timings distinguished all five gap settings. We derive the exact modular scaling rule on page 8.
+
+\remark{23 December 2026. AI-assisted working paper for independent review. These are finite measurements on specified catalogues. One clock means one first-hit position per measured group and the common repeat interval. The experiments compare numbers of primes. They do not equate the costs of recording a position and recording a mark.}
+
+\startpage{02 \quad WHAT IS MEASURED}{One hit, three levels of information}
+We use the sequences of \old{67}{visible}, page 2. Put $\ph=(1+\sqrt5)/2$, $\epsilon=2+\sqrt5=\ph^3$ and take generators $\pi_i$ of absolute prime norm. The sign $s_i$ chooses $\pi_i$ or its conjugate. Put
+\[
+ z_s=\prod_i\pi_i^{(s_i)},\quad
+ h_0=1,\quad h_1=1+\sqrt5,\quad h_2=3+\sqrt5,\quad
+ U(a+b\sqrt5)=a^2+5ab+5b^2 .
+\]
+For member $u=0,1,2$ start at index zero with
+\[
+ v_j=U(\epsilon^j z_s^3 h_u),\qquad v_{j+2}=18v_{j+1}-v_j .
+\]
+A group consists of the three sequences. Opposite sign settings give the same group with a reversal of names and time. In a complete $n$-switch catalogue there are $2^{n-1}$ groups. We fix the last sign positive unless otherwise stated.
+
+For each tested prime that selects exactly one member per group, let $j$ be the first nonnegative hit index at a group and let $T$ be the number of terms until the next hit there. Page 3 explains why all hits for this prime have the same period. We compare three views.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+View & Data available at a group\\\midrule
+Marks & Which tests selected the same member, with names assigned independently in order of first occurrence at each group.\\
+Positions & The first index $j$, with the member name erased, and one $T$ per prime. The clock angle is $360j/T$ degrees.\\
+Ordered clock & Both $j$ and the natural member index $u$, recorded as $t=3j+u$ modulo $3T$. Its three subdivisions are significant.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+The comparisons on the large table keep the same group positions. The clock reader receives no prime identities. In the bend experiment the intended corner positions are known, and we test both known and unknown relative orientations. The fold experiment uses natural member labels for its reversal correction.
+
+\topic{Measuring the period}
+Walk the recurrence backwards from the projective pair $(0,1)$ to $(18x-y,x)$ at each step, stopping at the first return. A start line first visited at step $j$ has first hit $j$. The update is invertible, so the return time is the period. Direct forward runs over two periods check selected readings, including two entire successful one-prime reconstructions.
+
+\startpage{03 \quad AN EXACT CLOCK IDENTITY}{Why the three subdivisions fit}
+The following calculation needs only the arithmetic of hits, with no distribution assumption. Work at a split odd prime away from the norms and five, in a component with a chosen square root of five. All generators and their conjugates here are units. Let $R_s=z_s/\bar z_s$ and $b=\ph^4$. The identity $4U(x)=\epsilon x^2+\bar\epsilon\bar x^2$ and $\bar\epsilon=-\epsilon^{-1}$ give
+\[
+       v_j=0\bmod p
+       \quad\Longleftrightarrow\quad
+       \epsilon^2 b^{3j+u} R_s^6=1 ,
+\]
+since $(h_u/\bar h_u)^2=\ph^{4u}$. For a hit, the next hit in that sequence is $T=\operatorname{ord}(b^3)$ steps later. If the order of $b$ were coprime to three, every member would be reached whenever one was reached. Uniqueness therefore forces $\operatorname{ord}(b)=3T$. Write $L=3T$.
+
+\topic{The signed sum}
+For any signs $\eta_g=\pm1$ with $\sum_g\eta_g s_g=0$, the total $S=\sum_g\eta_g$ is even. Multiplying the hit identities with these signs cancels the factor ratios. Since $\epsilon^{2S}=b^{3S/2}$, we obtain
+\[
+       \sum_g\eta_g t_g + 3S/2=0\bmod L .
+\]
+Thus the centred reading $w_g=2t_g+3$ satisfies $\sum_g\eta_g w_g=0\bmod 2L$. In particular the reversed setting has $t'=-t-3\bmod L$. Simply subtracting first indices would generally give an incorrect separation.
+
+\topic{Removing the sequence names}
+A position by itself gives $\widehat w=6j+5$. Its error relative to $w$ is $2-2u\in\{-2,0,2\}$. Define the distance to zero on an $L$-tick circle by $\|a\|_L=\min_{k\in\Z}|a-kL|$. Every signed relation on four different groups passes
+\[
+              \left\|\frac12\sum_{g=1}^4 \eta_g\widehat w_g\right\|_L\le4.
+\]
+The half-sum is integral. With ordered clocks the tolerance becomes zero. These are necessary tests. A false relation can still pass on a finite set of primes. The next pages give sufficient conditions for exact recovery.
+
+\startpage{04 \quad ONE PRIME}{A certificate from repeated differences}
+Assume a complete nine-switch catalogue in an arbitrary fixed order. Its graph joins two groups precisely when reversing one switch takes one to the other, allowing simultaneous reversal of all signs. Each group has nine neighbours. There are $256\cdot9/2=1{,}152$ edges.
+
+\topic{Find possible edges from a single clock}
+For each unordered pair $g,h$ form the two integers
+\[
+     (\widehat w_g-\widehat w_h)/2,\qquad
+     (\widehat w_g+\widehat w_h)/2 .
+\]
+For each one allow shifts $-2,-1,0,1,2$ and retain the distance to zero modulo $L$. Call these the possible offsets of the pair. Keep an offset if \emph{every} group has at least one partner at that offset. Join all pairs supporting a retained offset.
+
+\lead{\textbf{Why every true edge survives.} For each fixed switch the 128 genuine pairs reversing that switch cover the 256 groups. Orient each pair so its difference of sign rows equals the same doubled coordinate vector. The difference of two such differences is a four-term relation. By page 3 the corresponding exact half-differences therefore agree modulo $L$.}
+
+An individual group's orientation can reverse, exchanging sum and difference up to sign. Testing both and taking distances handles all choices. Each approximate half-difference is within two units of the exact one. Thus every edge in the matching supports the common offset, even when no member labels are retained. Only the endpoints covered by the offset are counted. Finding the matching itself is unnecessary.
+
+\topic{Use the squares as a second check}
+For each directed candidate edge $g,h$, count neighbours $k\ne h$ of $g$ that share with $h$ a neighbour other than $g$. If there are fewer than eight, discard the edge in both directions. Repeat in rounds. A true edge has eight other switches to flip, giving eight distinct choices of $k$ and a genuine square in each case. Induction shows that no true edge is removed.
+
+\topic{When to accept}
+If exactly 1,152 edges remain, containment and the known edge count prove equality. Otherwise the reader abstains. The test does not assume that different directions have distinct clock offsets. It may abstain even when a more detailed analysis could succeed.
+
+\startpage{05 \quad THE ONE-PRIME TEST}{What the fixed rule recovered}
+The factors for the small catalogue are $1109,1129,1151,1171,1181,1201,1229,1231,1249$ from \old{59}{depth}. We reused the published 401-switch list of 402 testing primes as a source of longer clocks. In decreasing order take the first 41 entries as development, then the next 41 as a separate check. Only primes selecting exactly one of the three sequences at \emph{every} small group are eligible.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Sample & Tested & Eligible & Exact graphs & Abstentions\\\midrule
+Development &41&38&11&27\\
+Held back &41&33&15&18\\\bottomrule
+\end{tabular}
+\end{center}
+The one-clock rule was developed after the first experiments with pairs of clocks. We fixed its eligibility and deletion tests in \code{holdout.md} before using the second batch. This is a local record with no external timestamp. There was no random sampling from all primes. These counts measure performance in two selected batches.
+
+\topic{A worked result from the second batch}
+Prime 394,039 has period 21,891. Its 256 positions give 1,204 candidate edges after the common-offset check. The successive square checks give
+\[
+                      1{,}204 \longrightarrow 1{,}158 \longrightarrow 1{,}152 .
+\]
+Prime 441,811 in the development batch has period 24,545. It gives 1,208 candidates and reaches 1,152 in one round. We verified all 1,536 sequence starts for these two examples by walking forwards for two periods. Intersecting the graphs from the first two eligible tests in each batch also gives 1,152 edges.
+
+\topic{From a graph to the hidden settings}
+Choose any root and name its nine neighbours in arbitrary order. A group has a unique representative differing from the root on at most four switches, since a subset and its complement have unequal sizes. Its distance from the root is that size. A neighbour of the root is closer to the group precisely when it names a switch in the subset. At distance four an unused switch leads to distance four again after reversal, so strict comparison is necessary.
+
+The resulting 256 subsets have distinct folded labels. We regenerate the graph from them. Then the scoring program checks each of the $\binom{256}{2}=32{,}640$ distances against the actual catalogue. All matched on every accepted trial. Root and switch names remain arbitrary.
+
+\startpage{06 \quad COMPARING LIKE WITH LIKE}{The same four-group test in three views}
+For the ten original small tests in GS59, and for the sparse table, test all group quadruples with signs up to simultaneous reversal. For marks, name equal-answer classes locally in first-occurrence order and subtract the first test. The local change is affine over $\F$, so it can reverse a column. The search over signs absorbs this. Every true support survives. We count signed candidates and compare supports after accounting for the local signs.
+
+For positions and ordered clocks use page 3. The program indexes signed pairs of groups. With $i>j>k>l$, compare $(i,j)$ only with stored $(k,l)$ and try the eight signings. Ternary pairs are screened on a prefix of the tests. Clock pairs are indexed in circular bins at least five units wide when the tolerance is four. The bin containing a target and those at both endpoints of the tolerance interval include all candidates. Test each surviving pair in full.
+
+\topic{A second sufficient rule for the complete cube}
+A pair whose representatives differ on $r$ of nine signs belongs to exactly
+\[
+                    2^{r-1}+2^{8-r}-2
+\]
+genuine four-group supports. For a fixed sum of the two rows, the $r$ positions at which they differ may be assigned in either order, giving $2^{r-1}$ unordered completions. Remove the original pair. Reversing one row replaces $r$ by $9-r$. The two families cannot overlap, since two inequivalent signings of the same four rows would force equality of two groups up to reversal. This also proves that the genuine total is
+\[
+   \frac{256}{12}\sum_{r=1}^{8}\binom 8r
+                (2^{r-1}+2^{8-r}-2)=193{,}600.
+\]
+Every true edge occurs 127 times. Keep all pairs occurring at least that often. Once exactly 1,152 pairs remain, the graph is proved correct, even if extra equations survive.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+First successful prefix & Marks & Positions & Ordered\\\midrule
+Original tests, decreasing prime, graph &10&3&2\\
+Same order, all equations &10&4&3\\
+Original tests, increasing prime, graph &10&5&3\\
+Same order, all equations &10&6&4\\\bottomrule
+\end{tabular}
+\end{center}
+In decreasing order the first three positions leave 193,657 candidates. The 57 extras already leave the graph unambiguous. The pair of larger primes 449,299 and 448,741 recovers even the full equation set from positions. These counts concern this test and order only.
+
+\startpage{07 \quad THE 401-SWITCH TABLE}{Four clocks recover the short equations}
+Use the 4,533 group positions from \old{69}{balanced}, including the 800 unmarked references, in their previous shuffled order. The catalogue contains $2^{400}$ possible groups, so the complete-graph arguments do not apply. Ask the same question in each view. Which four different measured groups can satisfy a signed relation?
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Tests used & 2 & 3 & 4\\\midrule
+Positions alone with period & 4,067,930 & 882 & 399\\
+Ordered clocks & 50,653 & 401 & 399\\\bottomrule
+\end{tabular}
+\end{center}
+The four primes in order are 449,299, 448,741, 447,859 and 447,319. Their periods are respectively 24,961, 12,465, 24,881 and 24,851. For ordinary marks in the same descending order there were 415 candidates after 28 tests, 407 after 29, 402 after 30 and 399 after 31. All three views recover exactly the earlier 399 supports. The scorer checks each signed equality on all 401 actual signs after correcting for the local convention.
+
+\topic{What remains to be decoded}
+The 399 relations identify a special collection of 800 groups. In GS69 we also used a full-rank observation matrix to express the remaining 3,733 groups in that basis. The four clocks here do not supply those long coefficient lists. Thus $31\to4$ measures the saving on the four-group search. It would be incorrect to give $402\to4$ as the saving on the 833-layer experiment.
+
+\topic{Is a few dozen conceivable?}
+Fix the tests, their periods and all calibration information independently of a new group. If any of $2^{400}$ possible groups must be uniquely labelled by its answers, the product of the alphabet sizes must reach $2^{400}$. A full mark gives at most three outcomes, a position $T$, and an ordered clock $3T$. For the observed periods in this order the necessary counts are
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+ & Marks & Positions & Ordered\\\midrule
+First product reaching $2^{400}$ &253&28&26\\\bottomrule
+\end{tabular}
+\end{center}
+These are counting bounds only. They do not establish injectivity or a decoding method, and they do not bound the cost of computing one invariant on a specified list. Longer clocks can require more terms to be observed.
+
+\startpage{08 \quad MEASURING A PARTIAL FOLD}{The gap is a modular displacement}
+Use the first three small factors. As in \href{https://github.com/tripptytrip/golden-spectrum/blob/8045852/wren/folds/results-kinds.md}{Wren's fold experiment}, add a fourth generator $\pi_1^e\pi_2$, using the conjugate for exponent $-1$ since only the ratio matters. Compare the settings $(+,-,+,+)$ and $(+,-,-,+)$. The second generator cancels in the ratios and the third is reversed. The combined ratio is $R_1^D$, where $R_1=\pi_1/\bar\pi_1$ and $D=2(e+1)$. The five values used are $0,6,18,60,2520$.
+
+\topic{A reversal correction and a prediction}
+Let the two readings be $(u,j)$ and $(v,k)$. At $D=0$ the reversal rule gives $3(j+k+1)+u+v=0\bmod 3T$. In general multiplying the two hit identities gives
+\[
+       b^{H_D}R_1^{6D}=1,\qquad H_D=3(j+k+1)+u+v .
+\]
+Consequently $H_{6r}=r H_6\bmod 3T$. To see that $H_6$ is divisible by three for the jointly full tests, compare two hits in the independent catalogue differing only at switch one. Dividing the identities expresses $R_1^{12}$ as a power of $b$. Hence $R_1^{36}$ is a cube in $\av b$. Thus $u+v=0\bmod3$ on all five examples. The measured offset is
+\[
+  \boxed{\delta_D=j+k+1+(u+v)/3\bmod T,\qquad
+                \delta_{6r}=r\delta_6\bmod T.}
+\]
+The angle is $360\delta_D/T$ degrees. Reading the offset uses both first positions and the reversal convention for the member labels.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Gap $D$ &0&6&18&60&2,520\\\midrule
+Prime 19, period 3 &0&0&0&0&0\\
+Prime 79, period 13 &0&6&5&8&11\\
+Prime 1,279, period 71 &0&6&18&60&35\\\midrule
+Primes showing nonzero displacement &0&199&199&195&191\\\bottomrule
+\end{tabular}
+\end{center}
+Among 1,113 split primes from 7 through 20,000 excluding the nine factors, 200 covered the independent three-switch catalogue and all five variants. All 1,000 pairs matched the formula. The five angles were distinct at 188 primes. One angle cannot generally measure an unrestricted integer gap.
+
+\startpage{09 \quad BENDING THE GRID}{A product of two signs}
+Here the \emph{settings} are tied. The nine arithmetic generators stay independent. Write $a,b$ for two free signs. Set the third sign $c=+1$ on the control and $c=ab$ on the bent grid. In the first three coordinates the latter picks
+\[
+        (+,+,+),\quad (-,+,-),\quad (+,-,-),\quad (-,-,+).
+\]
+Every pair differs in two positions. These are the vertices of a regular tetrahedron inside the cube. Keep the ninth sign positive and allow the other five signs to vary. There are 32 backgrounds for each square and seven free signs in total.
+
+\topic{The fourth corner}
+For any readings $f$ write $\Delta f=f_{++}-f_{-+}-f_{+-}+f_{--}$. In the control the sign rows satisfy precisely this relation, so $\Delta t=0\bmod 3T$. If the members are erased, $\Delta u$ can be at most four in magnitude. Hence
+\[
+                   \|\Delta j\|_T\le1 .
+\]
+A discrepancy of more than one tick certifies a failure even without the member names. Testing raw indices for exact equality would misclassify some straight squares. For example the flat square shown by prime 811 has a one-tick carry.
+
+\topic{The effect is local}
+Put $x=(1-a)/2$ and $y=(1-b)/2$. On independently varying signs the change in $t$ on flipping a fixed positive sign to negative is independent of the other settings, by the four-term rule. Write $d_i$ for this increment at sign $i$. The bit for the bent third sign is $x+y-2xy$. Thus with the background fixed,
+\[
+        t(x,y)=A+d_1x+d_2y+d_3(x+y-2xy)\bmod 3T.
+\]
+The mixed difference is $-2d_3$. It can vanish for a particular prime. Every other pair of free switches has zero mixed difference. This formulation works even when $T$ is even. It uses no division by two on clock residues. Reducing modulo three gives the corresponding test on the ordered member labels.
+
+\lead{\textbf{What changed.} As a function of the two free switches the response has acquired an interaction term. In the original independent coordinates it still satisfies the same clock identity. A failure diagnoses the proposed flat description of the free settings.}
+
+\startpage{10 \quad TESTING THE ASSUMPTION}{Did the decoder notice?}
+We first used the ten rank-selected tests from GS59. The fresh batch is the next 30 primes above 4,861 with exactly one member selected at every group of the independent nine-switch catalogue, starting at 4,951 and ending at 7,561. These were taken without selecting for rank.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+On the bent pair, oriented corners & Marks & Positions & Ordered\\\midrule
+GS59, failures among 320 &192&288&320\\
+Fresh, failures among 960 &96&960&960\\\bottomrule
+\end{tabular}
+\end{center}
+
+Marks use the natural labels for this prediction. The position test uses just the one-tick bound. All three tests passed every flat square and every off-pair control. Each batch checks 21 pairs on 32 backgrounds per prime per grid. The 32 repetitions of a given interaction are algebraically linked. In the fresh sample the contrast is three primes versus thirty. The 960 squares are not independent trials.
+
+If the four corners are supplied without any orientation, allow all eight signings up to global reversal. Of the fresh 960 bent cases, 942 position readings and 954 ordered readings ruled out every signing. Prime 5,419 ruled out all signings on all 32 backgrounds from its positions alone.
+
+\topic{The earlier reader on the wrong model}
+On the flat grid, expect seven independent signs plus a constant column, giving dimension eight. On the bent grid the product supplies a ninth independent column. With the ten original tests, the relative ranks from equality partitions are eight and nine. Every individual square has rank three or four respectively. On the standard fourteen reference groups of an eight-dimensional catalogue the unmodified GS69 reader accepted the control and rejected the bent grid with \emph{Rank exceeds panel size}.
+
+The fresh marks have relative rank only four on both grids. A rank comparison alone misses the difference. A reader that requires spanning observations must abstain in this case. The times still expose the bend.
+
+\topic{A control where the bend is invisible}
+With just three signs and no spectator, $(a,b,ab)=ab\,(b,a,1)$. After antipodal identification this is exactly the original set of groups. Unnamed agreement classes are identical up to a permutation of groups. The oriented clocks are related by the reversal on page 3. The recurrence confirms the correspondence in 160 comparisons, including 12 matching misses. A fixed extra sign breaks this symmetry.
+
+\startpage{11 \quad REPRODUCTION AND SCOPE}{How to check the experiments}
+\topic{What the measurements cost}
+One position-only clock for the small grid contains 256 integer indices and a period. In the held-back example each index can take 21,891 values. For a known recurrence the repeat interval can be measured once at a single successful sequence. The first hits then still have to be found for each group. Fewer testing primes need not mean fewer observed terms or fewer bits. All positions use index zero as the origin. Unknown changes of that origin by group, noise and missing observations are outside the recovery guarantee.
+
+\topic{Files and checks}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \code{source.py}, \code{collect.py} and \code{batch.py} measure starts and positions. The inputs come from GS59 and GS62, with the group ordering used by GS69. The saved prime words check member choices. The timings are obtained from the recurrence.
+\item \code{single.py} implements the common-offset and square checks. \code{four.cpp} screens signed quadruples. \code{recover.py} uses distance to a root and its neighbours. \code{score.py} compares with the known signs only after inference. Its reference list \code{inputs/short69.txt} contains the 399 earlier supports.
+\item \code{controls.py} reproduces the five fold measurements and both square experiments. It imports the GS69 reader as \code{reader69.py}. See \code{data/folds.csv}, \code{data/bend.csv} and \code{data/corners.txt}. Forward recurrence checks cover all 6,000 sequence starts of the matched fold pairs.
+\item \code{lean/Clock.lean} verifies ten local algebra and counting steps. The clock derivation, graph theorem, experimental code and end-to-end conclusions still require independent review.
+\end{itemize}
+
+\topic{What is established}
+With the complete-grid assumption, the one-clock certificate proves an accepted graph is correct. The finite experiments show that the certificate can succeed. The clock identities also explain the measured phase of a partial fold and give a direct check for a proposed interaction. A prime's phase can distinguish two situations that look identical at the level of the selected sequence.
+
+\lead{\textbf{Open problem.} For the original sparse table, can position data certify the 3,733 remaining group expansions from fewer prime tests? The four-clock experiment settles the short supports. The counting argument on page 7 concerns arbitrary settings. Neither answers this intermediate question.}
+\end{document}

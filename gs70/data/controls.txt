@@ -1,0 +1,42 @@
+Split-prime candidates 1113 jointly full 200
+Gap 0 changed marks after reversal 0, changed times 0 aliases with zero 200
+Gap 6 changed marks after reversal 0, changed times 199 aliases with zero 1
+Gap 18 changed marks after reversal 0, changed times 199 aliases with zero 1
+Gap 60 changed marks after reversal 0, changed times 195 aliases with zero 5
+Gap 2520 changed marks after reversal 0, changed times 191 aliases with zero 9
+Gap scaling checked 1000 pairs. Two-period forward checks 6000
+Five distinct readings 188 of 200
+First fully separating examples [(79, 13, [0, 6, 5, 8, 11]), (439, 73, [0, 27, 8, 51, 25]), (499, 83, [0, 18, 54, 14, 7])]
+Earlier prime 19 period 3 ticks 0 0 0 0 0
+Earlier prime 811 period 45 ticks 0 43 39 25 15
+Earlier prime 1279 period 71 ticks 0 6 18 60 35
+Earlier prime 1999 period 111 ticks 0 86 36 83 45
+Earlier prime 2251 period 125 ticks 0 72 91 95 115
+Earlier prime 3331 period 185 ticks 0 122 181 110 180
+Earlier prime 4051 period 225 ticks 0 62 186 170 165
+Earlier prime 4159 period 231 ticks 0 48 144 18 63
+Earlier prime 4231 period 235 ticks 0 107 86 130 55
+Earlier prime 4861 period 135 ticks 0 26 78 125 120
+GS59 primes 10 range 19 4861
+GS69 on the 14 standard positions accepted
+GS59 flat rank 8 corner ranks [(3, 32)]
+Failures for member, position alone, ordered clock 0 0 0 out of 320 on pair 1,2. Off-pair failures 0 of 6400
+Position and ordered readings ruling out every orientation 0 0
+GS69 on the 14 standard positions Rank exceeds panel size
+GS59 bent rank 9 corner ranks [(4, 32)]
+Failures for member, position alone, ordered clock 192 288 320 out of 320 on pair 1,2. Off-pair failures 0 of 6400
+Position and ordered readings ruling out every orientation 236 285
+Failure indicators on first five primes [[19, 3, 0, 0, 1], [811, 45, 1, 1, 1], [1279, 71, 0, 1, 1], [1999, 111, 0, 1, 1], [2251, 125, 1, 1, 1]]
+Additional failures found by position alone 3 primes
+First prime ruling out every orientation on all 32 squares None 811
+fresh primes 30 range 4951 7561
+fresh flat rank 4 corner ranks [(2, 4), (3, 28)]
+Failures for member, position alone, ordered clock 0 0 0 out of 960 on pair 1,2. Off-pair failures 0 of 19200
+Position and ordered readings ruling out every orientation 0 0
+fresh bent rank 4 corner ranks [(3, 12), (4, 20)]
+Failures for member, position alone, ordered clock 96 960 960 out of 960 on pair 1,2. Off-pair failures 0 of 19200
+Position and ordered readings ruling out every orientation 942 954
+Failure indicators on first five primes [[4951, 825, 0, 1, 1], [4999, 833, 0, 1, 1], [5011, 835, 0, 1, 1], [5059, 281, 1, 1, 1], [5119, 853, 0, 1, 1]]
+Additional failures found by position alone 27 primes
+First prime ruling out every orientation on all 32 squares 5419 4951
+No-spectator reorientation checks 160 including misses 12

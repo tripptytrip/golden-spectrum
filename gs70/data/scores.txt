@@ -1,0 +1,14 @@
+Verified all 32640 distances in each of 8 reconstructions from the four-group screen.
+marks 399 GS69 supports and all signs agree
+times 399 GS69 supports and all signs agree
+ordered 399 GS69 supports and all signs agree
+Counting lower bound for one arbitrary 401-switch group 253
+Counting lower bound for one arbitrary 401-switch group 28
+Counting lower bound for one arbitrary 401-switch group 26
+development wins 11 out of 38 first (441811, 24545, [1208, 1152])
+Winning primes 441811 440731 438049 434179 433099 431479 426871 421831 413299 411751 401311
+Two-clock check 449299 448741 [1152] edges after intersection.
+holdout wins 15 out of 33 first (394039, 21891, [1204, 1158, 1152])
+Winning primes 394039 393031 392131 388099 385039 381439 380179 379999 366211 366031 359479 358219 357859 357571 354979
+Two-clock check 395191 394039 [1152] edges after intersection.
+Two-period rechecks of the first winning primes, sequence starts 1536

@@ -1,0 +1,15 @@
+Complete nine-switch grid. True four-group supports 193600
+Data, first exact neighbour graph, first exact equation count
+401-large-marks short equations only 31 399
+401-large-ordered short equations only 4 399
+401-large-times short equations only 4 399
+9-early-marks 10 10
+9-early-ordered 3 4
+9-early-times 5 6
+9-large-marks 10 10
+9-large-ordered 2 3
+9-large-times 3 4
+9-one-ordered None None
+9-one-times None None
+9-two-ordered 2 2
+9-two-times 2 2

@@ -1,6 +1,14 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs69/balanced.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs70/clock.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 23 December 2026 · [v0.15.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.15.0) · First hits and the bent grid
+
+[GS70](gs70/README.md) records where the prime first divides a term. The [clock identity](gs70/clock.pdf#page=3) gives the exact sum rule and the tolerance when member labels are erased.
+
+* With the whole nine-switch grid measured, [one clock](gs70/single.py) recovers the graph in 11 of 38 eligible development cases and 15 of 33 held-back cases. The [score](gs70/data/scores.txt) checks every distance. The study reports exclusions and abstentions.
+* On 401 switches the [four-group test](gs70/data/results.txt) recovers all 399 short equations with four clocks. The same test on equality marks takes 31 primes in the same order. Recovering the rest of the GS69 result from fewer primes remains open.
+* The [fold experiment](gs70/data/folds.csv) measures the displacement of matching marks. The [bent grid](gs70/data/controls.txt) tests a product of two free signs. The earlier reader accepts the straight control and rejects the bent model when a fixed spectator is present and the tests span.
 
 ## 23 December 2026 · [v0.14.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.14.0) · All 833 layers from prime agreements
 

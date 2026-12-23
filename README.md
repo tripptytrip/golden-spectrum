@@ -1,5 +1,22 @@
 # Golden Spectrum
 
+## GS70 · First hits and the bent grid
+
+**One prime can reveal all 32,640 distances in a nine-switch catalogue.** The [one-clock reader](gs70/clock.pdf#page=4) receives 256 anonymous first-hit positions and their repeat interval. It recovered the entire folded cube for 15 of 33 eligible primes in a second batch. For the others it left extra edges and declined to choose.
+
+[**Try the two dials**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.15.0/explore.html) · [**Read the paper**](gs70/clock.pdf) · [Reproduce GS70](gs70/README.md#reproduce) · [Progress](PROGRESS.md) · [Latest release](https://github.com/tripptytrip/golden-spectrum/releases/latest)
+
+**A bend hidden from the marks.** Prime 4,951 chooses member zero at all four corners of both grids. Its first hits repeat every 825 terms. Use the first three corners to predict the fourth.
+
+| Third sign | ++ | −+ | +− | Predicted −− | Measured −− |
+|---|---:|---:|---:|---:|---:|
+| Fixed positive | 252 | 622 | 261 | 631 | 631 |
+| Product of the first two | 252 | 81 | 545 | 374 | 631 |
+
+The [product setting](gs70/clock.pdf#page=9) moves the prediction by 257 ticks. Across 30 fresh primes, the first-hit positions detected the bend on all 960 oriented squares. The sequence choices detected it on 96. In a [different experiment](gs70/clock.pdf#page=8) 188 of 200 primes distinguished all five known fold gaps by their offsets.
+
+> **Research status** · AI-assisted working paper for independent review. On the sparse 401-switch table the same 399 short relations required [31 ordinary tests or four clocks](gs70/clock.pdf#page=7) in the tested order. The cost per prime differs. Recovering all 833 layers from a smaller set of primes is open. [Ten Lean statements](gs70/lean/Clock.lean) check local parts of the argument.
+
 ## GS69 · All 833 layers from prime agreements
 
 **None of the four numbers at the last layer is divisible by three. Their weighted sum has 832 trailing zeros in base three.** Reverse any one sign and even the first division fails.
@@ -290,10 +307,11 @@ All **9,720** full patterns appeared across the four catalogues. The five-factor
 
 All three trees pass the ordinary cube test. A stronger condition on diagonal rectangles forces the star with its leaves marked when the supports are known. GS57 addresses [the original arithmetic question](HYPOTHESIS.md) of why primes supply the required tests and attain that maximum. [Related work](REFERENCES.md) connects this to multidimensional consistency, VC theory, one-step nilspaces and affine Cartesian codes.
 
-### Read the sixteen studies
+### Read the seventeen studies
 
 | Study | Question | Files |
 |---|---|---|
+| **GS70** | What do first-hit positions reveal, and can we detect a bent grid? | [Paper](gs70/clock.pdf) · [Lean](gs70/lean/Clock.lean) · [Results](gs70/data/scores.txt) |
 | **GS69** | Can we recover all 833 layers without reconstructing the switches? | [Paper](gs69/balanced.pdf) · [Lean](gs69/lean/Balanced.lean) · [Results](gs69/data/report.txt) |
 | **GS68** | How far can prime agreements reveal hidden directions? | [Paper](gs68/directions.pdf) · [Lean](gs68/lean/Agreement.lean) · [Six layers](gs68/data/six.txt) |
 | **GS67** | What does the rank loss tell a prime? | [Paper](gs67/visible.pdf) · [Lean](gs67/lean/Visible.lean) · [Prime examples](gs67/data/eight.txt) |
@@ -311,7 +329,7 @@ All three trees pass the ordinary cube test. A stronger condition on diagonal re
 | **GS55** | After removing every full observation, do four positive answers suffice? | [Paper](gs55/four.pdf) · [Methods](gs55/README.md) · [65,610 witnesses](gs55/data/complete.txt) |
 | **GS54** | How much geometry can anonymous intersections recover? When can pairwise counts mislead us? | [Paper](gs54/relations.pdf) · [Data and methods](gs54/README.md) |
 
-Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.14.0/golden-spectrum-v0.14.0.zip), extract it and open **gs69/explore.html** in a browser. Check the 399 short equations and try reversing a weight at any of 833 layers. All sixteen studies have offline demonstrations and a PDF in each study folder.
+Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.15.0/golden-spectrum-v0.15.0.zip), extract it and open **gs70/explore.html** in a browser. Toggle the bent grid and compare the first hits on different clocks. All seventeen studies have offline demonstrations and a PDF in each study folder.
 
 ### Separate checks by Wren
 
@@ -325,14 +343,14 @@ On Linux with Python 3.10 or newer, Bash and GNU core utilities, run the followi
 bash verify.sh --quick
 ~~~
 
-This checks the study manifests, earlier reconstructions, the GS57 summaries and diagram, the GS58 panel counts and probability calculations, the GS59 finite reconstructions, the GS60 certificate and joint tables, the GS61 exclusion proof, every depth in GS62, the GS63 classification and inequality, the GS64 profiles and paths, the GS65 nested balances, the GS66 gap census and panels, the GS67 observation bounds, the GS68 agreement tests and the GS69 group equations and signed sums. For the new study alone, run `bash gs69/replay.sh` with g++ and C++20, or add `--quick` to check the saved records with Python. For the full series install g++ with C++20 support and allow about 1.5 GB of available memory for the largest search.
+This checks the study manifests, earlier reconstructions, the GS57 summaries and diagram, the GS58 panel counts and probability calculations, the GS59 finite reconstructions, the GS60 certificate and joint tables, the GS61 exclusion proof, every depth in GS62, the GS63 classification and inequality, the GS64 profiles and paths, the GS65 nested balances, the GS66 gap census and panels, the GS67 observation bounds, the GS68 agreement tests, the GS69 group equations and signed sums and the GS70 timing and bend checks. For the new study alone, run `bash gs70/replay.sh` with g++ and C++20, or add `--quick` to check the saved records with Python. For the full series install g++ with C++20 support and allow about 1.5 GB of available memory for the largest search.
 
 ~~~sh
 bash verify.sh --full
 bash verify.sh --search
 ~~~
 
-Full mode regenerates prime observations and checks witnesses against recurrence terms. Search mode repeats the two GS55 witness searches as well. The [GS69 Lean checks](gs69/README.md#proof-checks-and-scope), [GS68 Lean checks](gs68/README.md#further-checks-and-scope), [GS67 Lean checks](gs67/README.md#reproduce), [GS66 Lean checks](gs66/README.md#reproduce), [GS65 Lean checks](gs65/README.md#reproduce), [GS64 Lean checks](gs64/README.md#additional-checks), [GS63 Lean checks](gs63/README.md#additional-checks), [GS62 Lean checks](gs62/README.md#formal-and-other-checks), [GS61 Lean checks](gs61/README.md#formal-and-other-checks), [GS60 Lean checks](gs60/README.md#formal-and-other-checks), [GS59 Lean checks](gs59/README.md#formal-and-other-checks), [GS58 Lean checks](gs58/README.md#scope-and-formal-checks) and [GS57 Lean and external proof checks](VERIFICATION.md#gs57-proof-and-verification) run separately.
+Full mode regenerates prime observations and checks witnesses against recurrence terms. Search mode repeats the two GS55 witness searches as well. The [GS70 Lean checks](gs70/README.md#proof-checks-and-limitations), [GS69 Lean checks](gs69/README.md#proof-checks-and-scope), [GS68 Lean checks](gs68/README.md#further-checks-and-scope), [GS67 Lean checks](gs67/README.md#reproduce), [GS66 Lean checks](gs66/README.md#reproduce), [GS65 Lean checks](gs65/README.md#reproduce), [GS64 Lean checks](gs64/README.md#additional-checks), [GS63 Lean checks](gs63/README.md#additional-checks), [GS62 Lean checks](gs62/README.md#formal-and-other-checks), [GS61 Lean checks](gs61/README.md#formal-and-other-checks), [GS60 Lean checks](gs60/README.md#formal-and-other-checks), [GS59 Lean checks](gs59/README.md#formal-and-other-checks), [GS58 Lean checks](gs58/README.md#scope-and-formal-checks) and [GS57 Lean and external proof checks](VERIFICATION.md#gs57-proof-and-verification) run separately.
 
 ### Authorship and review
 
