@@ -1,6 +1,17 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs59/depth.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs60/concentration.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 23 December 2026 · [v0.5.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.5.0) · Four rows and a power of three
+
+[GS60](gs60/README.md) keeps the GS59 decoder, the 401 factors, the 800 reference groups and the 402 testing primes. New measurements reach **depth 831**. The largest prime is still 449,299.
+
+* [The planned comparison](gs60/concentration.pdf#page=3) joins two exponents of 234 and 318 into one of 552 by changing one sign.
+* [The exploratory construction](gs60/concentration.pdf#page=4) uses a perturbed Paley matrix and four rows whose signed minors give binary place values. The integer certificate checks the determinant and rank. The [anonymous table](gs60/data/observations.json) recovers the same result.
+* [The 399 choices](gs60/concentration.pdf#page=9) preserve the entire Smith list. Every other valid single sign change at the original panel drops the depth to at most 15. The [distance bound](gs60/concentration.pdf#page=11) rules out an adjacent pair at depth 839 or above.
+* [The asymptotic estimate](gs60/concentration.pdf#page=12) follows from [Prajapati’s Theorem 5.2](https://arxiv.org/pdf/2612.28495#page=10). The finite evidence stands on its own.
+
+The maximum at 401 switches is now between 831 and 841. Can any of the [18 remaining patterns](gs60/data/proof.txt) give 832 with our first 396 rows fixed? How close can a construction without the adjacent pair get to 841?
 
 ## 23 December 2026 · [v0.4.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.4.0) · How deep can finite observations see?
 

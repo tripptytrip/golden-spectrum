@@ -1,0 +1,4 @@
+All 401 directions agree on all 1602 groups after sign and order alignment
+four rows rank 401 positive exponents [831]
+split rank 401 positive exponents [234, 318]
+linked rank 401 positive exponents [552]

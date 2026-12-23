@@ -1,8 +1,14 @@
 # Related work and terminology
 
-[Golden Spectrum](README.md) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
+[Golden Spectrum](README.md) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
 
 This is a targeted comparison with established results. A full search for prior work on the combined theorem remains open.
+
+## Prescribed determinants and GS60
+
+Jitendra Prajapati’s [Positive discrepancy and the denominators of binary matrices](https://arxiv.org/abs/2612.28495), posted 16 December 2026, supplied the key idea of using a large primitive cofactor vector and reducing an integer solution by combinations of rows. See [Lemmas 4.1 and 5.1](https://arxiv.org/pdf/2612.28495#page=7). The finite witness in GS60 uses a specified permutation of sign changes, a majority column and a four-row construction.
+
+[Theorem 5.2](https://arxiv.org/pdf/2612.28495#page=10) controls both the determinant and a denominator in a solution of a binary linear system. That denominator forces the last Smith entry to contain the full determinant. [GS60 page 12](gs60/concentration.pdf#page=12) applies it to powers of three to obtain the second term of the maximum depth and a sublinear error estimate. The explicit bounds and experiments at 401 switches are verified separately. This is a targeted comparison with a preprint.
 
 ## Finite reconstruction in GS59
 

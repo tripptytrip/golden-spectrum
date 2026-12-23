@@ -1,0 +1,3 @@
+Recovered one anchor pair and 399 disjoint pairs on one axis.
+All signs agree. One endpoint is the depth-831 panel. The 2^399 choices follow by row addition.
+Across both tables there are 2001 distinct groups and 2413206 distinct yes/no checks.
