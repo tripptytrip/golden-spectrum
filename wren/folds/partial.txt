@@ -1,0 +1,11 @@
+split primes with logarithms below 2,000,000: 74,399
+exponent     2, gap D =     6 (look): separating primes  3789 of 74,399; rule right for 74,399 of 74,399; smallest prime through which the gap is seen: {'2': 1795, '3': 65, '5 or more': 1929}; covering primes 16,308, of which separate 0
+exponent     8, gap D =    18 (look): separating primes  3753 of 74,399; rule right for 74,399 of 74,399; smallest prime through which the gap is seen: {'2': 1820, '3': 3, '5 or more': 1930}; covering primes 16,308, of which separate 0
+exponent    29, gap D =    60 (registered): separating primes   753 of 74,399; rule right for 74,399 of 74,399; smallest prime through which the gap is seen: {'2': 226, '3': 58, '5 or more': 469}; covering primes 16,311, of which separate 0; criterion against the recurrence below 10,000: 600 of 600
+exponent  1259, gap D =  2520 (registered): separating primes   210 of 74,399; rule right for 74,399 of 74,399; smallest prime through which the gap is seen: {'2': 30, '3': 3, '5 or more': 177}; covering primes 16,311, of which separate 0; criterion against the recurrence below 10,000: 600 of 600
+
+R0 (look) rule holds for every prime at D = 6 and D = 18: True
+V0 criterion agrees with the recurrence for the two new versions: held
+R1 rule holds for every prime at D = 60 and D = 2520: held
+R2 separating primes: D = 18: 3753, D = 60: 753, D = 2520: 210: held
+R3 no covering prime separates in the new versions: held
