@@ -12,7 +12,7 @@ K3 primes cannot separate exactly the joined pairs, twists included: held
 Part 2: folds that are not complete (three base factors, four switches, 8 groups)
    complete (inverse)  joined by starting numbers: {(2, 6): 'twisted'}; covering primes 16311, of which separate the pair 0; primes of any kind that separate the pair, by layer: {}; examples (prime, layer, members reached in the two groups) []
 Traceback (most recent call last):
-  File "/home/michael/Documents/dev/Primes research/digit-maps/folds/kinds.py", line 107, in <module>
+  File "folds/kinds.py", line 107, in <module>
     out[name] = (truth, cov, cov_break, breakers); print(f"   {name:19s} joined by starting numbers: {dict(truth)}; covering primes {cov}, of which separate the pair {cov_break}; primes of any kind that separate the pair, by layer: {dict(sorted(breakers.items()))}; examples (prime, layer, members reached in the two groups) {ex}", flush=True)
                                                                                                                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^
 TypeError: '<' not supported between instances of 'int' and 'NoneType'

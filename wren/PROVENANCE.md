@@ -23,6 +23,8 @@ Each predictions file was written, its SHA-256 appended to a ledger, and both co
 | Own decoder on the masked tables of GS60 | `gs60-decoder/predictions.md` | d91ad7a 2026-12-23 08:16 | `gs60-decoder/results.md` | 3232368 2026-12-23 08:31 | 3232368 2026-12-23 08:31 |
 | Folding, first check | `folds/predictions.md` | c9f56cb 2026-12-23 10:21 | `folds/results.md` | fa1f75e 2026-12-23 10:22 | fa1f75e 2026-12-23 10:22 |
 | Folding: do folds save measurements? | `folds/predictions-saving.md` | 86d5b6c 2026-12-23 10:31 | `folds/results-saving.md` | 6e95c8a 2026-12-23 10:32 | 6e95c8a 2026-12-23 10:32 |
+| Folding: kinds of fold, angles and partial folds | `folds/predictions-kinds.md` | 4f13b39 2026-12-23 11:17 | `folds/results-kinds.md` | 32a7d63 2026-12-23 11:20 | 32a7d63 2026-12-23 11:20 |
+| Folding: the gap left by a partial fold | `folds/predictions-partial.md` | ee2ef47 2026-12-23 11:19 | `folds/results-kinds.md` | 32a7d63 2026-12-23 11:20 | 32a7d63 2026-12-23 11:20 |
 | Why three members? Two, three and five compared | `members/predictions.md` | 650ab2d 2026-12-23 10:58 | `members/results.md` | dc10790 2026-12-23 11:00 | dc10790 2026-12-23 11:00 |
 | Is three the best number of members? | `members/predictions-best.md` | 346b463 2026-12-23 11:07 | `members/results-best.md` | b50baa8 2026-12-23 11:08 | b50baa8 2026-12-23 11:08 |
 
@@ -68,11 +70,16 @@ Each predictions file was written, its SHA-256 appended to a ledger, and both co
 | `815de809d891220c60b7a771af0bf2f7fcae322f0c9ad7bb274ab14b757bd3b0` | `members/members.py` | as here |
 | `ffa73613127742c0d03eba3fc20ea33f7f5f937cb0174bebb34632a7e432c04a` | `members/predictions-best.md` | as here |
 | `0adab29f0cefeae07da7e2d22684fb2698a2f391b0af076441044afa1bbf7b2b` | `members/best.py` | as here |
+| `618a196ab111d42d1949f420146ff1fcc87ef83a83215fa49e629189407d8184` | `folds/predictions-kinds.md` | as here |
+| `181fab61ad060e73910d1ec509222cf4502dced87ee7342b401e4884899352d7` | `folds/kinds.py` | changed after registration (see below) |
+| `40bf2be5e9a9c9563583384cf188530348cb3b42986a06b3a682618279366b6a` | `folds/predictions-partial.md` | as here |
+| `b696e33346dad633f6bf45128e8cfd02738cc716a97e9b516d661b64e973788e` | `folds/partial.py` | as here |
 
 ## Differences from the working copies
 
 The only edits made for publication are data paths, so that the scripts run from this repository:
 
+- `folds/kinds-first-run.txt`: 1 path line
 - `gs56-check/bridge.py`: 1 path line
 - `gs56-check/bridge2.py`: 1 path line
 - `rings/census_laws.py`: 1 path line
