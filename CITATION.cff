@@ -5,10 +5,10 @@ type: software
 authors:
   - name: "Michael (tripptytrip)"
     website: "https://github.com/tripptytrip"
-version: "0.24.0"
+version: "0.25.0"
 date-released: 2026-12-23
 repository-code: "https://github.com/tripptytrip/golden-spectrum"
-url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.24.0"
+url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.25.0"
 abstract: >-
   Working papers, observations from prime divisibility tests on recurrence
   sequences, and software for replaying reconstructions of a ternary code
@@ -63,6 +63,9 @@ abstract: >-
   GS79 trains two neurons to select high-order diagnostic measurements,
   proves when single and pair counts suffice for selection and gives a
   sharp counterexample at the boundary.
+  GS80 trains a four-unit policy to choose the smallest additional
+  measurement and gives a separate sharp bound for verifying whether
+  a matched diagnostic system exists.
 keywords:
   - number theory
   - combinatorics

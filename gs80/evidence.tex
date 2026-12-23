@@ -1,0 +1,335 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={When should a network ask?},pdfsubject={A learned stopping rule and sharp observation budgets for matched diagnostic panels}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 80}
+\fancyhead[R]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_p}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+
+\tagline{01 \quad AN EXPERIMENT IN KNOWING WHEN TO STOP}
+\headline{When should a network ask?}
+
+GS79 found two diagnostic problems with identical single and pair counts. Every useful group of six questions in one problem fails in the other. That makes them a test of whether a learner can recognise insufficient evidence and choose the smallest useful observation.
+
+\lead{A frozen network trained at orders four and five chose questions 1, 2 and 3. One bit of their joint count sufficed to select a useful six-way group. The same network sometimes asked again when the goal changed to finding \emph{all} the useful groups. Both budgets are optimal in the stated model.}
+
+\topic{Try the question}
+
+There are 48 clean conditions and 624 reports. Among questions 1, 2 and 3, do more than half the reports have an even number of yes answers, including zero? The network receives just the answer to this comparison.
+
+\begin{center}
+\begin{tabular}{lrl}
+\toprule
+Reply & Even reports & One guaranteed choice\\
+\midrule
+No &256&1, 2, 4, 6, 8, 10\\
+Yes &480&2, 4, 6, 8, 10, 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In either row we can exchange 2 for 3, 4 for 5, 6 for 7, 8 for 9 or 10 for 11. The five exchanges yield 32 choices. A third possible problem, absent from the original pair of examples, accepts \emph{both} rows. It is this third case that makes the second goal more expensive.
+
+\topic{The price depends on what must be established}
+
+\begin{center}
+\begin{tabular}{p{.51\linewidth}p{.40\linewidth}}
+\toprule
+Goal with the 78 initial counts & Smallest worst-case addition\\
+\midrule
+Select one group, given a matched partner & One bit from one triple\\
+List all groups, with the same promise & Two bits from two triples\\
+List all groups in one cell request & One four-way count\\
+Verify the partner exists using exact triples & Ten triple counts\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first two rows describe the trained policy. The last two are separate mathematical results. A six-way reading to distinguish the two systems comes \emph{after} selection. The budgets measure requests for historical aggregates, excluding archive collection and processing time.
+
+\remark{AI-assisted working paper for independent review. GS79 already gave one separating triple for two known examples. The new tests concern a learned policy, the complete set of compatible cases and minimal evidence. Open \code{explore.html} to try the four budgets.}
+
+\startpage{02 \quad DEFINE THE PROMISE}{What is hidden in the archive?}
+
+A clean table contains $K$ binary words of length $d$, at pairwise Hamming distance at least three. A calibration archive contains every clean word once and each of its $d$ one-bit changes once. Words are anonymous. Write $m_S$ for the sum of $(-1)^{\sum_{i\in S}x_i}$ over clean words. On observed reports the corresponding signed count is
+\[
+                         R_S=(d+1-2|S|)\,m_S .
+\]
+Exactly $|S|$ changes reverse the sign. Each joint histogram is equivalent to the signed sums on all subsets by expanding the binary indicators. Through the orders used here, the multiplier is positive.
+
+A \emph{partner} is a different clean table agreeing with the observed table in every joint histogram of order below $t$. A group of $t$ questions is \emph{useful} if the two histograms on that group differ. The learner sees only single and pair sums at first. Its query interface returns the bit $[R_S>0]$ for one triple at a time. A final group must work for every still possible matched problem. The full-list goal requires that all remaining problems give the same useful set.
+
+\topic{The particular 48-condition case}
+
+Here $t=6$, $d=12$ and $K=48$. Using signs $+1$ for no and $-1$ for yes, the only nonzero clean singles and pairs are
+\[
+ m_1=m_{12}=16,\qquad m_{1,12}=-16,\qquad
+ m_{2,3}=m_{4,5}=m_{6,7}=m_{8,9}=m_{10,11}=16 .
+\]
+Call 1 and 12 the endpoints. The other ten columns form five middle pairs. The endpoint cells $00,10,01,11$ contain $16,16,16,0$ clean words respectively. Denote the occupied slices by $U,V,W$ in that order.
+
+\topic{A family with the same behaviour}
+
+Set $t\ge4$, $s=t-1$, $d=2t$, $L=2^{t-2}$ and $K=3L$. Replace 16 above by $L$ and take $s$ middle pairs. Allow some middle pair sums to be $3L$, requiring at least two with sum $L$. Call the latter pairs split. Columns can be permuted and answer names independently reversed. For proofs we orient the endpoints to positive singles and the middle pairs to positive products.
+
+The three slices have size $L$ each. Every middle column is balanced in each slice. Its global sum is zero and its products with both endpoints also sum to zero. In particular, the single counts inside $V$ and $W$ follow by taking half the difference between the global sum and the corresponding endpoint product sum. The remaining slice is then balanced too.
+
+\startpage{03 \quad WHY THREE CASES ARE EXHAUSTIVE}{Two slices must change}
+
+Suppose A and B are partners. Call a slice active if its rows change. Within each occupied slice, counts agree below order $s$. For $V$ and $W$ this follows by including one endpoint in the query, and for $U$ by subtraction. We first show that every active slice is forced to have a simple structure.
+
+\topic{The minimum difference argument}
+
+Consider the signed difference between two slice tables of size $L$. Project onto the smallest set of columns on which it is nonzero. If this set has size $q$, all edge sums vanish, so its cells alternate in sign with the same nonzero integer magnitude. Its positive mass is at least $2^{q-1}$. Since $q\ge s$ and $L=2^{s-1}$, equality holds. Thus $q=s$, there is no cancellation, and every projected word $x$ has one row of the side selected by its parity.
+
+For another column $z$, its value $h(x)$ on this row is binary. The alternating sum of $h$ around any square is zero by the vanishing marginal on $z$ and $s-2$ fixed projected bits. So each first difference is constant and $h$ is affine over the integers. Two nonzero slopes would give range at least two on a square. Balance rules out a constant. Every column therefore copies or complements one of $s$ independent coordinates. The two slices are opposite parity classes.
+
+This is the equality case for a minimum combinatorial trade. See Ghorbani, Kamali, Khosrovshahi and Krotov, \href{https://arxiv.org/pdf/1810.02296#page=6}{Lemma 4}. In particular the slice difference at order $s$ is supported precisely on sets taking one column per coordinate block. We call these transversals.
+
+\topic{Exclude one or three active slices}
+
+The order-$s$ signed differences on middle columns must sum to zero across the slices. One active slice is impossible. Suppose all three are active. If two columns belong to the same block in two slices, no transversal in either contains both. They must belong to the same block in the third slice as well, since otherwise a transversal containing both would have an uncancelled difference.
+
+Two columns from different named middle pairs have global product sum zero. In each active slice they contribute either $0$ or $\pm L$, since $s\ge3$. A nonzero contribution must occur in exactly two slices to cancel. The preceding observation forbids this. Consequently, every block lies inside a named pair. Each slice has $s$ blocks covering $2s$ columns, so all three partitions equal the named pairs. Any transversal now contributes three terms of magnitude $2L$ whose sum cannot vanish. This rules out three active slices.
+
+\startpage{04 \quad FROM THE SLICES TO THE ANSWERS}{The third possibility}
+
+Exactly two slices are active. Their order-$s$ differences cancel. They have the same transversal sets and hence the same partition, since two columns share a block precisely when no transversal contains them both.
+
+\topic{The signs agree within the two active slices}
+
+For two columns in a common block, exchange one for the other in a transversal. The ratio of the two signed differences is their within-block relative sign. Cancellation forces this ratio to agree in the two slices. Thus these columns contribute $\pm2L$ together to their product sum. The remaining slice contributes at most $L$ in magnitude. The pair must be one of the named middle pairs, and its sign in the active slices must be positive. Counting blocks gives exactly the named partition.
+
+Every active slice therefore repeats each bit. A split pair has product sum $L$ in total, so its bits must be opposite in every row of the shared slice. A pair with sum $3L$ repeats its bit there too. The active slices use opposite parities on the $s$ first members of the pairs. This follows either from cancellation or from minimum distance between the slices.
+
+\topic{There are only six unordered matched pairs of tables}
+
+Within the shared slice, collapse each pair to its first bit. Neighbouring vertices of the resulting $s$-cube would give rows at distance two. The $L$ occupied vertices form an independent half of this cube. Every edge out of the occupied half crosses to the other half. Counting degrees and using connectedness forces one parity class.
+
+Conversely choose the shared slice and its parity. Use opposite parity classes in the other slices and swap them between A and B. This gives distance at least three. Different active slices differ on an endpoint and at least one repeated bit. A shared row differs from an active row on an endpoint and at every split pair. Within slices the distance is at least four. All counts through order $s$ agree by cancellation. There are three choices of shared slice and two choices of shared parity.
+
+\begin{center}
+\begin{tabular}{lllr}
+\toprule
+Shared slice & Active slices & Allowed endpoint & Useful six-way groups\\
+\midrule
+$W=01$ & $U,V$ & 1 &32\\
+$V=10$ & $U,W$ & 12 &32\\
+$U=00$ & $V,W$ & 1 or 12 &64\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A useful set must hit every middle pair or a missing bit pairs opposite parities. Without an endpoint the two active slices cancel. The remaining position must be an endpoint on which the active slices differ. These conditions suffice. Its signed sum has opposite signs in A and B because the active contributions are $\pm2L$ and the shared contribution has magnitude at most $L$.
+
+\startpage{05 \quad OPTIMAL REQUESTS}{What does the best triple say?}
+
+Take an endpoint $e$ and a split pair $i,j$. The endpoint is one on a particular slice, $V$ for question 1 or $W$ for question 12. The clean triple sum is the middle pair sum $L$ minus twice its contribution on that slice. It is $3L$ if the slice is shared and $-L$ if it is active. For the twelve-question test the observed sums are $336$ and $-112$. Their signs report whether to exclude the tested endpoint.
+
+\begin{center}
+\begin{tabular}{lrrrl}
+\toprule
+Shared & $R_{1,2,3}$ & $R_{2,3,12}$ & Count $0001$ & Allowed\\
+\midrule
+$W$ & $-112$ & $336$ & 24 &1\\
+$V$ & $336$ & $-112$ & 80 &12\\
+$U$ & $-112$ & $-112$ & 72 &1 or 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Single group or complete list}
+
+Two of the three cases have disjoint good choices. No function of the initial counts can guarantee one valid group. One bit suffices. Keep the tested endpoint after a negative sign and take its mate after a positive sign. For a complete list there are three answers, so one bit is insufficient. A positive answer settles the list immediately. After a negative answer ask about the other endpoint.
+
+There are ten optimal first triples in the target. Each contains an endpoint and one of the five middle pairs. A triple with both endpoints and a middle column is balanced. A triple with one endpoint and two unrelated middle columns is balanced in each slice. An unsplit pair gives the same response in all cases. Middle-only triples give no information about the shared slice. For $s=3$ they can reveal its parity, which is independently selectable in all three cases. Thus even one entire triple histogram cannot fix the list.
+
+\topic{One count with three possible values}
+
+If the cost is per cell rather than per bit, request the number of reports with answers $0001$ on questions $1,2,3,12$. Its three values are shown above. For general $d$, choose a split pair in the middle. The counts in table order are $3$, $d-2$ and $d-3$ times $L/2$. To see this, the clean four-bit cell contributes $d-3$ copies per clean occurrence, and each of its four neighbouring cells contributes one. In each occupied slice the two possible middle patterns occur $L/2$ times each.
+
+Thus order four is minimal for a single cell identifying the whole list. In the original example exactly 40 such cells work across five four-question sets. For the one-group goal even the triple cell $000$ suffices. It has 104 or 160 reports. A threshold between them returns the required bit.
+
+\startpage{06 \quad EXACT SUPERVISED TRAINING}{How the policy was learned}
+
+GS79 already exhibited the triple $1,2,3$ for the two known examples. It also tried a conditional retry that used 80 triple counts on each. Here we train only on orders four and five. The calibration correction, pair graph, orientation, architecture, goals and cost were deliberately chosen. No test-size rows or target triple labels entered fitting.
+
+\topic{Examples and teacher}
+
+We generated 56 layouts, with column permutations and independent flips. At each order there are eight draws for each possible number of split pairs from two through $t-1$. Each layout contributes six possible tasks. A further eight controls per order have $K=2^{t-1}$, all $t$ bits doubled and opposite parity classes. Those controls have one possible useful family and should stop without a query. The training set has 256 tasks.
+
+In training only, the teacher directly measures both sides on every triple and every $t$-set. At each history let $H$ denote the still possible tasks and $F_h$ the useful sets of task $h$. The one-group goal can stop if the intersection of all $F_h$ is nonempty. The complete goal can stop if all $F_h$ agree. At a permissible stop the remaining cost is zero. Otherwise
+\[
+        C(H)=1+\min_g\,\max\{C(H_{g,0}),C(H_{g,1})\},
+\]
+where $g$ ranges over triples splitting $H$ into two nonempty parts by the response bit. Recursion gives every optimal next query. We train on the empty history, every possible first reply and pairs of initially useful measurements. Together these give 14,096 labelled decisions across the two goals, counting repeated situations.
+
+\topic{Learn which triples to consider}
+
+For triple $g$ let $S$ be the sum of the three absolute clean singles and $P$ the sum of the three absolute internal pair sums, both in units of $K/3$. Integer threshold filters can veto a proposal. We fit the initial optimal query labels, minimising the number of filters and then the sum of absolute weights. The two selected veto scores are
+\[
+                         -S+P,\qquad 1+S-2P .
+\]
+Accept if neither is positive. With coefficients from $-3$ through 3, 103 pairs fit, two with minimal weight. A lexicographic tie break determined the exported pair. Over the possible inputs $S\in\{0,1,2\}$, $P\in\{0,1,3\}$ the rule accepts exactly $(1,1)$. This means one endpoint and a split pair. The controls have no such triple.
+
+\remark{The filters score possible triples using single and pair counts only. Evaluating 220 candidate scores has a computational cost. No triple counts are read until the policy requests one.}
+
+\startpage{07 \quad WHAT THE WEIGHTS DO}{An explicit stopping rule}
+
+The nonzero pair sums form a perfect matching in the supplied examples. Each column has one mate. The policy receives the desired goal $h$, zero for one group and one for all. It retains response bits on accepted triples. After a column flip the measured sign is corrected using the product of the endpoint single sign and the middle pair sign. For these queries, the true sum never vanishes.
+
+For each column let $b$ be the absolute clean single in units of $K/3$. Let $u,v$ indicate whether an accepted triple containing the column returned respectively a negative or positive corrected sign. Let $w,z$ be the corresponding indicators for its mate. Observations on other triples never enter these flags. The two fitted units, positive for yes, are
+\[
+ \begin{aligned}
+   \mathrm{ask}&=-1+2b-2u-2v-w-2z+h,\\
+   \mathrm{keep}&=1-b+u+z .
+ \end{aligned}
+\]
+A still unread, accepted triple is requested if any of its columns votes to ask. Ties use lexicographic order on the numerical tuples. If no triple is requested, take the kept columns on every edge of the matching. Output one representative per edge or the product of the available choices as the goal requires.
+
+\topic{What the learner saw}
+
+For the ask head we supplied sets of optimal next triples, with a positive score at any member sufficient to trigger a request. No labels identified which member should fire. At a valid stop, keep labels came from the union of positions in the teacher's guaranteed groups. We searched integer weights between $-4$ and 4, by increasing sum of absolute values. Each head had a unique minimum, of weight 11 and 4 respectively.
+
+\topic{Why these units work at other sizes}
+
+On an ordinary middle column $b=0$. Its ask score is at most zero and its keep score at least one. For an endpoint $b=1$. An unread endpoint votes to ask unless its mate has already ruled itself out or a negative reply on the mate has settled the one-group goal. A previously tested endpoint never asks again. Keep an endpoint when its own test is negative or its mate's is positive. These cases are exactly the robust decisions of page 5. On ordinary doubled controls all columns are kept and none asks.
+
+This proves transfer for the stated graphs and feasible histories, including redundant measurements and changes of names. It uses the promised model and the query bits. A separate argument on pages 9--10 addresses whether that promise is justified.
+
+\remark{The eleven Lean declarations in \code{lean/Evidence.lean} check the fitted predicates, local safety, one-bit and two-bit implications, an arithmetic step and the necessity of reading an isolated distinguishing coordinate. The table classification and experiments are outside Lean.}
+
+\startpage{08 \quad TESTS WITH THE WEIGHTS FROZEN}{What changed the decision?}
+
+\topic{The original target}
+
+A separate implementation reconstructed all twelve histories of the six matched pairs. It compared the 1,585 lower histograms for each pair and all 924 possible six-way groups. Exact search checked the learned query set and final choices in 9,322 states, including every first reply and selected second replies. All agreed. A random first triple succeeds in making progress with probability $10/220=1/22$.
+
+The independent enumeration found that no triple histogram distinguishes all three roles. Five four-question histograms can. Among 7,920 four-way cells, 40 can do so individually. These exhaustive checks took place after recording the network's decisions.
+
+\topic{Unseen systems}
+
+We used eight randomised layouts for each split-pair count at orders six, seven and eight, plus eight ordinary controls per order. Every ambiguous layout contributed all six matched tasks. The known layout was scored separately. On each new ambiguous task we tested both goals with no extra evidence, a distraction, a reading on either endpoint, repeated information on one endpoint and evidence on both.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Order & Layouts & Tasks & Decisions & Correct decisions\\
+\midrule
+6 &40&200&2,320&2,320\\
+7 &48&248&2,896&2,896\\
+8 &56&296&3,472&3,472\\
+\midrule
+All &144&744&8,688&8,688\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In 4,368 trials the policy stopped immediately. In 4,320 it asked. Every chosen query attained the optimal worst-case budget, and every reported group or family was correct. We checked the selected group on both archives. These trials share layouts and histories, so the results are exact checks on related synthetic tasks.
+
+\topic{Interventions on the 720 ambiguous tasks with no prior reading}
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Policy & One valid group & Exact family\\
+\midrule
+Four fitted units &720&720\\
+Choose a fixed endpoint &480&240\\
+Always feed back a negative oriented answer &480&240\\
+Always supply the one-group goal &720&480\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last control can output a correct singleton endpoint by chance or by exclusion. A measured negative reply is enough to pick one group but can leave a second endpoint undecided.
+
+\startpage{09 \quad A STRONGER QUESTION}{Does a matching partner exist?}
+
+Return to the twelve-question example. Keep the distance rule, calibration sweep and exact single and pair counts from page 2. Drop the promise that a different table has the same counts through order five. The following deterministic procedure checks that promise using exact triple sums. It is a follow-up to the learned selection rule.
+
+\topic{What a triple now measures}
+
+In each named middle pair, the two bits disagree on exactly 16 of the 48 clean words. Let $n_U,n_V,n_W$ count those disagreements in the three slices. Thus $n_U+n_V+n_W=16$. For endpoint 1 the observed signed count is
+\[
+          R_{1,i,j}=7\left(16-2(16-2n_V)\right)=7(-16+4n_V).
+\]
+Question 12 gives the same formula with $n_W$. A count of $336$ forces every disagreement into the tested slice. A count of $-112$ rules out any disagreement there. For intermediate values the premise already fails by page 4.
+
+\topic{An exact certificate}
+
+A partner exists if and only if all five pairs have all their disagreements in one common slice. Necessity follows from pages 3--4. For sufficiency, that slice has opposite bits in all five pairs and the other two have identical bits within each pair. In each slice the distance argument forces a parity class. The two repeating slices have opposite parities because equal parities would place identical middle words at distance one or two in the full table. Swapping those two classes supplies a partner.
+
+It follows that the only valid five-entry vectors of paired triple readings are constant vectors with the following repeated entries.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Shared slice & Endpoint 1 & Endpoint 12 & Reads on this path\\
+\midrule
+$V$ &336&$-112$&5\\
+$W$ &$-112$&336&6\\
+$U$ &$-112$&$-112$&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Read the first pair with endpoint 1. A value of 336 selects the first row, so check that endpoint on the other four pairs. After $-112$, try endpoint 12 on the same pair. A 336 there selects the second row. Two negative responses require checking both endpoints on the remaining four pairs. Reject at the first incompatible count.
+
+\lead{The learned bit and the verification count answer different questions. In particular an observed negative sign alone need not mean $n_V=0$ without the promise. The verifier uses exact counts.}
+
+\startpage{10 \quad WHY THE TENTH READING MATTERS}{Sharp verification bounds}
+
+\topic{Ten unavoidable triples when the shared slice is $U$}
+
+Begin with a valid $U$ table. Choose one of its five middle pairs. Move that pair's disagreement from $U$ to $V$ or $W$, keeping all other pairs as they are. More explicitly, place an even parity class of five bits in each slice, repeat each bit and reverse the second copy precisely on the pairs assigned to that slice.
+
+This gives another valid distance-three table. Distances within a slice are at least four. Across slices, different assigned patterns force at least one difference per differently oriented pair in addition to endpoint differences. The two slices with just one differing orientation are $V,W$, whose endpoints differ twice. The other two comparisons have at least four differing orientations.
+
+The new table has the same singles and pairs and lacks a partner by page 9. Among all 220 triples, only the moved pair with its new endpoint changes. Indeed the five-bit parity classes are balanced on projections of at most four bits. The ten alternatives isolate ten different triples, and each must be examined even if a request returns the entire histogram. This proves a worst-case lower bound of ten for adaptive verification using triples, attained on page 9.
+
+\topic{Five triples for the other two certificates}
+
+For shared $V$ or $W$, a certificate exhibiting the saturated count on all five pairs at its endpoint suffices. To check necessity, \code{certify.py} constructs one alternative per pair. It verifies directly that only the two endpoint triples on that pair change and that the new table admits no partner. The five disjoint pairs of possible witnesses force at least five reads. Choosing which endpoint to try first can cost an extra read on the other branch.
+
+For the construction, index rows of each slice by four free bits $x$ and let $p$ be their parity. Use these bits in the other four pairs, reversed on their second copy in the shared slice only. In the exceptional pair use $(p,p)$ there. Use $(p,x_1\oplus x_2)$ in $U$ and its coordinatewise complement in the remaining slice. The file \code{data/counterexamples.json} contains all twenty explicit alternative tables and the changed sums.
+
+\topic{Scope}
+
+The result concerns this particular pair view, complete synthetic calibration and a specified measurement interface. It does not cover arbitrary single archives or assert that a learned model detects distribution shift. A practical next question is how many checks suffice with missing reports, when equality at a count is no longer a reliable certificate.
+
+\remark{The code and replay instructions are in \code{README.md}. The interactive reader's first two modes evaluate the weights. The other modes demonstrate the cell calculation and the separate verifier.}
+\end{document}

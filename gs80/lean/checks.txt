@@ -1,0 +1,13 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Evidence.gate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Evidence.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Evidence.query_iff' does not depend on any axioms
+'Golden.Evidence.kept_iff' does not depend on any axioms
+'Golden.Evidence.kept_safe' depends on axioms: [propext]
+'Golden.Evidence.one_bit' does not depend on any axioms
+'Golden.Evidence.no_fixed' does not depend on any axioms
+'Golden.Evidence.two_bits' depends on axioms: [propext]
+'Golden.Evidence.no_one_bit_code' depends on axioms: [propext]
+'Golden.Evidence.needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Evidence.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 11 declarations passed the dependency audit.

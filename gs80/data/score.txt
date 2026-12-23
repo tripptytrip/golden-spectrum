@@ -1,0 +1,26 @@
+Transfer layouts 144 paired tasks 744
+All transfer decisions checked 8688 stop now 4368 ask 4320
+Order 6 tasks 200 decisions 2320
+Order 7 tasks 248 decisions 2896
+Order 8 tasks 296 decisions 3472
+Source, goal, initial worst-case budget, realised extra readings, frequency
+both one 0 0 720
+both all 0 0 720
+distractor one 1 1 720
+distractor all 2 1 240
+distractor all 2 2 480
+empty one 0 0 24
+empty one 1 1 720
+empty all 0 0 24
+empty all 2 1 240
+empty all 2 2 480
+first one 0 0 720
+first all 0 0 240
+first all 1 1 480
+last one 0 0 720
+last all 0 0 240
+last all 1 1 480
+repeat one 0 0 720
+repeat all 0 0 240
+repeat all 1 1 480
+All chosen triples attain the optimal worst-case budget. All final selections and claimed families agree.

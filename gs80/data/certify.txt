@@ -1,0 +1,4 @@
+Shared slice 0 per-case lower bound 10 adaptive length 10 disjoint alternatives 10
+Shared slice 1 per-case lower bound 5 adaptive length 5 disjoint alternatives 5
+Shared slice 2 per-case lower bound 5 adaptive length 6 disjoint alternatives 5
+Valid histories checked 12 outside alternatives 20

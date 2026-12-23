@@ -1,0 +1,7 @@
+tasks one and all 720 720
+network one and all 720 720
+fixed one and all 480 240
+fixed feedback one and all 480 240
+erased goal one and all 720 480
+Cell formulas checked on 324 archives from orders 4 through 9
+Outside promise. Same 78 inputs and both queried triples as case 00. Different triples 3 first (1, 6, 7)

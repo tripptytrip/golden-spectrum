@@ -1,0 +1,11 @@
+Target archives 12 matched pairs 6 lower histograms per pair 1585
+Family sizes and frequencies [(32, 4), (64, 2)]
+Order 3 full identifying histograms 0 identifying cells 0
+Order 4 full identifying histograms 5 identifying cells 40
+First identifying cell and counts for both, last, first [[1, 2, 3, 12], '0001', 72, 80, 24]
+Goal one worst case 1 optimal first triples 10 first (1, 2, 3)
+Goal all worst case 2 optimal first triples 10 first (1, 2, 3)
+First observation states by mode and remaining budget [((False, 0), 20), ((False, 1), 210), ((True, 0), 10), ((True, 1), 10), ((True, 2), 210)]
+States checked including every first reading and selected continuations 9322
+Optimal triples [(1, 2, 3), (1, 4, 5), (1, 6, 7), (1, 8, 9), (1, 10, 11), (2, 3, 12), (4, 5, 12), (6, 7, 12), (8, 9, 12), (10, 11, 12)]
+Uniform first hit probability 10 / 220

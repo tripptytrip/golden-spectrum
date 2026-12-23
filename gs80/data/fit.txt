@@ -1,0 +1,9 @@
+Training views 56 paired tasks 256
+Gate labels [((0, 0), 0), ((0, 1), 0), ((0, 3), 0), ((1, 0), 0), ((1, 1), 1), ((1, 3), 0), ((2, 1), 0)]
+Smallest width 2 fits 103 minimum L1 ties 2
+Gate weights ((0, -1, 1), (1, 1, -2))
+Training histories by goal and remaining cost [((False, 0), 3328), ((False, 1), 3720), ((True, 0), 2880), ((True, 1), 448), ((True, 2), 3720)]
+Ask distinct labelled bags 26 vetoed inputs 19 positive constraints 3
+Ask L1 11 ties 1 selected (-1, 2, -2, -2, -1, -2, 1)
+Keep distinct labelled bags 20 vetoed inputs 5 positive constraints 15
+Keep L1 4 ties 1 selected (1, -1, 1, 0, 0, 1, 0)

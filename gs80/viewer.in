@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When to ask · Golden Spectrum 80</title>
+<style>
+:root{--ink:#123637;--teal:#00675e;--rust:#a43c19;--line:#bdcfc8;--paper:#fffefa;--mint:#def3eb;--soft:#526865;color:var(--ink);background:#f6f5ef;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{max-width:1060px;margin:auto;padding:16px 22px 32px}header,footer,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:6px 0 12px;border-bottom:1px solid var(--line)}header,.tag,.small,footer{font-size:.8rem;color:var(--soft)}header b,.tag{font-weight:750;letter-spacing:.115em;text-transform:uppercase;color:var(--teal)}
+h1,h2{font:normal clamp(2.2rem,6vw,4.5rem)/1.03 Georgia,serif;letter-spacing:-.045em;margin:23px 0 10px}h2{font-size:1.9rem;margin:7px 0 13px}h3{margin:1.1em 0 .3em;font-size:1rem}p{margin:.55em 0}a{color:var(--teal);text-underline-offset:.22em}.intro{max-width:810px;font-size:1.1rem}
+button,select{background:var(--paper);border:1px solid #94afa6;color:var(--ink);padding:9px 13px;font:600 .91rem/1.35 system-ui;border-radius:8px;min-height:40px;cursor:pointer;max-width:100%}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c58b29;outline-offset:2px}button:hover{border-color:var(--teal);background:#edf6ed}button[aria-pressed=true],button.primary{color:white;background:var(--teal);border-color:var(--teal)}button[disabled]{opacity:.55;cursor:default}
+nav{margin:18px 0}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}.card{border:1px solid var(--line);background:var(--paper);padding:20px;border-radius:16px;min-width:0}
+
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 12px}
+.row{gap:7px}.grid{grid-template-columns:1.15fr 1fr}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:9px;margin:5px 0}.metric strong{font-size:1.35rem}
+.hint{color:var(--soft);font-size:.9rem}.pill{font-variant-numeric:tabular-nums;padding:6px 11px;border:1px solid var(--line);border-radius:7px;display:inline-block;margin:3px 2px;font-weight:650}
+#status{background:var(--mint);border-radius:12px;margin:14px 0;padding:14px;min-height:120px}#status.bad{background:#fde8dc;color:var(--rust)}#status h2{font-size:1.6rem;margin-bottom:9px}
+#record{font-size:.9rem}.item{border-top:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;padding:7px 0;gap:6px}.item span{color:var(--soft)}
+.path{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}.path div{border:1px solid #8faba3;border-radius:9px;text-align:center;padding:12px 3px;line-height:1.35;background:#e7f6ee;display:flex;flex-direction:column;justify-content:center}
+.path b{font-size:1.28rem;font-variant-numeric:tabular-nums}.path small{display:block;font-size:.8rem}.path .off{color:#6d7975;border-color:#c7cdc8;background:#f3f4f0}.path .off b{text-decoration:line-through}
+.secondary{margin-top:16px}.secondary h2{font-size:1.6rem}details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700}
+footer{border-bottom:0;padding-top:18px}.big{font-size:1.6rem;font-weight:700}#name{font-size:.98rem}#note{max-width:780px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}body{padding:12px}.card{padding:16px}}
+@media(max-width:420px){.card{padding:12px}nav{gap:5px}button{font-size:.84rem;padding:9px 10px}.intro{font-size:1rem}.path b{font-size:1.03rem}.path small{font-size:.71rem}.item{font-size:.83rem}}
+</style></head>
+<body><header><b>Golden Spectrum &nbsp; / &nbsp; 80</b><span>Measurement experiment &nbsp; · &nbsp; 23 Dec 2026</span></header>
+<main>
+<h1>When should a network ask?</h1>
+<p class="intro">A useful group of six questions tells two systems apart. There are 924 groups to choose from. The learner has counts for every single question and pair. How much more should it ask for?</p>
+<nav aria-label="Goal"><button id="one">Find one group</button><button id="all">Find all groups</button><button id="cell">One four-way count</button><button id="verify">Check the premise</button></nav>
+<section class="grid">
+<div class="card">
+<label for="which" class="tag">Archive</label>
+<select id="which" aria-label="Archive"><option>Archive I</option><option>Archive II</option><option selected>Archive III</option><option id="outside">Near miss</option></select>
+<p class="hint" id="start"></p>
+<div aria-live="polite"><div id="status"><div class="tag" id="state"></div><h2 id="request"></h2><div id="plan"></div></div></div>
+<div class="row"><button class="primary" id="step">Read one bit</button><button id="junk">Try a distraction</button><button id="reset">Reset</button></div>
+<div class="metric"><span id="charge"></span><strong id="n"></strong></div>
+<div id="record"></div>
+</div>
+<div class="card">
+<span class="tag">What the readings allow</span>
+<h2 id="poss"></h2>
+<div class="path" id="roles"><div><b>1</b><small>32 groups</small></div><div><b>12</b><small>32 groups</small></div><div><b>1 or 12</b><small>64 groups</small></div></div>
+<p id="explain"></p>
+<div id="chosen"></div>
+<p id="tip" class="hint"></p>
+</div>
+</section>
+<section class="card secondary">
+<h2>How to make a useful six</h2>
+<p>Choose one question from each of these five pairs and add a valid endpoint, 1 or 12. A single endpoint gives 32 ways to complete the group. If both endpoints work there are 64.</p>
+<div id="middle"></div>
+<p class="hint" id="note">Try Archive III. After one bit you can safely choose an endpoint. Change the goal to finding every group and the same learner asks again. The final six-way measurement comes after selection and is outside the counter.</p>
+<details><summary>What did the network learn?</summary>
+<p>It trained on smaller four-way and five-way systems. Two fitted filters identify ten promising triples from pair counts. The other two units decide when another reading can help and which questions are safe. The first two tabs run the fitted rule. The last two illustrate separate mathematical checks.</p></details>
+<details><summary>Why is the premise important?</summary>
+<p>For the first three experiments we know the archive has a different partner with the same counts on every group of up to five questions. The near miss has identical singles and pairs and can fool the short test. It is available in the last tab, where the procedure checks exact counts. In the worst case it needs ten.</p></details>
+</section></main>
+<footer><span>Offline replay · 48 conditions · 624 reports per archive</span><a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.25.0/gs80/evidence.pdf">Paper and proof</a><a href="https://github.com/tripptytrip/golden-spectrum/tree/v0.25.0/gs80">Reproduce the study</a></footer>
+<script>
+'use strict';
+const D=@@DATA@@,$=id=>document.getElementById(id),ids=['one','all','cell','verify'];
+const range=n=>Array.from({length:n},(_,i)=>i+1);
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),mid=[2,4,6,8,10];
+const mag=(i,j)=>Math.abs(D.view.values[i*(25-i)/2+j-i-1])/(i?9:11)/16;
+const pair=(i,j)=>i<j?mag(i,j):mag(j,i);
+const edges=[],mate={},available=[];
+for(const i of range(12))for(const j of range(12))if(j>i&&pair(i,j)){mate[i]=j;mate[j]=i;edges.push([i,j])}
+for(let i=1;i<=10;i++)for(let j=i+1;j<=11;j++)for(let k=j+1;k<=12;k++){
+ let x=[1,mag(0,i)+mag(0,j)+mag(0,k),mag(i,j)+mag(j,k)+mag(i,k)];
+ if(D.weights.gate.every(w=>dot(w,x)<=0))available.push([i,j,k])
+}
+let mode,history,log,action,allowed,solution;
+const kind=g=>g.includes(1)?1:12;
+const parity=x=>{let k=0;while(x){k^=1;x&=x-1}return k};
+function signed(g){let mask=g.reduce((z,i)=>z|(1<<(12-i)),0);return history.reduce((s,x)=>s+1-2*parity(x&mask),0)}
+function classifier(){
+ let f=Array.from({length:13},()=>[0,0]);
+ for(const e of log)if(!e.junk)for(const j of e.g)f[j][e.v]=1;
+ let x=range(12).map(j=>[1,mag(0,j),...f[j],...f[mate[j]],+(mode===1)]);
+ let calls=available.filter(g=>!log.some(e=>String(e.g)===String(g))&&g.some(j=>dot(D.weights.ask,x[j-1])>0));
+ if(calls.length)return {g:calls[0],n:calls.length};
+ return {blocks:edges.map(edge=>edge.filter(j=>dot(D.weights.keep,x[j-1])>0))}
+}
+function certificate(){
+ const lookup=g=>log.find(e=>String(e.g)===String(g))?.v;
+ let test=[];
+ if(log.length===0)return {g:[1,2,3]};
+ if(log[0].v===336)test=mid.map(i=>[[1,i,i+1],336]);
+ else if(log[0].v!==-112)return {invalid:true};
+ else if(log.length===1)return {g:[2,3,12]};
+ else if(log[1].v===336)test=mid.map(i=>[[i,i+1,12],336]);
+ else if(log[1].v!==-112)return {invalid:true};
+ else test=[...mid.map(i=>[[1,i,i+1],-112]),...mid.map(i=>[[i,i+1,12],-112])];
+ for(let [g,z] of test){let v=lookup(g);if(v===undefined)return {g};if(v!==z)return {invalid:true}}
+ return {verified:true}
+}
+function update(){
+ allowed=[0,1,2].filter(r=>log.every(e=>{
+   if(e.junk)return true;
+   if(mode===2)return [24,80,72][r]===e.v;
+   let excluded=kind(e.g)===(r===0?12:r===1?1:0);
+   return e.v===(mode===3?(excluded?336:-112):+excluded)
+ }));
+ solution=mode<2?classifier():mode===2?(log.length?{count:true}:{g:[1,2,3,12]}):certificate();
+ action=solution.g;
+ $('status').className=solution.invalid?'bad':'';
+ $('step').disabled=!action;
+ $('step').textContent=mode>=2?'Read count':'Read one bit';
+ $('junk').hidden=mode>=2;$('junk').disabled=log.some(e=>e.junk)||!action;
+ $('n').textContent=log.length;
+ $('charge').textContent=mode===2?'Four-way cells read':mode===3?'Exact triples read':'Additional bits read';
+ $('record').innerHTML=log.map(e=>'<div class="item"><span>'+e.g.join(' · ')+'</span><b>'+(mode<2?(e.v?'Yes':'No')+(e.junk?' · no change':''):e.v)+'</b></div>').join('');
+ $('poss').textContent=allowed.length===0?'No case fits':allowed.length===1?'One case remains':allowed.length+' cases remain';
+ [...$('roles').children].forEach((el,i)=>el.className=allowed.includes(i)?'':'off');
+ $('chosen').innerHTML='';
+ $('explain').textContent='The cards show the possible endpoints. Until one works in every remaining case, a six-way choice could fail.';
+ $('state').textContent=action?'More evidence needed':solution.invalid?'Outside the model':'Enough evidence';
+ $('tip').textContent=mode<2?'The network receives the answer bit alone. A distraction tests questions 1, 2 and 12.':mode===2?'The possible observed counts are 24, 80 and 72. This one count conveys more than a single bit.':'We check whether a matched partner exists. The cards track possible cases assuming a partner. Certifying that assumption can require further checks.';
+ if(action){
+  $('request').textContent=action.join(' · ');
+  $('plan').textContent=mode<2?'Do more than half of the reports have an even number of yes answers here?':mode===2?'How many reports give no, no, no, yes in that order?':'Read the number with even parity minus the number with odd parity.';
+  if(mode<2)$('plan').textContent+=' '+solution.n+' equally good triples.';
+  if(allowed.length===2)$('explain').textContent='One safe endpoint is known. The full list still depends on whether the other endpoint also works.';
+  if(mode===3)$('explain').textContent='Even a single remaining card is only a candidate. A mismatch anywhere in the required checks can still rule it out.';
+ }else if(solution.invalid){
+  $('request').textContent='No matched partner';
+  $('plan').textContent='These measurements cannot come from a matched pair under the stated calibration model.';
+  $('explain').textContent='The near miss agrees with Archive III on the first two queries. The last check exposes a difference.'
+ }else{
+  let endpoints=solution.blocks?solution.blocks[0]:[[1],[12],[1,12]][allowed[0]];
+  $('request').textContent=mode===0?'One safe group':(32*endpoints.length)+' useful groups';
+  $('plan').textContent=mode===0?'Start with these six questions.':'Use '+endpoints.join(' or ')+' with one question from each middle pair.';
+  let pick=[endpoints[0],...mid].sort((a,b)=>a-b);
+  $('chosen').innerHTML='<p class="hint">A guaranteed choice</p>'+pick.map(j=>'<span class="pill">'+j+'</span>').join('');
+  $('explain').textContent=allowed.length===2?'Both remaining cases allow question '+endpoints[0]+'. Further readings would be unnecessary for this goal.':'The possible endpoints are settled. '+(endpoints.length===2?'Either endpoint works.':'Only question '+endpoints[0]+' works as the endpoint.');
+  if(solution.verified)$('plan').textContent+=' A partner is now certified.'
+ }
+}
+function step(){
+ if(!action)return;
+ let v=mode===2?history.filter(x=>(x&3585)===1).length:mode===3?signed(action):+(signed(action)>0);
+ log.push({g:action,v});update()
+}
+function setup(m){
+ mode=m;log=[];
+ $('outside').disabled=m!==3;
+ if(m!==3&&$('which').selectedIndex===3)$('which').selectedIndex=2;
+ ids.forEach((id,i)=>$(id).setAttribute('aria-pressed',m===i));
+ let rows=D.tables[$('which').selectedIndex].map(s=>parseInt(s,2));
+ history=rows.flatMap(x=>[x,...range(12).map(i=>x^(1<<(12-i)))]);
+ $('start').textContent=['The task is to select one guaranteed group.','The task is to name every useful group.','Take one four-question cell to recover the entire list.','Now we must verify that a matching partner exists.'][m]+' All archives start with the same 78 counts.';
+ update()
+}
+ids.forEach((id,i)=>$(id).onclick=()=>setup(i));
+$('which').onchange=()=>setup(mode);$('step').onclick=step;$('reset').onclick=()=>setup(mode);
+$('junk').onclick=()=>{const g=[1,2,12];log.push({g,v:+(signed(g)>0),junk:true});update()};
+$('middle').innerHTML=mid.map(j=>'<span class="pill">'+j+' or '+(j+1)+'</span>').join('');
+setup(0);
+</script></body></html>

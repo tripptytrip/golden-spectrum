@@ -1,6 +1,14 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs79/selection.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs80/evidence.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 23 December 2026 · [v0.25.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.25.0) · When should a network ask?
+
+[GS80](gs80/README.md) trains four threshold units at orders four and five. Given the 48-condition example from GS79, a single bit of a triple count settles which six-way group to use. To identify all useful groups, the same weights sometimes request a second bit.
+
+* [Three possible families](gs80/evidence.pdf#page=4) exhaust the matched problems consistent with the target single and pair counts. [Exactly ten of 220 triples](gs80/data/triples.csv) are optimal first queries. One four-way cell can identify the family in a single numeric request.
+* [Tests](gs80/data/score.txt) cover 8,688 decisions at orders six through eight. The [interventions](gs80/data/controls.txt) change feedback and the supplied goal.
+* Verifying that a partner exists using triples costs ten measurements in the worst case. The [twenty counterexamples](gs80/data/counterexamples.json) give sharp lower bounds. What remains reliable when reports are missing from a calibration sweep?
 
 ## 23 December 2026 · [v0.24.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.24.0) · One group out of 924
 
