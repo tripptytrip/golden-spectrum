@@ -23,6 +23,7 @@ Each predictions file was written, its SHA-256 appended to a ledger, and both co
 | Own decoder on the masked tables of GS60 | `gs60-decoder/predictions.md` | d91ad7a 2026-12-23 08:16 | `gs60-decoder/results.md` | 3232368 2026-12-23 08:31 | 3232368 2026-12-23 08:31 |
 | Folding, first check | `folds/predictions.md` | c9f56cb 2026-12-23 10:21 | `folds/results.md` | fa1f75e 2026-12-23 10:22 | fa1f75e 2026-12-23 10:22 |
 | Folding: do folds save measurements? | `folds/predictions-saving.md` | 86d5b6c 2026-12-23 10:31 | `folds/results-saving.md` | 6e95c8a 2026-12-23 10:32 | 6e95c8a 2026-12-23 10:32 |
+| Why three members? Two, three and five compared | `members/predictions.md` | 650ab2d 2026-12-23 10:58 | `members/results.md` | dc10790 2026-12-23 11:00 | dc10790 2026-12-23 11:00 |
 
 ## Fingerprint ledger (the lines for the files in this folder)
 
@@ -62,6 +63,8 @@ Each predictions file was written, its SHA-256 appended to a ledger, and both co
 | `89942b4b3e30d9f99ffe51940951b152bfcb646109333df240997c7abe8a999e` | `folds/folds.py` | as here |
 | `cfd2928ebe16d7fd2a72d74610196c87c632bbe96981b20a13470dbb82f9c1ed` | `folds/predictions-saving.md` | as here |
 | `e1321338cb5b65c56b958a6ae755fb3b7687bf6b52f6898250eb628af5211cc0` | `folds/saving.py` | as here |
+| `0c8c6aa009429995762e64f9efdd5fcf3aa8c1ece0799a8b9aa27a3d67021903` | `members/predictions.md` | as here |
+| `815de809d891220c60b7a771af0bf2f7fcae322f0c9ad7bb274ab14b757bd3b0` | `members/members.py` | as here |
 
 ## Differences from the working copies
 

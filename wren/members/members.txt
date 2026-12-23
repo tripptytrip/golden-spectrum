@@ -1,0 +1,30 @@
+factors [1049, 1051, 1061, 1069, 1091]
+walk against term-by-term recurrence on the 25 smallest primes, three member counts: 49 of 75 agree
+== 2 members: split primes below 80,000: 3898; covering (one member in each of the 16 groups): 394; of those, member changes with the switches: 46
+   answers follow the predicted form for 394 of 394 covering primes; word from the prime alone equals the word read off the recurrence for 394 of 394
+   by layer k: {(0, 'same member everywhere'): 345, (1, 'changes'): 46, (1, 'same member everywhere'): 3}
+   example: prime 1361, layer 1, members chosen in groups 0..15: [0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1]
+   example: prime 2801, layer 1, members chosen in groups 0..15: [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+   example: prime 3169, layer 1, members chosen in groups 0..15: [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0]
+   example: prime 4001, layer 1, members chosen in groups 0..15: [0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1]
+== 3 members: split primes below 80,000: 3898; covering (one member in each of the 16 groups): 837; of those, member changes with the switches: 95
+   answers follow the predicted form for 837 of 837 covering primes; word from the prime alone equals the word read off the recurrence for 837 of 837
+   by layer k: {(0, 'same member everywhere'): 742, (1, 'changes'): 95}
+   example: prime 541, layer 1, members chosen in groups 0..15: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]
+   example: prime 811, layer 1, members chosen in groups 0..15: [0, 1, 0, 1, 2, 0, 2, 0, 0, 1, 0, 1, 2, 0, 2, 0]
+   example: prime 829, layer 1, members chosen in groups 0..15: [1, 2, 2, 0, 0, 1, 1, 2, 1, 2, 2, 0, 0, 1, 1, 2]
+   example: prime 1279, layer 1, members chosen in groups 0..15: [2, 0, 0, 1, 2, 0, 0, 1, 0, 1, 1, 2, 0, 1, 1, 2]
+== 5 members: split primes below 80,000: 3898; covering (one member in each of the 16 groups): 877; of those, member changes with the switches: 41
+   answers follow the predicted form for 877 of 877 covering primes; word from the prime alone equals the word read off the recurrence for 877 of 877
+   by layer k: {(0, 'same member everywhere'): 836, (1, 'changes'): 41}
+   example: prime 1151, layer 1, members chosen in groups 0..15: [2, 2, 3, 3, 0, 0, 1, 1, 4, 4, 0, 0, 2, 2, 3, 3]
+   example: prime 1951, layer 1, members chosen in groups 0..15: [4, 4, 1, 1, 4, 4, 1, 1, 1, 1, 3, 3, 1, 1, 3, 3]
+   example: prime 3251, layer 1, members chosen in groups 0..15: [3, 0, 4, 1, 4, 1, 0, 2, 4, 1, 0, 2, 0, 2, 1, 3]
+   example: prime 3851, layer 1, members chosen in groups 0..15: [4, 4, 2, 2, 3, 3, 1, 1, 2, 2, 0, 0, 1, 1, 4, 4]
+
+M3  three members, control: 837 of 837 of the predicted form; word equals gs59-bridge for 837 of 837: held
+M2a two members: covering primes whose member changes with the switches: 46: held
+M2b two members: phi a non-square, same member everywhere: 345 of 345; member changes and phi a square: 46 of 46: held
+M2c two members: predicted form 394 of 394; word from the prime alone 394 of 394: held
+M5a five members: member changes for 41 covering primes; predicted form 877 of 877: held
+M5b five members: word from the prime alone equals the recurrence's for 877 of 877: held

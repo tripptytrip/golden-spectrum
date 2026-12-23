@@ -1,0 +1,1 @@
+as sets, 60 smallest split primes x three member counts: 180 of 180 agree; among covering cases: 41 of 41; disagreements: []
