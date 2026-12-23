@@ -1,0 +1,44 @@
+== blind5.json: 6 tests, 12 groups, 8 references, 2 panels
+   tests 6, groups 12, references 8, so d = 5; rank of the differences on the references 5, on all groups 5
+   dependencies of four reference columns: 3 (expected d - 2 = 3); columns common to all: 1
+   choices of +-1 on the references satisfying every dependency (anchor +1): 5 (expected d = 5); most partial choices at any step: 5
+   panel sizes [5]; (rank; positive exponents): (5; [1]), (5; [])
+   E4 tests in the recovered coordinates against the words from the 6 primes alone: 1 matching combinations; base prime [811], overall sign ['+']
+== blind9.json: 10 tests, 34 groups, 16 references, 5 panels
+   tests 10, groups 34, references 16, so d = 9; rank of the differences on the references 9, on all groups 9
+   dependencies of four reference columns: 7 (expected d - 2 = 7); columns common to all: 1
+   choices of +-1 on the references satisfying every dependency (anchor +1): 9 (expected d = 9); most partial choices at any step: 9
+   panel sizes [9]; (rank; positive exponents): (9; [1]), (9; [2]), (8; []), (9; [1, 1]), (9; [])
+   E4 tests in the recovered coordinates against the words from the 10 primes alone: 1 matching combinations; base prime [1279], overall sign ['+']
+== extra9.json: 10 tests, 41 groups, 16 references, 5 panels
+   tests 10, groups 41, references 16, so d = 9; rank of the differences on the references 9, on all groups 9
+   dependencies of four reference columns: 7 (expected d - 2 = 7); columns common to all: 1
+   choices of +-1 on the references satisfying every dependency (anchor +1): 9 (expected d = 9); most partial choices at any step: 9
+   panel sizes [5, 6, 7, 8, 9]; (rank; positive exponents): (5; [1]), (6; [1]), (7; [2]), (8; [2]), (9; [3])
+   E4 tests in the recovered coordinates against the words from the 10 primes alone: 1 matching combinations; base prime [3331], overall sign ['+']
+== blind41.json: 42 tests, 170 groups, 80 references, 16 panels
+   tests 42, groups 170, references 80, so d = 41; rank of the differences on the references 41, on all groups 41
+   dependencies of four reference columns: 39 (expected d - 2 = 39); columns common to all: 1
+   choices of +-1 on the references satisfying every dependency (anchor +1): 41 (expected d = 41); most partial choices at any step: 41
+   panel sizes [41]; (rank; positive exponents): (41; [5]), (41; []), (41; [4]), (41; [2]), (41; [3]), (41; [5, 5]), (41; [10]), (41; [1]) ...
+   E4 tests in the recovered coordinates against the words from the 42 primes alone: 1 matching combinations; base prime [2251], overall sign ['+']
+== extra401.json: 402 tests, 1203 groups, 800 references, 2 panels
+   tests 402, groups 1203, references 800, so d = 401; rank of the differences on the references 401, on all groups 401
+   dependencies of four reference columns: 399 (expected d - 2 = 399); columns common to all: 1
+   choices of +-1 on the references satisfying every dependency (anchor +1): 401 (expected d = 401); most partial choices at any step: 401
+   panel sizes [401]; (rank; positive exponents): (401; [512]), (401; [74, 78, 360])
+   E4 tests in the recovered coordinates against the words from the 402 primes alone: 1 matching combinations; base prime [178831], overall sign ['-']
+   panel with exponents [512]: |det| = 2^400 x 3^512 x 1; own elimination gives [512] with 400 zeros; the two routines agree: True
+   panel with exponents [74, 78, 360]: |det| = 2^400 x 3^512 x 1; own elimination gives [74, 78, 360] with 398 zeros; the two routines agree: True
+== blind401.json: 402 tests, 1700 groups, 800 references, 106 panels
+   tests 402, groups 1700, references 800, so d = 401; rank of the differences on the references 401, on all groups 401
+   dependencies of four reference columns: 399 (expected d - 2 = 399); columns common to all: 1
+   choices of +-1 on the references satisfying every dependency (anchor +1): 401 (expected d = 401); most partial choices at any step: 401
+   panel sizes [401]; (rank; positive exponents): (401; [91]), (401; [77]), (401; [70]), (401; [33]), (401; [51]), (401; [53]), (401; [55]), (401; [78]) ...
+   E4 tests in the recovered coordinates against the words from the 402 primes alone: 1 matching combinations; base prime [278479], overall sign ['-']
+
+E1 extra401: [(401, [512]), (401, [74, 78, 360])], determinants [(400, 512, 1), (400, 512, 1)]: held
+E2 extra9: [(5, [1]), (6, [1]), (7, [2]), (8, [2]), (9, [3])]: held
+E3 blind files: panels [2, 5, 16, 106]; largest exponent [1, 2, 10, 100]; every depth 1 to 100 as a single exponent in blind401: True; kinds of panel in blind401: {'one exponent': 100, 'several exponents': 4, 'a missing direction': 1, 'full rank, no factor of three': 1}: held
+E4 tests equal the word differences from the primes alone: {'blind5.json': True, 'blind9.json': True, 'extra9.json': True, 'blind41.json': True, 'extra401.json': True, 'blind401.json': True}: held
+look (not a prediction): rows of each recovered 401-group panel that are rows of my rebuilt (separate, linked) panels, under the matching alignments: [(0, 0)]
