@@ -9,7 +9,8 @@ The eleven folders include source, saved observations, checksums, papers and off
 * The [missing-corner theorem](gs64/missing.pdf#page=5) is a rank argument. [The census](gs64/corners64.py) independently checks the equivalence on all 912 legal settings. [The nine series](gs64/panels64.py) verify one representative per profile at every depth through 833 using the GS62 fixed groups.
 * [The paths](gs64/path.py) use a new set of fixed groups. The general construction changes one sign in the same row at each step. The [direct determinant checks](gs64/data/audit.txt) are samples. The [exact matrix replay](gs64/replay.sh) checks every supplied panel via its cofactor sum and local minors.
 * Full mode regenerates two scrambled tables from the GS62 primes, recovers the sign columns from the masked answers and checks each member choice against the recurrence. Both experiments share references and testing primes. The observations check the constructed examples. There is no frequency estimate for naturally selected panels.
-* [Ten Lean declarations](gs64/lean/Missing.lean) cover scalar implications and the geometric series, with a [dependency audit](gs64/lean/checks.txt). Linear independence, the matrix construction and the complete argument require review.
+* With place values 4, 6, 7, 8, the [independent enumeration](gs64/alternate.py) verifies the [second proof](gs64/missing.pdf#page=11) on all 48 legal settings. This checks the seven columns alone. It does not supply a depth-834 example.
+* [Eleven Lean declarations](gs64/lean/Missing.lean) cover scalar implications and the geometric series, with a [dependency audit](gs64/lean/checks.txt). Linear independence, the matrix construction and the complete argument require review.
 
 ## GS63 proof and verification
 

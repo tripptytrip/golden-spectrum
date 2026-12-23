@@ -32,6 +32,17 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),assert=requi
     assert.equal(await page.locator('#flips b.on').count(),i);
     assert((await page.textContent('#equation')).endsWith('= '+3**i));
    }
+   assert(await page.evaluate(()=>{
+    const seen=new Set();
+    for(const sign of [1,-1])for(let i=0;i<24;i++){
+      get('permutation').value=i;alternate(sign);
+      const digits=[...get('altDigits').children].map(b=>+b.textContent);
+      if(!digits.every(x=>[0,4,6,7,8,10,11,12,13,14,15,17,18,19,21,25].includes(x)))return false;
+      if(!get('altFormula').textContent.endsWith(sign===1?'= 16':'= 9'))return false;
+      seen.add(digits.join(','));
+    }
+    return seen.size===48;
+   }));
    await page.locator('summary').click();
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    console.log('Examples, series, path and full integer passed at',width);

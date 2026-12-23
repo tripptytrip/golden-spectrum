@@ -12,13 +12,14 @@ esac
 sha256sum -c plan.sha256
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
-for pair in corners64:corners panels64:panels path:paths; do
+for pair in corners64:corners alternate:alternate panels64:panels path:paths; do
     code=${pair%:*}
     output=${pair#*:}.txt
     python3 "$code.py" > "$tmp/$output"
     cmp "data/$output" "$tmp/$output"
 done
 head -1 "$tmp/corners.txt"
+tail -2 "$tmp/alternate.txt"
 head -5 "$tmp/panels.txt"
 tail -1 "$tmp/panels.txt"
 tail -2 "$tmp/paths.txt"

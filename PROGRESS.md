@@ -10,7 +10,7 @@
 * The [nine series](gs64/data/panels.txt) contain 7,506 panels at the GS62 fixed groups. The [search](gs64/search.py) regenerated all nine files. The replay verifies integer certificates without running the search.
 * The [one-sign construction](gs64/missing.pdf#page=9) gives paths of arbitrary length as the switch count increases. All 912 legal local quadruples work. The two 401-switch experiments reuse the same 402 testing primes. We checked the [nine series](gs64/data/observed.txt) and the [new paths](gs64/data/observed-paths.txt) against the recurrence separately.
 
-The proof uses the place values 1, 2, 4, 8. The remaining candidate in GS63 uses 4, 6, 7, 8. What replaces the boundary rule for those weights?
+A [second proof](gs64/missing.pdf#page=11) handles the remaining candidate in GS63. With place values 4, 6, 7, 8, the missing corner can only be 9 or 16 and the other four weights must be 1, 2, 3, 5. The 24 settings at 16 give the same unresolved targets for depth 834.
 
 ## 23 December 2026 · [v0.8.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.8.0) · Seven switches, eight weights
 

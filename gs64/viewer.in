@@ -51,12 +51,19 @@ details{margin-top:8px;font-size:.85rem}summary{cursor:pointer;text-decoration:u
 footer{font-size:.83rem;margin-top:22px;border:0;border-top:1px solid var(--line);flex-wrap:wrap}a{color:var(--green)}
 @media(max-width:800px){.sheet,.path{grid-template-columns:1fr}.sheet{margin-top:16px}.path{gap:15px}section{padding:18px}#cube{max-height:248px}#mode{min-height:0}}
 @media(max-width:440px){main,header,footer{width:calc(100% - 22px)}section{padding:14px}.sheet{gap:12px;margin-bottom:12px}#cube{max-height:218px}.lead{font-size:1rem}button,select{padding:5px;font-size:.85rem}.digits b{width:27px}.weight{font-size:.86rem}.digits{gap:4px}header{font-size:.66rem}#flips{gap:8px}#flips span{gap:4px}#proof{font-size:.82rem}h2{font-size:1.63rem}}
+#alternate{margin-top:18px}
+#orientation{display:flex;gap:7px;margin-bottom:8px}
+#orientation button{flex:1}
+#altDigits{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;margin-top:11px}
+#altDigits b{font-size:1rem;line-height:2;border-radius:5px;background:var(--pale)}
+#altFormula{margin-top:9px;text-align:center;font-weight:640}
+#alternate select{margin-bottom:4px}
 </style></head>
 <body>
 <header><span>Golden Spectrum</span><span>Study 64 &nbsp; / &nbsp; Geometry</span></header>
 <main>
 <h1>The missing corner</h1>
-<p class="lead">Seven switches give us seven digits. Extend their rule to the eighth corner of the cube. At the two extremes, the eight weights have to be exactly 1 through 8.</p>
+<p class="lead">In the binary construction, seven switches give us seven digits. Extend their rule to the eighth corner of the cube. At the two extremes, the eight weights have to be exactly 1 through 8.</p>
 <div class="sheet">
 <section>
 <p class="eyebrow">01 &nbsp; / &nbsp; Local geometry</p>
@@ -89,6 +96,17 @@ footer{font-size:.83rem;margin-top:22px;border:0;border-top:1px solid var(--line
 <div><div id="steps" role="group" aria-label="Choose depth in the 20-switch example"><button>Depth 0</button><button>Depth 1</button><button>Depth 2</button><button>Depth 3</button></div>
 <div id="flips"></div><div id="equation" role="status"></div></div>
 </section>
+<section class="path" id="alternate">
+<div><p class="eyebrow">04 &nbsp; / &nbsp; The alternative at 834</p>
+<h2>What if the place values change?</h2>
+<p class="sub">With 4, 6, 7 and 8, all 48 legal settings force the remaining weights 1, 2, 3 and 5. Try each order in either orientation. The seven digits below follow the order a, b, c, v, a + b − v, a + c − v, b + c − v.</p>
+<p class="sub" style="margin-top:9px">Only the 24 settings with h = 16 survive the earlier bounds for depth 834. No complete 834 panel is known.</p></div>
+<div>
+<div id="orientation"><button id="positive">h = 16</button><button id="reflected">h = 9</button></div>
+<label for="permutation">Order of the four signed coefficients</label>
+<select id="permutation"></select>
+<div id="altDigits"></div><p id="altFormula" role="status"></p>
+</div></section>
 </main>
 <footer><span>GS64 · AI-assisted working paper for review</span><a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.9.0/gs64/missing.pdf">Read the proof ↗</a></footer>
 <script>
@@ -157,5 +175,26 @@ function step(e){
  get('equation').textContent='27'+[2,6,18].slice(e).map(x=>' − '+x).join('')+' = '+3**e;
 }
 stepButtons.forEach((b,i)=>b.onclick=()=>step(i));
-show(8,833);step(0);
+function arrangements(xs){
+ return xs.length?xs.flatMap(x=>arrangements(xs.filter(y=>x!==y)).map(p=>[x,...p])):[[]];
+}
+const orders=arrangements([-2,1,3,5]);
+let direction=1;
+function alternate(d){
+ direction=d;
+ const i=+get('permutation').value||0;
+ get('positive').setAttribute('aria-pressed',d===1);
+ get('reflected').setAttribute('aria-pressed',d===-1);
+ get('permutation').innerHTML=orders.map((t,j)=>'<option value="'+j+'">'+t.map(x=>minus(d*x)).join(' · ')+'</option>').join('');
+ get('permutation').value=i;
+ const [r,x,y,z]=orders[i].map(v=>d*v);
+ const v=(25+r-x-y-z)/2,a=v+x,b=v+y,c=v+z;
+ const digits=[a,b,c,v,a+b-v,a+c-v,b+c-v];
+ get('altDigits').innerHTML=digits.map(n=>'<b>'+n+'</b>').join('');
+ get('altFormula').textContent='h = '+a+' + '+b+' + '+c+' − 2 × '+v+' = '+(a+b+c-2*v);
+}
+get('positive').onclick=()=>alternate(1);
+get('reflected').onclick=()=>alternate(-1);
+get('permutation').onchange=()=>alternate(direction);
+show(8,833);step(0);alternate(1);
 </script></body></html>

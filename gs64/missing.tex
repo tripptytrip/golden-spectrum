@@ -76,7 +76,7 @@ Depth & $a$ & $b$ & $c$ & $v$ & $h$ & Other absolute weights\\\midrule
 \topic{What depth can tell us}
 For the two earlier constructions a large $h$ makes the special positions contribute more to the desired positive determinant sum. The top 24 choices in each case have $h=18$. Yet any of the nine possible absolute profiles can occur at every depth from 0 through 833 on the very same 397 groups of GS62. We supply all 7,506 panels.
 
-A separate construction keeps the special columns unchanged and increases depth by one with each single sign change. Its length is arbitrary if we may increase the number of switches.
+A separate construction keeps the special columns unchanged and increases depth by one with each single sign change. Its length is arbitrary if we may increase the number of switches. For the alternative place values $4,6,7,8$, pages 11 and 12 prove that full local rank always forces the eight weights.
 
 \remark{AI-assisted working paper for independent review. The one-sign construction and the ordering of the determinant contributions were exploratory. Depth 834 remains open.}
 
@@ -323,7 +323,56 @@ Depth & $X_0$ & $X_1$ & $X_2$ & Sum & Calculation\\\midrule
 \end{center}
 At $E=130$ the order is 401. All 912 paths together give 119,472 distinct panels and 118,560 sign changes. These fixed groups differ from those of GS62.
 
-\startpage{11 \quad CHECKS AND INTERPRETATION}{What the repeated weights tell us}
+
+\startpage{11 \quad THE OTHER FOUR WEIGHTS}{The 834 candidate forces all eight}
+The remaining candidate for 834 in \old{63}{structure} uses place values $\beta=(4,6,7,8)$. These give 16 distinct subset sums
+\[
+             \D=\{0,4,6,7,8,10,11,12,13,14,15,17,18,19,21,25\}.
+\]
+Keep the seven-column form of page 2 and require all seven digits to lie in $\D$, with the four new bits of each column given by its unique expansion. Require rank seven as before. These are the only assumptions.
+
+\lead{\textbf{Second theorem.} Every such setting uses all eight weights exactly once. The missing value is either 16 or 9. Up to permutation and a common sign on the fixed coefficients, $t=(-2,1,3,5)$. There are exactly 48 settings. No target determinant or large fixed matrix is used.}
+
+\topic{One even coefficient}
+Page 3 holds with 25 replacing 15. Thus $\sum t_i=2h-25$ is odd, and the oriented digit is $d_D=L+\sum_{i\in D}t_i$ with $L=25-h$. At least one $t_i$ is even. For this $i$, compare $D=\{j\}$ and $\{i,j\}$ for each $j\ne i$ as on page 4. Their digit difference is $t_i$. The three independent column differences must give three different changes of the four bits, since the upper changes coincide.
+
+The bit of weight seven cannot change in an even difference. The following counts follow by listing $4x+6y+8z$ for $x,y,z\in\{-1,0,1\}$. Negative values have the same counts as positive ones.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+Difference & 0&2&4&6&8&10&12&14&16&18\\
+Ways & 1&3&2&2&1&2&1&1&0&1\\\bottomrule
+\end{tabular}
+\end{center}
+Only $2$ and $-2$ have three ways. The distinctness proof on page 4 uses just uniqueness of the bit expansion. Thus there are at most two even coefficients. Their count is odd, so there is exactly one. Complement all four bottom rows if needed to take $t_i=-2$.
+
+\remark{In particular, the apparently larger freedom to choose nonconsecutive digits gives a much narrower range of local relations than the ordinary binary digits.}
+
+\startpage{12 \quad THE THREE DIFFERENCES}{Eight triples leave a single possibility}
+Put $x_j=L+t_j$ for $j\ne i$. The other three coefficients are odd, so the three $x_j$ have the same parity. Each of $x_j$ and $x_j-2$ must belong to $\D$. Their bit changes must use each row of this table once. We record bits of $x_j$ minus bits of $x_j-2$ in increasing weight order.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+Bit difference & Even $x_j$ & Odd $x_j$\\\midrule
+$(-1,1,0,0)$ & 6 or 14 & 13 or 21\\
+$(0,-1,0,1)$ & 8 or 12 & 15 or 19\\
+$(1,1,0,-1)$ & 10 & 17\\\bottomrule
+\end{tabular}
+\end{center}
+
+Since $\sum t_i=25-2L$ and the even coefficient is $-2$, the three selected numbers sum to $27+L$. The remaining singleton digit $L-2$ must also belong to $\D$. The eight possible triples therefore give a short final test.
+\begin{center}
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}\toprule
+Even triple & $L$ & $L-2$ & Odd triple & $L$ & $L-2$\\\midrule
+$6,8,10$ & $-3$ & $-5$ & $13,15,17$ & 18 & 16\\
+$6,12,10$ & 1 & $-1$ & $13,19,17$ & 22 & 20\\
+$14,8,10$ & 5 & 3 & $21,15,17$ & 26 & 24\\
+$\mathbf{14,12,10}$ & \textbf{9} & \textbf{7} & $21,19,17$ & 30 & 28\\\bottomrule
+\end{tabular}
+\end{center}
+Only 7 is allowed in the singleton column. Subtracting $L=9$ from $14,12,10$ gives $5,3,1$. We have $h=16$ in this orientation and $h=9$ in the other. The example $(a,b,c,v)=(8,10,12,7)$ has residual minors $(-4,-6,-7,-8)$. Permutation and reflection work as on page 5, giving all 48 settings.
+
+\lead{Thus the role change seen in GS63 is already forced on seven switches. The 24 settings at $h=16$ are precisely the orientation retained by the GS63 bounds. Solving any of the 24 remaining global equations would require an additional argument.}
+
+\startpage{13 \quad CHECKS AND INTERPRETATION}{What the repeated weights tell us}
 \topic{Two checks against prime observations}
 We reused the 401 catalogue factors, 402 testing primes and 800 reference groups of GS62. Each prime selects one of three recurrence sequences per measured group. For the exact measurement rule see \old{62}{through}, pages 2 and 7. We regenerated the choices on the unions of the groups used here. The GS59 decoder received the references and the masked answers, without the panel memberships. After allowing sign changes and a permutation of the switches, all 401 recovered columns agreed in each experiment.
 \begin{center}
@@ -338,10 +387,10 @@ Measured groups include the references. All decisions were checked against the r
 \topic{How to check the results}
 \code{bash replay.sh --quick} repeats the local census, ordering comparisons, 7,506 digit sums and the path checks. The full replay also calibrates the two tables and verifies the recurrence decisions. The optional \code{audit.py} uses direct sign determinants and ranks for 36 panels in the first family, eight earlier 832 panels and 27 examples of the one-sign rule.
 
-Ten supporting Lean declarations cover the scalar identities, the final boundary argument, the contribution comparison and the path arithmetic. They leave the rank arguments, full proofs and finite calculations for review. The local plan preceded the new enumeration. The search and its successes give no probability law for naturally chosen panels.
+Eleven supporting Lean declarations cover scalar identities, the final boundary argument, the contribution comparison, the path arithmetic and the eight-triple test. They leave the rank arguments, full proofs and finite calculations for review. The local plan preceded the new enumeration. The search and its successes give no probability law for naturally chosen panels.
 
 \topic{What remains open}
-The missing value explains the local weights for binary additions of weights $1,2,4,8$. Their maximum depth on the GS62 fixed groups is 833. The candidate at 834 would use $4,6,7,8$, so the binary missing-corner theorem does not decide it. The 24 targets in \old{63}{structure} remain open.
+The missing value explains the local weights for binary additions of weights $1,2,4,8$. Their maximum depth on the GS62 fixed groups is 833. Pages 11 and 12 prove the local rule for the other place values $4,6,7,8$. The 24 targets in \old{63}{structure} remain open.
 
 \lead{The value 18 now has two descriptions within the sign geometry. It is both the upper missing value and half the sum of the eight weights at equality. A connection with the multiplier 18 of the original recurrence would need a further argument.}
 \end{document}

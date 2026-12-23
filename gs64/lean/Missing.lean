@@ -68,6 +68,18 @@ theorem pathValue (E e : ℕ) :
   rw [prefixSum, prefixSum]
   ring
 
+theorem alternateTriple (x y z L : ℤ)
+    (choices :
+        ((x = 6 ∨ x = 14) ∧ (y = 8 ∨ y = 12) ∧ z = 10) ∨
+        ((x = 13 ∨ x = 21) ∧ (y = 15 ∨ y = 19) ∧ z = 17))
+    (sum : x+y+z = 27+L)
+    (digit : ∃ a b c d : ℤ,
+       (a=0 ∨ a=1) ∧ (b=0 ∨ b=1) ∧ (c=0 ∨ c=1) ∧ (d=0 ∨ d=1) ∧
+       L-2 = 4*a+6*b+7*c+8*d) :
+    L = 9 ∧ x-L = 5 ∧ y-L = 3 ∧ z-L = 1 := by
+  obtain ⟨a,b,c,d,ha,hb,hc,hd,hdigit⟩ := digit
+  omega
+
 end Golden.Missing
 #print axioms Golden.Missing.reflect
 #print axioms Golden.Missing.coefficientSum
@@ -79,3 +91,4 @@ end Golden.Missing
 #print axioms Golden.Missing.flip
 #print axioms Golden.Missing.prefixSum
 #print axioms Golden.Missing.pathValue
+#print axioms Golden.Missing.alternateTriple

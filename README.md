@@ -2,7 +2,7 @@
 
 ## GS64 · The missing corner
 
-**Why did the same eight weights appear at depths 545, 831 and 833?** Seven special digits fit seven corners of a cube. Extend the rule to the eighth corner. Exactly two values force the weights 1 through 8.
+**Why did the same eight weights appear at depths 545, 831 and 833?** Seven special digits fit seven corners of a cube. Extend the rule to the eighth corner. With binary place values, exactly two values of that corner force the weights 1 through 8.
 
 [**Read the proof**](gs64/missing.pdf) · [**Explore the missing corner**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.9.0/explore.html) · [Reproduce the results](gs64/README.md#reproduce) · [Progress](PROGRESS.md) · [Latest release](https://github.com/tripptytrip/golden-spectrum/releases/latest)
 
@@ -17,10 +17,11 @@ Start with the digit v and move to three neighbours a, b and c. Give parallel ed
 
 The [short proof](gs64/missing.pdf#page=4) uses linear independence. The [earlier determinant sums](gs64/missing.pdf#page=6) also explain why the 24 positive endpoint choices contribute the most in both fixed matrices.
 
+* **Change the place values.** With 4, 6, 7, 8, [all 48 full-rank settings](gs64/missing.pdf#page=11) force the other four weights to be 1, 2, 3, 5. The missing corner is either 9 or 16. Only 16 survives the GS63 bounds for depth 834 with its fixed groups.
 * **Hold the geometry fixed.** With the GS62 fixed groups, [all nine profiles work at every depth from 0 to 833](gs64/data/panels.txt). Each series keeps the seven special columns unchanged.
 * **Change one sign at a time.** On a different set of groups, [one sign change per step](gs64/missing.pdf#page=9) carries the depth from zero to any prescribed E using 11 + 3E switches. The 401-switch example gives [912 paths through 130](gs64/data/paths.txt).
 
-> **Research status** · AI-assisted working paper for independent review. The recurrence also has multiplier 18. No link between that multiplier and the missing value is proved. The depth-834 case still requires different place values.
+> **Research status** · AI-assisted working paper for independent review. The recurrence also has multiplier 18. No link between that multiplier and the missing value is proved. Depth 834 remains open.
 
 ## GS63 · Seven switches, eight weights
 
