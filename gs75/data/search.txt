@@ -1,0 +1,1 @@
+starts 21653 nodes 390593 masks 30466254 citations 3225121 distinct rivals 21995

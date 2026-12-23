@@ -1,6 +1,14 @@
 # Golden Spectrum progress
 
-[Project overview](README.md) · [Current paper](gs74/geometry.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+[Project overview](README.md) · [Current paper](gs75/minimum.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
+
+## 23 December 2026 · [v0.20.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.20.0) · How few answers fix a plane?
+
+[GS75](gs75/README.md) returns to the first GS74 example. Twenty successes determine the thirteen lines on the named points, with all 124 other visible entries unknown. The [hand proof](gs75/minimum.pdf#page=3) uses six partially specified tests. A [separate verifier](gs75/verify.cpp) checks that even nineteen arbitrarily placed successes and failures cannot force this geometry.
+
+* [Finishing one test at a time](gs75/minimum.pdf#page=10) costs 54 questions in the worst case. The exported reader takes 49 on the original grid. With unrestricted interleaving the worst-case minimum lies [between 30 and 54](gs75/minimum.pdf#page=12).
+* [A general intersection argument](gs75/minimum.pdf#page=5) gives 96 fixed positions for a guarantee, or 140 surviving answers under arbitrary erasure. The two missing objects may be incident or nonincident.
+* [Both recurrence examples](gs75/data/models.txt) realise the required omission types. With a complete twelve-label roster, [two successes in one column](gs75/minimum.pdf#page=13) suffice to determine the field and dimension using GS74.
 
 ## 23 December 2026 · [v0.19.0](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.19.0) · Can we recover the geometry?
 

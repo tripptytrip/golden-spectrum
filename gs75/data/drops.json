@@ -1,0 +1,407 @@
+{
+  "clues": {
+    "3": "BDI",
+    "4": "CDE",
+    "7": "BKL",
+    "8": "FHK",
+    "11": "EGJL",
+    "12": "ABFG"
+  },
+  "drop": {
+    "B3": {
+      "count": 12,
+      "line": "DGIK",
+      "lines": [
+        "ABFG",
+        "ACIJ",
+        "ADHL",
+        "AEKM",
+        "BCKL",
+        "BDJM",
+        "BEHI",
+        "CDEF",
+        "CGHM",
+        "DGIK",
+        "EGJL",
+        "FHJK",
+        "FILM"
+      ]
+    },
+    "D3": {
+      "count": 10,
+      "line": "BEHI",
+      "lines": [
+        "ABFG",
+        "ACIJ",
+        "ADHL",
+        "AEKM",
+        "BCKL",
+        "BDJM",
+        "BEHI",
+        "CDEF",
+        "CGHM",
+        "DGIK",
+        "EGJL",
+        "FHJK",
+        "FILM"
+      ]
+    },
+    "I3": {
+      "count": 4,
+      "line": "BDJM",
+      "lines": [
+        "ABFG",
+        "ACIJ",
+        "ADHL",
+        "AEKM",
+        "BCKL",
+        "BDJM",
+        "BEHI",
+        "CDEF",
+        "CGHM",
+        "DGIK",
+        "EGJL",
+        "FHJK",
+        "FILM"
+      ]
+    },
+    "C4": {
+      "count": 4,
+      "line": "ADEK",
+      "lines": [
+        "ABFG",
+        "ACJM",
+        "ADEK",
+        "AHIL",
+        "BCKL",
+        "BDIJ",
+        "BEHM",
+        "CDGH",
+        "CEFI",
+        "DFLM",
+        "EGJL",
+        "FHJK",
+        "GIKM"
+      ]
+    },
+    "D4": {
+      "count": 8,
+      "line": "ACEM",
+      "lines": [
+        "ABFG",
+        "ACEM",
+        "ADHL",
+        "AIJK",
+        "BCKL",
+        "BDEI",
+        "BHJM",
+        "CDFJ",
+        "CGHI",
+        "DGKM",
+        "EFHK",
+        "EGJL",
+        "FILM"
+      ]
+    },
+    "E4": {
+      "count": 8,
+      "line": "CDFJ",
+      "lines": [
+        "ABFG",
+        "ACEM",
+        "ADHL",
+        "AIJK",
+        "BCKL",
+        "BDEI",
+        "BHJM",
+        "CDFJ",
+        "CGHI",
+        "DGKM",
+        "EFHK",
+        "EGJL",
+        "FILM"
+      ]
+    },
+    "B7": {
+      "count": 2,
+      "line": "ADKL",
+      "lines": [
+        "ABFG",
+        "ACJM",
+        "ADKL",
+        "AEHI",
+        "BCHL",
+        "BDIJ",
+        "BEKM",
+        "CDEF",
+        "CGIK",
+        "DGHM",
+        "EGJL",
+        "FHJK",
+        "FILM"
+      ]
+    },
+    "K7": {
+      "count": 2,
+      "line": "BCHL",
+      "lines": [
+        "ABFG",
+        "ACJM",
+        "ADKL",
+        "AEHI",
+        "BCHL",
+        "BDIJ",
+        "BEKM",
+        "CDEF",
+        "CGIK",
+        "DGHM",
+        "EGJL",
+        "FHJK",
+        "FILM"
+      ]
+    },
+    "L7": {
+      "count": 4,
+      "line": "BEKM",
+      "lines": [
+        "ABFG",
+        "ACJM",
+        "ADKL",
+        "AEHI",
+        "BCHL",
+        "BDIJ",
+        "BEKM",
+        "CDEF",
+        "CGIK",
+        "DGHM",
+        "EGJL",
+        "FHJK",
+        "FILM"
+      ]
+    },
+    "F8": {
+      "count": 4,
+      "line": "AHJK",
+      "lines": [
+        "ABFG",
+        "ACDE",
+        "AHJK",
+        "AILM",
+        "BCKL",
+        "BDIJ",
+        "BEHM",
+        "CFJM",
+        "CGHI",
+        "DFHL",
+        "DGKM",
+        "EFIK",
+        "EGJL"
+      ]
+    },
+    "H8": {
+      "count": 4,
+      "line": "EFIK",
+      "lines": [
+        "ABFG",
+        "ACDE",
+        "AHJK",
+        "AILM",
+        "BCKL",
+        "BDIJ",
+        "BEHM",
+        "CFJM",
+        "CGHI",
+        "DFHL",
+        "DGKM",
+        "EFIK",
+        "EGJL"
+      ]
+    },
+    "K8": {
+      "count": 4,
+      "line": "DFHL",
+      "lines": [
+        "ABFG",
+        "ACDE",
+        "AHJK",
+        "AILM",
+        "BCKL",
+        "BDIJ",
+        "BEHM",
+        "CFJM",
+        "CGHI",
+        "DFHL",
+        "DGKM",
+        "EFIK",
+        "EGJL"
+      ]
+    },
+    "E11": {
+      "count": 12,
+      "line": "CGJL",
+      "lines": [
+        "ABFG",
+        "ACIK",
+        "ADHL",
+        "AEJM",
+        "BCHM",
+        "BDIJ",
+        "BEKL",
+        "CDEF",
+        "CGJL",
+        "DGKM",
+        "EGHI",
+        "FHJK",
+        "FILM"
+      ]
+    },
+    "G11": {
+      "count": 4,
+      "line": "AEJL",
+      "lines": [
+        "ABFG",
+        "ACHI",
+        "ADKM",
+        "AEJL",
+        "BCKL",
+        "BDIJ",
+        "BEHM",
+        "CDEF",
+        "CGJM",
+        "DGHL",
+        "EGIK",
+        "FHJK",
+        "FILM"
+      ]
+    },
+    "J11": {
+      "count": 8,
+      "line": "EGHL",
+      "lines": [
+        "ABFG",
+        "ACHM",
+        "ADJL",
+        "AEIK",
+        "BCKL",
+        "BDHI",
+        "BEJM",
+        "CDEF",
+        "CGIJ",
+        "DGKM",
+        "EGHL",
+        "FHJK",
+        "FILM"
+      ]
+    },
+    "L11": {
+      "count": 11,
+      "line": "EGIJ",
+      "lines": [
+        "ABFG",
+        "ACIK",
+        "ADJL",
+        "AEHM",
+        "BCJM",
+        "BDHI",
+        "BEKL",
+        "CDEF",
+        "CGHL",
+        "DGKM",
+        "EGIJ",
+        "FHJK",
+        "FILM"
+      ]
+    },
+    "A12": {
+      "count": 4,
+      "line": "BFGM",
+      "lines": [
+        "ABEH",
+        "ACJM",
+        "ADGK",
+        "AFIL",
+        "BCKL",
+        "BDIJ",
+        "BFGM",
+        "CDEF",
+        "CGHI",
+        "DHLM",
+        "EGJL",
+        "EIKM",
+        "FHJK"
+      ]
+    },
+    "B12": {
+      "count": 2,
+      "line": "ADFG",
+      "lines": [
+        "ABKL",
+        "ACJM",
+        "ADFG",
+        "AEHI",
+        "BCGH",
+        "BDIJ",
+        "BEFM",
+        "CDEK",
+        "CFIL",
+        "DHLM",
+        "EGJL",
+        "FHJK",
+        "GIKM"
+      ]
+    },
+    "F12": {
+      "count": 2,
+      "line": "ABGH",
+      "lines": [
+        "ABGH",
+        "ACJM",
+        "ADFL",
+        "AEIK",
+        "BCKL",
+        "BDIJ",
+        "BEFM",
+        "CDEH",
+        "CFGI",
+        "DGKM",
+        "EGJL",
+        "FHJK",
+        "HILM"
+      ]
+    },
+    "G12": {
+      "count": 6,
+      "line": "ABFJ",
+      "lines": [
+        "ABFJ",
+        "ACGM",
+        "ADHL",
+        "AEIK",
+        "BCKL",
+        "BDGI",
+        "BEHM",
+        "CDEF",
+        "CHIJ",
+        "DJKM",
+        "EGJL",
+        "FGHK",
+        "FILM"
+      ]
+    }
+  },
+  "lines": [
+    "BEHM",
+    "DGKM",
+    "BDIJ",
+    "CDEF",
+    "ADHL",
+    "CGHI",
+    "BCKL",
+    "FHJK",
+    "FILM",
+    "ACJM",
+    "EGJL",
+    "ABFG",
+    "AEIK"
+  ]
+}

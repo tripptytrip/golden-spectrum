@@ -1,0 +1,3 @@
+1080 {"overflow":0,"initial":49,"shuffles":500,"min":35,"max":53}
+390 {"overflow":0,"initial":49,"shuffles":500,"min":35,"max":53}
+320 {"overflow":0,"initial":49,"shuffles":500,"min":35,"max":53}

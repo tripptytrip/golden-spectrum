@@ -1,8 +1,12 @@
 # Related work and terminology
 
-[Golden Spectrum](README.md) · [GS74 paper](gs74/geometry.pdf) · [GS73 paper](gs73/binary.pdf) · [GS72 paper](gs72/native.pdf) · [GS71 paper](gs71/universal.pdf) · [GS70 paper](gs70/clock.pdf) · [GS69 paper](gs69/balanced.pdf) · [GS68 paper](gs68/directions.pdf) · [GS67 paper](gs67/visible.pdf) · [GS66 paper](gs66/gap.pdf) · [GS65 paper](gs65/hierarchy.pdf) · [GS64 paper](gs64/missing.pdf) · [GS63 paper](gs63/structure.pdf) · [GS62 paper](gs62/through.pdf) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
+[Golden Spectrum](README.md) · [GS75 paper](gs75/minimum.pdf) · [GS74 paper](gs74/geometry.pdf) · [GS73 paper](gs73/binary.pdf) · [GS72 paper](gs72/native.pdf) · [GS71 paper](gs71/universal.pdf) · [GS70 paper](gs70/clock.pdf) · [GS69 paper](gs69/balanced.pdf) · [GS68 paper](gs68/directions.pdf) · [GS67 paper](gs67/visible.pdf) · [GS66 paper](gs66/gap.pdf) · [GS65 paper](gs65/hierarchy.pdf) · [GS64 paper](gs64/missing.pdf) · [GS63 paper](gs63/structure.pdf) · [GS62 paper](gs62/through.pdf) · [GS61 paper](gs61/ceiling.pdf) · [GS60 paper](gs60/concentration.pdf) · [GS59 paper](gs59/depth.pdf) · [GS58 paper](gs58/frequency.pdf) · [GS57 paper](gs57/maximum.pdf) · [GS56 paper](gs56/local.pdf) · [Arithmetic hypothesis](HYPOTHESIS.md)
 
 This is a targeted comparison with established results. A full search for prior work on the combined theorem remains open.
+
+## Defining a plane in GS75
+
+Greenhill and Street, [Smallest defining sets of some small t-designs and relations to the Petersen graph](https://web.maths.unsw.edu.au/~csg/papers/SmallDefiningSets.pdf#page=8), Theorem 4.1, classify the six-block defining sets for the thirteen-point plane. The 234 and 936 cases agree with [our enumeration](gs75/data/counts.txt). Héger and Takáts, [Resolving sets and semi-resolving sets in finite projective planes](https://arxiv.org/abs/1207.5469), give background on separating point signatures. GS75 counts individual signed cells with independently shuffled test names. We make no priority claim for the individual-cell or plane-intersection arguments.
 
 ## Projective reconstruction in GS74
 

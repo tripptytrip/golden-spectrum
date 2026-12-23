@@ -1,0 +1,5 @@
+211101 00111 34 unit hits, hole (1, 2, 0) on omitted line False
+220011 00001 32 unit hits, hole (1, 0, 1) on omitted line True
+Order 2 nonlines 28 tight 28 distinct changes 7
+Order 3 nonlines 702 tight 468 distinct changes 78
+Order 5 nonlines 736250 tight 4650 distinct changes 465

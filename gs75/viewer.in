@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twenty successes · GS75</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:system-ui,sans-serif;color:#123637;background:#f5f4ee;--teal:#006d68;--rust:#a24023;--line:#c8d5ce;--mint:#e3f3ee;--peach:#f8e6da}
+body{margin:0;padding:0 18px 30px}
+main,header,footer{max-width:1070px;margin:auto}
+header,footer{padding:22px 0 15px;display:flex;justify-content:space-between;border-bottom:1px solid #9ab7ae;align-items:center;gap:12px}
+footer{margin-top:26px;border:0;align-items:flex-start}
+p{line-height:1.5;margin:.55em 0}
+small,.meta,footer{font-size:.84rem;line-height:1.5;color:#45635f}
+a{color:#00625c;text-underline-offset:3px}
+.tag,.meta{font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.105em;color:var(--teal)}
+.rust{color:var(--rust)}
+h1,h2{font-weight:500;letter-spacing:-.035em;font-family:Georgia,serif;margin:0;line-height:1.08}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);margin:25px 0 12px}
+h2{font-size:clamp(1.6rem,3.2vw,2.1rem);margin:8px 0 14px}
+.lead{max-width:770px;font-size:1.09rem}
+nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+nav{margin:22px 0 14px}
+button,select{border:1px solid #a6bdb4;background:#fffeff;color:#133b39;font:inherit;cursor:pointer;font-size:.93rem;font-weight:600;min-height:38px;border-radius:7px;padding:7px 13px}
+button:hover,select:hover{border-color:#005c57}
+button[aria-pressed=true]{color:white;background:#075d57;border-color:#075d57}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d58127;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+.box{background:#fffefa;border-radius:15px;padding:22px;border:1px solid var(--line);min-width:0}
+[hidden]{display:none!important}
+.board{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;text-align:center;margin:16px 0}
+.board>*{display:grid;place-items:center;font-size:.88rem;min-height:0;aspect-ratio:1;min-width:0;border-radius:5px;padding:0;font-weight:600}
+.board button{color:white;background:#006b60;border:1px solid #006b60;font-size:1.12rem}
+.board button:hover{background:#a24023;border-color:#a24023}
+.board .off{color:#9a3610;background:#f9e5d3;border:1px dashed #a24023}
+.unknown{background:#eff0ea;color:#99a59b}
+.yes{background:#0b7567;color:white}
+.no{background:#ebe2d7;color:#52351f}
+.ask{outline:2px solid var(--rust);outline-offset:-2px}
+.tiles{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0 16px}
+.tiles b{background:var(--mint);border-radius:7px;padding:5px 8px;font:600 1rem/1.35 ui-monospace,monospace;color:#115450;letter-spacing:.12em}
+.tiles .diff{background:var(--peach);color:#913d22}
+.call{padding:13px 16px;background:var(--mint);border-radius:9px;line-height:1.5;margin:15px 0 6px}
+.alert{background:var(--peach)}
+.key{display:inline-block;height:13px;width:13px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.key+span{margin-right:12px}
+.big{font-family:Georgia,serif;font-size:3rem;color:#005f56;line-height:1.2}
+.split{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+article{font-size:.95rem}
+aside{margin-top:16px}
+aside p{max-width:850px}
+input{width:100%;accent-color:var(--teal);margin:12px 0}
+button:disabled{cursor:default;opacity:.54}
+#picks button{flex:1 0 14%;font-variant-numeric:tabular-nums}
+#tracks .tiles b{font-size:.88rem}
+.scores{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0;line-height:1.4}
+.scores>div{background:#e8f1eb;padding:12px;border-radius:9px}
+.scores strong{display:block;color:#006659;font-size:1.6rem}
+@media(max-width:810px){.grid{grid-template-columns:1fr;gap:10px}.box{padding:15px}body{padding:0 11px 12px}.board{gap:3px;max-width:535px}.scores{grid-template-columns:1fr 1fr}nav button{font-size:.85rem;padding:6px 10px}footer{flex-wrap:wrap}}
+@media(max-width:440px){.box{padding:12px}.board{gap:2px}.board>*{font-size:.76rem;border-radius:3px}.board button{font-size:.95rem}header{padding:15px 0 12px}.meta,.tag{font-size:.67rem}.lead{font-size:1rem}nav{margin:15px 0 11px}.row button{padding:6px 9px;font-size:.86rem}.tiles b{font-size:.9rem}#picks button{flex-basis:13%}.big{font-size:2.35rem}}
+</style>
+<header><span class="tag">Golden Spectrum &nbsp; / &nbsp; 75</span><span class="meta rust">Finite geometry</span></header>
+<main>
+<h1>How few answers fix a plane?</h1>
+<p class="lead">Twelve points and twelve tests are visible. A thirteenth point, M, and one test are missing. Each complete line contains four points. Each pair of points belongs to exactly one line. How much evidence do we need to find all thirteen lines?</p>
+<nav aria-label="Experiment">
+<button data-tab="proof">20 successes</button><button data-tab="play">Ask one by one</button><button data-tab="whole">Whole tests</button>
+</nav>
+<section id="proof" class="grid">
+<div class="box">
+<div class="split"><span class="tag" id="kept"></span><button id="reset">Restore all</button></div>
+<p>Tap a tick to forget that success. Tap another to try a different omission.</p>
+<div id="clues" class="board" aria-label="Known successes"></div>
+<small><i class="key yes"></i><span>Known success</span> <i class="key unknown"></i><span>Unknown</span> <i class="key off" style="border:1px dashed #a24023"></i>Removed</small>
+<div id="explain" class="call" aria-live="polite"></div>
+</div>
+<div class="box" id="result" aria-live="polite"></div>
+</section>
+<section id="play" class="grid" hidden>
+<div class="box">
+<div class="split"><span class="tag" id="step"></span><div class="row"><button id="shuffle">Shuffle</button><button id="hard">Worst case</button><button id="base">Original</button></div></div>
+<div id="reader" class="board" aria-label="Adaptive questions"></div>
+<small><i class="key yes"></i><span>Yes</span> <i class="key no"></i><span>No</span> <i class="key unknown"></i>Unasked</small>
+<input type="range" id="time" min="0" max="54" value="0" aria-label="Question number">
+<div class="row"><button id="start">Restart</button><button id="back">Back</button><button id="next">Ask next</button><button id="end">Finish</button></div>
+</div>
+<div class="box" id="readout" aria-live="polite"></div>
+</section>
+<section id="whole" class="grid" hidden>
+<div class="box">
+<span class="tag">Choose entire tests</span>
+<p>Each test now reveals every visible success and failure. A line with just three successes also contains M.</p>
+<div id="picks" class="row"></div>
+<div id="full" class="board"></div>
+<div class="row"><button id="good">Six that work</button><button id="bad">Seven that fail</button><button id="clear">Clear</button></div>
+</div>
+<div class="box" id="tracks" aria-live="polite"></div>
+</section>
+<aside class="box">
+<div class="meta">Four ways to count &nbsp; / &nbsp; 144 visible cells</div>
+<div class="scores">
+<div><strong>20</strong>Keep the best evidence after seeing the grid.</div>
+<div><strong>54</strong>Choose as you go, finishing one test at a time.</div>
+<div><strong>96</strong>Pick the positions before seeing any answers.</div>
+<div><strong>140</strong>Let someone else pick which answers survive.</div></div>
+<p>All four counts concern the lines through the named points. Test names can be freely shuffled. The exact minimum when several unfinished tests can be mixed is open here. The present bounds are 30 to 54.</p>
+</aside>
+</main>
+<footer><span>Research note GS75 · Working results for independent review</span><a href="https://github.com/tripptytrip/golden-spectrum/tree/v0.20.0/gs75">Paper and checks ↗</a></footer>
+<script>
+"use strict";
+const data=__DATA__, policy=__POLICY__;
+const $=id=>document.getElementById(id), abc=[..."ABCDEFGHIJKLM"], visible=abc.slice(0,12), tests=visible.map((_,i)=>i+1);
+const tiles=(arr,other=arr)=>'<div class="tiles">'+arr.map(x=>'<b class="'+(other.includes(x)?'':'diff')+'">'+x+'</b>').join('')+'</div>';
+const cell=(value,style='')=>'<span class="'+style+'">'+value+'</span>';
+const head=()=>cell('#')+visible.map(x=>cell(x)).join('');
+const unknown=()=>cell('','unknown');
+const truth=bit=>bit?cell('✓','yes'):cell('–','no');
+function tab(id){
+ for(const b of document.querySelectorAll('[data-tab]')){
+  const show=b.dataset.tab===id;
+  b.setAttribute('aria-pressed',show);
+  $(b.dataset.tab).hidden=!show
+ }
+}
+for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>tab(b.dataset.tab);
+let omitted='';
+function evidence(){
+ $('clues').innerHTML=head()+Object.entries(data.clues).map(([j,line])=>cell(j)+visible.map(x=>line.includes(x)?'<button data-cell="'+x+j+'" aria-label="Toggle '+x+' on test '+j+'">✓</button>':unknown()).join('')).join('');
+ for(const b of $('clues').querySelectorAll('button'))b.onclick=()=>drop(omitted===b.dataset.cell?'':b.dataset.cell);
+}
+function drop(key){
+ omitted=key;
+ const d=data.drop[key],j=Number(key.slice(1)),x=key[0];
+ for(const b of $('clues').querySelectorAll('button')){
+  const off=b.dataset.cell===key;
+  b.classList.toggle('off',off);b.textContent=off?'?':'✓';b.setAttribute('aria-pressed',off)
+ }
+ $('kept').textContent=(key?19:20)+' / 144 answers kept';
+ $('reset').disabled=!key;
+ $('explain').classList.toggle('alert',!!d);
+ const original=[...data.lines].sort();
+ const count=d?d.count:1;
+ $('result').innerHTML='<div class="meta">Compatible point geometries</div><div class="big">'+count+'</div>';
+ if(!key){
+  $('explain').innerHTML='<b>Start at test 3.</b> B, D and I must meet the line EGJL. E would repeat the pair DE from test 4. G would repeat BG from test 12. L would repeat BL from test 7. Only J remains.';
+  $('result').innerHTML+='<h2>The lines are forced.</h2><p>All 124 blank cells are unknown, including the six unshown tests. The six partial tests fix these thirteen lines.</p>'+tiles(original)+'<p>One of them is <b>A E I K</b>. The original test for this line was missing altogether.</p><small>Each tile lists the four points on a line. The evidence fixes the geometry even though it leaves the unused test names free.</small>';
+ }else{
+  const pair=data.clues[j].replace(x,'').slice(0,2).split('').join(' and ');
+  $('explain').innerHTML='Forget <b>'+x+' on test '+j+'</b>. In the original plane, '+pair+' lie on a line with '+x+'. In the alternative, that line misses '+x+'.';
+  $('result').innerHTML+='<h2>Two answers for test '+j+'</h2><div class="meta">Original line &nbsp; / &nbsp; alternative</div>'+tiles([data.lines[j-1],d.line],original)+'<p>One possible alternative is shown below. The orange lines change. All nineteen remaining ticks still agree.</p>'+tiles(d.lines,original)+'<small>The count includes the original plane. Each distinct set of lines counts once.</small>';
+ }
+}
+$('reset').onclick=()=>drop('');
+let chosen=[];
+function pick(list){
+ chosen=[...list].sort((a,b)=>a-b);
+ for(const b of $('picks').querySelectorAll('button'))b.setAttribute('aria-pressed',chosen.includes(+b.textContent));
+ $('full').innerHTML=head()+chosen.map(j=>cell(j)+visible.map(x=>truth(data.lines[j-1].includes(x))).join('')).join('');
+ const groups=new Map();
+ for(const x of abc){
+  const word=chosen.map(j=>data.lines[j-1].includes(x)?'1':'0').join('');
+  groups.set(word,(groups.get(word)||'')+x)
+ }
+ const dup=[...groups.values()].find(v=>v.length>1);
+ $('tracks').innerHTML='<div class="meta">'+chosen.length+' tests &nbsp; / &nbsp; '+(12*chosen.length)+' cells</div><div class="big">'+groups.size+' / 13</div><h2>'+(dup?'Some points look alike.':'Every point stands apart.')+'</h2><p>Points on a common tile have identical answer strings across your tests.</p>'+tiles([...groups.values()],[...groups.values()].filter(x=>x.length===1))+'<div class="call '+(dup?'alert':'')+'">'+(dup?'Swapping <b>'+dup[0]+' and '+dup[1]+'</b> changes the geometry while keeping every selected answer.':'This set determines the plane. In this particular plane every separating choice contains a defining set of six tests.')+'</div><p>630 of 924 six-test choices work. Among seven-test choices, 36 fail. All 495 eight-test choices work.</p>';
+}
+for(const j of tests){
+ const b=document.createElement('button');b.textContent=j;b.onclick=()=>pick(chosen.includes(j)?chosen.filter(k=>k!==j):chosen.concat(j));$('picks').append(b)
+}
+$('good').onclick=()=>pick(Object.keys(data.clues).map(Number));$('bad').onclick=()=>pick([3,4,6,7,8,10,11]);$('clear').onclick=()=>pick([]);
+function mixed(values){
+ const a=[...values];
+ for(let i=a.length-1;i>0;--i){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+function mask(line){return [...line].reduce((a,x)=>a|(1<<abc.indexOf(x)),0)}
+function word(b){return abc.filter((x,i)=>b>>i&1).join('')}
+function convert(b,perm){return perm.reduce((v,x,i)=>v|((b>>i&1)<<x),0)}
+let history=[],answer=[],hidden=[],run=0;
+function trial(shuffle,hard=false){
+ const order=shuffle?mixed(abc.map((_,i)=>i)):abc.map((_,i)=>i);
+ const lines=data.lines.map(line=>convert(mask(line),order));
+ hidden=hard?__HARD__.map(mask):shuffle?mixed(lines):lines;
+ let state=policy.at(-1),perm=abc.map((_,i)=>i),col=0;
+ history=[];answer=[];run=hard?-1:shuffle?Math.max(0,run)+1:0;
+ while(col<8){
+  let path=state.tree;
+  while(Array.isArray(path)){
+   const i=perm[path[0]],bit=(hidden[col]>>i)&1;
+   history.push({i,col,bit,known:answer.slice()});
+   path=path[1+bit]
+  }
+  if(path.done){
+   answer.push(...path.done.map(b=>word(convert(b,perm))));
+   break
+  }
+  const line=convert(path.b,perm);
+  if(line!==hidden[col])throw Error('Line mismatch');
+  answer.push(word(line));
+  perm=path.order.map(i=>perm[i]);state=policy[path.next];col++
+ }
+ if(history.length>54||answer.slice().sort().join()!=hidden.map(word).sort().join())throw Error('Reconstruction failed');
+ $('time').max=history.length;show(0)
+}
+function show(t){
+ const n=history.length,now=history[t],recent=history[t-1],known=now?now.known:answer;
+ const seen=Array.from({length:12},()=>Array(12).fill(null));
+ for(const q of history.slice(0,t))seen[q.col][q.i]=q.bit;
+ $('time').value=t;
+ $('back').disabled=$('start').disabled=!t;$('next').disabled=$('end').disabled=t===n;
+ $('step').textContent=t+' asked · '+(run===-1?'Worst case':run?'Shuffle '+run:'Original grid');
+ $('reader').innerHTML=head()+tests.map(j=>cell(j)+seen[j-1].map((v,i)=>v!==null?truth(v):now?.col===j-1&&now.i===i?cell('?','ask'):unknown()).join('')).join('');
+ $('readout').innerHTML='<div class="meta">One test at a time &nbsp; / &nbsp; worst case 54</div><div class="big">'+known.length+' / 13</div><h2>'+(now?'Lines identified':'Plane recovered')+'</h2>'+
+ (now?'<p>Next, ask whether <b>'+abc[now.i]+'</b> succeeds on test <b>'+(now.col+1)+'</b>. Only the marked answers have been read.</p>':'<p>All thirteen lines follow from <b>'+n+' answers</b>. The other '+(144-n)+' cells went unread. The last test in the hidden plane is absent from the grid.</p>')+
+ (known.length?tiles(known):'')+
+ (recent?'<div class="call">Question '+t+' &nbsp; · &nbsp; '+abc[recent.i]+' on test '+(recent.col+1)+' &nbsp; <b>'+(recent.bit?'Yes':'No')+'</b></div>':'')+
+ '<p>Within a test, the reader tries each possible question and allows for the more expensive answer. It chooses the question with the smallest worst remaining cost.</p><small>Shuffle to change both axes and the omissions. The strategy knows the plane size and the rules. It receives each requested cell separately.</small>';
+}
+$('time').oninput=e=>show(+e.target.value);$('back').onclick=()=>show(+$('time').value-1);
+$('next').onclick=()=>show(+$('time').value+1);$('start').onclick=()=>show(0);
+$('hard').onclick=()=>trial(false,true);$('base').onclick=()=>trial(false);
+$('end').onclick=()=>show(history.length);$('shuffle').onclick=()=>trial(true);
+evidence();drop('');$('good').click();trial(false);tab('proof');
+</script>
+</html>

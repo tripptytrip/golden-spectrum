@@ -1,0 +1,419 @@
+\documentclass[11pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={How few answers fix a plane?},pdfsubject={Certificates and adaptive experiments in finite planes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 75}
+\fancyhead[R]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.065}\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_p}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+
+\newcommand{\PG}{\operatorname{PG}}
+\newcommand{\prev}{\href{https://github.com/tripptytrip/golden-spectrum/blob/v0.19.0/gs74/geometry.pdf}{GS74}}
+\newcommand{\lit}{\href{https://web.maths.unsw.edu.au/~csg/papers/SmallDefiningSets.pdf\#page=8}{Greenhill and Street, Theorem 4.1}}
+\newcommand{\lineword}[1]{\textsf{\textbf{#1}}}
+\newcommand{\T}{\textcolor{teal}{\large\ensuremath{\bullet}}}
+\newcommand{\nd}{\textcolor{muted}{\ensuremath{\cdot}}}
+
+\tagline{01 \quad A SMALL EXPERIMENT IN FINITE GEOMETRY}
+\headline{How few answers fix a plane?}
+We have twelve points and twelve tests. Each success tells us that a point lies on a line. One point and one line of the underlying plane are missing. Among the 144 possible answers, keep only the twenty successes marked below. The other six tests are entirely blank.
+\begin{center}
+\begin{tabular}{r@{\hspace{6mm}}*{12}{c}}
+\toprule
+Test&A&B&C&D&E&F&G&H&I&J&K&L\\\midrule
+3&\nd&\T&\nd&\T&\nd&\nd&\nd&\nd&\T&\nd&\nd&\nd\\
+4&\nd&\nd&\T&\T&\T&\nd&\nd&\nd&\nd&\nd&\nd&\nd\\
+7&\nd&\T&\nd&\nd&\nd&\nd&\nd&\nd&\nd&\nd&\T&\T\\
+8&\nd&\nd&\nd&\nd&\nd&\T&\nd&\T&\nd&\nd&\T&\nd\\
+11&\nd&\nd&\nd&\nd&\T&\nd&\T&\nd&\nd&\T&\nd&\T\\
+12&\T&\T&\nd&\nd&\nd&\T&\T&\nd&\nd&\nd&\nd&\nd\\
+\bottomrule
+\end{tabular}
+\end{center}
+\remark{A large dot means yes. A small dot is unknown. The numbers identify distinct tests. They give no information about which lines those tests represent.}
+
+\lead{\textbf{Twenty individual answers determine the thirteen lines on the named points.} There is a short proof on page 3. A computer-assisted lower bound shows that no nineteen answers suffice, even if they can include failures and use the missing row and column.}
+
+\topic{The cost depends on who chooses}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}r X c@{}}
+\toprule
+Answers & Experiment on the twelve-by-twelve grid & Page\\\midrule
+20 & Keep the best evidence once the grid is known & 3, 7--9\\
+30 to 54 & Choose each next question freely after seeing earlier answers & 12\\
+54 & Finish each test before starting another & 10--11\\
+96 & Choose every position in advance, for all possible labellings & 6\\
+140 & Guarantee recovery for every surviving set of this size & 6\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The target is the geometry on the points. We leave unused test names free. We assume the plane model on page 2. Page 13 explains when the recurrence experiment supplies even the size of this plane.
+
+\remark{Golden Spectrum 75 \quad / \quad 23 December 2026\\
+AI-assisted working paper for independent review. A finite proof certificate, a separate reader and an interactive experiment accompany the paper. The unrestricted adaptive minimum remains open here.}
+
+\startpage{02 \quad THE RULES}{Which relationships must survive?}
+In \prev, a prediction about a recurrence either succeeds or fails. After merging identical response patterns and setting aside the all-success row and column, the first example has twelve rows and twelve columns. Here is the completed plane used for scoring, with the point M and test 13 restored.
+\begin{center}
+\begin{tabular}{rl@{\qquad}rl@{\qquad}rl}
+\toprule
+Test & Line & Test & Line & Test & Line\\\midrule
+1 & BEHM & 6 & CGHI & 11 & EGJL\\
+2 & DGKM & 7 & BCKL & 12 & ABFG\\
+3 & BDIJ & 8 & FHJK & 13 & AEIK\\
+4 & CDEF & 9 & FILM & &\\
+5 & ADHL & 10 & ACJM & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{The promise}
+A projective plane of order three has thirteen points and thirteen lines. Each line has four points, each point has four lines, every two points determine a line and every two lines meet once. Write $B$ for its zero-one incidence matrix, with one for success. A reader can use the rules but has no access to the answer key.
+
+The input can be any matrix $B_{\sigma(i),\tau(j)}$ with the permutations independent. Only points A to L and tests 1 to 12 can normally be read. The omitted point may or may not lie on the omitted line. Both cases occur in the recurrence experiment (page 13). The plane of order three is unique up to isomorphism, as recalled by \lit.
+
+\topic{The target}
+The answer is the unordered family of thirteen four-element subsets of A through M. These sets determine which triples are collinear, including along an unobserved line. Conversely the collinear triples on A through L recover every line. For each visible pair collect that pair and all the other visible points collinear with it. Append M to the resulting sets of size three and discard duplicates.
+
+It follows that a different full line family changes some visible collinearity. We make no demand to give each unused test its original line, to identify the two axes with each other, or to recover a preferred coordinate system or time generator.
+
+\topic{What counts as a certificate?}
+A certificate gives positions and their true values. Every allowed plane agreeing on those positions must have the same answer. The choice of positions carries no hint about the rule used to pick them. Costs count individual cells, with the roster of distinguishable labels already supplied.
+
+\startpage{03 \quad TWENTY SUCCESSES}{A proof with pencil and paper}
+Write the six observed groups in a row. A question mark stands for the fourth point required by the size of a line.
+\[
+ \lineword{BDI?}\quad\lineword{CDE?}\quad\lineword{BKL?}\quad
+ \lineword{FHK?}\quad\lineword{EGJL}\quad\lineword{ABFG}
+\]
+Each pair of groups must meet exactly once. In particular no pair of letters can occur together in two groups.
+
+\topic{Fill the four gaps}
+\textbf{1.} BDI must meet EGJL. Adding E repeats DE, adding G repeats BG and adding L repeats BL. Hence test 3 is \lineword{BDIJ}.
+
+\textbf{2.} CDE must meet ABFG. B would repeat BD and G would repeat EG. Its fourth letter is A or F.
+
+\textbf{3.} BKL must meet this CDE line. The only options are C, D and the still unknown A or F. D would repeat BD. Either A or F would share a second point with ABFG. Thus test 7 is \lineword{BCKL}.
+
+\textbf{4.} FHK has one space left and still has to meet both BDIJ and EGJL. Their common point J is forced. Test 8 is \lineword{FHJK}. It must meet the CDE line as well, which decides test 4 as \lineword{CDEF}.
+
+\topic{Complete the seven unseen lines}
+Whenever three lines through a point are known, they account for nine of its twelve partners. The three partners left over give its fourth line. Apply the rule in the order shown.
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+B & F & J & M & C & D & A\\\midrule
+BEHM & FILM & ACJM & DGKM & CGHI & ADHL & AEIK\\
+\bottomrule
+\end{tabular}
+\end{center}
+This recovers even AEIK, the line that was wholly absent from the original experiment. The geometry is fixed although we have recorded no failures at all.
+
+\lead{\textbf{Every allowed labelling has such a certificate.} None of the six chosen lines contains M. Among the other seven are four lines through M and three away from M. We can leave either kind out. A change of projective coordinates carries any point and incident line to any other such pair, and likewise for nonincident pairs, by choosing adapted bases. Transport the twenty marks along this change and the given relabelling.}
+
+\startpage{04 \quad WHOLE TESTS}{Six can work. Seven can fail.}
+Reading a complete visible test tells us the full line. Three successes require M, while four exclude M. Give every point, including M, its string of answers across the chosen tests. Two identical strings mean that swapping those two points leaves the observations intact and changes the geometry.
+
+\topic{The exact counts}
+\begin{center}
+\begin{tabular}{r r r r r}
+\toprule
+&\multicolumn{2}{c}{All thirteen tests}&\multicolumn{2}{c}{Only tests 1 to 12}\\
+Chosen & Defining & Total & Defining & Total\\\midrule
+5 & 0 & 1,287 & 0 & 792\\
+6 & 1,170 & 1,716 & 630 & 924\\
+7 & 1,638 & 1,716 & 756 & 792\\
+8 & 1,287 & 1,287 & 495 & 495\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{In this plane}, distinct strings are also sufficient. The finite check tries all subsets. Each of the 1,170 separating six-line sets has exactly one completion by the pair-cover method on page 9. Every larger separating subset contains a separating six. No smaller one separates. These statements concern order three.
+
+The six-block result is established work. For the classification of all smallest defining sets of the $2$-$(13,4,1)$ design, see \lit. Our counts reproduce the two sizes, 234 and 936. They are distinguished here by the numbers of points of successive degrees zero through four,
+\[
+              (0,6,3,4,0) \quad\hbox{and}\quad (1,3,6,3,0).
+\]
+Separation itself is related by duality to semi-resolving sets in the incidence graph. A whole block is a stronger observation than one specified membership.
+
+\topic{The seven that fail}
+Keep tests $3,4,6,7,8,10,11$. The points A and M give the same answers. Swapping them changes ADHL to DMHL and changes the collinearity of A, D and H. Every kept answer stays fixed. This is the reason even an adaptive reader asking for entire columns can need eight. Unseen test labels are interchangeable, so an adversary can present these seven first in whatever order the reader asks.
+
+\remark{The code \code{certify.py} outputs the full counts in \code{data/counts.txt}. The context for semi-resolving sets is H\'eger and Tak\'ats, \href{https://arxiv.org/abs/1207.5469}{Resolving sets and semi-resolving sets in finite projective planes}.}
+
+\startpage{05 \quad A GENERAL COUNT}{How close can two planes be?}
+\lead{\textbf{Intersection bound.} Two different projective planes of order $q\ge 2$ on the same point labels have at most $N-2q$ lines in common, where $N=q^2+q+1$. Exchanging two points achieves equality. For $q\ge3$ every equality case comes from a single exchange.}
+
+Here the planes may be arbitrary projective planes. Choose a line $D$ of the new plane which is absent in the old. In the old plane the $q+1$ points of $D$ are noncollinear as a set. Every common line meets $D$ exactly once. Hence all old lines disjoint from $D$ and all old secants, those meeting $D$ at least twice, must change.
+
+Let $s,t,d$ count secants, lines meeting $D$ once and disjoint lines, respectively. Let $I$ count incidences of points of $D$ with secants. Counting lines and then incidences gives
+\[
+      s+t+d=N,\qquad I+t=(q+1)^2,\qquad s+d=I-q .
+\]
+
+\topic{Why at least three times the order?}
+At every point of $D$ there are at least two secants. If there are at least three at each point, then $I\ge 3(q+1)$. Otherwise the two secants at some point divide its $q$ companions into groups of sizes $a,b\ge1$. Each cross pair gives its own two-point secant. Thus
+\[
+       I=(a+1)+(b+1)+2ab=3q+2(a-1)(b-1)\ge3q.
+\]
+This proves the bound. Swapping two points changes exactly the $2q$ lines containing just one of them. Each changed line keeps $q$ points and so differs from every other old line.
+
+\topic{Equality identifies the exchange}
+At equality $a=1$ or $b=1$. The new line $D$ therefore replaces one point $x$ of an old line by an outside point $y$. The old lines meeting $D$ other than once are exactly those containing just one of $x,y$. They exhaust the change budget.
+
+Apply the argument to every new line. Each gives the same set of $2q$ changed old lines. Two pairs sharing one point cannot have the same set, since the other two points have distinct pencils. Two disjoint pairs would require every old line to contain an even number of their four points. Through one of them there are $q+1$ lines and just three partners. For $q\ge3$ this is impossible. All replacements use the same pair, proving the assertion.
+
+\startpage{06 \quad PLAN BEFORE LOOKING}{The price of a guarantee}
+Let $n=N-1=q^2+q$. Delete any point M and any one line. Permit all independent labellings and both incidence choices for the omissions. We seek the full unordered set of lines on the named points including M.
+
+\topic{Choose positions in advance}
+Any $N-2q+1$ complete visible tests suffice. Their full blocks follow from the sizes of the visible traces. Page 5 precludes a different geometry sharing all those blocks. This uses $n(N-2q+1)$ cells.
+
+Conversely consider any row $x$ with at least $2q-1$ unread cells. Assign the missing column to a line through $x$ but away from M. Exchange $x$ and M, leaving test names fixed. This changes exactly $2q$ columns. In the visible grid the changes are confined to the row $x$ and there are just $2q-1$ of them. Choose the column labels to put them all inside the unread cells.
+
+Each row therefore needs at least $n-(2q-2)=N-2q+1$ answers. The bound holds for every fixed choice of cells, however irregular.
+\[
+ \boxed{\ \text{Minimum fixed sample}=(q^2+q)(q^2-q+2)\ }.
+\]
+At order three this is $12\cdot8=96$. Allowing the missing incidence to change is part of the model.
+
+\topic{What if erasures are beyond our control?}
+Two different line families have at least $2q$ unequal columns under \emph{any} assignment of test names. Deleting a column hides at most one of them. Deleting one row cannot conceal a difference between two full columns of the same weight. Thus at least $2q-1$ cells differ, and the exchange above attains this.
+
+\lead{The smallest number of retained answers that guarantees recovery for \textbf{every} choice is $n^2-2q+2$. For our grid any 140 answers suffice. Some sets of 139 fail. Exchange A and M on page 2 and erase A's answers on tests 1, 2, 5, 9 and 12.}
+
+The same distance gives a sharp error guarantee. With $s$ erased cells and up to $e$ incorrect answers, $s+2e<2q-1$ ensures uniqueness of the point geometry. For the converse, erase differences in a closest pair and split the remaining differences between them. In particular two arbitrary wrong answers can be corrected in the intact twelve-by-twelve observation.
+
+\remark{On the undeleted $N$-by-$N$ table the corresponding distance is $4q$. Each changed column differs in at least two places, and a point exchange gives equality.}
+
+\startpage{07 \quad WHY NINETEEN FAIL}{Rows with little evidence}
+\lead{\textbf{Lower bound.} For every choice of at most nineteen positions on the full thirteen-by-thirteen table, there is a different line family agreeing on all specified successes and failures. This is a computer-assisted result. The reduction is here and the certificate is on page 8.}
+
+It suffices to treat exactly nineteen marks, by padding smaller samples. Relabel the truth as on page 2. A rival may permute both axes. We start by looking for rivals moving only rows.
+
+Draw an arrow $i\to j$ for $i\ne j$ if the true row $j$ agrees with row $i$ at every position marked in $i$. A directed cycle permits the cyclic substitution of those rows. Any single nontrivial cycle of length at most eight changes the point geometry.
+
+\topic{Why the cycle is genuine}
+If a cycle of length at most four preserved the lines, at least nine points would be fixed. Through a moved point at least two lines must each have two fixed points, since otherwise at most $3+1+1+1$ points there could be fixed. Both lines would be invariant, fixing their intersection.
+
+A cycle of length five through eight fixes at least five points. A line through two fixed points is invariant and can contain no moved point, since it cannot fit the cycle. This gives a pointwise fixed line and a fixed point outside it. Joining this point to each point of the line fixes every point by the same argument.
+
+\topic{At most seven rows have at most one mark}
+Call these rows light. Among any eight light rows there must be a directed cycle. Otherwise remove a sink successively. At each step the removed row must be alone among the remaining rows on its side of a test. A blank row can be last and a singleton can always be removed.
+
+The reader checks this necessary condition on all $2^{13}$ subsets. Set $P(\varnothing)$ true. Set $P(S)$ true for nonempty $S$ exactly when some line $H$ has $S\cap H$ or $S\setminus H$ equal to a singleton $\{x\}$ with $P(S\setminus\{x\})$ true. The largest true set has size seven. Two blank rows would immediately give a cycle.
+
+With at most seven light rows and at most one blank, nineteen marks leave exactly three possible profiles. In order of zero, one, two and three marks they are
+\[
+            (1,5,7,0),\qquad(0,7,6,0),\qquad(1,6,5,1).
+\]
+
+\startpage{08 \quad THE FINITE PROOF}{How the verifier covers all choices}
+Let $U$ be the light rows. Distinguish the blank row $z$ if present. Otherwise choose a source $z$ in the acyclic graph on $U$. No other light row points to $z$. In the blank case such an arrow would close a two-cycle. Temporarily erase any mark on $z$. This adds outgoing arrows only and preserves acyclicity.
+
+\topic{Start with the light rows}
+Each $i\in U\setminus\{z\}$ must use one of the six columns on which $i$ differs from $z$. Try all choices. Discard directed cycles. Restore $z$ in all thirteen ways for the profile without a blank. For the last profile try each possible heavy row of size three.
+
+The program \code{symmetry.py} constructs 5,616 point permutations by mapping coordinate bases and checks that each permutes the thirteen lines. It explicitly checks disjoint coverage of every pair $(U,z)$ by images of seven representatives of size six and nine of size seven. This suffices even without knowing the full automorphism group. Simultaneous relabelling transports every counterexample. The three profiles together give 21,653 starts after these reductions.
+
+\topic{Branch on the rest}
+At each node read a still unassigned row from the proof. Try all 78 pairs or 286 triples of test positions in increasing bit-mask order. A branch can close with a reference to permutations $\sigma,\tau$ whose difference masks are
+\[
+          D_i=\{j:B_{ij}\ne B_{\sigma(i),\tau(j)}\}.
+\]
+The reader reconstructs the rival and checks that some full column is outside the original line family. It requires that no chosen cell lies in the difference masks. It also requires $D_i$ empty on \emph{every still unassigned row}. Thus the rival covers every continuation. It covers every other mask at this node avoiding the same difference on the current row as well. If no such proof is used, recurse. Reaching an uncovered leaf is a verification failure.
+
+\lead{\code{verify.cpp} checks 390,593 nodes and 30,466,254 local choices. There are 3,225,121 explicit references to a library of 21,995 permutation pairs. Every branch closes. The reader never calls the witness finder.}
+
+This rules out nineteen on the full grid and hence on the visible grid. The rivals differ on visible collinearity by page 2. They may change the relation between the two omitted objects. A reader given that extra bit would pose a different problem.
+
+\startpage{09 \quad INDEPENDENT COMPLETION}{What vanishes with one success?}
+A minimal certificate must lose uniqueness after any one deletion. The global lower bound proves much more. Here we count the ambiguity directly without using the lower-bound search.
+
+\begin{center}
+\begin{tabular}{rlrl}
+\toprule
+Test & Recorded successes &\multicolumn{2}{l}{Planes after dropping each in turn}\\\midrule
+3 & B D I & 12, 10, 4 &\\
+4 & C D E & 4, 8, 8 &\\
+7 & B K L & 2, 2, 4 &\\
+8 & F H K & 4, 4, 4 &\\
+11 & E G J L & 12, 4, 8, 11 &\\
+12 & A B F G & 4, 2, 2, 6 &\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{A close alternative}
+Forget the success of B on test 7. Only K and L remain specified on that test. There are exactly two line families. One has BCKL and the other has ADKL. Here is the latter, with each line written as four letters.
+\begin{center}
+\code{ABFG  ACJM  ADKL  AEHI  BCHL  BDIJ  BEKM}\\[2pt]
+\code{CDEF  CGIK  DGHM  EGJL  FHJK  FILM}
+\end{center}
+Both satisfy the other nineteen entries. In one, B lies on the line joining K to L. In the other it does not. Removing B from test 3 instead leaves twelve possibilities.
+
+\topic{A small exact cover}
+There are $\binom{13}{4}=715$ possible lines, each covering six of the 78 unordered pairs. For each named test list every line containing its remaining successes. Try all fillings meeting pairwise exactly once. For each joint filling remove all covered pairs. Take the first uncovered pair and branch over every line through it whose six pairs are still free. Repeat until no pair remains.
+
+This procedure counts each fitting geometry once. Every marked column has at least two specified points, so its line is unique within a given geometry. The choice of the first free pair then forces the order in which a given extension is found. Covering the pairs exactly once gives thirteen lines, four per point. Each line meets twelve others by counting the other three lines at each of its four points.
+
+\remark{The files \code{data/drops.json} and \code{data/counts.txt} give one rival for each deletion and the complete counts. On all twenty marks there is just one joint filling even before the unused pairs are checked.}
+
+\startpage{10 \quad ADAPTIVE EXPERIMENT}{How the next question is chosen}
+The twenty ticks on page 1 are an economical record of an already understood grid. Imagine instead being given a fresh grid with the labels shuffled. We know its size and rules, and can ask for one cell at a time.
+
+\lead{\textbf{Serial strategy.} Once we start a test, we must determine its full line before opening another test. We may stop whenever the point geometry is determined. Under this restriction the exact worst-case cost is 54 individual answers.}
+
+Determining a line allows inference. For example, four successful responses finish the line even if eight cells remain unread. M is never queried. We can start each new column in numerical order because the unused test names are interchangeable.
+
+\topic{The finite recurrence}
+Let $H$ list the lines already determined. If all thirteen signatures are distinct, stop by page 4. Otherwise form $C(H)$, the set of possible next lines $b$. Try each four-point set meeting every member of $H$ once and keep it if the pair-cover procedure extends $H\cup\{b\}$ to a plane. There is room to choose a missing line afterwards because we need at most eight columns.
+
+Let $S\subseteq C(H)$ be those possibilities still consistent with answers in the current test. Write $V(H)$ for the optimal future cost at a boundary between tests, and $W(H,S)$ for the cost within one. At a new test $V(H)=W(H,C(H))$. Apply these rules in order.
+\begin{enumerate}
+\item If all completions for all $b\in S$ give the same point geometry, return zero.
+\item If only $b$ remains, return $V(H\cup\{b\})$.
+\item Otherwise split by each visible point $i$ with two possible outcomes. Let $S_i$ be the lines in $S$ containing $i$. Return
+\[
+   1+\min_{i}\max\big\{W(H,S_i),W(H,S\setminus S_i)\big\}.
+\]
+\end{enumerate}
+
+The branches are feasible by the definition of $C(H)$. Before a line is known every legal informative question is one of these splits. After a line is known, all previous cells are implied by the determined lines. Backward induction therefore gives both an algorithm and a lower bound for this class. Each split shrinks $S$ and each completed column increases $|H|$.
+
+\startpage{11 \quad THE COMPUTATION}{A strategy that can be replayed}
+There are 715 possible first lines. The first test can cost all twelve answers. The worst remaining cost from either type of first line is 42. Later columns get cheaper. If seven complete columns still leave the geometry ambiguous, the next test costs just four questions in the worst case.
+
+\begin{center}
+\begin{tabular}{r r r r}
+\toprule
+Lines determined & States still open & Fewest remaining & Most remaining\\\midrule
+0 & 1 & 54 & 54\\
+1 & 2 & 42 & 42\\
+2 & 3 & 31 & 31\\
+3 & 6 & 20 & 22\\
+4 & 10 & 13 & 19\\
+5 & 13 & 7 & 11\\
+6 & 8 & 5 & 6\\
+7 & 3 & 4 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+\remark{Both cost columns report optimal worst-case costs, taking their minimum and maximum over the listed states. A state records completed lines with M distinguished.}
+
+\topic{Keeping the calculation small}
+Sort the old tests by incidence with M and the sorted degrees of their four points in $H$. Try all orders within ties. Sort the twelve visible response strings in each order, append M's string separately and keep the least resulting tuple. This changes only names. The code retains a permutation back to the original labels.
+
+Among visible points with the same old string, any two yet unasked in the current test can be interchanged, so one split suffices. Similarly possible next lines may be grouped by counts from these classes with M separate. With these savings \code{serial.py} checks 24,567 pools of candidates. Repeating with all candidate lines and all informative row splits gives 443,213 pools and the same cost at each of the 46 states.
+
+\topic{Checking the exported decisions}
+The separate reader \code{audit.py} starts from the stored policies, reconstructs all 3,086 state and next-line possibilities by exact cover, and checks each split, relabelling, terminal answer and maximum depth. It does not minimise. The exported strategy takes 49 questions on the original grid and at most 54 on any relabelling. The viewer offers both the original and a worst-case grid, as well as random shuffles.
+
+\startpage{12 \quad FREE CHOICE OF CELLS}{Why even adaptive search costs more}
+Now permit switching between unfinished tests. Let $D$ be the smallest worst-case number of individual questions for a deterministic strategy. The serial strategy gives $D\le54$. We give a lower bound without restricting the order of queries.
+
+\topic{Count the possible answers}
+There are $13!/5616=1{,}108{,}800$ different line families on the point labels. To see the denominator directly, the images of a projective frame have at most $13\cdot12\cdot9\cdot4$ possibilities. A, B, C, E form such a frame. Intersecting joins first adds F, K, M, then every remaining point, so their images determine a collineation. The permutations of page 8 attain the bound. All these answers occur when one row and column are missing with unrestricted incidence.
+
+A binary tree thus needs depth at least 21. We can also exhibit nine questions on every surviving path that may be answered with no loss of possible geometries.
+
+\topic{Force answers while keeping every geometry}
+Ignore repeated questions. Retain just the no branch on the first visit to each of the first nine distinct tests. Also retain just the no branch on a second visit whenever at most nine tests have been opened and at most six, including this one, have had two or more questions. Allow both feasible answers otherwise.
+
+At each forced step, every previously compatible geometry still fits. On a first visit, at most eight other tests are assigned, and nine lines avoid the queried point. On a forced second visit, fix the assignments of the other multiply queried tests, at most five of them. Six lines avoid both queried points, since seven meet at least one. Choose one free line, then assign the singleton tests greedily. Each requires one no, and at most eight lines are taken before its choice. The unused labels can always be filled.
+
+If a leaf uses at least nine tests it already paid nine forced questions. Otherwise it must use at least six tests more than once. With at most five such tests, take their true full lines and swap two points with the same signatures on them. Page 4 gives this ambiguity. The singleton tests can still be assigned greedily. So in this case at least six first and six second answers were forced.
+
+\lead{Prune the tree in this way and contract the forced edges. It still has at least 1,108,800 leaves but depth at most $D-9$. Hence $2^{D-9}\ge1{,}108{,}800$, giving \textbf{$30\le D\le54$}. The possibility of interleaving partial tests is the remaining gap.}
+
+\startpage{13 \quad RETURN TO RECURRENCES}{Can the reader infer the plane size?}
+\lead{\textbf{Extra conclusion in the complete recurrence model.} Suppose the two rosters are known to be the complete lists of distinct nonzero classes before we erase answers. With twelve labels on each side, even one test with two specified successes forces field size three and quotient dimension three. This applies in particular to our twenty ticks.}
+
+Here we rely on the results of \prev, pages 2--10. In a polynomial recurrence algebra over a finite field of size $q$, an invertible hit is a unit on which the linear output $L$ vanishes. With one hit $X$ fixed, a cell is a success if $L(YX^{-1}Z)=0$. Use every pair of invertible hits including repeats, merge equal response patterns, and remove the all-success class. Shuffle the two lists independently.
+
+Normalise by $X$ and divide by the radical of the product pairing. This yields an effective polynomial quotient $R$ with perfect pairing $\ell(uv)$, $\ell(1)=0$, and $V=\ker\ell/\langle1\rangle$ of dimension $k=\dim R-2$. The visible nonzero classes correspond exactly to projective directions of $V$ having a unit lift. A success is incidence with a hyperplane. In particular we need $k\ge3$, since in dimension two a proper hyperplane contains only one projective point.
+
+For $q\ge3$, Lemma 2 of \prev{} supplies visible directions supported on each singleton, pair and triple of a suitable basis. For $k\ge4$ this gives at least $4+6+4=14$ distinct visible points. Thus $k=3$. At most two points of a plane can be absent in this experiment. Only $q=3$ can give twelve visible points. Page 14 excludes the binary field.
+
+\topic{Both omission types are real}
+For $R=\mathbb F_3[z]/(f)$, use anchor 1. Below are the coefficients of $f$ and the values of $\ell$ on the power basis, both in increasing order. The omitted direction is written in the basis $z^i-\ell(z^i)z^4$ for $i=1,2,3$ modulo 1.
+\begin{center}
+\begin{tabular}{ccrcc}
+\toprule
+$f$ & $\ell$ & Unit hits & Omitted direction & On omitted line\\\midrule
+211101 & 00111 & 34 & $(1,2,0)$ & No\\
+220011 & 00001 & 32 & $(1,0,1)$ & Yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+The direct enumeration in \code{models.py} checks the pairing, unit hits and incidence. Transitivity on each kind of point-line pair and the free labellings give the entire promise on page 2. The reader receives no advance information about which type is present.
+
+\startpage{14 \quad THE BINARY EXCEPTION CHECK}{Twelve visible directions over two?}
+Suppose $q=2$. Factor the effective algebra $R$ into local rings with residue fields of sizes $2^{d_i}$ for $1\le i\le s$. There is at most one linear factor because the time step is invertible, and at most one irreducible quadratic over this field. Let $J$ be the kernel of reduction to the product of residue fields, with $D=\dim J$.
+
+Count units in $W=\ker\ell$, writing $u$ for their number and $v$ for the number of these units whose translate by 1 is also a unit. Each class in $W/\langle1\rangle$ has two representatives. The number of visible classes including zero would have to satisfy
+\[
+  13=u-v/2,\qquad
+  P=\prod_i(2^{d_i}-1),\qquad Q=\prod_i(2^{d_i}-2).
+\]
+The zero class is included since 1 is a unit. Distinct usable binary classes are distinguishable by the spanning result of \prev.
+
+\topic{When a factor is repeated}
+If $D>0$, then $\ell(J)$ is the whole field. Otherwise the ideal $J$ lies in the radical of the perfect product pairing. Counting lifts of each residue gives $u=2^{D-1}P$ and $v=2^{D-1}Q$. A linear factor makes $v=0$, and $u=13$ would require $2^d-1=13$ for some $d$. Without a linear factor $D\ge2$, as a repeated factor contributes at least its degree. Both $u$ and $v/2$ are then even.
+
+\topic{A product of fields}
+For $D=0$ the restriction of $\ell$ to each field is nonzero by perfectness. On its nonzero elements the sum of $(-1)^\ell$ is $-1$. The even-parity count therefore gives $u=(P+(-1)^s)/2$. A linear factor would force $v=0$ and $P=25$ or 27. Neither is a product of the allowed factors. In particular 27 would require three quadratics.
+
+Without a linear factor, $13\ge u/2$ gives $P\le53$. One field makes every class usable, giving a power of two. Three or more give $P\ge3\cdot7\cdot7$. For two fields the possible degree pairs are $(2,3),(2,4),(3,3)$. The first gives at most $2^3$ classes. For the last two, $u$ is 23 or 25. Removing 0 and 1 in each field leaves a character sum of absolute value at most two, so $v\le(Q+4)/2$, at most 16 or 20. Thus $u-v/2\ge15$. This excludes all binary cases.
+
+\remark{The roster assumption does real work. An arbitrary selection of twelve labels from a larger grid does not imply this field size or dimension.}
+
+\startpage{15 \quad REVIEW GUIDE}{How to check the result}
+\topic{The short route}
+Start with the six groups on page 3. The upper bound uses just the two incidence axioms and the sizes. For the advance-planning result, pages 5--6 use a count on one changed line and an exchange with M. The calculation in \code{models.py} tests the count on all nonlines in the standard planes of orders two, three and five. The proof works for every finite projective plane.
+
+\topic{Checking the computer-assisted steps}
+Run \code{bash replay.sh --quick} in the study directory with Python 3.10 or later, GNU tools and a C++20 compiler. This regenerates the orbit list and checks all references using \code{verify.cpp}. Assertions must remain enabled. The quick replay also checks the completions, the recurrence witnesses, the adaptive strategy and the viewer. Running \code{bash replay.sh} adds the witness search and the second minimisation without the two within-test shortcuts.
+
+In \code{data/rivals.txt.gz} each word gives the point permutation then the test permutation, thirteen letters each with A first. In \code{data/tree.txt.gz} each node starts with the row letter. Each as yet uncovered mask takes a positive one-based reference or a zero followed by the child proof. The lower-bound reader recomputes all differences and rejects unfinished branches. Its use of \code{symmetry.py} and the mathematical reductions on pages 7--8 should be reviewed together.
+
+The five audited Lean declarations check local arithmetic implications in the profile reduction, intersection bound, fixed-mask count and depth argument. The geometry, the finite verifier and the minimax proof remain outside that formalisation.
+
+\topic{Where the question sits}
+\href{https://web.maths.unsw.edu.au/~csg/papers/SmallDefiningSets.pdf\#page=8}{Catherine S. Greenhill and Anne Penfold Street, \emph{Smallest defining sets of some small $t$-designs and relations to the Petersen graph}}, Theorem 4.1, gives the classification for full blocks. We change the cost to individual signed entries, with freely permuted test labels and a point-side recovery target. We make no priority claim for these minima or the general intersection argument.
+
+\lead{\textbf{The next experiment.} The serial reader can spend questions distinguishing two lines even when either would be equally useful later. Can it save a worst-case question by leaving one test unfinished, consulting another and then deciding whether to return?}
+\end{document}

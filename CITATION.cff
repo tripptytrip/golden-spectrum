@@ -5,10 +5,10 @@ type: software
 authors:
   - name: "Michael (tripptytrip)"
     website: "https://github.com/tripptytrip"
-version: "0.19.0"
+version: "0.20.0"
 date-released: 2026-12-23
 repository-code: "https://github.com/tripptytrip/golden-spectrum"
-url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.19.0"
+url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.20.0"
 abstract: >-
   Working papers, observations from prime divisibility tests on recurrence
   sequences, and software for replaying reconstructions of a ternary code
@@ -52,6 +52,8 @@ abstract: >-
   identical zero patterns.
   GS74 reconstructs finite projective geometry from the incidence of
   invertible hits and describes how missing points and tests can be repaired.
+  GS75 determines how few individual answers fix a thirteen-point plane
+  and compares certificates, adaptive questions and fixed observations.
 keywords:
   - number theory
   - combinatorics
