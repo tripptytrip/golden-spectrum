@@ -1,0 +1,50 @@
+{
+  "views": {
+    "tested": 240,
+    "correct": 0,
+    "incomplete": 0,
+    "wrong": 240,
+    "applies": 240,
+    "unused_identified": 240,
+    "principal": 191,
+    "mean_separation": 214,
+    "longest": 239,
+    "normalised": 239,
+    "local": 240,
+    "unique_first": 240,
+    "unique_same_depth": 240,
+    "local_and_unique_first": 240
+  },
+  "fresh": {
+    "tested": 233,
+    "correct": 0,
+    "incomplete": 0,
+    "wrong": 233,
+    "applies": 233,
+    "unused_identified": 233,
+    "principal": 168,
+    "mean_separation": 194,
+    "longest": 232,
+    "normalised": 232,
+    "local": 233,
+    "unique_first": 233,
+    "unique_same_depth": 233,
+    "local_and_unique_first": 233
+  },
+  "new": {
+    "tested": 1536,
+    "correct": 477,
+    "incomplete": 757,
+    "wrong": 302,
+    "applies": 302,
+    "unused_identified": 302,
+    "principal": 237,
+    "mean_separation": 255,
+    "longest": 301,
+    "normalised": 301,
+    "local": 302,
+    "unique_first": 302,
+    "unique_same_depth": 302,
+    "local_and_unique_first": 302
+  }
+}

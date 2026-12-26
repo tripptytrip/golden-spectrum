@@ -4,7 +4,7 @@
 
 **A small network learned to ask whether two answers agree.** Combined with a search through balanced straight-line cuts and a test for new information, this recovered all 511 questions in all nine layers from every one of 576 shuffled early snapshots. The system received no starting positions, order, layer labels or doubling rule.
 
-The surprising result came later. **Two snapshots agreed on all 511 questions and got 510 of them wrong.** The answers revealed a consistent order of the observations. Only an extra fact about the starting states exposed the mismatch in this example.
+The surprising result came later. **Two snapshots agreed on all 511 questions, yet only one matched the starting catalogue at the same layer.** The [follow-up proof](../one-survivor/README.md) explains why. In this example nine other groupings reappeared at different layers.
 
 [Proofs and limits](mathematics.md) · [Original plan](plan.md) · [Training revision](revision.md) · [Additional tests](followup.md) · [Results](data/summary.json) · [Replay](study.py)
 
@@ -54,7 +54,7 @@ On the original settings, these are the exact reconstructions out of 192 at each
 
 The [minimum-cut argument](mathematics.md) shows that 512 planar points in general position have at least 256 balanced straight-line cuts. **Equality alone forces some cyclic order.** The later layers follow automatically. Two states are neighbours precisely when they disagree on one first question. The binary table determines that cycle up to shift and reversal. It cannot certify that the cycle preserves the physical starting order. Even points on an open parabola give all 511 questions.
 
-Every one of the 240 wrong complete copies in the original sample and 233 in the fresh sample shared exactly **one** question with the correct catalogue. This count is empirical. We tried three checks.
+Every one of the 240 wrong complete copies in the original sample and 233 in the fresh sample shared exactly **one question at its original depth** with the correct catalogue. The [follow-up study](../one-survivor/proof.md) proves this from a property of the recorded orders. Allowing matches across layers gives between one and ten. We tried three checks.
 
 * **Another snapshot.** Across 1,728 pairs of neighbouring deadlines on the original settings, both hierarchies were complete 627 times. They agreed on the same state identities 562 times. Of those, 561 were correct and one was the example above. All other pairs were rejected.
 * **The observed polar order.** Requiring this to agree with the cycle still admitted 118 of the 240 wrong copies, then 66 of 233 in the fresh sample.

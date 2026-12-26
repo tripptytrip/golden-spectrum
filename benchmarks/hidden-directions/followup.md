@@ -19,3 +19,7 @@ Given that sorting the raw observed directions around their centroid recovers ev
 All wrong copies in the 2,304 late views shared exactly one first question with the truth. A check on the two trials starting at height offsets +r and −r with unchanged velocity rejects all 240. The two states must receive opposite answers on **every** first question. This uses a pair of identified trials. The observed polar order also agreed with the inferred order on 118 incorrect cases.
 
 Check the fixed height pair once on a fresh simulation. Use 128 centres with independent uniforms for eccentricity on [0,0.35), binary phase on [0,2π), height on [−0.25,0.25) and speed on [0.45,1.60), drawn in that order as four vectors from NumPy default_rng(26001226). Retain the same three radii, four deadlines, 512 offsets, original integrator with 4,096 steps per period and frozen seed 2601. This gives 1,536 new late views. Report all failures, the number passing the shape test, the number passing the extra check, and how often other opposite pairs or first questions agree with the wrong copies. No extra training. This tests whether the check transfers. It cannot establish a universal guarantee.
+
+## Clarification after the depth comparison
+
+Here “one correct question” means one matching partition in the same layer, as defined by the original scorer. The [next study](../one-survivor/README.md) also counts partitions that reappear in different layers.

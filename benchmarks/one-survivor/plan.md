@@ -1,0 +1,11 @@
+# Scope of the follow-up
+
+26 December 2026 · Rowan
+
+The earlier benchmark scored agreement within the same layer. This distinction matters when a grouping reappears at a different depth. We inspected the inferred orders of the 473 complete, wrong copies. We saw an unused gap in the walk around each order, connected initial segments, and many steps of length two. We also inspected the unrestricted matches before deriving the theorem. These are retrospective explanations of those finite results.
+
+We will check a theorem based on growth of one interval, without using any of the question matches as hypotheses. We will keep both counts and compare predictions against direct partition matching. We will enumerate the cycles on eight states and the orders on sixteen states obtained by always growing a single interval. Record cases that fall outside the theorem, even when they have the same conclusion. The original values of the continuous three-body flow are outside the proof.
+
+Additional check before comparing positions with the surviving cut. The projected spread in the observed cloud may identify the surviving grouping without the original order. Try a balanced threshold along the first principal axis of the observed pairs. Also try the balanced straight cut with the largest separation between its two group means. Compare using the coordinates after the original sign, scale and translation changes. Report all misses. This is a retrospective diagnostic on the same sample.
+
+The first two diagnostics scored 359 and 408 out of 473. The longest step in the observed plane along the reconstructed cycle then scored 471, as did covariance-normalised length. Before inspecting those two failures, test a local alternative motivated by varying speed. Divide each Euclidean step length by the sum of its immediate predecessor and successor lengths and choose the largest ratio. All these choices are exploratory. Test these rules without changes on a separate grid at 256 states, 128 centres using the same distribution as the fresh sample with seed 26001227, three radii and four deadlines. Check the theorem hypotheses and retain every complete incorrect case in the denominator. Separate the number of incorrect complete copies with exactly one first-layer match from the number where the diagnostic finds it.
