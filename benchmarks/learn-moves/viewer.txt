@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>When two changes help · Golden Spectrum</title>
+<style>
+:root{--bg:#f4f3ed;--panel:#fffefa;--ink:#152e33;--muted:#465c63;--line:#c6d4cf;--a:#006862;--b:#3b50a0;--both:#8d461b;--empty:#d5dfdb;--gold:#ffc94c;--good:#00665a;--bad:#9c3d23}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1a20;--panel:#132830;--ink:#eff5f2;--muted:#bed0d0;--line:#446169;--a:#0c7268;--b:#445eb4;--both:#99451c;--empty:#3b4a50;--good:#75e8c4;--bad:#ffb49b}}
+*{box-sizing:border-box}body{margin:auto;padding:clamp(14px,4vw,42px);max-width:1020px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.06;letter-spacing:-.035em}h1{font-size:clamp(34px,6vw,57px)}h2{font-size:clamp(28px,4vw,39px)}h3{font-size:18px}p{max-width:75ch}.small{font-size:14px;color:var(--muted)}.eyebrow{font-size:12px;color:var(--muted);font-weight:750;letter-spacing:.17em;text-transform:uppercase}
+header,section,article,.column{display:grid;gap:14px;align-content:start}header{padding:6px 0 20px}.row,.controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.controls{align-items:end;gap:15px;margin-bottom:16px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600;max-width:100%}
+button,select{font:500 16px system-ui,sans-serif;background:var(--panel);color:var(--ink);padding:8px 13px;border:1px solid var(--line);border-radius:8px;min-height:44px;min-width:0;max-width:100%}button{cursor:pointer}button.primary{background:var(--ink);color:var(--bg)}button:disabled{opacity:.45;cursor:default}
+article{background:var(--panel);padding:clamp(11px,2.6vw,26px);border-radius:15px;border:1px solid var(--line);grid-template-columns:1.02fr 1fr;gap:clamp(18px,4vw,38px)}
+.column{min-width:0}.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.cell,.legend i{display:grid;place-items:center;font:650 13px system-ui;color:white;border-radius:4px}.cell{aspect-ratio:1.18}.s0{background:var(--empty);color:var(--ink)!important}.s1{background:var(--a)}.s2{background:var(--b)}.s3{background:var(--both)}.hot{box-shadow:inset 0 0 0 3px var(--gold);border-radius:50%}.legend{font-size:14px;gap:10px}.legend span{display:inline-flex;align-items:center;gap:4px}.legend i{width:21px;height:21px}.split{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px}#ratio{font:500 clamp(34px,6vw,51px)/1 Georgia,serif}#rank{font-weight:600}
+#finish{justify-self:start}#slider{width:100%;accent-color:var(--a);margin:0;min-height:26px}
+#choices{display:grid;gap:3px}.gain{display:flex;gap:5px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.gain b{font-size:19px}.pos{color:var(--good)}.neg{color:var(--bad)}.feature{font-weight:700}
+section{margin-top:32px;padding-top:23px;border-top:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}footer{padding:28px 0 10px}
+@media(max-width:700px){article{grid-template-columns:1fr}.column{gap:11px}table{font-size:13px}th,td{padding:8px 3px}.cell{font-size:12px}.controls{gap:10px}button{padding:7px 9px}.row{gap:8px}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow">Golden Spectrum &nbsp; / &nbsp; Learning which changes go together</p>
+<h1>Why move two buttons together?</h1>
+<p>The first learner left 54 readings on one specimen and 46 on the other. Any single change costs it points. Watch the next model choose two buttons together from a menu of 20,100 possible changes.</p>
+</header>
+<div class="controls">
+<label>Starting point and population<select id="series"><option value="old">Earlier fits · 75% together</option><option value="new">Random · 75% together</option><option value="neutral">Random · 50% together</option><option value="low">Random · 25% together</option></select></label>
+<label>Wiring<select id="seed"></select></label>
+</div>
+<article>
+<div class="column">
+<div class="split"><h3>The 100 links</h3><span class="small" id="counts"></span></div>
+<div id="grid" class="grid" role="img"></div>
+<div class="legend row"><span><i class="s1">A</i>A only</span><span><i class="s2">B</i>B only</span><span><i class="s3">×</i>Both</span><span><i class="s0">–</i>Missed</span></div>
+<p class="small">The evaluator reveals the wiring here. Each gold ring marks a link affected by the proposed change. The learner only had anonymous buttons.</p>
+</div>
+<div class="column" aria-live="polite">
+<div class="split"><div id="ratio"></div><span class="small">Reads on A / B</span></div>
+<div><div class="split"><label for="slider" id="rank"></label><span class="small" id="net"></span></div><input id="slider" type="range" min="0" value="0" step="1"></div>
+<div class="row"><button id="prev">Back</button><button class="primary" id="next">Apply move</button><button id="finish">End</button></div>
+<h3 id="title"></h3>
+<div id="choices"></div>
+<p id="explain"></p>
+<p class="small" id="units"></p>
+</div>
+</article>
+<section>
+<h2>How much evidence is enough?</h2>
+<p>Each link has two buttons. The model can learn which buttons share a link before it can tell which share a specimen. In this separate test it uses the simpler model until its two estimates agree.</p>
+<label>Training trials per fit<select id="budget"><option value="240000">240,000</option><option value="960000">960,000</option><option value="3840000">3,840,000</option><option value="15360000">15,360,000</option></select></label>
+<table><thead><tr><th>Together</th><th>Link pairs<br>only</th><th>Full<br>model</th><th>Perfect<br>coverage</th><th>Optimal<br>score</th></tr></thead><tbody id="results"></tbody></table>
+<p class="small">Counts out of 20 fresh random starts per row. Coverage means reading each link exactly once. At 25% the optimum uses one complete specimen. At 50% any complementary split works. At 75% the panels must be equally sized.</p>
+</section>
+<footer class="small">Synthetic measurements · 26 December 2026. In a given trial, the hidden pair either reverses together half the time or one member reverses on each specimen. The percentage gives the fraction of trials using the first mechanism. Both panels are planned before observing either result.</footer>
+<script type="application/json" id="data">@DATA@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent);
+let run,q;
+function init(seed=0){
+ const name=$('series').value;
+ $('seed').replaceChildren(...data[name].map((_,i)=>new Option('Run '+(i+1),String(i))));
+ $('seed').value=String(Math.min(seed,data[name].length-1));
+ q=({old:3,new:3,low:1,neutral:2})[name];load();
+}
+function load(){
+ run=data[$('series').value][+$('seed').value];
+ $('slider').max=String(run.moves.length);$('slider').value='0';draw();
+}
+function state(z){
+ const cells=Array.from({length:100},(_,i)=>z[run.w[i]]+2*z[run.w[i+100]]);
+ const a=cells.filter(x=>x&1).length,b=cells.filter(x=>x&2).length;
+ const r=cells.filter(x=>x===3).length,o=cells.filter(x=>!x).length;
+ const u=100-a,v=100-b;
+ const e=29700-u*(u-1)-v*(v-1)-o*(o-1),f=39600-2*(u*v+98*o);
+ return {cells,a,b,r,o,net:3*(q*e+(4-q)*f)-16*(a+b)*99};
+}
+function draw(){
+ const t=+$('slider').value,n=run.moves.length,z=run.z.split('').map(Number);
+ for(const move of run.moves.slice(0,t))for(const i of move)z[i]^=1;
+ const now=state(z),{a,b,r,o}=now,ids=run.moves[t]||[];
+ const marked=ids.map(i=>run.w.indexOf(i)%100);
+ $('grid').replaceChildren(...now.cells.map((x,i)=>{
+   const el=document.createElement('span');el.className='cell s'+x+(marked.includes(i)?' hot':'');el.textContent=['–','A','B','×'][x];el.title='Link '+(i+1);return el;
+ }));
+ $('grid').setAttribute('aria-label',a+' readings on A and '+b+' on B, '+r+' repeats and '+o+' omissions');
+ $('ratio').textContent=a+' / '+b;$('counts').textContent=r+' repeated · '+o+' missed';
+ $('rank').textContent='Move '+t+' of '+n;$('net').textContent='Score '+(now.net/475200).toFixed(6);
+ $('next').disabled=$('finish').disabled=t===n;$('prev').disabled=!t;$('slider').disabled=!n;
+ $('choices').replaceChildren();
+ const gain=which=>{const alt=z.slice();for(const i of which)alt[i]^=1;return state(alt).net-now.net};
+ function compare(label,delta,bold){
+   const el=document.createElement('div');el.className='gain'+(bold?' feature':'');
+   el.innerHTML='<span>'+label+'</span><b class="'+(delta>0?'pos':delta<0?'neg':'')+'">'+(delta>0?'+':'')+(delta/47.52).toFixed(3)+'</b>';
+   $('choices').append(el);
+ }
+ $('units').textContent=ids.length?'Change in expected net points per 10,000 future trials. The evaluator computes these values afterwards. The model chooses using learned estimates.':'The score rewards seeing any reversal, less one point for every 300 readings.';
+ if(ids.length){
+   $('title').textContent='What if we change each separately?';
+   for(const i of ids)compare((z[i]?'Turn off ':'Turn on ')+'button '+(i+1),gain([i]),ids.length===1);
+   if(ids.length===2)compare('Change both',gain(ids),true);
+   else $('title').textContent='One change is enough';
+   $('explain').textContent=ids.length===1?'The learner can make a single change when it helps.':marked[0]===marked[1]?(gain(ids)>0?'These buttons read the same link. Switching both moves it to the other specimen and preserves coverage.':'Switching specimens preserves coverage. Here the true score stays the same.'):'Two different links change. Compare the cost of each edit with their combined effect.';
+ }else{
+   $('title').textContent=n?'The learner stops here':'Already at the optimum';
+   $('explain').textContent=q===3?'All 100 links appear once and the panels are equal.':q===2?'Every link appears once. At this mixture the split makes no difference.':'The best design puts all readings on a single specimen.';
+ }
+ return [a,b,r,o];
+}
+function evidence(){
+ $('results').innerHTML=[1,2,3].map(q=>{
+   const r=data.evidence[q+'_'+$('budget').value];
+   return '<tr>'+[25*q+'%',r.modes.sparse||0,r.modes.full||0,r.complete,r.optimal].map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+ }).join('');
+}
+$('series').onchange=()=>init(+$('seed').value);$('seed').onchange=load;
+$('next').onclick=()=>{$('slider').stepUp();draw()};$('prev').onclick=()=>{$('slider').stepDown();draw()};
+$('finish').onclick=()=>{$('slider').value=$('slider').max;draw()};$('slider').oninput=draw;
+$('budget').onchange=evidence;
+init(1);evidence();
+</script>
+</body>
+</html>

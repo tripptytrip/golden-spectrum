@@ -1,0 +1,2032 @@
+{
+ "main": {
+  "old": {
+   "n": 100,
+   "q": 3,
+   "total": 20,
+   "start_optimal": 3,
+   "start_gap": 828,
+   "snapshots": [
+    {
+     "trials": 240000,
+     "reads": 479967422,
+     "edges": 20,
+     "split": 0,
+     "errors": 1764,
+     "methods": {
+      "raw": {
+       "optimal": 0,
+       "coverage": 0,
+       "end_gap": 100890,
+       "deteriorated": 20,
+       "singles": 14,
+       "pairs": 779,
+       "partners": 313,
+       "better": 291,
+       "tied": 70,
+       "worse": 432
+      },
+      "sparse": {
+       "optimal": 3,
+       "coverage": 20,
+       "end_gap": 828,
+       "deteriorated": 0,
+       "singles": 0,
+       "pairs": 0,
+       "partners": 0,
+       "better": 0,
+       "tied": 0,
+       "worse": 0
+      },
+      "pooled": {
+       "optimal": 3,
+       "coverage": 13,
+       "end_gap": 152526,
+       "deteriorated": 14,
+       "singles": 5,
+       "pairs": 366,
+       "partners": 187,
+       "better": 89,
+       "tied": 0,
+       "worse": 282
+      },
+      "singles": {
+       "optimal": 3,
+       "coverage": 20,
+       "end_gap": 828,
+       "deteriorated": 0,
+       "singles": 0,
+       "pairs": 0,
+       "partners": 0,
+       "better": 0,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    },
+    {
+     "trials": 960000,
+     "reads": 1920004297,
+     "edges": 20,
+     "split": 0,
+     "errors": 563,
+     "methods": {
+      "raw": {
+       "optimal": 0,
+       "coverage": 5,
+       "end_gap": 18234,
+       "deteriorated": 18,
+       "singles": 19,
+       "pairs": 739,
+       "partners": 614,
+       "better": 359,
+       "tied": 35,
+       "worse": 364
+      },
+      "sparse": {
+       "optimal": 3,
+       "coverage": 20,
+       "end_gap": 828,
+       "deteriorated": 0,
+       "singles": 0,
+       "pairs": 0,
+       "partners": 0,
+       "better": 0,
+       "tied": 0,
+       "worse": 0
+      },
+      "pooled": {
+       "optimal": 5,
+       "coverage": 20,
+       "end_gap": 1128,
+       "deteriorated": 7,
+       "singles": 0,
+       "pairs": 39,
+       "partners": 39,
+       "better": 19,
+       "tied": 0,
+       "worse": 20
+      },
+      "singles": {
+       "optimal": 3,
+       "coverage": 20,
+       "end_gap": 828,
+       "deteriorated": 0,
+       "singles": 0,
+       "pairs": 0,
+       "partners": 0,
+       "better": 0,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    },
+    {
+     "trials": 3840000,
+     "reads": 7679968971,
+     "edges": 20,
+     "split": 7,
+     "errors": 23,
+     "methods": {
+      "raw": {
+       "optimal": 8,
+       "coverage": 19,
+       "end_gap": 798,
+       "deteriorated": 4,
+       "singles": 1,
+       "pairs": 780,
+       "partners": 780,
+       "better": 395,
+       "tied": 2,
+       "worse": 384
+      },
+      "sparse": {
+       "optimal": 3,
+       "coverage": 20,
+       "end_gap": 828,
+       "deteriorated": 0,
+       "singles": 0,
+       "pairs": 0,
+       "partners": 0,
+       "better": 0,
+       "tied": 0,
+       "worse": 0
+      },
+      "pooled": {
+       "optimal": 13,
+       "coverage": 20,
+       "end_gap": 84,
+       "deteriorated": 0,
+       "singles": 0,
+       "pairs": 24,
+       "partners": 24,
+       "better": 24,
+       "tied": 0,
+       "worse": 0
+      },
+      "singles": {
+       "optimal": 3,
+       "coverage": 20,
+       "end_gap": 828,
+       "deteriorated": 0,
+       "singles": 0,
+       "pairs": 0,
+       "partners": 0,
+       "better": 0,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    },
+    {
+     "trials": 15360000,
+     "reads": 30719989113,
+     "edges": 20,
+     "split": 20,
+     "errors": 0,
+     "methods": {
+      "raw": {
+       "optimal": 7,
+       "coverage": 20,
+       "end_gap": 228,
+       "deteriorated": 3,
+       "singles": 0,
+       "pairs": 724,
+       "partners": 724,
+       "better": 370,
+       "tied": 0,
+       "worse": 354
+      },
+      "sparse": {
+       "optimal": 3,
+       "coverage": 20,
+       "end_gap": 828,
+       "deteriorated": 0,
+       "singles": 0,
+       "pairs": 0,
+       "partners": 0,
+       "better": 0,
+       "tied": 0,
+       "worse": 0
+      },
+      "pooled": {
+       "optimal": 20,
+       "coverage": 20,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 0,
+       "pairs": 31,
+       "partners": 31,
+       "better": 31,
+       "tied": 0,
+       "worse": 0
+      },
+      "singles": {
+       "optimal": 3,
+       "coverage": 20,
+       "end_gap": 828,
+       "deteriorated": 0,
+       "singles": 0,
+       "pairs": 0,
+       "partners": 0,
+       "better": 0,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    }
+   ]
+  },
+  "new": {
+   "n": 100,
+   "q": 3,
+   "total": 20,
+   "start_optimal": 0,
+   "start_gap": 409116,
+   "snapshots": [
+    {
+     "trials": 240000,
+     "reads": 480010793,
+     "edges": 20,
+     "split": 0,
+     "errors": 1804,
+     "methods": {
+      "raw": {
+       "optimal": 0,
+       "coverage": 0,
+       "end_gap": 101094,
+       "deteriorated": 0,
+       "singles": 16,
+       "pairs": 941,
+       "partners": 193,
+       "better": 607,
+       "tied": 98,
+       "worse": 252
+      },
+      "sparse": {
+       "optimal": 4,
+       "coverage": 20,
+       "end_gap": 3696,
+       "deteriorated": 0,
+       "singles": 9,
+       "pairs": 484,
+       "partners": 0,
+       "better": 493,
+       "tied": 0,
+       "worse": 0
+      },
+      "pooled": {
+       "optimal": 1,
+       "coverage": 12,
+       "end_gap": 159288,
+       "deteriorated": 2,
+       "singles": 9,
+       "pairs": 672,
+       "partners": 99,
+       "better": 487,
+       "tied": 5,
+       "worse": 189
+      },
+      "shuffled": {
+       "optimal": 0,
+       "coverage": 0,
+       "end_gap": 410352,
+       "deteriorated": 10,
+       "singles": 9,
+       "pairs": 690,
+       "partners": 1,
+       "better": 293,
+       "tied": 130,
+       "worse": 276
+      },
+      "singles": {
+       "optimal": 2,
+       "coverage": 17,
+       "end_gap": 53982,
+       "deteriorated": 0,
+       "singles": 1110,
+       "pairs": 0,
+       "partners": 0,
+       "better": 979,
+       "tied": 0,
+       "worse": 131
+      }
+     }
+    },
+    {
+     "trials": 960000,
+     "reads": 1920001238,
+     "edges": 20,
+     "split": 0,
+     "errors": 592,
+     "methods": {
+      "raw": {
+       "optimal": 1,
+       "coverage": 1,
+       "end_gap": 17022,
+       "deteriorated": 0,
+       "singles": 19,
+       "pairs": 957,
+       "partners": 405,
+       "better": 704,
+       "tied": 39,
+       "worse": 233
+      },
+      "sparse": {
+       "optimal": 4,
+       "coverage": 20,
+       "end_gap": 3696,
+       "deteriorated": 0,
+       "singles": 9,
+       "pairs": 484,
+       "partners": 0,
+       "better": 493,
+       "tied": 0,
+       "worse": 0
+      },
+      "pooled": {
+       "optimal": 3,
+       "coverage": 20,
+       "end_gap": 2088,
+       "deteriorated": 0,
+       "singles": 9,
+       "pairs": 497,
+       "partners": 13,
+       "better": 501,
+       "tied": 0,
+       "worse": 5
+      },
+      "shuffled": {
+       "optimal": 0,
+       "coverage": 0,
+       "end_gap": 402480,
+       "deteriorated": 9,
+       "singles": 9,
+       "pairs": 508,
+       "partners": 3,
+       "better": 222,
+       "tied": 82,
+       "worse": 213
+      },
+      "singles": {
+       "optimal": 5,
+       "coverage": 20,
+       "end_gap": 2388,
+       "deteriorated": 0,
+       "singles": 977,
+       "pairs": 0,
+       "partners": 0,
+       "better": 977,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    },
+    {
+     "trials": 3840000,
+     "reads": 7679980647,
+     "edges": 20,
+     "split": 13,
+     "errors": 11,
+     "methods": {
+      "raw": {
+       "optimal": 6,
+       "coverage": 18,
+       "end_gap": 1332,
+       "deteriorated": 0,
+       "singles": 13,
+       "pairs": 1015,
+       "partners": 530,
+       "better": 759,
+       "tied": 21,
+       "worse": 248
+      },
+      "sparse": {
+       "optimal": 4,
+       "coverage": 20,
+       "end_gap": 3696,
+       "deteriorated": 0,
+       "singles": 9,
+       "pairs": 484,
+       "partners": 0,
+       "better": 493,
+       "tied": 0,
+       "worse": 0
+      },
+      "pooled": {
+       "optimal": 16,
+       "coverage": 20,
+       "end_gap": 48,
+       "deteriorated": 0,
+       "singles": 9,
+       "pairs": 485,
+       "partners": 1,
+       "better": 494,
+       "tied": 0,
+       "worse": 0
+      },
+      "shuffled": {
+       "optimal": 0,
+       "coverage": 0,
+       "end_gap": 389850,
+       "deteriorated": 6,
+       "singles": 9,
+       "pairs": 493,
+       "partners": 2,
+       "better": 224,
+       "tied": 76,
+       "worse": 202
+      },
+      "singles": {
+       "optimal": 16,
+       "coverage": 20,
+       "end_gap": 84,
+       "deteriorated": 0,
+       "singles": 977,
+       "pairs": 0,
+       "partners": 0,
+       "better": 977,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    },
+    {
+     "trials": 15360000,
+     "reads": 30719853584,
+     "edges": 20,
+     "split": 20,
+     "errors": 0,
+     "methods": {
+      "raw": {
+       "optimal": 13,
+       "coverage": 20,
+       "end_gap": 84,
+       "deteriorated": 0,
+       "singles": 9,
+       "pairs": 1030,
+       "partners": 546,
+       "better": 774,
+       "tied": 0,
+       "worse": 265
+      },
+      "sparse": {
+       "optimal": 4,
+       "coverage": 20,
+       "end_gap": 3696,
+       "deteriorated": 0,
+       "singles": 9,
+       "pairs": 484,
+       "partners": 0,
+       "better": 493,
+       "tied": 0,
+       "worse": 0
+      },
+      "pooled": {
+       "optimal": 20,
+       "coverage": 20,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 9,
+       "pairs": 484,
+       "partners": 0,
+       "better": 493,
+       "tied": 0,
+       "worse": 0
+      },
+      "shuffled": {
+       "optimal": 0,
+       "coverage": 0,
+       "end_gap": 392808,
+       "deteriorated": 6,
+       "singles": 9,
+       "pairs": 492,
+       "partners": 2,
+       "better": 219,
+       "tied": 74,
+       "worse": 208
+      },
+      "singles": {
+       "optimal": 20,
+       "coverage": 20,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 977,
+       "pairs": 0,
+       "partners": 0,
+       "better": 977,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    }
+   ]
+  },
+  "low": {
+   "n": 100,
+   "q": 1,
+   "total": 10,
+   "start_optimal": 0,
+   "start_gap": 746904,
+   "snapshots": [
+    {
+     "trials": 240000,
+     "reads": 240010945,
+     "edges": 10,
+     "split": 0,
+     "errors": 938,
+     "methods": {
+      "raw": {
+       "optimal": 0,
+       "coverage": 0,
+       "end_gap": 335376,
+       "deteriorated": 0,
+       "singles": 8,
+       "pairs": 473,
+       "partners": 150,
+       "better": 331,
+       "tied": 38,
+       "worse": 112
+      },
+      "sparse": {
+       "optimal": 0,
+       "coverage": 10,
+       "end_gap": 298860,
+       "deteriorated": 0,
+       "singles": 3,
+       "pairs": 236,
+       "partners": 0,
+       "better": 239,
+       "tied": 0,
+       "worse": 0
+      },
+      "pooled": {
+       "optimal": 0,
+       "coverage": 6,
+       "end_gap": 355314,
+       "deteriorated": 0,
+       "singles": 2,
+       "pairs": 335,
+       "partners": 61,
+       "better": 260,
+       "tied": 0,
+       "worse": 77
+      },
+      "singles": {
+       "optimal": 0,
+       "coverage": 9,
+       "end_gap": 309396,
+       "deteriorated": 0,
+       "singles": 504,
+       "pairs": 0,
+       "partners": 0,
+       "better": 478,
+       "tied": 0,
+       "worse": 26
+      }
+     }
+    },
+    {
+     "trials": 960000,
+     "reads": 959992989,
+     "edges": 10,
+     "split": 0,
+     "errors": 394,
+     "methods": {
+      "raw": {
+       "optimal": 0,
+       "coverage": 0,
+       "end_gap": 166806,
+       "deteriorated": 0,
+       "singles": 15,
+       "pairs": 591,
+       "partners": 301,
+       "better": 510,
+       "tied": 15,
+       "worse": 81
+      },
+      "sparse": {
+       "optimal": 0,
+       "coverage": 10,
+       "end_gap": 298860,
+       "deteriorated": 0,
+       "singles": 3,
+       "pairs": 236,
+       "partners": 0,
+       "better": 239,
+       "tied": 0,
+       "worse": 0
+      },
+      "pooled": {
+       "optimal": 0,
+       "coverage": 1,
+       "end_gap": 223872,
+       "deteriorated": 0,
+       "singles": 5,
+       "pairs": 398,
+       "partners": 154,
+       "better": 373,
+       "tied": 0,
+       "worse": 30
+      },
+      "singles": {
+       "optimal": 0,
+       "coverage": 10,
+       "end_gap": 268452,
+       "deteriorated": 0,
+       "singles": 475,
+       "pairs": 0,
+       "partners": 0,
+       "better": 475,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    },
+    {
+     "trials": 3840000,
+     "reads": 3840015026,
+     "edges": 10,
+     "split": 0,
+     "errors": 19,
+     "methods": {
+      "raw": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 3,
+       "pairs": 619,
+       "partners": 381,
+       "better": 618,
+       "tied": 0,
+       "worse": 4
+      },
+      "sparse": {
+       "optimal": 0,
+       "coverage": 10,
+       "end_gap": 298860,
+       "deteriorated": 0,
+       "singles": 3,
+       "pairs": 236,
+       "partners": 0,
+       "better": 239,
+       "tied": 0,
+       "worse": 0
+      },
+      "pooled": {
+       "optimal": 2,
+       "coverage": 5,
+       "end_gap": 14202,
+       "deteriorated": 0,
+       "singles": 5,
+       "pairs": 471,
+       "partners": 234,
+       "better": 474,
+       "tied": 0,
+       "worse": 2
+      },
+      "singles": {
+       "optimal": 0,
+       "coverage": 10,
+       "end_gap": 220488,
+       "deteriorated": 0,
+       "singles": 475,
+       "pairs": 0,
+       "partners": 0,
+       "better": 475,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    },
+    {
+     "trials": 15360000,
+     "reads": 15359986833,
+     "edges": 10,
+     "split": 10,
+     "errors": 0,
+     "methods": {
+      "raw": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 3,
+       "pairs": 523,
+       "partners": 286,
+       "better": 526,
+       "tied": 0,
+       "worse": 0
+      },
+      "sparse": {
+       "optimal": 0,
+       "coverage": 10,
+       "end_gap": 298860,
+       "deteriorated": 0,
+       "singles": 3,
+       "pairs": 236,
+       "partners": 0,
+       "better": 239,
+       "tied": 0,
+       "worse": 0
+      },
+      "pooled": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 3,
+       "pairs": 475,
+       "partners": 239,
+       "better": 478,
+       "tied": 0,
+       "worse": 0
+      },
+      "singles": {
+       "optimal": 0,
+       "coverage": 10,
+       "end_gap": 217380,
+       "deteriorated": 0,
+       "singles": 475,
+       "pairs": 0,
+       "partners": 0,
+       "better": 475,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    }
+   ]
+  },
+  "neutral": {
+   "n": 100,
+   "q": 2,
+   "total": 10,
+   "start_optimal": 0,
+   "start_gap": 321456,
+   "snapshots": [
+    {
+     "trials": 240000,
+     "reads": 240009289,
+     "edges": 10,
+     "split": 0,
+     "errors": 943,
+     "methods": {
+      "raw": {
+       "optimal": 0,
+       "coverage": 0,
+       "end_gap": 46032,
+       "deteriorated": 0,
+       "singles": 12,
+       "pairs": 498,
+       "partners": 143,
+       "better": 250,
+       "tied": 211,
+       "worse": 49
+      },
+      "sparse": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 3,
+       "pairs": 236,
+       "partners": 0,
+       "better": 239,
+       "tied": 0,
+       "worse": 0
+      },
+      "pooled": {
+       "optimal": 3,
+       "coverage": 3,
+       "end_gap": 206352,
+       "deteriorated": 4,
+       "singles": 2,
+       "pairs": 461,
+       "partners": 98,
+       "better": 222,
+       "tied": 98,
+       "worse": 143
+      },
+      "singles": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 475,
+       "pairs": 0,
+       "partners": 0,
+       "better": 475,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    },
+    {
+     "trials": 960000,
+     "reads": 959992293,
+     "edges": 10,
+     "split": 0,
+     "errors": 953,
+     "methods": {
+      "raw": {
+       "optimal": 0,
+       "coverage": 0,
+       "end_gap": 11100,
+       "deteriorated": 0,
+       "singles": 10,
+       "pairs": 496,
+       "partners": 233,
+       "better": 233,
+       "tied": 265,
+       "worse": 8
+      },
+      "sparse": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 3,
+       "pairs": 236,
+       "partners": 0,
+       "better": 239,
+       "tied": 0,
+       "worse": 0
+      },
+      "pooled": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 3,
+       "pairs": 350,
+       "partners": 114,
+       "better": 239,
+       "tied": 114,
+       "worse": 0
+      },
+      "singles": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 475,
+       "pairs": 0,
+       "partners": 0,
+       "better": 475,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    },
+    {
+     "trials": 3840000,
+     "reads": 3839975845,
+     "edges": 10,
+     "split": 0,
+     "errors": 972,
+     "methods": {
+      "raw": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 3,
+       "pairs": 487,
+       "partners": 250,
+       "better": 239,
+       "tied": 251,
+       "worse": 0
+      },
+      "sparse": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 3,
+       "pairs": 236,
+       "partners": 0,
+       "better": 239,
+       "tied": 0,
+       "worse": 0
+      },
+      "pooled": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 3,
+       "pairs": 292,
+       "partners": 56,
+       "better": 239,
+       "tied": 56,
+       "worse": 0
+      },
+      "singles": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 475,
+       "pairs": 0,
+       "partners": 0,
+       "better": 475,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    },
+    {
+     "trials": 15360000,
+     "reads": 15360066513,
+     "edges": 10,
+     "split": 0,
+     "errors": 914,
+     "methods": {
+      "raw": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 3,
+       "pairs": 512,
+       "partners": 276,
+       "better": 239,
+       "tied": 276,
+       "worse": 0
+      },
+      "sparse": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 3,
+       "pairs": 236,
+       "partners": 0,
+       "better": 239,
+       "tied": 0,
+       "worse": 0
+      },
+      "pooled": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 3,
+       "pairs": 287,
+       "partners": 51,
+       "better": 239,
+       "tied": 51,
+       "worse": 0
+      },
+      "singles": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 475,
+       "pairs": 0,
+       "partners": 0,
+       "better": 475,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    }
+   ]
+  },
+  "n8": {
+   "n": 8,
+   "q": 3,
+   "total": 10,
+   "start_optimal": 0,
+   "start_gap": 1676,
+   "snapshots": [
+    {
+     "trials": 240000,
+     "reads": 19202112,
+     "edges": 10,
+     "split": 10,
+     "errors": 0,
+     "methods": {
+      "raw": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 5,
+       "pairs": 21,
+       "partners": 6,
+       "better": 25,
+       "tied": 0,
+       "worse": 1
+      },
+      "sparse": {
+       "optimal": 0,
+       "coverage": 10,
+       "end_gap": 528,
+       "deteriorated": 1,
+       "singles": 5,
+       "pairs": 15,
+       "partners": 0,
+       "better": 17,
+       "tied": 0,
+       "worse": 3
+      },
+      "pooled": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 5,
+       "pairs": 19,
+       "partners": 4,
+       "better": 24,
+       "tied": 0,
+       "worse": 0
+      },
+      "singles": {
+       "optimal": 7,
+       "coverage": 10,
+       "end_gap": 72,
+       "deteriorated": 0,
+       "singles": 35,
+       "pairs": 0,
+       "partners": 0,
+       "better": 35,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    },
+    {
+     "trials": 960000,
+     "reads": 76804920,
+     "edges": 10,
+     "split": 10,
+     "errors": 0,
+     "methods": {
+      "raw": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 5,
+       "pairs": 19,
+       "partners": 4,
+       "better": 24,
+       "tied": 0,
+       "worse": 0
+      },
+      "sparse": {
+       "optimal": 0,
+       "coverage": 10,
+       "end_gap": 528,
+       "deteriorated": 1,
+       "singles": 5,
+       "pairs": 15,
+       "partners": 0,
+       "better": 17,
+       "tied": 0,
+       "worse": 3
+      },
+      "pooled": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 5,
+       "pairs": 19,
+       "partners": 4,
+       "better": 24,
+       "tied": 0,
+       "worse": 0
+      },
+      "singles": {
+       "optimal": 7,
+       "coverage": 10,
+       "end_gap": 72,
+       "deteriorated": 0,
+       "singles": 35,
+       "pairs": 0,
+       "partners": 0,
+       "better": 35,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    },
+    {
+     "trials": 3840000,
+     "reads": 307199585,
+     "edges": 10,
+     "split": 10,
+     "errors": 0,
+     "methods": {
+      "raw": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 5,
+       "pairs": 19,
+       "partners": 4,
+       "better": 24,
+       "tied": 0,
+       "worse": 0
+      },
+      "sparse": {
+       "optimal": 0,
+       "coverage": 10,
+       "end_gap": 528,
+       "deteriorated": 1,
+       "singles": 5,
+       "pairs": 15,
+       "partners": 0,
+       "better": 17,
+       "tied": 0,
+       "worse": 3
+      },
+      "pooled": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 5,
+       "pairs": 19,
+       "partners": 4,
+       "better": 24,
+       "tied": 0,
+       "worse": 0
+      },
+      "singles": {
+       "optimal": 7,
+       "coverage": 10,
+       "end_gap": 72,
+       "deteriorated": 0,
+       "singles": 35,
+       "pairs": 0,
+       "partners": 0,
+       "better": 35,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    }
+   ]
+  },
+  "n16": {
+   "n": 16,
+   "q": 3,
+   "total": 10,
+   "start_optimal": 0,
+   "start_gap": 5310,
+   "snapshots": [
+    {
+     "trials": 240000,
+     "reads": 38398062,
+     "edges": 10,
+     "split": 10,
+     "errors": 0,
+     "methods": {
+      "raw": {
+       "optimal": 7,
+       "coverage": 10,
+       "end_gap": 36,
+       "deteriorated": 0,
+       "singles": 7,
+       "pairs": 61,
+       "partners": 27,
+       "better": 56,
+       "tied": 0,
+       "worse": 12
+      },
+      "sparse": {
+       "optimal": 1,
+       "coverage": 10,
+       "end_gap": 816,
+       "deteriorated": 0,
+       "singles": 7,
+       "pairs": 34,
+       "partners": 0,
+       "better": 40,
+       "tied": 1,
+       "worse": 0
+      },
+      "pooled": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 7,
+       "pairs": 35,
+       "partners": 1,
+       "better": 42,
+       "tied": 0,
+       "worse": 0
+      },
+      "singles": {
+       "optimal": 9,
+       "coverage": 10,
+       "end_gap": 12,
+       "deteriorated": 0,
+       "singles": 75,
+       "pairs": 0,
+       "partners": 0,
+       "better": 75,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    },
+    {
+     "trials": 960000,
+     "reads": 153605056,
+     "edges": 10,
+     "split": 10,
+     "errors": 0,
+     "methods": {
+      "raw": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 7,
+       "pairs": 64,
+       "partners": 30,
+       "better": 57,
+       "tied": 0,
+       "worse": 14
+      },
+      "sparse": {
+       "optimal": 1,
+       "coverage": 10,
+       "end_gap": 816,
+       "deteriorated": 0,
+       "singles": 7,
+       "pairs": 34,
+       "partners": 0,
+       "better": 40,
+       "tied": 1,
+       "worse": 0
+      },
+      "pooled": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 7,
+       "pairs": 35,
+       "partners": 1,
+       "better": 42,
+       "tied": 0,
+       "worse": 0
+      },
+      "singles": {
+       "optimal": 9,
+       "coverage": 10,
+       "end_gap": 12,
+       "deteriorated": 0,
+       "singles": 75,
+       "pairs": 0,
+       "partners": 0,
+       "better": 75,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    },
+    {
+     "trials": 3840000,
+     "reads": 614394808,
+     "edges": 10,
+     "split": 10,
+     "errors": 0,
+     "methods": {
+      "raw": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 7,
+       "pairs": 37,
+       "partners": 3,
+       "better": 43,
+       "tied": 0,
+       "worse": 1
+      },
+      "sparse": {
+       "optimal": 1,
+       "coverage": 10,
+       "end_gap": 816,
+       "deteriorated": 0,
+       "singles": 7,
+       "pairs": 34,
+       "partners": 0,
+       "better": 40,
+       "tied": 1,
+       "worse": 0
+      },
+      "pooled": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 7,
+       "pairs": 35,
+       "partners": 1,
+       "better": 42,
+       "tied": 0,
+       "worse": 0
+      },
+      "singles": {
+       "optimal": 9,
+       "coverage": 10,
+       "end_gap": 12,
+       "deteriorated": 0,
+       "singles": 75,
+       "pairs": 0,
+       "partners": 0,
+       "better": 75,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    }
+   ]
+  },
+  "n32": {
+   "n": 32,
+   "q": 3,
+   "total": 10,
+   "start_optimal": 0,
+   "start_gap": 22864,
+   "snapshots": [
+    {
+     "trials": 240000,
+     "reads": 76805114,
+     "edges": 10,
+     "split": 5,
+     "errors": 12,
+     "methods": {
+      "raw": {
+       "optimal": 1,
+       "coverage": 9,
+       "end_gap": 322,
+       "deteriorated": 0,
+       "singles": 6,
+       "pairs": 160,
+       "partners": 82,
+       "better": 117,
+       "tied": 12,
+       "worse": 37
+      },
+      "sparse": {
+       "optimal": 0,
+       "coverage": 10,
+       "end_gap": 1368,
+       "deteriorated": 0,
+       "singles": 5,
+       "pairs": 78,
+       "partners": 0,
+       "better": 83,
+       "tied": 0,
+       "worse": 0
+      },
+      "pooled": {
+       "optimal": 8,
+       "coverage": 10,
+       "end_gap": 24,
+       "deteriorated": 0,
+       "singles": 5,
+       "pairs": 79,
+       "partners": 1,
+       "better": 83,
+       "tied": 0,
+       "worse": 1
+      },
+      "singles": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 161,
+       "pairs": 0,
+       "partners": 0,
+       "better": 161,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    },
+    {
+     "trials": 960000,
+     "reads": 307197283,
+     "edges": 10,
+     "split": 10,
+     "errors": 0,
+     "methods": {
+      "raw": {
+       "optimal": 7,
+       "coverage": 10,
+       "end_gap": 36,
+       "deteriorated": 0,
+       "singles": 5,
+       "pairs": 163,
+       "partners": 85,
+       "better": 127,
+       "tied": 1,
+       "worse": 40
+      },
+      "sparse": {
+       "optimal": 0,
+       "coverage": 10,
+       "end_gap": 1368,
+       "deteriorated": 0,
+       "singles": 5,
+       "pairs": 78,
+       "partners": 0,
+       "better": 83,
+       "tied": 0,
+       "worse": 0
+      },
+      "pooled": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 5,
+       "pairs": 78,
+       "partners": 0,
+       "better": 83,
+       "tied": 0,
+       "worse": 0
+      },
+      "singles": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 161,
+       "pairs": 0,
+       "partners": 0,
+       "better": 161,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    },
+    {
+     "trials": 3840000,
+     "reads": 1228797472,
+     "edges": 10,
+     "split": 10,
+     "errors": 0,
+     "methods": {
+      "raw": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 5,
+       "pairs": 150,
+       "partners": 72,
+       "better": 121,
+       "tied": 0,
+       "worse": 34
+      },
+      "sparse": {
+       "optimal": 0,
+       "coverage": 10,
+       "end_gap": 1368,
+       "deteriorated": 0,
+       "singles": 5,
+       "pairs": 78,
+       "partners": 0,
+       "better": 83,
+       "tied": 0,
+       "worse": 0
+      },
+      "pooled": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 5,
+       "pairs": 78,
+       "partners": 0,
+       "better": 83,
+       "tied": 0,
+       "worse": 0
+      },
+      "singles": {
+       "optimal": 10,
+       "coverage": 10,
+       "end_gap": 0,
+       "deteriorated": 0,
+       "singles": 161,
+       "pairs": 0,
+       "partners": 0,
+       "better": 161,
+       "tied": 0,
+       "worse": 0
+      }
+     }
+    }
+   ]
+  }
+ },
+ "guard": {
+  "check_240000": {
+   "total": 20,
+   "initial": 1,
+   "accept": 0,
+   "certified": 0,
+   "base_optimal": 1,
+   "final_optimal": 1,
+   "base_worse": 13,
+   "final_worse": 0
+  },
+  "check_960000": {
+   "total": 20,
+   "initial": 1,
+   "accept": 0,
+   "certified": 0,
+   "base_optimal": 2,
+   "final_optimal": 1,
+   "base_worse": 4,
+   "final_worse": 0
+  },
+  "check_3840000": {
+   "total": 20,
+   "initial": 1,
+   "accept": 9,
+   "certified": 9,
+   "base_optimal": 12,
+   "final_optimal": 10,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "check_15360000": {
+   "total": 20,
+   "initial": 1,
+   "accept": 20,
+   "certified": 20,
+   "base_optimal": 20,
+   "final_optimal": 20,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "ambiguous_240000": {
+   "total": 20,
+   "initial": 20,
+   "accept": 0,
+   "certified": 0,
+   "base_optimal": 11,
+   "final_optimal": 20,
+   "base_worse": 9,
+   "final_worse": 0
+  },
+  "ambiguous_960000": {
+   "total": 20,
+   "initial": 20,
+   "accept": 0,
+   "certified": 0,
+   "base_optimal": 20,
+   "final_optimal": 20,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "ambiguous_3840000": {
+   "total": 20,
+   "initial": 20,
+   "accept": 0,
+   "certified": 0,
+   "base_optimal": 20,
+   "final_optimal": 20,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "ambiguous_15360000": {
+   "total": 20,
+   "initial": 20,
+   "accept": 0,
+   "certified": 0,
+   "base_optimal": 20,
+   "final_optimal": 20,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "old_240000": {
+   "total": 20,
+   "initial": 3,
+   "accept": 0,
+   "certified": 0,
+   "base_optimal": 3,
+   "final_optimal": 3,
+   "base_worse": 14,
+   "final_worse": 0
+  },
+  "old_960000": {
+   "total": 20,
+   "initial": 3,
+   "accept": 0,
+   "certified": 0,
+   "base_optimal": 5,
+   "final_optimal": 3,
+   "base_worse": 7,
+   "final_worse": 0
+  },
+  "old_3840000": {
+   "total": 20,
+   "initial": 3,
+   "accept": 7,
+   "certified": 7,
+   "base_optimal": 13,
+   "final_optimal": 10,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "old_15360000": {
+   "total": 20,
+   "initial": 3,
+   "accept": 20,
+   "certified": 20,
+   "base_optimal": 20,
+   "final_optimal": 20,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "new_240000": {
+   "total": 20,
+   "initial": 0,
+   "accept": 0,
+   "certified": 0,
+   "base_optimal": 1,
+   "final_optimal": 0,
+   "base_worse": 2,
+   "final_worse": 0
+  },
+  "new_960000": {
+   "total": 20,
+   "initial": 0,
+   "accept": 0,
+   "certified": 0,
+   "base_optimal": 3,
+   "final_optimal": 0,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "new_3840000": {
+   "total": 20,
+   "initial": 0,
+   "accept": 13,
+   "certified": 13,
+   "base_optimal": 16,
+   "final_optimal": 13,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "new_15360000": {
+   "total": 20,
+   "initial": 0,
+   "accept": 20,
+   "certified": 20,
+   "base_optimal": 20,
+   "final_optimal": 20,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "low_240000": {
+   "total": 10,
+   "initial": 0,
+   "accept": 0,
+   "certified": 0,
+   "base_optimal": 0,
+   "final_optimal": 0,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "low_960000": {
+   "total": 10,
+   "initial": 0,
+   "accept": 0,
+   "certified": 0,
+   "base_optimal": 0,
+   "final_optimal": 0,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "low_3840000": {
+   "total": 10,
+   "initial": 0,
+   "accept": 0,
+   "certified": 0,
+   "base_optimal": 2,
+   "final_optimal": 0,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "low_15360000": {
+   "total": 10,
+   "initial": 0,
+   "accept": 10,
+   "certified": 10,
+   "base_optimal": 10,
+   "final_optimal": 10,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "neutral_240000": {
+   "total": 10,
+   "initial": 0,
+   "accept": 0,
+   "certified": 0,
+   "base_optimal": 3,
+   "final_optimal": 0,
+   "base_worse": 4,
+   "final_worse": 0
+  },
+  "neutral_960000": {
+   "total": 10,
+   "initial": 0,
+   "accept": 0,
+   "certified": 0,
+   "base_optimal": 10,
+   "final_optimal": 0,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "neutral_3840000": {
+   "total": 10,
+   "initial": 0,
+   "accept": 0,
+   "certified": 0,
+   "base_optimal": 10,
+   "final_optimal": 0,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "neutral_15360000": {
+   "total": 10,
+   "initial": 0,
+   "accept": 0,
+   "certified": 0,
+   "base_optimal": 10,
+   "final_optimal": 0,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "n8_240000": {
+   "total": 10,
+   "initial": 0,
+   "accept": 10,
+   "certified": 10,
+   "base_optimal": 10,
+   "final_optimal": 10,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "n8_960000": {
+   "total": 10,
+   "initial": 0,
+   "accept": 10,
+   "certified": 10,
+   "base_optimal": 10,
+   "final_optimal": 10,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "n8_3840000": {
+   "total": 10,
+   "initial": 0,
+   "accept": 10,
+   "certified": 10,
+   "base_optimal": 10,
+   "final_optimal": 10,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "n16_240000": {
+   "total": 10,
+   "initial": 0,
+   "accept": 10,
+   "certified": 10,
+   "base_optimal": 10,
+   "final_optimal": 10,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "n16_960000": {
+   "total": 10,
+   "initial": 0,
+   "accept": 10,
+   "certified": 10,
+   "base_optimal": 10,
+   "final_optimal": 10,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "n16_3840000": {
+   "total": 10,
+   "initial": 0,
+   "accept": 10,
+   "certified": 10,
+   "base_optimal": 10,
+   "final_optimal": 10,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "n32_240000": {
+   "total": 10,
+   "initial": 0,
+   "accept": 5,
+   "certified": 5,
+   "base_optimal": 8,
+   "final_optimal": 5,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "n32_960000": {
+   "total": 10,
+   "initial": 0,
+   "accept": 10,
+   "certified": 10,
+   "base_optimal": 10,
+   "final_optimal": 10,
+   "base_worse": 0,
+   "final_worse": 0
+  },
+  "n32_3840000": {
+   "total": 10,
+   "initial": 0,
+   "accept": 10,
+   "certified": 10,
+   "base_optimal": 10,
+   "final_optimal": 10,
+   "base_worse": 0,
+   "final_worse": 0
+  }
+ },
+ "partial": {
+  "1_240000": {
+   "total": 20,
+   "modes": {
+    "sparse": 20
+   },
+   "correct": 20,
+   "certificate": 20,
+   "full": 0,
+   "veto": 0,
+   "complete": 20,
+   "optimal": 0,
+   "worse": 0
+  },
+  "1_960000": {
+   "total": 20,
+   "modes": {
+    "sparse": 20
+   },
+   "correct": 20,
+   "certificate": 20,
+   "full": 0,
+   "veto": 0,
+   "complete": 20,
+   "optimal": 0,
+   "worse": 0
+  },
+  "1_3840000": {
+   "total": 20,
+   "modes": {
+    "sparse": 17,
+    "full": 3
+   },
+   "correct": 20,
+   "certificate": 20,
+   "full": 4,
+   "veto": 3,
+   "complete": 20,
+   "optimal": 3,
+   "worse": 0
+  },
+  "1_15360000": {
+   "total": 20,
+   "modes": {
+    "full": 20
+   },
+   "correct": 20,
+   "certificate": 20,
+   "full": 20,
+   "veto": 20,
+   "complete": 20,
+   "optimal": 20,
+   "worse": 0
+  },
+  "2_240000": {
+   "total": 20,
+   "modes": {
+    "sparse": 20
+   },
+   "correct": 20,
+   "certificate": 20,
+   "full": 4,
+   "veto": 0,
+   "complete": 20,
+   "optimal": 20,
+   "worse": 0
+  },
+  "2_960000": {
+   "total": 20,
+   "modes": {
+    "sparse": 20
+   },
+   "correct": 20,
+   "certificate": 20,
+   "full": 20,
+   "veto": 0,
+   "complete": 20,
+   "optimal": 20,
+   "worse": 0
+  },
+  "2_3840000": {
+   "total": 20,
+   "modes": {
+    "sparse": 20
+   },
+   "correct": 20,
+   "certificate": 20,
+   "full": 20,
+   "veto": 0,
+   "complete": 20,
+   "optimal": 20,
+   "worse": 0
+  },
+  "2_15360000": {
+   "total": 20,
+   "modes": {
+    "sparse": 20
+   },
+   "correct": 20,
+   "certificate": 20,
+   "full": 20,
+   "veto": 0,
+   "complete": 20,
+   "optimal": 20,
+   "worse": 0
+  },
+  "3_240000": {
+   "total": 20,
+   "modes": {
+    "sparse": 20
+   },
+   "correct": 20,
+   "certificate": 20,
+   "full": 1,
+   "veto": 0,
+   "complete": 20,
+   "optimal": 3,
+   "worse": 0
+  },
+  "3_960000": {
+   "total": 20,
+   "modes": {
+    "sparse": 20
+   },
+   "correct": 20,
+   "certificate": 20,
+   "full": 2,
+   "veto": 0,
+   "complete": 20,
+   "optimal": 3,
+   "worse": 0
+  },
+  "3_3840000": {
+   "total": 20,
+   "modes": {
+    "full": 11,
+    "sparse": 9
+   },
+   "correct": 20,
+   "certificate": 20,
+   "full": 16,
+   "veto": 11,
+   "complete": 20,
+   "optimal": 12,
+   "worse": 0
+  },
+  "3_15360000": {
+   "total": 20,
+   "modes": {
+    "full": 20
+   },
+   "correct": 20,
+   "certificate": 20,
+   "full": 20,
+   "veto": 20,
+   "complete": 20,
+   "optimal": 20,
+   "worse": 0
+  }
+ }
+}

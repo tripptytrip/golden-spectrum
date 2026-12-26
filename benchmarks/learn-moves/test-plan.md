@@ -1,0 +1,9 @@
+# Frozen assessment
+
+Use the code in model.py for all fits. Fit the raw predictor by sole-hit moments. The pooled version shares the linear coefficient and pools the off-diagonal terms by mutually strongest relationship, then by the two signs of the leading absolute eigenvector of the remaining centred matrix. No size constraint or relationship between the two signs of matched buttons. The sparse control has no latent split. These are supplied modelling choices.
+
+Test the complete model, the same model restricted to single flips, the sparse model and raw moments on the original 20 starts. Include all intermediate budgets. Each fit uses one fixed stream of masks, independent of the start. The full budget buys another 15.36 million trials after the previous fit. The main score is the number of globally optimal terminal masks at that budget. Include true improvements, falls, and ties in the path. Never use those labels for an edit.
+
+In a separate series, generate 20 new 100-link wirings with unrelated, independent fair starting masks. For the 75% population compare all four treatments and a negative control in which we independently permute the trained buttons before applying the policy. At 25% and 50% use the first ten new layouts, same starts and budgets. Monitor direction of the learned interaction, optimal designs and reconstruction accuracy where identifiable. Repeat at 8, 16 and 32 links on ten new layouts each, using the 75% mixture, assessing the 240,000 trial snapshot, plus 960,000 and 3,840,000. Use fixed random seeds and no selection. This is retraining, not transfer.
+
+Check the simulator on small cases against independently counted scores. Inspect the limiting quadratic analytically. The previous price and mixtures are retained. Report reliability boundaries and what stronger assumptions enter the new predictor.

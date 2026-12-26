@@ -2,6 +2,12 @@
 
 [Project overview](README.md) · [Current paper](gs80/evidence.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
 
+## 26 December 2026 · Learning paired changes
+
+A [quadratic model fitted to sole-hit feedback](benchmarks/learn-moves/README.md) corrected every uneven decision from the hidden-wiring experiment. Both single and paired changes were available. All 31 edits transferred a reading between specimens, improving the expected hit probability by 0.0087 percentage points on average over the 20 starting policies. Each wiring required another 15.36 million simulated trials. Single changes alone succeeded from all 20 fresh random starts, where gaps and repeats offered useful moves.
+
+The [same coefficient](benchmarks/learn-moves/proof.md) identifies which specimen a button belongs to and determines the value of balancing the readings. At a 50% mixture the specimen division becomes indistinguishable under every masked observation. A fallback using only the strongest pairs achieved complete coverage on 20 fresh layouts at each of three mixtures, even at the first checkpoint. [Evidence, assumptions and negative results](benchmarks/learn-moves/methods.md)
+
 ## 26 December 2026 · Discovering complementary observations
 
 With the wiring hidden, [20 of 20 local-credit fits](benchmarks/learn-panels/README.md) learned a complementary assignment of 200 buttons, against zero in the matched global-score control. Only three split exactly 50 / 50. Half of the runs were a fresh internal replication. A separate policy given the grouping learned from the global reward on 8, 10 and 12 links. Its greedy choices maximise the priced first-signal objective at every size in the three tested mixtures. [Derivations](benchmarks/learn-panels/proof.md) · [Interactive comparison](benchmarks/learn-panels/explore.html)

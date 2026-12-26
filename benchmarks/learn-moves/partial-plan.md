@@ -1,0 +1,5 @@
+# A second way to decline a move
+
+Exploratory addition after the first consistency check failed to repair any of the ten random starts at the neutral mixture. When the full gate fails, use the already fitted sparse control if mutually strongest edges cover all buttons and the coefficients of this simpler model satisfy the same dominance inequality with contrast zero. Otherwise leave the mask alone. Do not ask for any extra signal or supply the hidden layout. In particular, a mask already optimal under the simpler model needs no change.
+
+Fit and test on 20 further independent 100-link layouts and random starts, matched across the three original mixtures. Share prospective masks, pairs and coins across mixtures. Retain all four checkpoints. Compare the original predictor, the original veto and this fallback. Count perfect coverage separately from optimality and report decisions that get worse. Inspect whether prediction can proceed using less structure at the neutral mixture. No field data or real systems are involved.

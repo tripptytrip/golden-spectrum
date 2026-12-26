@@ -32,6 +32,8 @@ The [four trained units](gs80/evidence.pdf#page=6) handled both selection goals.
 
 **[Can a learner discover complementary observations?](benchmarks/learn-panels/README.md)** Given 200 scrambled buttons, a learner credited for the sole visible hit covered all 100 links exactly once in 20 of 20 runs. A matched global-score learner did so in none. Only three scrambled runs split evenly. [Replay the wirings](benchmarks/learn-panels/explore.html) · [Why the split matters](benchmarks/learn-panels/proof.md)
 
+**[Can the learner discover which changes to make together?](benchmarks/learn-moves/README.md)** It fixed all 17 uneven splits with 31 paired edits and kept all three perfect splits. The benefit was small. At the neutral mixture the hidden specimen division becomes unobservable exactly where it stops affecting the best split. [Replay the changes](benchmarks/learn-moves/explore.html) · [Proof](benchmarks/learn-moves/proof.md)
+
 ## GS79 · One group out of 924
 
 **Two trained neurons and a grouping rule found all 32 useful six-way measurements without scoring all 924 possibilities.** Take question 1 and one question from each of five pairs. Every one of those choices reveals the same hidden bit.

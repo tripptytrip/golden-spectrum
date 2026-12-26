@@ -11,6 +11,12 @@ The twenty-seven folders include source, saved observations, checksums, papers a
 * [Eleven Lean declarations](gs80/lean/Evidence.lean) check the policy after the structural reduction, local arithmetic and logical implications. The reduction, training and data checks remain outside Lean.
 * Quick mode checks the target policy, cell counts, verification witnesses and viewer. Full mode adds all transfer trials and feedback controls. Run `bash gs80/replay.sh --train` to refit the four units. Only the Python standard library is needed.
 
+## Learning paired changes
+
+* [The fit and controls](benchmarks/learn-moves/methods.md) use synthetic, anonymous buttons. Every wiring gets a new fit. The interaction prior, the menu of single and paired changes and greedy search are supplied. The model estimates the pairings, specimen division and direction of the preference. With too little evidence the full model made 14 of the 20 earlier decisions worse.
+* [Reproduction](benchmarks/learn-moves/README.md#reproduce) covers 261,888 small mask and mixture cases, an independent simulator check, 90 final fits, control paths and follow-up ledgers. [Ten Lean declarations](benchmarks/learn-moves/lean/check.sh) check the signal table, exchanges, coefficient inequalities and conditional stopping result on counts. The [probability and spectral arguments](benchmarks/learn-moves/proof.md) are in prose.
+* The internal veto tests consistency. Certifying the layout requires a separate comparison with simulator truth. All wiring, observations and scores in the release are synthetic.
+
 ## Discovering complementary observations
 
 * [Plans and results](benchmarks/learn-panels/methods.md) distinguish the structured network, exploratory hidden-wiring tests and ten fresh paired runs. The 20 successful final button masks required 15.36 million trials per fit and a signal identifying the sole hit. A new wiring requires new training for that policy.
