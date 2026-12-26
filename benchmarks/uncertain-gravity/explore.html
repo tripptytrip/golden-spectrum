@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two histories, one observation · Golden Spectrum</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182e39;--muted:#465e67;--teal:#00675e;--rust:#a23c1d;--line:#cfd9d7}
+body{margin:0;background:#f2f3ee;color:var(--ink);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(930px,100%);margin:auto;padding:38px 24px}
+h1{margin:8px 0;font:normal clamp(2.15rem,5.2vw,3.45rem)/1.1 Georgia,serif;letter-spacing:-.042em}
+h2{font-size:1.06rem;margin:0 0 7px}
+p{margin:0 0 12px} header p{max-width:48em}
+.brand{color:var(--teal);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:750}
+section{border:1px solid var(--line);border-radius:16px;padding:22px 25px;background:white;margin:18px 0}
+.between{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+select,button{border:1px solid var(--line);font:inherit;color:inherit;border-radius:9px;padding:8px 14px;background:white;cursor:pointer}
+button{background:#124f54;color:white;font-weight:650;font-size:.9rem}
+button:hover{background:#0b3b42}
+input[type=range]{accent-color:var(--teal);width:100%;margin:8px 0;cursor:pointer}
+:focus-visible{outline:3px solid #efbc58;outline-offset:3px}
+svg{width:100%;height:165px;display:block;overflow:visible}
+.dim,footer{color:var(--muted);font-size:.91rem}
+.well{border-radius:10px;background:#eff4f3;padding:12px 16px;margin-top:12px}
+#end{font-weight:650}
+#detail{margin-top:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.box{padding:12px 15px;background:#ebf5f1;border-radius:8px;color:var(--teal)}
+.box+div{background:#fcf1e8;color:var(--rust)}
+.num{font:normal 1.75rem Georgia,serif;margin-top:4px}
+.scale{position:relative;height:14px;margin:12px 2px;background:#ffffffd9;border-radius:4px}
+.scale:after{content:"";position:absolute;width:2px;background:#344b51;left:50%;height:20px;top:-3px}
+.interval{position:absolute;top:0;bottom:0;border-radius:4px;opacity:.9;background:currentColor;min-width:3px}
+.tick{font-size:.83rem;text-align:center;color:var(--muted)}
+#conclusion{font-weight:650;margin:9px 0 0}
+footer{margin-top:16px}
+@media(max-width:590px){main{padding:18px 12px}section{padding:15px 14px}.grid{grid-template-columns:1fr}.num{font-size:1.45rem}select,button{font-size:.87rem}h2{font-size:1rem}.box{padding:10px 12px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">Golden Spectrum &nbsp; / &nbsp; Circular three-body example</div>
+<h1>Two histories, one observation</h1>
+<p>A small body could have started just above or just below the orbital plane. Two slightly different force laws bring those starts to the very same height and velocity after one orbit. Can we tell where it started?</p>
+<div class="between"><select id="size" aria-label="Possible starting states"><option value="0">256 possible starts</option><option value="1">512 possible starts</option><option value="2">1,024 possible starts</option></select><span id="delta" class="dim"></span></div>
+</header>
+<section>
+<div class="between"><h2>1 &nbsp; How far apart are the two possible states?</h2><button id="reset">Return to the end</button></div>
+<div class="dim">Distance in height and velocity, in units of the nominal tolerance R₀</div>
+<svg id="curve" role="img" aria-label="Distance between the two trajectories falls to zero at the end of one orbit"></svg>
+<div class="between dim"><span>Start</span><strong id="time"></strong><span>One orbit</span></div>
+<input type="range" id="position" min="0" max="300" value="300" aria-label="Time in orbit">
+<div id="end" class="well" aria-live="polite"></div>
+</section>
+<section>
+<div class="between"><h2>2 &nbsp; Add a reference at the end of the orbit</h2><button id="toggle" aria-expanded="false" aria-controls="detail">Take one reading</button></div>
+<div id="instruction"></div>
+<div id="detail" hidden>
+<p class="dim">Use the projected reading to shift the dividing line. Positive scores indicate a start above the plane. Negative scores indicate a start below it.</p>
+<div class="between"><label for="noise">Error allowed on each reading</label><strong id="budget"></strong></div>
+<input id="noise" type="range" min="0" max="65" value="25">
+<div class="grid">
+<div class="box"><strong id="one"></strong><div id="reading0"></div><div class="num" id="num0"></div><div class="scale"><span class="interval" id="bar0"></span></div><div class="tick">Zero at centre</div></div>
+<div class="box"><strong id="two"></strong><div id="reading1"></div><div class="num" id="num1"></div><div class="scale"><span class="interval" id="bar1"></span></div><div class="tick">Zero at centre</div></div>
+</div>
+<div class="dim">Bars show the full range of possible scores after independent errors on both readings. All readings and scores use units of R₀. Here R₀ is <span id="unit"></span>.</div>
+<p id="conclusion" aria-live="polite"></p>
+</div>
+</section>
+<footer>One target and a separate known reference share the same unknown force law. The reference is one scalar projection of height and velocity. The proof assumes a circular binary, a small specified starting ring and bounds on the size and spatial variation of the force error. The two curves belong to different possible experiments. Final coincidence follows from the proof. The plotted samples are numerical.</footer>
+</main>
+<script>
+"use strict";
+const data=[{"n":256,"radius":2.1665457261573463e-07,"force":0.027516880729340998,"weight":0.9339637618435194,"endpoint":[-4.716603145364294e-05,7.163269558962764e-05],"separation":[1.132821,1.146536,1.186179,1.248256,1.328378,1.422085,1.525345,1.634741,1.747473,1.861271,1.974292,2.085033,2.19225,2.294904,2.392117,2.483142,2.56734,2.644164,2.713144,2.773885,2.826057,2.869388,2.903667,2.928739,2.944501,2.950905,2.947954,2.935703,2.914255,2.883766,2.844438,2.796524,2.740322,2.67618,2.604492,2.525702,2.440305,2.348844,2.251925,2.150212,2.044445,1.935449,1.824156,1.71163,1.599105,1.488036,1.380161,1.277572,1.182793,1.098811,1.029004,0.976875,0.945499,0.936794,0.950905,0.986109,1.039304,1.106773,1.184831,1.2702,1.360127,1.452366,1.545102,1.636864,1.726453,1.812878,1.89531,1.973053,2.045514,2.112185,2.172637,2.226503,2.273475,2.313298,2.345771,2.370736,2.388087,2.397759,2.399734,2.394037,2.380734,2.359936,2.331793,2.296497,2.25428,2.205414,2.150207,2.089012,2.022215,1.950248,1.873581,1.792733,1.708273,1.620827,1.531094,1.43986,1.348017,1.256603,1.166834,1.080164,0.99834,0.923458,0.857972,0.804609,0.766099,0.744684,0.741528,0.756309,0.787273,0.831718,0.886615,0.949074,1.016578,1.087044,1.158784,1.23044,1.300915,1.369314,1.4349,1.497057,1.555267,1.609094,1.658164,1.702163,1.740827,1.773938,1.801318,1.822831,1.838381,1.847904,1.851379,1.848815,1.84026,1.825794,1.805533,1.779624,1.748249,1.711619,1.66998,1.623604,1.572798,1.517897,1.459267,1.397308,1.332453,1.265176,1.195997,1.125488,1.054292,0.983141,0.912878,0.844497,0.779179,0.718343,0.663669,0.617089,0.580661,0.556293,0.545315,0.548063,0.56371,0.590494,0.626163,0.668422,0.715204,0.764769,0.815704,0.866882,0.917398,0.966525,1.013674,1.058357,1.100171,1.138778,1.173895,1.205284,1.232747,1.256122,1.275279,1.29012,1.300576,1.306606,1.308199,1.305368,1.298157,1.286634,1.270893,1.251057,1.22727,1.199703,1.16855,1.134027,1.096376,1.055856,1.012751,0.967367,0.920031,0.871098,0.820948,0.769998,0.718704,0.667579,0.617204,0.568254,0.521524,0.477962,0.438691,0.405007,0.378303,0.359879,0.35064,0.350788,0.359692,0.376049,0.398231,0.424602,0.453715,0.484377,0.515637,0.54675,0.577132,0.606318,0.633943,0.659707,0.683371,0.704736,0.723641,0.739953,0.753568,0.764401,0.772394,0.777503,0.77971,0.779011,0.775423,0.768982,0.759743,0.747779,0.73318,0.716056,0.696533,0.674755,0.650883,0.625092,0.597574,0.568535,0.538193,0.506784,0.474556,0.441775,0.408724,0.375711,0.343076,0.311202,0.280533,0.2516,0.225047,0.20166,0.182358,0.168104,0.159677,0.15734,0.160635,0.168503,0.179638,0.192809,0.207016,0.221499,0.235705,0.249235,0.261799,0.273188,0.283248,0.291868,0.298967,0.304486,0.308386,0.310643,0.311244,0.310186,0.307478,0.303137,0.297189,0.289668,0.280619,0.270093,0.258155,0.244875,0.230337,0.21463,0.197858,0.180131,0.16157,0.142304,0.122471,0.102215,0.081687,0.061042,0.040439,0.020038,0.0],"references":[-0.00014184998398786834,1.9998522081478782],"scores":[0.9339540715562021,-0.9339679026412856]},{"n":512,"radius":5.31756857074459e-08,"force":0.013758668732054993,"weight":0.9339602785689947,"endpoint":[-2.3152464067138515e-05,3.516247464979692e-05],"separation":[1.132821,1.146537,1.186179,1.248256,1.328378,1.422085,1.525345,1.634742,1.747474,1.861271,1.974293,2.085034,2.192251,2.294905,2.392118,2.483143,2.567341,2.644164,2.713145,2.773886,2.826057,2.869388,2.903668,2.928739,2.944502,2.950906,2.947955,2.935703,2.914256,2.883767,2.844439,2.796524,2.740322,2.67618,2.604492,2.525703,2.440305,2.348845,2.251925,2.150212,2.044445,1.935449,1.824156,1.71163,1.599105,1.488036,1.380161,1.277572,1.182793,1.098811,1.029004,0.976875,0.945499,0.936794,0.950905,0.986109,1.039304,1.106773,1.184831,1.270201,1.360127,1.452366,1.545102,1.636864,1.726453,1.812878,1.89531,1.973053,2.045514,2.112186,2.172638,2.226503,2.273475,2.313298,2.345771,2.370736,2.388087,2.397759,2.399734,2.394037,2.380734,2.359936,2.331793,2.296497,2.25428,2.205413,2.150207,2.089012,2.022215,1.950248,1.873581,1.792733,1.708272,1.620827,1.531094,1.43986,1.348017,1.256602,1.166834,1.080163,0.99834,0.923457,0.857971,0.804609,0.766099,0.744684,0.741528,0.756309,0.787272,0.831718,0.886615,0.949074,1.016578,1.087044,1.158784,1.23044,1.300915,1.369314,1.4349,1.497057,1.555267,1.609093,1.658164,1.702163,1.740827,1.773938,1.801318,1.822831,1.83838,1.847904,1.851379,1.848815,1.84026,1.825794,1.805533,1.779624,1.748249,1.711619,1.669979,1.623604,1.572798,1.517896,1.459267,1.397307,1.332453,1.265176,1.195996,1.125487,1.054292,0.983141,0.912878,0.844496,0.779179,0.718343,0.663669,0.617089,0.580661,0.556293,0.545315,0.548063,0.56371,0.590493,0.626162,0.668422,0.715204,0.764769,0.815704,0.866881,0.917397,0.966525,1.013674,1.058357,1.100171,1.138778,1.173895,1.205284,1.232747,1.256122,1.275279,1.29012,1.300576,1.306606,1.308198,1.305368,1.298157,1.286633,1.270893,1.251056,1.227269,1.199702,1.168549,1.134027,1.096375,1.055856,1.012751,0.967367,0.920031,0.871098,0.820948,0.769997,0.718704,0.667579,0.617204,0.568254,0.521524,0.477962,0.438691,0.405007,0.378303,0.359879,0.35064,0.350788,0.359692,0.376049,0.398231,0.424601,0.453715,0.484376,0.515637,0.54675,0.577131,0.606318,0.633943,0.659707,0.683371,0.704736,0.723641,0.739953,0.753567,0.764401,0.772393,0.777503,0.77971,0.77901,0.775423,0.768982,0.759743,0.747779,0.73318,0.716055,0.696533,0.674755,0.650883,0.625092,0.597574,0.568534,0.538193,0.506784,0.474556,0.441775,0.408723,0.37571,0.343075,0.311201,0.280533,0.2516,0.225047,0.20166,0.182358,0.168104,0.159677,0.15734,0.160635,0.168503,0.179638,0.192809,0.207016,0.221499,0.235705,0.249235,0.261799,0.273188,0.283248,0.291868,0.298967,0.304486,0.308386,0.310643,0.311244,0.310186,0.307478,0.303137,0.297189,0.289668,0.280619,0.270093,0.258155,0.244875,0.230336,0.21463,0.197858,0.180131,0.16157,0.142304,0.122471,0.102215,0.081687,0.061042,0.040439,0.020038,0.0],"references":[-6.998867462403072e-05,1.9999285320375453],"scores":[0.9339555787021697,-0.9339635968399624]},{"n":1024,"radius":1.3294045724265889e-08,"force":0.006879362912214774,"weight":0.9339594077441776,"endpoint":[-1.1576291245425648e-05,1.7581329789883268e-05],"separation":[1.132821,1.146537,1.186179,1.248256,1.328378,1.422085,1.525345,1.634742,1.747474,1.861271,1.974293,2.085034,2.192251,2.294905,2.392118,2.483143,2.567341,2.644164,2.713145,2.773886,2.826057,2.869389,2.903668,2.92874,2.944502,2.950906,2.947955,2.935703,2.914256,2.883767,2.844439,2.796524,2.740322,2.67618,2.604492,2.525703,2.440305,2.348845,2.251925,2.150212,2.044445,1.935449,1.824156,1.71163,1.599105,1.488036,1.380161,1.277572,1.182793,1.098811,1.029004,0.976875,0.945499,0.936794,0.950905,0.986109,1.039304,1.106773,1.184831,1.270201,1.360127,1.452366,1.545102,1.636864,1.726453,1.812878,1.89531,1.973053,2.045514,2.112186,2.172638,2.226503,2.273475,2.313298,2.345771,2.370736,2.388087,2.397759,2.399734,2.394037,2.380734,2.359936,2.331793,2.296497,2.25428,2.205413,2.150207,2.089012,2.022215,1.950248,1.873581,1.792733,1.708272,1.620827,1.531094,1.43986,1.348017,1.256602,1.166834,1.080163,0.99834,0.923457,0.857971,0.804609,0.766099,0.744684,0.741528,0.756309,0.787272,0.831718,0.886615,0.949074,1.016578,1.087044,1.158783,1.23044,1.300915,1.369314,1.4349,1.497057,1.555267,1.609093,1.658164,1.702163,1.740827,1.773938,1.801318,1.822831,1.83838,1.847904,1.851379,1.848815,1.84026,1.825794,1.805533,1.779624,1.748249,1.711619,1.669979,1.623604,1.572797,1.517896,1.459266,1.397307,1.332453,1.265176,1.195996,1.125487,1.054292,0.98314,0.912878,0.844496,0.779179,0.718342,0.663669,0.617089,0.580661,0.556293,0.545315,0.548063,0.56371,0.590493,0.626162,0.668422,0.715204,0.764769,0.815704,0.866881,0.917397,0.966525,1.013674,1.058357,1.100171,1.138778,1.173895,1.205284,1.232747,1.256121,1.275279,1.29012,1.300576,1.306606,1.308198,1.305368,1.298156,1.286633,1.270893,1.251056,1.227269,1.199702,1.168549,1.134027,1.096375,1.055856,1.012751,0.967367,0.920031,0.871097,0.820948,0.769997,0.718704,0.667579,0.617204,0.568254,0.521524,0.477961,0.438691,0.405007,0.378303,0.359879,0.35064,0.350788,0.359692,0.376049,0.398231,0.424601,0.453714,0.484376,0.515637,0.54675,0.577131,0.606318,0.633942,0.659707,0.683371,0.704736,0.723641,0.739953,0.753567,0.764401,0.772393,0.777503,0.77971,0.77901,0.775423,0.768982,0.759743,0.747779,0.73318,0.716055,0.696532,0.674755,0.650883,0.625092,0.597574,0.568534,0.538193,0.506784,0.474556,0.441775,0.408723,0.37571,0.343075,0.311201,0.280533,0.2516,0.225047,0.20166,0.182358,0.168104,0.159677,0.15734,0.160635,0.168503,0.179638,0.192809,0.207016,0.221499,0.235705,0.249235,0.261799,0.273188,0.283248,0.291868,0.298966,0.304486,0.308386,0.310643,0.311244,0.310186,0.307478,0.303137,0.297189,0.289668,0.280618,0.270093,0.258155,0.244875,0.230336,0.21463,0.197858,0.180131,0.16157,0.142304,0.122471,0.102215,0.081687,0.061042,0.040439,0.020038,0.0],"references":[-3.4994503321218285e-05,1.9999646356499208],"scores":[0.9339570772284204,-0.9339613928341675]}];
+const $=id=>document.getElementById(id);
+let q=data[0];
+function draw(){
+ const i=+$('position').value, y=q.separation, h=165, width=$('curve').getBoundingClientRect().width;
+ const X=j=>30+(width-36)*j/300, Y=v=>h-9-(h-26)*v/3.5;
+ const grid=[0,1,2,3].map(v=>'<path d="M 28 '+Y(v)+' H '+width+'" stroke="#d4deda"/><text x="9" y="'+(Y(v)+4)+'" fill="#486269" font-size="12">'+v+'</text>').join('');
+ const line=y.map((v,j)=>(j?' L ':'M ')+X(j)+' '+Y(v)).join('');
+ $('curve').innerHTML=grid+'<path d="'+line+'" fill="none" stroke="#0b7970" stroke-width="2.6"/><path d="M '+X(i)+' 12 V '+Y(0)+'" stroke="#aa471c" stroke-dasharray="4 4"/><circle cx="'+X(i)+'" cy="'+Y(y[i])+'" r="5" fill="#aa471c"/>';
+ $('time').textContent=(i/3).toFixed(1)+'% of orbit';
+ $('end').textContent=i===300?'Identical final state. Height '+q.endpoint[0].toExponential(6)+' and velocity '+q.endpoint[1].toExponential(6)+' in both cases.':'Separation now is '+y[i].toFixed(4)+' R₀. The ambiguity concerns only the final snapshot.';
+}
+function bars(){
+ const e=+$('noise').value/100, width=e*(1+q.weight);
+ $('budget').textContent=Math.round(100*e)+'% of R₀';
+ for(let j=0;j<2;j++){
+   const v=q.scores[j];
+   $('reading'+j).textContent='Reference '+q.references[j].toFixed(5);
+   $('num'+j).textContent='Score '+(v>0?'+':'')+v.toFixed(3);
+   const bar=$('bar'+j);
+   bar.style.left=(50+20*(v-width))+'%';bar.style.width=(40*width)+'%';
+ }
+ $('conclusion').textContent=e<=.25?'Both answers stay clear of zero. The proof covers every allowed law and every start at this precision.':width>=Math.min(q.scores[0],-q.scores[1])?'An allowed error can now take at least one score to zero.':'These two starts still work. This budget exceeds the guarantee proved for the whole family.';
+}
+function setup(){
+ q=data[+$('size').value];const j=q.n/4-1;
+ $('delta').textContent='Peak force change in this pair · '+q.force.toPrecision(4)+'%';
+ $('instruction').textContent='Measure the same projection on a separate run from known start '+j+', under whichever force acts on the target.';
+ $('one').textContent='Start '+j+' · Above the plane';$('two').textContent='Start '+(j+1)+' · Below the plane';
+ $('unit').textContent=q.radius.toExponential(5);
+ draw();bars();
+}
+$('toggle').onclick=()=>{const show=$('detail').hidden;$('detail').hidden=!show;$('toggle').setAttribute('aria-expanded',show);$('toggle').textContent=show?'Hide reading':'Take one reading';};
+$('position').oninput=draw;$('noise').oninput=bars;$('size').onchange=setup;
+$('reset').onclick=()=>{$('position').value=300;draw()};window.addEventListener('resize',draw);setup();
+</script>
+</body></html>

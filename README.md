@@ -56,6 +56,8 @@ The [four trained units](gs80/evidence.pdf#page=6) handled both selection goals.
 
 **[How much error can a surviving question withstand?](benchmarks/predicting-robustness/README.md)** Gravity and six selected trajectories identified the surviving original half in all 571 eligible views among 3,072 simulated settings. They predicted its error tolerance within 1% in 560. Sparse estimates can be overconfident outside this group. A full model check names two or three starts that can expose such a mistake. [Derivation](benchmarks/predicting-robustness/mathematics.md) · [Run a forecast](benchmarks/predicting-robustness/reproduce.md) · [Offline noise test](benchmarks/predicting-robustness/explore.html)
 
+**[Two possible histories, one observation](benchmarks/uncertain-gravity/README.md)** Under a small uncertainty in the force, two different starts can give exactly the same final height and velocity. A [proof for a circular three-body family](benchmarks/uncertain-gravity/theorem.md) shows why one extra scalar from a known reference is necessary and sufficient. In [wider numerical tests](benchmarks/uncertain-gravity/experiment.md), 666 of 685 decisions passed all trials at 0.1% uncertainty. The tool withheld 851. [Interactive example](benchmarks/uncertain-gravity/explore.html) · [Run a forecast](benchmarks/uncertain-gravity/reproduce.md)
+
 ## GS79 · One group out of 924
 
 **Two trained neurons and a grouping rule found all 32 useful six-way measurements without scoring all 924 possibilities.** Take question 1 and one question from each of five pairs. Every one of those choices reveals the same hidden bit.
