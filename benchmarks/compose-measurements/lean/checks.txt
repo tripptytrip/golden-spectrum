@@ -1,0 +1,14 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Compose.good' depends on axioms: [propext, Quot.sound]
+'Compose.sufficient' depends on axioms: [propext, Quot.sound]
+'Compose.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compose.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compose.learned' depends on axioms: [propext, Quot.sound]
+'Compose.any_length' depends on axioms: [propext, Quot.sound]
+'Compose.signedChain' depends on axioms: [propext, Quot.sound]
+'Compose.tested' depends on axioms: [propext, Quot.sound]
+'Compose.Graph.propagation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compose.small_law' depends on axioms: [propext, Quot.sound]
+'Compose.small_rival' depends on axioms: [propext, Quot.sound]
+'Compose.width_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked dependencies for all 12 declarations.

@@ -1,0 +1,9 @@
+# Evaluation fixed after short training
+
+Weights have been selected by validation loss on training lengths and stored as integers. Keep all three fits per condition. No changes after audit. The exact transition audit will use every incoming state and all 16 four-bit records. Read the 48 outputs with integer arithmetic. Compare to preservation for full agreement, reversal for full disagreement and erasure otherwise. Check the three-state certification argument separately from the empirical performance.
+
+For longer trials, use 256 layered graphs at each depth 3, 8, 16, 32 and 64. Each layer contains twelve anonymous settings. Every pair of successive layers has all 144 comparisons. There is one true signed connection per setting across an interface, randomly permuted. Other comparisons are mixed. Mark a target in the first layer. On half the graphs break its hidden chain at one random interface by replacing that edge with a mixed comparison. Test the entire final vector, including sign and all zero entries. Only one final choice is justified on a connected instance and none on a broken instance. Give no coordinate, path or parent identity to the networks.
+
+Evaluate after as many synchronous rounds as there are interfaces, also check whether the selected answer persists one more round. Compare with one round alone, the selected fit trained on just one step, and a symbolic decoder. Permute comparison records within each interface as a control. Separately challenge the observation assumption by using four independent fair comparisons on unrelated edges without requiring mixed records. Record collisions, false conclusions and abstentions. These are paired stress tests of the given observation model.
+
+Check several longer unbranched chains including a million successive transitions. Separate numerical endpoint success from correctness of every intermediate link in the old size experiment. No multiple use of these tests for model selection.

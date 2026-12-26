@@ -1,0 +1,307 @@
+{
+  "transitions": {
+    "1-0": {
+      "selected": false,
+      "correct": 35,
+      "margin": 11899
+    },
+    "1-1": {
+      "selected": true,
+      "correct": 35,
+      "margin": 23995
+    },
+    "1-2": {
+      "selected": false,
+      "correct": 45,
+      "margin": 11312
+    },
+    "2-0": {
+      "selected": false,
+      "correct": 48,
+      "margin": 378025
+    },
+    "2-1": {
+      "selected": false,
+      "correct": 48,
+      "margin": 310348
+    },
+    "2-2": {
+      "selected": true,
+      "correct": 48,
+      "margin": 401229
+    }
+  },
+  "certificates": 44,
+  "routes": {
+    "interior": {
+      "s0": {
+        "rows": 17,
+        "exact_routes": 17,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      },
+      "s1": {
+        "rows": 17,
+        "exact_routes": 17,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      },
+      "s2": {
+        "rows": 17,
+        "exact_routes": 17,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      },
+      "line": {
+        "rows": 17,
+        "exact_routes": 17,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      }
+    },
+    "larger": {
+      "s0": {
+        "rows": 61,
+        "exact_routes": 61,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      },
+      "s1": {
+        "rows": 61,
+        "exact_routes": 61,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      },
+      "s2": {
+        "rows": 61,
+        "exact_routes": 61,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      },
+      "line": {
+        "rows": 61,
+        "exact_routes": 61,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      }
+    },
+    "gap": {
+      "s0": {
+        "rows": 8,
+        "exact_routes": 8,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      },
+      "s1": {
+        "rows": 8,
+        "exact_routes": 8,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 5
+      },
+      "s2": {
+        "rows": 8,
+        "exact_routes": 8,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      },
+      "line": {
+        "rows": 8,
+        "exact_routes": 8,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      }
+    },
+    "depth1": {
+      "s0": {
+        "rows": 16,
+        "exact_routes": 16,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      },
+      "s1": {
+        "rows": 16,
+        "exact_routes": 16,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      },
+      "s2": {
+        "rows": 16,
+        "exact_routes": 16,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      },
+      "line": {
+        "rows": 16,
+        "exact_routes": 16,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      }
+    },
+    "depth2": {
+      "s0": {
+        "rows": 16,
+        "exact_routes": 16,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      },
+      "s1": {
+        "rows": 16,
+        "exact_routes": 16,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 6
+      },
+      "s2": {
+        "rows": 16,
+        "exact_routes": 16,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      },
+      "line": {
+        "rows": 16,
+        "exact_routes": 16,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      }
+    },
+    "depth3": {
+      "s0": {
+        "rows": 16,
+        "exact_routes": 16,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      },
+      "s1": {
+        "rows": 16,
+        "exact_routes": 16,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 5
+      },
+      "s2": {
+        "rows": 16,
+        "exact_routes": 16,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 1
+      },
+      "line": {
+        "rows": 16,
+        "exact_routes": 16,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      }
+    },
+    "depth4": {
+      "s0": {
+        "rows": 16,
+        "exact_routes": 0,
+        "right_final_only": 9,
+        "wrong": 7,
+        "wrong_sign_direct_hit": 0
+      },
+      "s1": {
+        "rows": 16,
+        "exact_routes": 16,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      },
+      "s2": {
+        "rows": 16,
+        "exact_routes": 16,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 1
+      },
+      "line": {
+        "rows": 16,
+        "exact_routes": 16,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      }
+    },
+    "depth5": {
+      "s0": {
+        "rows": 16,
+        "exact_routes": 0,
+        "right_final_only": 4,
+        "wrong": 12,
+        "wrong_sign_direct_hit": 0
+      },
+      "s1": {
+        "rows": 16,
+        "exact_routes": 1,
+        "right_final_only": 15,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      },
+      "s2": {
+        "rows": 16,
+        "exact_routes": 16,
+        "right_final_only": 0,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 1
+      },
+      "line": {
+        "rows": 16,
+        "exact_routes": 6,
+        "right_final_only": 10,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      }
+    },
+    "depth6": {
+      "s0": {
+        "rows": 16,
+        "exact_routes": 0,
+        "right_final_only": 0,
+        "wrong": 16,
+        "wrong_sign_direct_hit": 0
+      },
+      "s1": {
+        "rows": 16,
+        "exact_routes": 0,
+        "right_final_only": 16,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      },
+      "s2": {
+        "rows": 16,
+        "exact_routes": 1,
+        "right_final_only": 15,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 1
+      },
+      "line": {
+        "rows": 16,
+        "exact_routes": 0,
+        "right_final_only": 16,
+        "wrong": 0,
+        "wrong_sign_direct_hit": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Follow-up after the four-comparison failure
+
+Four unconstrained fair comparisons on an unrelated edge look unanimous with probability 1/8. The initial graphs with those comparisons failed all 640 connected tests. The following is a fresh intervention with the weights fixed. It uses knowledge of the learned transition table. The grouping and error model are supplied.
+
+For K distinct probes, feed the first response plus three others into each call, visiting all remaining probes and reusing previous ones only to fill the final call. Make an odd number of calls, each receiving the previous output. Use the smallest odd q with 3q + 1 at least K. Check the exact equivalence to unanimity. A sequential implementation may stop when disagreement proves unanimity impossible.
+
+Use 2,048 new graphs of depth 64 and width 12, 1,024 intact and 1,024 broken, with identical geometry and common random draws across arms. Report exact recovery of every edge and separately the exact final vector. An intact graph has 768 real and 8,448 unrelated comparisons between pairs of settings. A broken graph has one fewer real comparison. Unrelated probes are independent fair signs on separate local panels. For true links use first error-free observations with K of 4, 20, 21 and 22. Then flip each underlying true report independently with probability 0.01. Test 22 probes with one, five or seven independent readings per probe and simple majority within each probe. On unrelated edges the final majority sign is itself fair, so simulate it directly. Count the possible savings from stopping on disagreement with fixed majority batches.
+
+The planned threshold concerns 99% probability of an entirely correct edge table on a single graph under the stated model. Check it analytically. Its empirical fraction on a finite sample can fall on either side. Compare with a policy that never records anything. No general claim about correlated or miscalibrated measurements.

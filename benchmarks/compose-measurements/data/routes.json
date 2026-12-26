@@ -1,0 +1,308 @@
+{
+  "interior": {
+    "s0": {
+      "n": 17,
+      "direct": 17,
+      "hit": 17,
+      "abstained": 0,
+      "signed": 17,
+      "cost": 3009
+    },
+    "s1": {
+      "n": 17,
+      "direct": 17,
+      "hit": 17,
+      "abstained": 0,
+      "signed": 17,
+      "cost": 3009
+    },
+    "s2": {
+      "n": 17,
+      "direct": 17,
+      "hit": 17,
+      "abstained": 0,
+      "signed": 17,
+      "cost": 3009
+    },
+    "line": {
+      "n": 17,
+      "direct": 17,
+      "hit": 17,
+      "abstained": 0,
+      "signed": 17,
+      "cost": 3009
+    }
+  },
+  "larger": {
+    "s0": {
+      "n": 61,
+      "direct": 61,
+      "hit": 61,
+      "abstained": 0,
+      "signed": 61,
+      "cost": 23729
+    },
+    "s1": {
+      "n": 61,
+      "direct": 61,
+      "hit": 61,
+      "abstained": 0,
+      "signed": 61,
+      "cost": 23729
+    },
+    "s2": {
+      "n": 61,
+      "direct": 61,
+      "hit": 61,
+      "abstained": 0,
+      "signed": 61,
+      "cost": 23729
+    },
+    "line": {
+      "n": 61,
+      "direct": 61,
+      "hit": 61,
+      "abstained": 0,
+      "signed": 61,
+      "cost": 23729
+    }
+  },
+  "gap": {
+    "s0": {
+      "n": 8,
+      "direct": 0,
+      "hit": 8,
+      "abstained": 0,
+      "signed": 8,
+      "cost": 2120
+    },
+    "s1": {
+      "n": 8,
+      "direct": 5,
+      "hit": 8,
+      "abstained": 0,
+      "signed": 8,
+      "cost": 2120
+    },
+    "s2": {
+      "n": 8,
+      "direct": 0,
+      "hit": 8,
+      "abstained": 0,
+      "signed": 8,
+      "cost": 2120
+    },
+    "line": {
+      "n": 8,
+      "direct": 0,
+      "hit": 8,
+      "abstained": 0,
+      "signed": 8,
+      "cost": 2120
+    }
+  },
+  "depth1": {
+    "s0": {
+      "n": 16,
+      "direct": 16,
+      "hit": 16,
+      "abstained": 0,
+      "signed": 16,
+      "cost": 1520
+    },
+    "s1": {
+      "n": 16,
+      "direct": 16,
+      "hit": 16,
+      "abstained": 0,
+      "signed": 16,
+      "cost": 1520
+    },
+    "s2": {
+      "n": 16,
+      "direct": 16,
+      "hit": 16,
+      "abstained": 0,
+      "signed": 16,
+      "cost": 1520
+    },
+    "line": {
+      "n": 16,
+      "direct": 16,
+      "hit": 16,
+      "abstained": 0,
+      "signed": 16,
+      "cost": 1520
+    }
+  },
+  "depth2": {
+    "s0": {
+      "n": 16,
+      "direct": 0,
+      "hit": 16,
+      "abstained": 0,
+      "signed": 16,
+      "cost": 4576
+    },
+    "s1": {
+      "n": 16,
+      "direct": 6,
+      "hit": 16,
+      "abstained": 0,
+      "signed": 16,
+      "cost": 4576
+    },
+    "s2": {
+      "n": 16,
+      "direct": 0,
+      "hit": 16,
+      "abstained": 0,
+      "signed": 16,
+      "cost": 4576
+    },
+    "line": {
+      "n": 16,
+      "direct": 0,
+      "hit": 16,
+      "abstained": 0,
+      "signed": 16,
+      "cost": 4576
+    }
+  },
+  "depth3": {
+    "s0": {
+      "n": 16,
+      "direct": 0,
+      "hit": 16,
+      "abstained": 0,
+      "signed": 16,
+      "cost": 10704
+    },
+    "s1": {
+      "n": 16,
+      "direct": 5,
+      "hit": 16,
+      "abstained": 0,
+      "signed": 16,
+      "cost": 10704
+    },
+    "s2": {
+      "n": 16,
+      "direct": 1,
+      "hit": 16,
+      "abstained": 0,
+      "signed": 16,
+      "cost": 10704
+    },
+    "line": {
+      "n": 16,
+      "direct": 0,
+      "hit": 16,
+      "abstained": 0,
+      "signed": 16,
+      "cost": 10704
+    }
+  },
+  "depth4": {
+    "s0": {
+      "n": 16,
+      "direct": 0,
+      "hit": 9,
+      "abstained": 0,
+      "signed": 9,
+      "cost": 23052
+    },
+    "s1": {
+      "n": 16,
+      "direct": 0,
+      "hit": 16,
+      "abstained": 0,
+      "signed": 16,
+      "cost": 22976
+    },
+    "s2": {
+      "n": 16,
+      "direct": 1,
+      "hit": 16,
+      "abstained": 0,
+      "signed": 16,
+      "cost": 22976
+    },
+    "line": {
+      "n": 16,
+      "direct": 0,
+      "hit": 16,
+      "abstained": 0,
+      "signed": 16,
+      "cost": 22976
+    }
+  },
+  "depth5": {
+    "s0": {
+      "n": 16,
+      "direct": 1,
+      "hit": 4,
+      "abstained": 1,
+      "signed": 4,
+      "cost": 47928
+    },
+    "s1": {
+      "n": 16,
+      "direct": 0,
+      "hit": 16,
+      "abstained": 0,
+      "signed": 16,
+      "cost": 47580
+    },
+    "s2": {
+      "n": 16,
+      "direct": 1,
+      "hit": 16,
+      "abstained": 0,
+      "signed": 16,
+      "cost": 47536
+    },
+    "line": {
+      "n": 16,
+      "direct": 0,
+      "hit": 16,
+      "abstained": 0,
+      "signed": 16,
+      "cost": 47569
+    }
+  },
+  "depth6": {
+    "s0": {
+      "n": 16,
+      "direct": 1,
+      "hit": 0,
+      "abstained": 0,
+      "signed": 0,
+      "cost": 97704
+    },
+    "s1": {
+      "n": 16,
+      "direct": 1,
+      "hit": 16,
+      "abstained": 0,
+      "signed": 16,
+      "cost": 96775
+    },
+    "s2": {
+      "n": 16,
+      "direct": 1,
+      "hit": 16,
+      "abstained": 0,
+      "signed": 16,
+      "cost": 96597
+    },
+    "line": {
+      "n": 16,
+      "direct": 0,
+      "hit": 16,
+      "abstained": 0,
+      "signed": 16,
+      "cost": 96745
+    }
+  }
+}

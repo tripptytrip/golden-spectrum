@@ -1,0 +1,170 @@
+{
+  "4-0": {
+    "intact": {
+      "n": 1024,
+      "whole": 0,
+      "correct": 0,
+      "silent": 0,
+      "cost": 26934839,
+      "p_error": 0.0,
+      "full_probability": 0.0,
+      "budget": 36864,
+      "expected": 26304.0
+    },
+    "broken": {
+      "n": 1024,
+      "whole": 0,
+      "correct": 5,
+      "silent": 5,
+      "cost": 26933719,
+      "p_error": 0.0,
+      "full_probability": 0.0,
+      "budget": 36864,
+      "expected": 26302.75
+    }
+  },
+  "20-0": {
+    "intact": {
+      "n": 1024,
+      "whole": 1002,
+      "correct": 1022,
+      "silent": 0,
+      "cost": 41680663,
+      "p_error": 0.0,
+      "full_probability": 0.9840158280753324,
+      "budget": 184320,
+      "expected": 40703.9677734375
+    },
+    "broken": {
+      "n": 1024,
+      "whole": 1006,
+      "correct": 1023,
+      "silent": 1023,
+      "cost": 41659429,
+      "p_error": 0.0,
+      "full_probability": 0.9840139512140881,
+      "budget": 184320,
+      "expected": 40686.9677696228
+    }
+  },
+  "21-0": {
+    "intact": {
+      "n": 1024,
+      "whole": 1013,
+      "correct": 1023,
+      "silent": 0,
+      "cost": 42467118,
+      "p_error": 0.0,
+      "full_probability": 0.9919757233097719,
+      "budget": 193536,
+      "expected": 41471.98388671875
+    },
+    "broken": {
+      "n": 1024,
+      "whole": 1016,
+      "correct": 1024,
+      "silent": 1024,
+      "cost": 42444855,
+      "p_error": 0.0,
+      "full_probability": 0.9919747772880021,
+      "budget": 193536,
+      "expected": 41453.9838848114
+    }
+  },
+  "22-0": {
+    "intact": {
+      "n": 1024,
+      "whole": 1019,
+      "correct": 1023,
+      "silent": 0,
+      "cost": 43253561,
+      "p_error": 0.0,
+      "full_probability": 0.9959797815293305,
+      "budget": 202752,
+      "expected": 42239.991943359375
+    },
+    "broken": {
+      "n": 1024,
+      "whole": 1019,
+      "correct": 1024,
+      "silent": 1024,
+      "cost": 43230271,
+      "p_error": 0.0,
+      "full_probability": 0.9959793066091619,
+      "budget": 202752,
+      "expected": 42220.9919424057
+    }
+  },
+  "22-1": {
+    "intact": {
+      "n": 1024,
+      "whole": 0,
+      "correct": 0,
+      "silent": 1024,
+      "cost": 41564642,
+      "p_error": 0.01,
+      "full_probability": 1.780321524130522e-74,
+      "budget": 202752,
+      "expected": 40586.52024251822
+    },
+    "broken": {
+      "n": 1024,
+      "whole": 0,
+      "correct": 1024,
+      "silent": 1024,
+      "cost": 41536672,
+      "p_error": 0.01,
+      "full_probability": 2.2208741762596415e-74,
+      "budget": 202752,
+      "expected": 40569.67319950835
+    }
+  },
+  "22-5": {
+    "intact": {
+      "n": 1024,
+      "whole": 854,
+      "correct": 1011,
+      "silent": 12,
+      "cost": 216258610,
+      "p_error": 9.8506e-06,
+      "full_probability": 0.843272706006095,
+      "budget": 1013760,
+      "expected": 211191.26024104477
+    },
+    "broken": {
+      "n": 1024,
+      "whole": 869,
+      "correct": 1024,
+      "silent": 1024,
+      "cost": 216143175,
+      "p_error": 9.8506e-06,
+      "full_probability": 0.8434550728454837,
+      "budget": 1013760,
+      "expected": 211096.27156371876
+    }
+  },
+  "22-7": {
+    "intact": {
+      "n": 1024,
+      "whole": 1014,
+      "correct": 1022,
+      "silent": 1,
+      "cost": 302774577,
+      "p_error": 3.416698e-07,
+      "full_probability": 0.9902466997796969,
+      "budget": 1419264,
+      "expected": 295679.52113660844
+    },
+    "broken": {
+      "n": 1024,
+      "whole": 1016,
+      "correct": 1024,
+      "silent": 1024,
+      "cost": 302611687,
+      "p_error": 3.416698e-07,
+      "full_probability": 0.9902536710415932,
+      "budget": 1419264,
+      "expected": 295546.5216800198
+    }
+  }
+}

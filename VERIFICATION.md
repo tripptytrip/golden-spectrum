@@ -11,6 +11,12 @@ The twenty-seven folders include source, saved observations, checksums, papers a
 * [Eleven Lean declarations](gs80/lean/Evidence.lean) check the policy after the structural reduction, local arithmetic and logical implications. The reduction, training and data checks remain outside Lean.
 * Quick mode checks the target policy, cell counts, verification witnesses and viewer. Full mode adds all transfer trials and feedback controls. Run `bash gs80/replay.sh --train` to refit the four units. Only the Python standard library is needed.
 
+## Composing measurements
+
+* The [study](benchmarks/compose-measurements/README.md) separates a supplied search over sizes from a learned rule for signed comparisons. The latter assumes a reusable update and three states at deployment. The [noise tests](benchmarks/compose-measurements/noise.md) relax the calibration assumptions.
+* Run `python3 -B benchmarks/compose-measurements/verify.py` to check saved hashes, viewer parameters, 288 transitions, the 44 tests, 728 routes, 1,280 graphs and a counterexample. Add `--full` with the [pinned dependency](benchmarks/compose-measurements/requirements.txt) for retraining and simulation.
+* Run `bash benchmarks/compose-measurements/lean/check.sh` for the [formal checks](benchmarks/compose-measurements/lean/checks.txt). They cover the exported integer model, propagation on consistent graphs and the optimal test count under the stated memory and observation assumptions. They leave training and noise assumptions outside the proof.
+
 ## Learning where to measure
 
 * The [study](benchmarks/learned-measurement/README.md) compares a policy with sizes alone and a policy with earlier observations but no coordinates. Both use synthetic data and have separate [information budgets](benchmarks/learned-measurement/plan.md).

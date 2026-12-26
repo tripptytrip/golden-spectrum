@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When does a relationship carry through? · Golden Spectrum</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f4ee;--panel:#fffefa;--ink:#152922;--faint:#4e625b;--border:#d3dcd5;--yes:#096452;--no:#964016;--off:#505b68;--wash:#eaf1ea;--glow:#dbef96}
+@media(prefers-color-scheme:dark){:root{--bg:#111c1a;--panel:#172724;--ink:#f1f5ed;--faint:#b6c7c2;--border:#39514a;--yes:#83e4c7;--no:#ffb28d;--off:#b6c0d7;--wash:#233831;--glow:#d2f4a2}}
+*{box-sizing:border-box}body{margin:0 auto;max-width:840px;padding:28px clamp(12px,4vw,38px) 56px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;gap:8px;align-items:center;font:600 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--yes)}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.06;letter-spacing:-.032em}
+h1{font-size:clamp(37px,6.6vw,59px);max-width:680px;margin:28px 0 12px}
+h2{font-size:clamp(24px,4vw,34px);margin:28px 0 8px}
+p{margin:0 0 18px;max-width:66ch}small,.soft{color:var(--faint)}strong{font-weight:650}
+.frame{border-radius:18px;border:1px solid var(--border);background:var(--panel);padding:clamp(10px,3.2vw,25px);margin-top:19px}
+select,button{font:inherit;color:inherit;border:1px solid var(--border);background:var(--panel);border-radius:9px;min-height:44px;padding:7px 10px;cursor:pointer;max-width:100%;touch-action:manipulation}
+.controls{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+label{flex:1 1 210px;font-weight:600;font-size:14px}select{display:block;width:100%;font-size:16px;font-weight:400;margin-top:4px}
+.chain{margin:14px 0}
+.row{display:grid;grid-template-columns:44px 1fr minmax(116px,1fr);gap:12px;align-items:center;border-bottom:1px solid var(--border);min-height:66px}
+.parts{display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));gap:5px}
+.parts button{font-size:21px;font-family:ui-monospace,monospace;padding:0;font-weight:600;line-height:1}
+.up{color:var(--yes)}.down{color:var(--no)}.lost{color:var(--off)}
+.parts button,.tag{background:color-mix(in srgb,currentColor 9%,var(--panel))}
+.parts button:hover{background:color-mix(in srgb,currentColor 15%,var(--panel))}
+.step{display:grid;place-items:center;border-radius:100%;border:1px solid var(--border);width:35px;height:35px;font-variant-numeric:tabular-nums}
+.status{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px;font-weight:600}
+.status small{font:12px ui-monospace,monospace}.legend{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--faint);margin-top:14px}
+.callout{border-radius:12px;padding:15px;background:var(--wash);margin:15px 0 10px;font-weight:600}
+p:last-child{margin-bottom:0}
+#count{display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums}
+#board{display:grid;grid-template-columns:repeat(11,1fr);gap:5px;margin:14px 0}
+#board button{padding:0;font-size:13px;font-variant-numeric:tabular-nums;display:grid;place-content:center}
+#board button.active{outline:2px solid var(--ink);outline-offset:1px}
+#board button.down{border-color:var(--no)}
+#board button span{font-size:11px}
+.tag{padding:2px 6px;border-radius:4px;font:600 14px ui-monospace,monospace}
+footer{border-top:1px solid var(--border);padding-top:12px;margin-top:26px;font-size:14px;color:var(--faint)}
+@media(max-width:650px){#board{grid-template-columns:repeat(7,1fr)}.row{grid-template-columns:34px minmax(0,1fr) 110px;gap:8px}.step{width:29px;height:29px}.status{flex-direction:column;align-items:start;gap:2px}}
+@media(max-width:440px){#board{grid-template-columns:repeat(5,1fr)}.row{grid-template-columns:32px 1fr;gap:4px;padding:9px 0}.step{grid-row:span 2}.status{grid-column:2;flex-direction:row;align-items:center}.parts button{min-height:44px}.legend{font-size:12px}header{letter-spacing:.05em}}
+</style>
+<header><span>Golden Spectrum</span><span>26 December 2026</span></header>
+<main>
+<h1>When does a relationship carry through?</h1>
+<p>Follow one sign through a chain. Each link has four comparisons. Change any <strong class="up">+</strong> or <strong class="down">−</strong> to see what the next setting can tell you about the first.</p>
+<div class="frame" id="experiment">
+<div class="controls">
+<label>Training examples<select id="fit"><option value="2">One and two links</option><option value="1">One link only</option></select></label>
+<label>Try a chain<select id="example"><option value="0">Two reversals</option><option value="1">A broken link</option><option value="2">Three reversals</option><option value="3">One step at a time</option><option value="4" disabled>Custom chain</option></select></label>
+</div>
+<div class="legend"><span>Start with <b class="up">+ same</b></span><span>+ agree &nbsp; − disagree</span></div>
+<div class="chain" id="chain"></div>
+<div class="callout" id="outcome" aria-live="polite"></div>
+<p class="soft" id="why"></p>
+<small>The number at each link is the trained cell’s output before rounding. At or above 0.5 it sends +1. At or below −0.5 it sends −1. In between it sends zero.</small>
+</div>
+<h2>Can we trust it at every length?</h2>
+<p>These 44 tests check a deterministic machine with three readable states that starts from +1 every time. All 44 must pass to certify its behaviour. Choose a test to run it above.</p>
+<div class="frame">
+<strong id="count" aria-live="polite"></strong>
+<div id="board"></div>
+<small>✓ correct &nbsp; × incorrect. Tests 1 and 2 check chains of agreement and reversal. The remaining tests examine all 14 mixed patterns, three times each.</small>
+</div>
+<h2>Why a perfect score still needs care</h2>
+<p>The proof checks the network’s calculations. An unrelated pair can still agree by chance on all four observations. With independent fair signs there is a 1 in 8 chance that four reports all match or all reverse.</p>
+<p>In the controlled experiment the mixed comparisons are guaranteed to expose unrelated settings. The report also tests what happens when that guarantee is removed.</p>
+</main>
+<footer>Offline replay of the two validation-selected fits. All arithmetic runs locally with the stored integer weights. The chain displayed here represents comparisons between anonymous settings.</footer>
+<script id="parameters" type="application/json">{"1":[[[-367,544,335,-279,334,-347,-713,-385,557,417,207,682,-698,658,282,674,-140,653,-16,-528,762,154,1184,213],[-477,330,-325,-94,-341,120,761,-414,996,423,284,434,370,-655,-246,94,-311,771,250,-341,483,242,-708,-391],[-501,258,-438,233,-513,81,-318,-454,304,-420,-78,-995,354,700,384,-493,483,-236,-285,593,461,643,952,-142],[-280,-598,185,-30,-638,448,-242,-448,-331,60,-313,-922,177,523,-618,350,-1132,427,-375,-253,-653,502,-228,489],[-163,-595,-714,82,-236,-352,626,-470,-552,352,316,493,358,92,213,513,-385,-420,-830,-359,250,68,-817,-278]],[-110,24,-6,-208,94,12,-58,-484,-25,17,4,302,115,44,-84,-18,69,-113,-72,100,-98,123,-81,239],[-41,-358,-52,-77,227,-52,-273,-190,261,123,290,-164,489,134,-176,20,-128,46,-89,589,71,-129,-59,-194],[113]],"2":[[[-292,-290,222,-723,584,-631,140,-655,177,492,-950,-70,-34,-247,-388,-365,-1100,777,429,-654,-30,-856,501,281],[518,-219,-186,535,-264,-579,676,-686,300,259,-198,-448,473,480,728,240,-12,-290,442,-334,43,-1134,-368,-540],[-345,-754,575,-693,-187,-325,-42,187,-166,509,-250,188,172,-242,637,-466,-430,-412,-433,-293,-335,808,439,-518],[-231,-673,887,565,490,-362,136,429,24,-751,92,347,-513,164,-448,-400,481,-726,229,-277,689,573,255,-784],[-246,-214,-171,264,-560,666,302,-683,321,458,-319,-1098,561,-318,-38,186,966,616,213,263,289,533,122,-105]],[-57,-144,162,1,-66,13,-135,-23,0,-28,-80,-7,-159,113,-36,-119,47,1,-45,-13,64,-25,-103,-283],[291,-68,195,-251,-258,406,22,244,170,271,130,-126,-90,-53,-185,88,-185,-323,139,108,303,-281,182,2],[-35]]}</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const fits=JSON.parse(byId('parameters').textContent);
+const examples=[[15,0,15,0,15],[15,0,7,0,15],[0,0,15,0],[15,15,15,15,15]];
+const tests=[[0,0,0,15,0],[15,0,15,0,15,0]];
+for(let c=1;c<=14;c++)tests.push([c,15,0],[0,c],[c,c]);
+let word=examples[0].slice(),active=-1;
+function step(s,k){
+  const [matrix,b,w,d]=fits[byId('fit').value];
+  const x=[s,...[1,2,4,8].map(bit=>k&bit?1:-1)];
+  let score=1000*d[0];
+  for(let j=0;j<w.length;j++){
+    let y=b[j];
+    for(let i=0;i<5;i++)y+=x[i]*matrix[i][j];
+    score+=w[j]*Math.max(0,y);
+  }
+  return [score>=500000?1:score<=-500000?-1:0,score/1000000];
+}
+function expected(a){return a.reduce((s,x)=>x===0?-s:x===15?s:0,1)}
+function nameOf(s){return s>0?'+ Same':s<0?'− Opposite':'? Unknown'}
+function tint(s){return s>0?'up':s<0?'down':'lost'}
+function node(tag,cls,text){
+  const o=document.createElement(tag);o.className=cls;
+  if(text!==undefined)o.textContent=text;return o;
+}
+function show(){
+  const area=byId('chain');area.replaceChildren();
+  let state=1;
+  word.forEach((x,i)=>{
+    const row=node('div','row');
+    const pieces=node('div','parts');
+    const next=step(state,x);state=next[0];
+    for(let j=0;j<4;j++){
+      const flag=1<<j,s=x&flag?1:-1;
+      const b=node('button',tint(s),s>0?'+':'−');
+      b.setAttribute('aria-label','Link '+(i+1)+', comparison '+(j+1)+(s>0?' agrees':' disagrees')+'. Toggle');
+      b.onclick=()=>{word[i]^=flag;active=-1;byId('example').value='4';show();area.querySelectorAll('button')[4*i+j].focus({preventScroll:true})};
+      pieces.append(b);
+    }
+    const badge=node('div','status '+tint(state),nameOf(state));
+    badge.append(node('small','',next[1].toFixed(3).replace('-','−')));
+    row.append(node('div','step',i+1),pieces,badge);area.append(row);
+  });
+  const correct=expected(word);
+  byId('outcome').textContent=(active>=0?'Test '+(active+1)+' · ':'')+nameOf(state)+' relative to the start';
+  byId('why').textContent=correct!==state?'This fit disagrees with the rule. The expected message is '+nameOf(correct)+'.':correct===0?'A mixed comparison interrupts the chain. Later links cannot recover the missing information.':'The chain has '+word.filter(x=>x===0).length+' reversals. Each reversal changes the sign.';
+  const board=byId('board');board.replaceChildren();
+  let hits=0;
+  tests.forEach((test,i)=>{
+    const hit=test.reduce((s,v)=>step(s,v)[0],1)===expected(test);
+    hits+=Number(hit);
+    const b=node('button','tag '+(hit?'up':'down')+(active===i?' active':''),i+1);
+    b.setAttribute('aria-label','Test '+(i+1)+(hit?' correct':' incorrect')+'. Inspect chain');
+    b.append(node('span','',hit?'✓':'×'));
+    b.onclick=()=>{active=i;word=test.slice();byId('example').value='4';show();byId('fit').focus({preventScroll:true});byId('experiment').scrollIntoView({block:'start'})};
+    board.append(b);
+  });
+  byId('count').textContent=hits+' / 44 tests passed';
+}
+byId('fit').onchange=show;
+byId('example').onchange=()=>{active=-1;word=examples[Number(byId('example').value)].slice();show()};
+show();
+</script>
+</html>

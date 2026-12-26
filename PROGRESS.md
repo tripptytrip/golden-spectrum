@@ -2,6 +2,12 @@
 
 [Project overview](README.md) · [Current paper](gs80/evidence.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
 
+## 26 December 2026 · Composing measurements
+
+A supplied loop took the [previous learner](benchmarks/learned-measurement/README.md) from 176 through the unavailable 88 to 44 and recovered all eight two-step choices. At six steps it reached all sixteen destinations while following just one fully correct route.
+
+A [new network](benchmarks/compose-measurements/README.md) trained on short chains recovered the entire final answer in all 1,280 synthetic graphs with clear local evidence. Lean checks the selected weights for any finite chain and the [44-test minimum](benchmarks/compose-measurements/proof.md) for deterministic three-state machines. Unrelated pairs that agreed by chance disrupted recovery. The [follow-up](benchmarks/compose-measurements/noise.md) gives measurement costs and two populations with identical neighbouring observations and opposite endpoint relationships.
+
 ## 26 December 2026 · Learning where to measure
 
 The [frozen size learner](benchmarks/learned-measurement/README.md) chose every withheld one-step setting on the test grids, including 61 extrapolations. A straight line matched it. The selected fit missed all eight two-step choices. The [anonymous learner](benchmarks/learned-measurement/net.py) could adapt to a change from doubling to tripling using past paired observations. With 16 earlier pairs it picked 1,532 of 1,536 lower-noise settings and 927 of 1,536 noisier ones. Correlation reached 1,536 and 1,024 respectively. Both histories included the target on other specimens. [Decisions and scores](benchmarks/learned-measurement/data/summary.json)

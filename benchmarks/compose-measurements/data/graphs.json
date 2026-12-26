@@ -1,0 +1,228 @@
+{
+  "results": {
+    "3": {
+      "trained": {
+        "connected": 128,
+        "broken": 128,
+        "silent_connected": 0,
+        "all_vertices": 256
+      },
+      "symbolic": {
+        "connected": 128,
+        "broken": 128,
+        "silent_connected": 0,
+        "all_vertices": 256
+      },
+      "one_round": {
+        "connected": 0,
+        "broken": 128,
+        "silent_connected": 128,
+        "all_vertices": 88
+      },
+      "short_training": {
+        "connected": 0,
+        "broken": 0,
+        "silent_connected": 0,
+        "all_vertices": 0
+      },
+      "shuffled": {
+        "connected": 3,
+        "broken": 84,
+        "silent_connected": 75,
+        "all_vertices": 19
+      },
+      "unfiltered": {
+        "connected": 0,
+        "broken": 13,
+        "silent_connected": 0,
+        "all_vertices": 11
+      }
+    },
+    "8": {
+      "trained": {
+        "connected": 128,
+        "broken": 128,
+        "silent_connected": 0,
+        "all_vertices": 256
+      },
+      "symbolic": {
+        "connected": 128,
+        "broken": 128,
+        "silent_connected": 0,
+        "all_vertices": 256
+      },
+      "one_round": {
+        "connected": 0,
+        "broken": 128,
+        "silent_connected": 128,
+        "all_vertices": 24
+      },
+      "short_training": {
+        "connected": 0,
+        "broken": 0,
+        "silent_connected": 0,
+        "all_vertices": 0
+      },
+      "shuffled": {
+        "connected": 1,
+        "broken": 107,
+        "silent_connected": 108,
+        "all_vertices": 3
+      },
+      "unfiltered": {
+        "connected": 0,
+        "broken": 1,
+        "silent_connected": 0,
+        "all_vertices": 0
+      }
+    },
+    "16": {
+      "trained": {
+        "connected": 128,
+        "broken": 128,
+        "silent_connected": 0,
+        "all_vertices": 256
+      },
+      "symbolic": {
+        "connected": 128,
+        "broken": 128,
+        "silent_connected": 0,
+        "all_vertices": 256
+      },
+      "one_round": {
+        "connected": 0,
+        "broken": 128,
+        "silent_connected": 128,
+        "all_vertices": 17
+      },
+      "short_training": {
+        "connected": 0,
+        "broken": 0,
+        "silent_connected": 0,
+        "all_vertices": 0
+      },
+      "shuffled": {
+        "connected": 0,
+        "broken": 124,
+        "silent_connected": 118,
+        "all_vertices": 4
+      },
+      "unfiltered": {
+        "connected": 0,
+        "broken": 1,
+        "silent_connected": 0,
+        "all_vertices": 1
+      }
+    },
+    "32": {
+      "trained": {
+        "connected": 128,
+        "broken": 128,
+        "silent_connected": 0,
+        "all_vertices": 256
+      },
+      "symbolic": {
+        "connected": 128,
+        "broken": 128,
+        "silent_connected": 0,
+        "all_vertices": 256
+      },
+      "one_round": {
+        "connected": 0,
+        "broken": 128,
+        "silent_connected": 128,
+        "all_vertices": 10
+      },
+      "short_training": {
+        "connected": 0,
+        "broken": 0,
+        "silent_connected": 0,
+        "all_vertices": 0
+      },
+      "shuffled": {
+        "connected": 0,
+        "broken": 127,
+        "silent_connected": 127,
+        "all_vertices": 1
+      },
+      "unfiltered": {
+        "connected": 0,
+        "broken": 1,
+        "silent_connected": 0,
+        "all_vertices": 0
+      }
+    },
+    "64": {
+      "trained": {
+        "connected": 128,
+        "broken": 128,
+        "silent_connected": 0,
+        "all_vertices": 256
+      },
+      "symbolic": {
+        "connected": 128,
+        "broken": 128,
+        "silent_connected": 0,
+        "all_vertices": 256
+      },
+      "one_round": {
+        "connected": 0,
+        "broken": 128,
+        "silent_connected": 128,
+        "all_vertices": 6
+      },
+      "short_training": {
+        "connected": 0,
+        "broken": 0,
+        "silent_connected": 0,
+        "all_vertices": 0
+      },
+      "shuffled": {
+        "connected": 0,
+        "broken": 128,
+        "silent_connected": 128,
+        "all_vertices": 2
+      },
+      "unfiltered": {
+        "connected": 0,
+        "broken": 1,
+        "silent_connected": 0,
+        "all_vertices": 1
+      }
+    }
+  },
+  "spurious": 519927,
+  "unrelated": 4157056,
+  "chains": [
+    [
+      3,
+      1,
+      1,
+      0
+    ],
+    [
+      11,
+      -1,
+      -1,
+      0
+    ],
+    [
+      100,
+      -1,
+      -1,
+      0
+    ],
+    [
+      1024,
+      1,
+      1,
+      0
+    ],
+    [
+      1000000,
+      1,
+      1,
+      0
+    ]
+  ]
+}
