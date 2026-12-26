@@ -1,0 +1,216 @@
+{
+ "trials": 65536,
+ "even": 49186,
+ "methods": {
+  "learned": {
+   "first_hit": 45242,
+   "early": 12172,
+   "witness": 30627,
+   "one_hit": 24722,
+   "from_one": 6273,
+   "pilot_reads": 6553600,
+   "third_reads": 3306918,
+   "reads": 9860518,
+   "learned_minus_method": {
+    "hit": {
+     "plus": 0,
+     "minus": 0,
+     "total": 0,
+     "squares": 0
+    },
+    "witness": {
+     "plus": 0,
+     "minus": 0,
+     "total": 0,
+     "squares": 0
+    },
+    "reads": {
+     "plus": 0,
+     "minus": 0,
+     "total": 0,
+     "squares": 0
+    }
+   }
+  },
+  "prescribed": {
+   "first_hit": 45165,
+   "early": 12067,
+   "witness": 30585,
+   "one_hit": 24814,
+   "from_one": 6332,
+   "pilot_reads": 6553600,
+   "third_reads": 3319182,
+   "reads": 9872782,
+   "learned_minus_method": {
+    "hit": {
+     "plus": 6227,
+     "minus": 6150,
+     "total": 77,
+     "squares": 12377
+    },
+    "witness": {
+     "plus": 3767,
+     "minus": 3725,
+     "total": 42,
+     "squares": 7492
+    },
+    "reads": {
+     "plus": 13242,
+     "minus": 13492,
+     "total": -12264,
+     "squares": 80805810
+    }
+   }
+  },
+  "independent": {
+   "first_hit": 42166,
+   "early": 11551,
+   "witness": 30294,
+   "one_hit": 23452,
+   "from_one": 7774,
+   "pilot_reads": 6554011,
+   "third_reads": 3715258,
+   "reads": 10269269,
+   "learned_minus_method": {
+    "hit": {
+     "plus": 9142,
+     "minus": 6066,
+     "total": 3076,
+     "squares": 15208
+    },
+    "witness": {
+     "plus": 3984,
+     "minus": 3651,
+     "total": 333,
+     "squares": 7635
+    },
+    "reads": {
+     "plus": 28079,
+     "minus": 35228,
+     "total": -408751,
+     "squares": 101072477
+    }
+   }
+  },
+  "random51": {
+   "first_hit": 45242,
+   "early": 12172,
+   "witness": 16922,
+   "one_hit": 24722,
+   "from_one": 1611,
+   "pilot_reads": 6553600,
+   "third_reads": 2721564,
+   "reads": 9275164,
+   "learned_minus_method": {
+    "hit": {
+     "plus": 0,
+     "minus": 0,
+     "total": 0,
+     "squares": 0
+    },
+    "witness": {
+     "plus": 13705,
+     "minus": 0,
+     "total": 13705,
+     "squares": 13705
+    },
+    "reads": {
+     "plus": 20294,
+     "minus": 8348,
+     "total": 585354,
+     "squares": 68769442
+    }
+   }
+  },
+  "previous51": {
+   "first_hit": 45242,
+   "early": 12172,
+   "witness": 23911,
+   "one_hit": 24722,
+   "from_one": 6273,
+   "pilot_reads": 6553600,
+   "third_reads": 2721564,
+   "reads": 9275164,
+   "learned_minus_method": {
+    "hit": {
+     "plus": 0,
+     "minus": 0,
+     "total": 0,
+     "squares": 0
+    },
+    "witness": {
+     "plus": 6716,
+     "minus": 0,
+     "total": 6716,
+     "squares": 6716
+    },
+    "reads": {
+     "plus": 20294,
+     "minus": 8348,
+     "total": 585354,
+     "squares": 68769442
+    }
+   }
+  },
+  "full": {
+   "first_hit": 45242,
+   "early": 12172,
+   "witness": 30627,
+   "one_hit": 24722,
+   "from_one": 6273,
+   "pilot_reads": 6553600,
+   "third_reads": 5336400,
+   "reads": 11890000,
+   "learned_minus_method": {
+    "hit": {
+     "plus": 0,
+     "minus": 0,
+     "total": 0,
+     "squares": 0
+    },
+    "witness": {
+     "plus": 0,
+     "minus": 0,
+     "total": 0,
+     "squares": 0
+    },
+    "reads": {
+     "plus": 0,
+     "minus": 33070,
+     "total": -2029482,
+     "squares": 139531714
+    }
+   }
+  },
+  "one_full": {
+   "first_hit": 40863,
+   "early": 24513,
+   "witness": 36802,
+   "one_hit": 16350,
+   "from_one": 0,
+   "pilot_reads": 6553600,
+   "third_reads": 2483650,
+   "reads": 9037250,
+   "learned_minus_method": {
+    "hit": {
+     "plus": 9398,
+     "minus": 5019,
+     "total": 4379,
+     "squares": 14417
+    },
+    "witness": {
+     "plus": 1474,
+     "minus": 7649,
+     "total": -6175,
+     "squares": 9123
+    },
+    "reads": {
+     "plus": 31746,
+     "minus": 9398,
+     "total": 823268,
+     "squares": 142164380
+    }
+   }
+  }
+ }
+}

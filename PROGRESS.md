@@ -2,6 +2,12 @@
 
 [Project overview](README.md) · [Current paper](gs80/evidence.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
 
+## 26 December 2026 · Discovering complementary observations
+
+With the wiring hidden, [20 of 20 local-credit fits](benchmarks/learn-panels/README.md) learned a complementary assignment of 200 buttons, against zero in the matched global-score control. Only three split exactly 50 / 50. Half of the runs were a fresh internal replication. A separate policy given the grouping learned from the global reward on 8, 10 and 12 links. Its greedy choices maximise the priced first-signal objective at every size in the three tested mixtures. [Derivations](benchmarks/learn-panels/proof.md) · [Interactive comparison](benchmarks/learn-panels/explore.html)
+
+One of three readers trained on independent random panels learned to exclude every clear link observed beside a reversal. It caught all 30,627 doubles available to a full follow-up in 65,536 trials with the same balanced pilots, saving 17.1% of total readings. A full first panel did better when the goal was a double. These are separate synthetic objectives. [Seven comparisons and limits](benchmarks/learn-panels/methods.md#three-specimens)
+
 ## 26 December 2026 · Learning without reversal rates
 
 A [network trained on 16 links](benchmarks/blind-measurements/README.md) found the unique minimum cover of a persistent group after one hit on two complementary panels. On 2,088 eligible hidden-pair trials it observed 1,049 joint reversals on the next specimen. A direct rule using individual counts observed 547. An explicit compatibility rule matched the learner. [Selection and controls](benchmarks/blind-measurements/selection.md)

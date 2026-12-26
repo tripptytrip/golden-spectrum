@@ -11,6 +11,12 @@ The twenty-seven folders include source, saved observations, checksums, papers a
 * [Eleven Lean declarations](gs80/lean/Evidence.lean) check the policy after the structural reduction, local arithmetic and logical implications. The reduction, training and data checks remain outside Lean.
 * Quick mode checks the target policy, cell counts, verification witnesses and viewer. Full mode adds all transfer trials and feedback controls. Run `bash gs80/replay.sh --train` to refit the four units. Only the Python standard library is needed.
 
+## Discovering complementary observations
+
+* [Plans and results](benchmarks/learn-panels/methods.md) distinguish the structured network, exploratory hidden-wiring tests and ten fresh paired runs. The 20 successful final button masks required 15.36 million trials per fit and a signal identifying the sole hit. A new wiring requires new training for that policy.
+* [Reproduction](benchmarks/learn-panels/README.md#reproduce) checks trained parameters, 87,360 small mask pairs, exact signs, third decisions and the seven-policy trial ledger. Optional [Lean checks](benchmarks/learn-panels/lean/check.sh) cover the reduced optimum, local obstruction, bounds, reader signs and count induction. The probabilistic derivations are [in prose](benchmarks/learn-panels/proof.md).
+* The price and mixtures were theory-informed. The all-size claim concerns greedy inference for the grouped policy. The separate stages do not establish a jointly optimal diagnosis protocol.
+
 ## Learning without reversal rates
 
 * [Training and test design](benchmarks/blind-measurements/methods.md) describe the information given to the two scorers and the separate complementary-panel trial. [Error bounds](benchmarks/blind-measurements/safety.md) assume mean one reversal per specimen, fixed parity, noiseless readings and fresh independent draws. [Conditional coverage](benchmarks/blind-measurements/selection.md) assumes one persistent group.

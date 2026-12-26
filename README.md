@@ -30,6 +30,8 @@ The [four trained units](gs80/evidence.pdf#page=6) handled both selection goals.
 
 **[Can the learner choose without knowing reversal rates?](benchmarks/blind-measurements/README.md)** After one hit on two complementary panels, a network trained on 16 links selected every possible hidden partner on 100. The [selection proof](benchmarks/blind-measurements/selection.md) works at any even size. In a separate test, [nine of the 29 panels](benchmarks/blind-measurements/safety.md) can include a learned pair while preserving the 1% error limits.
 
+**[Can a learner discover complementary observations?](benchmarks/learn-panels/README.md)** Given 200 scrambled buttons, a learner credited for the sole visible hit covered all 100 links exactly once in 20 of 20 runs. A matched global-score learner did so in none. Only three scrambled runs split evenly. [Replay the wirings](benchmarks/learn-panels/explore.html) · [Why the split matters](benchmarks/learn-panels/proof.md)
+
 ## GS79 · One group out of 924
 
 **Two trained neurons and a grouping rule found all 32 useful six-way measurements without scoring all 924 possibilities.** Take question 1 and one question from each of five pairs. Every one of those choices reveals the same hidden bit.

@@ -1,0 +1,3 @@
+# Matched scalar control for local credit
+
+The flat learner with pivotal-hit feedback found exact complements at 100 links in all ten extended runs. The original scalar run used shorter training and sampled cost gradients. Control for both changes by keeping the extended run length and exact cost gradient and returning to the scalar hit gradient. Use exactly the same 100-link wirings, specimens and potential hit action uniforms as the local-credit runs. Record every fit at both lengths. Generate remaining action counts by conditional binomial sampling to keep the test inexpensive. The score calculation uses only per-button counts of selections in hit and no-hit trials and the overall hit count, all available from actions and scalar rewards alone.

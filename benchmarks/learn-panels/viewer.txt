@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Who gets the credit? · Golden Spectrum</title>
+<style>
+*{box-sizing:border-box} :root{--bg:#f4f2ea;--paper:#fffef9;--ink:#102e31;--soft:#425e60;--line:#c7d4cc;--a:#006762;--b:#34509f;--r:#863f1e;--o:#d6dbd5;--fg:white;--next:#f5c85a;--edge:#143a39}
+@media(prefers-color-scheme:dark){:root{--bg:#0d191b;--paper:#17292d;--ink:#e8f2ea;--soft:#b7cfce;--line:#486264;--a:#1a736d;--b:#405fbb;--o:#36484a;--r:#994322;--edge:#bad6d3}}
+body{background:var(--bg);color:var(--ink);margin:0 auto;padding:clamp(14px,4vw,45px);max-width:980px;font:16px/1.5 system-ui,sans-serif}
+h1,h2,h3,p{margin:0} h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.03em;line-height:1.05} h1{font-size:clamp(36px,6vw,62px)} h2{font-size:clamp(30px,4vw,43px)}
+header{display:grid;gap:15px;padding-bottom:18px} p{max-width:72ch} .kicker{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.layout,.controls,.results,.legend,.stack{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.controls{align-items:end;padding:9px 0}label{font-weight:600;font-size:14px;display:grid;gap:4px}
+select,button{padding:9px 12px;font:500 16px system-ui,sans-serif;color:var(--ink);background:var(--paper);border-radius:8px;border:1px solid var(--line);min-height:44px;max-width:100%}
+button{color:var(--bg);background:var(--ink);border:0;cursor:pointer}button:hover{opacity:.9}
+.layout{align-items:start;gap:18px;margin:14px 0}.panel{flex:1 1 300px;min-width:0;display:grid;gap:12px;padding:clamp(10px,2.2vw,22px);border-radius:15px;background:var(--paper);border:1px solid var(--line)}
+h3{font-size:19px;line-height:1.3;letter-spacing:-.025em}
+.grid{display:grid;gap:3px;grid-template-columns:repeat(10,minmax(0,1fr))}
+.cell,.key{background:var(--o);color:var(--ink);display:grid;place-items:center;font:600 13px/1 system-ui;border-radius:4px;min-width:0}
+.cell{aspect-ratio:1.12}.grid.buttons{grid-template-columns:repeat(20,minmax(0,1fr))}.grid.buttons .cell{aspect-ratio:.55;font-size:11px}
+.m1{background:var(--a);color:var(--fg)}.m2{background:var(--b);color:var(--fg)}.m3{background:var(--r);color:var(--fg)}.yes{background:var(--ink);color:var(--bg)}
+.results{justify-content:space-between;align-items:start;font-size:14px;gap:6px;color:var(--soft);font-variant-numeric:tabular-nums}
+.results b{display:block;font-size:20px;color:var(--ink);letter-spacing:-.03em}
+.legend{font-size:14px;gap:12px;margin-bottom:14px}.legend span{display:inline-flex;align-items:center;gap:5px}.key{font-style:normal;width:22px;height:22px}
+.small{color:var(--soft);font-size:14px}.take{font-size:16px;max-width:75ch;border-inline-start:3px solid var(--edge);padding-left:14px}
+section{margin:36px 0 20px;padding-top:30px;border-top:1px solid var(--line);display:grid;gap:14px}
+.stack{align-items:center;gap:25px;flex-wrap:nowrap;padding:clamp(10px,2vw,22px);background:var(--paper);border:1px solid var(--line);border-radius:15px}
+.stack .grid{width:48%;flex-shrink:0;gap:4px}.stack p{margin-top:12px}.keep{box-shadow:inset 0 -5px var(--next)}.lost{opacity:.42}
+#count{font:500 clamp(30px,6vw,55px)/1.05 Georgia,serif;letter-spacing:-.03em}
+footer{font-size:13px;color:var(--soft);padding:18px 0}
+@media(max-width:680px){.stack{flex-wrap:wrap}.stack .grid{width:100%}.controls{gap:10px}.results{font-size:13px}.controls label{max-width:100%}.stack .cell{font-size:12px}.stack{gap:15px}.keep{box-shadow:inset 0 -4px var(--next)}}
+</style>
+</head>
+<body>
+<header>
+<div class="kicker">Golden Spectrum &nbsp; / &nbsp; Learning to measure</div>
+<h1>Who gets the credit?</h1>
+<p>Two learners face 200 scrambled buttons. Each button reads one link on one of two specimens. Both earn a point for seeing any reversal and pay a small price per reading. Neither sees which buttons go together.</p>
+</header>
+<div class="controls">
+<label>Wiring<select id="seed"></select></label>
+<label>Training trials<select id="step"><option value="15000">15.36 million</option><option value="1500">1.536 million</option></select></label>
+<button id="toggle">Show scrambled buttons</button>
+</div>
+<div class="layout">
+<article class="panel"><h3>One score for everyone</h3>
+<div class="small">The learner knows if any button hit.</div>
+<div id="global" class="grid" role="img"></div>
+<div class="results" id="score1"></div></article>
+<article class="panel"><h3>Credit for the sole hit</h3>
+<div class="small">A sole hit earns credit at its own button.</div>
+<div id="local" class="grid" role="img"></div>
+<div class="results" id="score2"></div></article>
+</div>
+<div class="legend" id="legend"></div>
+<p class="take" id="conclusion" aria-live="polite"></p>
+<p class="small" style="margin-top:12px">Each grid shows the greedy choices from one saved fit. The same wiring and prospective specimens appear on both sides. The score averages over fresh hidden pairs. A complete panel costs ⅓ of a point.</p>
+<section>
+<div class="kicker">A separate network &nbsp; / &nbsp; The next specimen</div>
+<h2>What should we read again?</h2>
+<p>Here a different pilot network has split 100 links into equal halves. Try a possible observation. The reader learned from independent random panels and was free to select any number of links.</p>
+<div class="controls">
+<label>Observed reversals<select id="history"><option value="1">One in A</option><option value="2">One in B</option><option value="3">One in each</option><option value="0">None</option></select></label>
+<label>Reader fit<select id="model"><option value="2">3 · selected</option><option value="0">1 · first run</option><option value="1">2 · second run</option></select></label>
+<button id="shuffle">Reshuffle halves</button>
+</div>
+<div class="stack">
+<div id="later" class="grid" role="img"></div>
+<div aria-live="polite"><div id="count"></div><p id="rule"></p><p class="small">A star marks a reversal. Gold marks a link selected for the next specimen.</p></div>
+</div>
+<p class="small">With one hidden pair that always fires together when active, both members must survive this exclusion rule. The next specimen may still be quiet. An invisible reversal alone cannot settle which kind of pair we have.</p>
+</section>
+<footer>Controlled simulation · 26 December 2026 · Each episode has a uniformly hidden pair. Three quarters of pairs fire together half the time. In the rest, a random member fires on each specimen. Results concern this experiment.</footer>
+<script id="weights" type="application/json">@DATA@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('weights').textContent);
+let revealed=true;
+const symbol=['–','A','B','×'];
+const sum=a=>a.reduce((s,x)=>s+x,0);
+for(let k=0;k<data.masks.length;k++)$('seed').add(new Option((k<10?'First ':'Fresh ')+(k%10+1),String(k)));
+function panel(row,method,where,stats){
+  const bits=row[method+$('step').value].split('').map(Number);
+  const mask=Array.from({length:100},(_,i)=>bits[row.order[i]]+2*bits[row.order[i+100]]);
+  const a=sum(mask.map(x=>x&1)), b=sum(mask.map(x=>x>>1));
+  const z=mask.filter(x=>x===0).length, r=mask.filter(x=>x===3).length;
+  const u=100-a,v=100-b;
+  const e=(3*9900-u*(u-1)-v*(v-1)-z*(z-1))/(4*9900);
+  const o=1-(u*v+98*z)/(2*9900);
+  const net=.75*e+.25*o-(a+b)/300;
+  const grid=$(where);
+  grid.className='grid'+(revealed?'':' buttons');
+  grid.replaceChildren();
+  (revealed?mask:bits).forEach((x,i)=>{
+    const c=document.createElement('span');
+    c.className='cell '+(revealed?'m'+x:x?'yes':'');
+    c.textContent=revealed?symbol[x]:x?'+':'·';
+    c.title=(revealed?'Link ':'Button ')+(i+1)+' · '+(revealed?['Neither','First','Second','Both'][x]:x?'Read':'Skip');
+    grid.append(c);
+  });
+  grid.setAttribute('aria-label',revealed?a+' on A, '+b+' on B, '+r+' repeated and '+z+' missed':(a+b)+' of 200 buttons pressed');
+  const vals=revealed?[[a+' / '+b,'A / B'],[r,'Repeated'],[z,'Missed']]:[[a+b,'Pressed'],[200-a-b,'Skipped']];
+  vals.push([net.toFixed(5),'Score']);
+  $(stats).innerHTML=vals.map(([n,l])=>'<span><b>'+n+'</b>'+l+'</span>').join('');
+  return {a,b,z,r,net};
+}
+function paint(){
+ const row=data.masks[+$('seed').value];
+ const g=panel(row,'matched','global','score1'), c=panel(row,'credit','local','score2');
+ const keys=revealed?symbol.map((s,i)=>['m'+i,s,['Missed','A only','B only','Both'][i]]):[['yes','+','Pressed'],['','·','Skipped']];
+ $('legend').innerHTML=keys.map(([k,s,l])=>'<span><i class="key '+k+'">'+s+'</i>'+l+'</span>').join('');
+ $('toggle').textContent=revealed?'Show scrambled buttons':'Reveal hidden wiring';
+ const long=$('step').value==='15000';
+ $('conclusion').textContent=revealed?(long?'All 20 sole-hit runs read every link once. Three divided them exactly in half. None of the 20 global-score runs achieved full coverage without repeats.':'With a tenth of the training, just one of the 20 sole-hit runs covered every link exactly once. No global-score run did.'):'This is the order the learner sees. Each button has one adjustable probability. Reveal the wiring to check for repeated and missing links.';
+ return [g,c];
+}
+$('seed').onchange=$('step').onchange=paint;
+$('toggle').onclick=()=>{revealed=!revealed;paint()};
+let split=Array.from({length:100},(_,j)=>j%2);
+function shuffle(){
+ for(let j=99;j>0;j--){let i=Math.floor(Math.random()*(j+1));[split[i],split[j]]=[split[j],split[i]]}
+ later();
+}
+function predict(x){
+ const [a,b,c,d]=data.readers[+$('model').value];
+ const score=y=>d[0]+sum(b.map((t,k)=>c[k][0]*Math.max(0,t+sum(y.map((v,i)=>v*a[i][k])))));
+ return (score(x)+score(x.slice(3).concat(x.slice(0,3))))/2;
+}
+function later(){
+ const history=+$('history').value,model=+$('model').value;
+ const hits=[history&1?split.indexOf(0):-1,history&2?split.lastIndexOf(1):-1];
+ const grid=$('later');
+ grid.replaceChildren();
+ let count=0;
+ split.forEach((s,i)=>{
+   const flags=t=>[+(s===t),+(hits[t]===i),+(hits[t]>=0)];
+   const z=predict(flags(0).concat(flags(1))),on=z>0;
+   count+=+on;
+   const c=document.createElement('span');
+   c.className='cell m'+(1+s)+(on?' keep':' lost');
+   c.textContent=hits.includes(i)?'★':symbol[1+s];
+   c.title='Link '+(i+1)+' · '+(on?'read':'skip')+' · logit '+z.toFixed(3);
+   grid.append(c);
+ });
+ grid.setAttribute('aria-label',count+' links chosen for the third specimen');
+ $('count').textContent=count+' of 100';
+ $('rule').textContent=model===0?'The first fit skips every link.':model===1?'The second fit reads every link.':history===0?'Silence excludes no partner. The selected fit keeps both halves.':history===3?'Every clear link was read beside a reversal. Only the two visible links remain.':'Keep the visible link and the entire other half. Only the clear links beside the reversal can be excluded.';
+ return count;
+}
+$('history').onchange=$('model').onchange=later;
+$('shuffle').onclick=shuffle;
+paint();shuffle();
+</script>
+</body>
+</html>

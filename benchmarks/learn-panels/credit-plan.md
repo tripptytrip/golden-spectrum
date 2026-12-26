@@ -1,0 +1,5 @@
+# Which reading supplied the reward?
+
+Exploratory follow-up after the flat scalar runs failed at 100. Keep their anonymous binary logistic outputs, scrambled wiring, optimizer, initial zero logits, sizes, price, trial count and ten seeds. Use fresh training trials. When a button is the only observed hit, let its output unit see that fact. Log the exact 1,500-update comparison. Continue the 100-link runs until 15,000 updates, keeping the final choices and reporting both snapshots. No validation selection. No panel sizes, matching labels or partner predictions.
+
+A selected button is pivotal to the hit reward precisely when it is the only visible hit. Its score gradient then has factor 1 minus its action probability. The expected gradient of the linear cost is known exactly. This is an unbiased local gradient for the original objective and a different information channel. Unselected outcomes stay hidden. Generate random actions lazily for relevant buttons, integrating out all other independent actions. Report expected physical readings in this simulation.
