@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can the dividing line survive? · Golden Spectrum</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf1ef;color:#152f35;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:930px;margin:0 auto;padding:36px 24px}
+h1{font:normal clamp(2.05rem,5vw,3.4rem)/1.07 Georgia,serif;letter-spacing:-.035em;margin:.28em 0}
+h2{font-size:1.16rem;margin:0 0 .45em;line-height:1.25}
+p{margin:.35em 0 .85em}header p{max-width:48em}
+small,.dim,footer{color:#496269;font-size:.9rem}
+.top{color:#076761;text-transform:uppercase;font-size:.74rem;font-weight:750;letter-spacing:.14em}
+nav,.flex,.pick{display:flex;flex-wrap:wrap;align-items:center;gap:.5em}
+button,select{cursor:pointer;color:#103f42;background:white;font:inherit;font-size:.9rem;border:1px solid #a9bfba;border-radius:6px;padding:8px 12px}
+button:hover,button[aria-pressed=true]{background:#135856;color:white;border-color:#135856}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e2963b;outline-offset:2px}
+.box{background:#fff;border:1px solid #cfddd8;border-radius:15px;padding:24px 26px;margin-top:17px}
+.pick{justify-content:space-between;padding-bottom:14px;border-bottom:1px solid #dce5e2}
+#nr{font-size:.87rem;min-width:6em;text-align:center}
+#meta{margin:18px 0 2px}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 0 4px}
+input{width:100%;accent-color:#165555;margin:2px 0}
+.bar{height:15px;border-radius:3px;background:#edf0f1;margin:7px 0 15px;position:relative}
+.fill{border-radius:3px;height:100%;background:#167b74}
+.tick{position:absolute;width:2px;background:#172d39;top:-4px;bottom:-4px}
+.line{display:flex;gap:5px;justify-content:space-between;align-items:baseline}
+#plot{margin-top:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{padding:15px 18px;border-radius:9px;background:#eff5f3;border-top:3px solid #167b74}
+.warn{background:#fff4e8;border-color:#bc592d}
+.card p{margin:3px 0;font-size:.94rem}
+#status{margin:17px 0 4px;font-weight:650}
+#support{margin-bottom:0}
+footer{padding:16px 2px;max-width:57em}
+@media(max-width:590px){main{padding:24px 13px}.box{padding:16px}.split{grid-template-columns:1fr}.pick select{width:100%}nav{gap:5px}button,select{padding:8px;font-size:.84rem}.line{font-size:.89rem}.controls{flex-wrap:wrap}.pick .flex{width:100%;justify-content:space-between}.card{padding:10px 13px}}
+</style></head>
+<body><main>
+<header><div class="top">Golden Spectrum &nbsp; / &nbsp; Three-body dynamics</div>
+<h1>Can the dividing line survive?</h1>
+<p>Start with a ring of possible heights and velocities. Gravity bends the ring. How far can every point move before a line separating the proposed half from the rest could disappear?</p></header>
+<nav aria-label="Worked examples">
+<button data-id="10">Closest pair</button><button data-id="2447">Missed third point</button><button data-id="2551">No possible line</button>
+</nav>
+<section class="box" aria-label="Simulated experiment">
+<div class="pick">
+<select id="filter" aria-label="Choose sample">
+<option value="all">All 3,072 settings</option>
+<option value="eligible">571 with a unique surviving half</option>
+<option value="miss">9 misses after the short check</option>
+<option value="false">359 false positives from ten starts</option>
+</select>
+<div class="flex"><button id="prev" aria-label="Previous setting">← Back</button><span id="nr"></span><button id="next" aria-label="Next setting">Next →</button></div>
+</div>
+<h2 id="meta"></h2><div class="dim" id="label"></div>
+<div class="controls"><label for="noise"><strong>Allowed displacement per point</strong></label><output id="amount" for="noise"></output></div>
+<input type="range" id="noise" min="0" max="3000" step="1" value="370">
+<div class="dim">Drag to change the noise budget. The black mark shows it on each bar. Scale resets between settings.</div>
+<div id="plot"></div>
+<div class="split" aria-live="polite">
+<div class="card" id="short"><h2>Ten simulated starts</h2><strong id="answer"></strong><p id="screen"></p></div>
+<div class="card" id="full"><h2>Full simulated ring</h2><strong id="truth"></strong><p id="axis"></p></div>
+</div>
+<p id="status"></p><p id="support"></p>
+</section>
+<footer>Each bar is a tolerance in the study’s scaled height and velocity coordinates. All points may move independently. At the threshold, some allowed movement can erase the separation. The full forecast uses 2,048 steps per period. A separate reference uses 4,096 and the same gravity model. These examples assume no model error. Success on two or three measured labels alone cannot establish a lower limit for the whole ring.</footer>
+</main>
+<script>
+"use strict";
+const data=/*RESULTS*/;
+const el=id=>document.getElementById(id), all=data.map((_,i)=>i);
+let list=all, pos=2447, scale=0;
+const fmt=x=>x===0?"0":Number(x.toPrecision(5)).toString();
+function row(name,v,color,f){
+  return '<div class="line"><span>'+name+'</span><strong>'+fmt(v)+'</strong></div><div class="bar"><div class="fill" style="width:'+100*v/scale+'%;background:'+color+'"></div><div class="tick" style="left:'+100*f+'%"></div></div>';
+}
+function decide(){
+ const r=data[list[pos]], [,,,phase,u,lower,exact,ref,kept,count,code,ok,i,j,k,miss]=r;
+ const f=Number(el("noise").value)/3000, e=f*scale;
+ el("amount").textContent=fmt(e);
+ el("noise").setAttribute("aria-valuetext",fmt(e));
+ el("plot").innerHTML=row("Ten-start estimate",u,"#bc622f",f)+row("Best line on the full simulation",exact,"#107973",f)+row("Higher-resolution reference",ref,"#314b67",f);
+ el("answer").textContent=u>e?"Predicts survival":"Allows failure";
+ el("screen").textContent="The "+count+"-start screen "+(kept?"accepted the estimate.":"withheld the forecast.")+(miss?" Its error exceeded 1%.":"");
+ el("short").classList.toggle("warn",!kept||miss||((u>e)!=(ref>e)));
+ el("truth").textContent=exact>e?"Separation survives":exact===0?"Already inseparable":"Separation can fail";
+ el("full").classList.toggle("warn",exact<=e);
+ el("axis").textContent="Keeping the proposed line direction gives a lower limit of "+fmt(lower)+".";
+ const reason=ok?"This view has the unique original half in an incorrect order.":code===0?"The original order survived.":code===1?"The reference reader found no complete ring.":"The wrong order failed the arc conditions.";
+ const disagree=(u>e)!=(ref>e);
+ el("status").textContent=(disagree?"The ten-start decision disagrees with the reference. ":"The ten-start decision agrees with the reference. ")+reason;
+ el("support").textContent=i<0?"The two convex hulls meet, so there is no positive tolerance.":"The limiting distance runs from point "+i+" to "+(k<0?"point "+j:"the segment between points "+j+" and "+k)+". Half this distance sets the tolerance. "+(u>1.01*ref&&ref>0?"The estimate was "+(u/ref).toPrecision(3)+" times the reference.":"");
+}
+function show(){
+ const idx=list[pos], [c,r,t,h,u,,x,v]=data[idx], n=idx<1536?512:256;
+ el("nr").textContent=(pos+1)+" of "+list.length;
+ el("meta").textContent=(n===512?"Check":"Challenge")+" · Centre "+c+" · "+t+(t===1?" period":" periods");
+ el("label").textContent=n+" starts · Initial radius "+r+" · Proposed labels "+h+" to "+(h+n/2-1);
+ scale=idx===2447 ? .03 : 1.15*(Math.max(u,x,v)||.001);
+ el("noise").value=idx===2447?1000:1200;
+ for(const b of document.querySelectorAll("[data-id]")) b.setAttribute("aria-pressed",+b.dataset.id===idx);
+ decide();
+}
+el("noise").oninput=decide;
+el("filter").onchange=function(){
+ list=all.filter(k=>{const a=data[k];return this.value==="all"||(this.value==="eligible"&&a[11])||(this.value==="miss"&&a[15])||(this.value==="false"&&a[4]>0&&!a[7]);});
+ pos=0;show();
+};
+for(const b of document.querySelectorAll("[data-id]"))b.onclick=()=>{el("filter").value="all"; list=all;pos=+b.dataset.id;show();};
+el("prev").onclick=()=>{pos=(pos+list.length-1)%list.length;show()};
+el("next").onclick=()=>{pos=(pos+1)%list.length;show()};
+show();
+</script></body></html>
