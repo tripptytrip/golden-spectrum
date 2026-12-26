@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One bit from the binary · Golden Spectrum</title>
+<style>
+:root{--paper:#f4f2eb;--ink:#142e33;--teal:#096455;--rust:#a03d25;--soft:#526568;--rule:#cfdbd4;--cream:#fffefa;--sun:#f5c579}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.58 system-ui,sans-serif;color:var(--ink)}
+main,header>div,footer{max-width:1020px;margin:auto;padding:0 30px}
+header{background:var(--ink);color:var(--cream);padding:38px 0 54px}
+mark{background:none;color:var(--sun)}
+header p{max-width:680px;color:#d7e6e2;margin-bottom:0}
+h1,h2,h3,p{margin-top:0}h1,h2{font:normal clamp(34px,6vw,66px)/1.03 Georgia,serif;letter-spacing:-.04em;margin:16px 0}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:1.06em;margin-bottom:8px}
+small,.small{font-size:14px;color:var(--soft)}.kicker{font-weight:700;text-transform:uppercase;letter-spacing:.15em;font-size:12px}
+section{margin:42px 0}section>p{max-width:740px}article{background:var(--cream);border:1px solid var(--rule);border-radius:18px;padding:26px}
+.duo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
+code,.num,output,big{font-variant-numeric:tabular-nums;font-family:ui-monospace,monospace}
+.num{font-size:clamp(16px,3vw,24px);letter-spacing:-.02em}
+.rule{border-top:1px solid var(--rule);padding-top:18px;margin-top:18px}
+.panel{background:var(--ink);color:#fff;border:0}
+.panel .small{color:#c2d7d5}
+.panel .kicker{color:var(--sun)}
+#answer{font:normal 36px/1.12 Georgia,serif;margin:14px 0}
+.panel p:last-child,article p:last-child{margin-bottom:0}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}
+button{background:#ecf2ef;color:var(--ink);border:1px solid #b2c4ba;padding:10px 14px;cursor:pointer;font:600 14px/1.25 system-ui,sans-serif;border-radius:10px;min-height:44px}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid #db742b;outline-offset:3px}
+figure{margin:26px 0 14px}.track{position:relative;height:85px;margin:10px 0 5px;border-inline:1px solid var(--rule);background:linear-gradient(90deg,transparent 49.9%,#b1bbb9 49.9%,#b1bbb9 50.1%,transparent 50.1%)}
+.segment{position:absolute;height:24px;display:flex;align-items:center;justify-content:center;color:white;font-size:12px;font-weight:650}
+#neg{top:50px;background:var(--rust);border-radius:0 5px 5px 0}
+#pos{top:10px;background:var(--teal);border-radius:5px 0 0 5px}
+#marker{position:absolute;left:50%;top:0;height:100%;border-left:2px dashed #1d3136}
+.tick{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.tip{color:var(--soft);font-size:14px;line-height:1.52}
+.duo+.tip,article+.tip{margin-top:14px}.green{color:var(--teal)}.red{color:var(--rust)}
+#choice{padding:12px 14px;border-radius:8px;background:#eff4ef;font-size:15px}
+.stats{margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.stats div{display:grid;align-content:start;gap:4px}
+.stats b{font:normal 22px/1.2 ui-monospace,monospace}
+input[type=range]{width:100%;height:30px;accent-color:var(--teal);margin:8px 0}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}
+footer{padding-bottom:48px}p{line-height:1.52}
+@media(max-width:740px){
+main,header>div,footer{padding-left:17px;padding-right:17px}
+header{padding:24px 0 32px}.duo{grid-template-columns:1fr;gap:12px}article{padding:18px}section{margin:32px 0}
+.stats{grid-template-columns:1fr}.stats div{display:flex;justify-content:space-between;align-items:baseline}
+.stats b{font-size:17px}button{padding:9px 11px}.num{font-size:18px}
+}
+</style>
+</head>
+<body>
+<header><div>
+<div class="kicker"><mark>Golden Spectrum</mark> &nbsp; / &nbsp; Physics study  ·  26 Dec 2026</div>
+<h1>One bit from the binary</h1>
+<p>Two massive bodies orbit each other. A small body moves along the axis through their centre. Did it start above or below its reference height? Two possible histories can give us the same readings. A single bit from the other bodies tells them apart.</p>
+</div></header>
+<main>
+<section>
+<div class="kicker green">01 &nbsp; Replay the ambiguity</div>
+<h2>One reading. Two possible starts.</h2>
+<p>At time 0.0094 the instrument combines height and velocity in one number. The bars show the reports each history permits after sensor error. Zoom in to see the overlap. Both histories can give exactly the same final target state.</p>
+<div class="duo">
+<article>
+<div class="tick"><h3>Allowed early reports</h3><button id="zoom" aria-pressed="false">Zoom in</button></div>
+<figure aria-label="The possible reports from the above and below starts just overlap at the measured midpoint.">
+<div class="track"><div id="pos" class="segment">Above start</div><div id="neg" class="segment">Below start</div><div id="marker"></div></div>
+<div class="tick tip"><span id="left"></span><b>Same reading</b><span id="right"></span></div>
+</figure>
+<p class="tip" id="zoomnote"></p>
+<div class="rule">
+<h3>Which way was the binary moving?</h3>
+<div class="keys" id="radial" role="group" aria-label="Binary motion at the start">
+<button data-v="0" aria-pressed="true">Unknown</button><button data-v="1" aria-pressed="false">Apart</button><button data-v="-1" aria-pressed="false">Together</button>
+</div>
+<p class="tip">The bit reports the sign of the initial rate of change of half the binary separation. At this time the allowed rate error is 0.001.</p>
+</div>
+</article>
+<article class="panel" aria-live="polite">
+<div class="kicker">Same observed value</div>
+<div class="num">0.3535494856836552</div>
+<div id="answer"></div><p id="why"></p>
+<div class="rule">
+<svg viewBox="0 0 280 76" width="100%" role="img" aria-label="Schematic of the binary separation and the reported direction">
+<path d="M28 38H252" stroke="#88aaa4" stroke-dasharray="3 4"/>
+<circle cx="140" cy="38" r="3" fill="#eee"/>
+<circle cx="88" cy="38" r="16" fill="#f5c579"/><circle cx="192" cy="38" r="16" fill="#f5c579"/>
+<g id="arrows" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M60 38h-42m9 -8l-9 8 9 8M220 38h42m-9 -8l9 8 -9 8"/></g>
+<g id="inward" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M18 38h42m-9 -8l9 8 -9 8M262 38h-42m9 -8l-9 8 9 8"/></g>
+</svg>
+<p id="comp" class="small"></p>
+</div>
+</article>
+</div>
+<p class="tip">The example uses labels 192 and 64 with different initial orbital phases. The reading is their simulated midpoint, rounded for display. The overlap is about 0.00001744 h wide. Here h is half the smallest initial height gap, about 0.00000012271538.</p>
+</section>
+<section>
+<div class="kicker green">02 &nbsp; Choose the time</div>
+<h2>How long can we wait?</h2>
+<p>Choose one of six checked schedules. The binary can have any initial phase and eccentricity from zero to 0.0214. The force can vary by 0.1% throughout the flight. One orbit takes 2π time units.</p>
+<article>
+<div class="keys" id="times" role="group" aria-label="Observation time"></div>
+<div id="choice" aria-live="polite"></div>
+<div class="stats"><div><small>Velocity weight</small><b id="weight"></b></div><div><small>Clock error</small><b id="clock"></b></div><div><small>Rate error</small><b id="rate"></b></div></div>
+<div class="rule" id="reading"></div>
+<p class="tip">Measure (height − weight × velocity) / n, where n = √(1 + weight²). Compare with the reported centre divided by n, plus the displayed offset. The centre error must be at most h/20 and the measurement error at most h/4.</p>
+</article>
+<p class="tip">The deadline without the bit is bracketed between 0.0093996 and 0.0094000. No claim is made inside the gap. The last checked one-bit schedule gives a time that works. Its optimal deadline is open.</p>
+</section>
+<section>
+<div class="kicker green">03 &nbsp; Change the model</div>
+<h2>What if even the equation is uncertain?</h2>
+<p>This separate experiment allows either a background changing at a bounded rate or an unknown force depending on height. Its residual error is additive. Move the centre uncertainty to see the effect on the guarantee.</p>
+<article>
+<div class="tick"><label for="centre"><b>Centre error</b></label><output id="fraction"></output></div>
+<input id="centre" type="range" min="0" max="250" step="1" value="50">
+<div class="tick tip"><span>Exact centre</span><span>h / 4</span></div>
+<div class="stats rule"><div><small>Safe before ≈</small><b class="green" id="safe"></b></div><div><small>Impossible from ≈</small><b id="fail" class="red"></b></div><div><small>At 0.0094</small><b id="verdict"></b></div></div>
+<p class="tip rule">In this model a constant acceleration cancels from height minus half the elapsed time times velocity. The limits come from how fast the background changes, the remaining disturbance, initial speed and measurement uncertainty. The tool displays approximate roots with exact timing.</p>
+</article>
+</section>
+</main>
+<footer>
+<div class="rule">
+<h3>Research status</h3>
+<p class="tip">Working proofs with interval checks, awaiting independent review. Simulated data only. The impossibility result concerns a guaranteed decision for all allowed histories. It leaves many individual flights distinguishable.</p>
+<a href="https://github.com/tripptytrip/golden-spectrum/tree/main/benchmarks/unknown-model">Study, calculations and verification code ↗</a>
+</div>
+</footer>
+<script>
+const get=id=>document.getElementById(id);
+const schedules=[
+["0.00939","2 × 10⁻⁹","unused","0"],
+["0.0093995","4 × 10⁻¹¹","unused","+0.000185"],
+["0.0093996","6 × 10⁻¹²","unused","+0.000185"],
+["0.0094","10⁻⁸","0.001","0.012"],
+["0.0095","5 × 10⁻⁹","0.0002","0.014"],
+["0.00952","3 × 10⁻¹⁰","0.00002","0.0145"]];
+function select(group,button){for(const b of get(group).children)b.setAttribute("aria-pressed",b===button)}
+function timeline(i){
+ const [t,c,r,q]=schedules[i];
+ select("times",get("times").children[i]);
+ get("weight").textContent=String(+t/2);
+ get("clock").textContent="± "+c;
+ get("rate").textContent=i<3?r:"± "+r;
+ get("choice").textContent=i<3?"The target reading works without observing the binary.":"The target alone can be ambiguous. The binary direction bit restores the guarantee.";
+ get("reading").textContent=i<3?"Threshold offset    "+q+" h":"Threshold offset    −"+q+" h when moving apart, +"+q+" h when moving together.";
+}
+schedules.forEach(([s],i)=>{let b=document.createElement("button");b.textContent=s;b.onclick=()=>timeline(i);get("times").append(b)});
+function show(b){
+ select("radial",b);
+ const d=+b.dataset.v;
+ get("arrows").style.display=d===1?"":"none";
+ get("inward").style.display=d===-1?"":"none";
+ get("answer").textContent=d===1?"Started above":d===-1?"Started below":"Both answers fit";
+ get("why").textContent=d===1?"As separation increases, the acceleration tends to weaken. Lower the threshold by 0.012 h. The reading is now above it.":d===-1?"As separation decreases, the acceleration tends to strengthen. Raise the threshold by 0.012 h. The reading is now below it.":"Opposite starts can produce this value. Even an exact final target state cannot settle this example.";
+ get("comp").textContent=d===0?"The orbital phase is hidden. Select a direction to reveal one bit of it.":"Comparison threshold    "+(d===1?"0.3535494841881849":"0.3535494871333541");
+}
+for(const b of get("radial").children)b.onclick=()=>show(b);
+function scale(z){
+ const w=z?.00004:.52, e=.25-.249991278210, start=50-50*e/w;
+ get("pos").style.left=start+"%"; get("pos").style.right=Math.max(0,50-50*(.5-e)/w)+"%";
+ get("neg").style.right=start+"%";get("neg").style.left=Math.max(0,50-50*(.5-e)/w)+"%";
+ get("left").textContent="−"+w+" h";get("right").textContent="+"+w+" h";
+ get("zoom").textContent=z?"Zoom out":"Zoom in";get("zoom").setAttribute("aria-pressed",z);
+ get("zoomnote").textContent=z?"Magnified 13,000 times. Both bars cross the dashed line. Either history can produce the reading there.":"Each bar spans half a unit of h. At this scale they seem to touch at the dashed line.";
+}
+get("zoom").onclick=()=>scale(get("zoom").getAttribute("aria-pressed")!=="true");
+const h=1e-5*Math.sin(Math.PI/256),u=1e-5*Math.cos(Math.PI/256),a=.008/(3*Math.sqrt(3));
+function calculate(){
+ let d=+get("centre").value/1000;
+ function root(kind){
+  let l=.0066,b=.014;
+  for(let i=0;i<52;i++){
+   let t=(l+b)/2,H=(1-d)*h-.25*h*Math.hypot(1,t/2)-u*t/2-a*t*t/4;
+   let cost=[.04*t**3/12,5*(u*t**3/12+(2+a)*t**4/24),5*(1.9984*t**4/24-h*t*t/4)][kind];
+   if(H>cost)l=t;else b=t;
+  }return l;
+ }
+ const lo=Math.min(root(0),root(1)),hi=Math.min(root(0),root(2));
+ get("safe").textContent=lo.toFixed(8);get("fail").textContent=hi.toFixed(8);
+ get("fraction").textContent=d.toFixed(3)+" h";
+ get("verdict").textContent=.0094<lo?"Safe":.0094>=hi?"Ambiguous":"Unresolved";
+}
+get("centre").oninput=calculate;
+timeline(3);show(get("radial").children[0]);scale(false);calculate();
+</script>
+</body>
+</html>
