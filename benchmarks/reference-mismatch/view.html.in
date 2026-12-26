@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How close is close enough? · Golden Spectrum</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102e36;--teal:#086d65;--rust:#a03e25;--gold:#895507;--line:#d3dcd8}
+body{margin:0;font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:#f5f5ef}
+main{max-width:960px;margin:auto;padding:36px 22px}
+header,footer{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header{border-bottom:1px solid #b7c9c5;padding-bottom:15px}
+header span,.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:750;color:var(--teal)}
+header b{font-family:Georgia,serif;font-weight:400;font-size:21px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(2.5rem,7vw,4.9rem);letter-spacing:-.04em;margin:36px 0 15px}
+h2{font-size:clamp(1.75rem,4vw,2.5rem);margin:7px 0 14px}
+h3{font-size:1.45rem;margin:10px 0}
+p{max-width:76ch;margin:0 0 15px}
+.lead{font-size:1.16rem;max-width:70ch;margin-bottom:30px}
+section{background:white;border:1px solid var(--line);padding:clamp(17px,4vw,34px);border-radius:12px;margin:0 0 21px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:18px 0 12px}
+label,.field{display:block;font-weight:650;margin-bottom:7px}
+label output{float:right}
+output,.numeric,select{font-variant-numeric:tabular-nums}
+select,button{font:inherit;font-weight:550;color:var(--ink);border:1px solid #b6c8c6;background:#f9fbfa;border-radius:7px;cursor:pointer;padding:9px 12px}
+select{width:100%;margin:0}
+button:hover,select:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+:focus-visible{outline:3px solid #cc7426;outline-offset:3px}
+input[type=range]{width:100%;accent-color:var(--teal);height:37px;cursor:pointer;margin:0}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.fine,footer,summary,small{font-size:14px;color:#445c61}
+summary{font-weight:700;cursor:pointer}
+details p{font-size:14px;margin:10px 0 0}
+.track{height:20px;border-radius:4px;background:linear-gradient(90deg,#187e72 0 40%,#ecc471 40% 60%,#b34f36 60% 100%);position:relative;margin:32px 0 5px}
+#pin{position:absolute;top:-8px;height:36px;width:4px;background:#102e36;box-shadow:0 0 0 2px white;border-radius:4px;transform:translateX(-50%)}
+.legend{display:grid;grid-template-columns:40% 20% 40%;font-size:14px;font-weight:700}
+.legend span:nth-child(1){color:var(--teal)}
+.legend span:nth-child(2){text-align:center;color:var(--gold)}
+.legend span:nth-child(3){text-align:right;color:var(--rust)}
+.ends{display:flex;justify-content:space-between;font-size:14px;margin:11px 0 16px;font-variant-numeric:tabular-nums}
+.box{padding:14px 17px;background:#eaf4f1;border-radius:7px;margin:17px 0;border-left:4px solid var(--teal)}
+.box p{margin:4px 0}
+#rule[data-phase="1"]{background:#fff7e6;border-color:var(--gold)}
+#rule[data-phase="2"]{background:#fcf0eb;border-color:var(--rust)}
+.plot{background:#f4f7f6;border-radius:9px;padding:16px 6px 12px;margin-top:16px}
+.plot svg{width:100%;max-height:180px;display:block}
+.caption{display:flex;justify-content:space-between;gap:10px;padding:0 12px;font-weight:650}
+#stats{font-variant-numeric:tabular-nums}
+.line{display:grid;grid-template-columns:125px 1fr 80px;gap:10px;align-items:center;margin:10px 0;font-size:15px}
+.bar{background:#e7eeee;border-radius:2px;height:14px}
+.bar div{border-radius:2px;background:var(--teal);height:100%;min-width:1px}
+.count{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+footer{padding:8px 0 20px}
+a{color:var(--teal)}
+@media(max-width:620px){
+main{padding:20px 12px}
+.pair{grid-template-columns:1fr;gap:11px}
+header b{font-size:18px}
+.choices button{flex:1 0 auto;font-size:14px}
+.legend,.ends{font-size:12px}
+.line{grid-template-columns:95px 1fr 56px;gap:6px;font-size:13px}
+.caption{font-size:14px;padding:0 6px}
+}
+</style>
+<main>
+<header><b>Golden Spectrum</b><span>Three-body research &nbsp; / &nbsp; 26 Dec 2026</span></header>
+<h1>How close is close enough?</h1>
+<p class="lead">You know the final height and velocity of a small body. A second run from a known start might tell you which side it began on. How closely must the two runs follow the same force law?</p>
+<section>
+<div class="kicker">01 &nbsp; / &nbsp; A mathematical guarantee</div>
+<h2>One reading from a reference</h2>
+<p>Two large bodies orbit each other in a circle. A third moves along the axis through their centre. Its initial height and velocity lie on a small ring of equally spaced possibilities. Did it start above or below the orbital plane?</p>
+<div class="pair">
+<div><label for="n">Possible starts</label>
+<select id="n"><option>256</option><option>512</option><option>1024</option><option>2048</option><option>4096</option></select></div>
+<div><label for="d">Force mismatch cap <output id="ppm"></output></label><input id="d" type="range" step=".001" aria-describedby="rangehelp"></div>
+</div>
+<div class="choices" id="presets"><button>Within the bound</button><button>Open case</button><button>Overlapping readings</button></div>
+<div class="track"><div id="pin"></div></div>
+<div class="legend"><span>Guaranteed</span><span>Open</span><span>Impossible</span></div>
+<div class="ends"><span id="low"></span><span id="high"></span></div>
+<div id="rule" class="box" aria-live="polite"><strong id="verdict"></strong><p id="explanation"></p></div>
+<p class="fine" id="rangehelp">The scale zooms in around the transition. Each part per million (ppm) measures a difference of force multipliers at the same time and height. Both readings allow independent errors of up to a quarter of the nominal separation radius.</p>
+<details><summary>How the instrument is set up</summary>
+<p id="params"></p><p>After one orbit, measure 0.238665 times the reference height plus 0.971102 times its velocity. These rounded coefficients illustrate the direction. The target velocity tells us which arc to use when deciding how much of this reading to subtract. The proof assumes exact initial states, a fixed reference start and a bound of 0.01 on the spatial rate of change of each force correction.</p></details>
+</section>
+<section>
+<div class="kicker">02 &nbsp; / &nbsp; A different experiment</div>
+<h2>Timing can change the answer</h2>
+<p>Now the ring shrinks around a moving centre. Compare two possible histories with opposite answers. Each coloured disc shows the allowed readings in one history. If both pairs overlap, exactly the same measurements can fit either answer.</p>
+<div class="pair">
+<div><label for="flight">Central flight</label>
+<select id="flight"><option value="0">A · Circular binary</option><option value="1" selected>B · Eccentricity 0.20</option><option value="2">C · Eccentricity 0.33</option></select></div>
+<div><label for="grid">Possible starts</label><select id="grid"><option>256</option><option>512</option><option>1024</option><option selected>2048</option></select></div>
+</div>
+<div class="field">Choose a force history</div>
+<div class="choices" id="modes"><button>Predicted boundary</button><button>2% more amplitude</button><button>2% used differently</button></div>
+<div class="plot">
+<div class="caption"><span>Target readings</span><span id="Tvalue"></span></div>
+<svg id="T" viewBox="0 0 500 136" role="img" aria-label="Two target measurement discs"></svg>
+<div class="caption"><span>Reference readings</span><span id="Rvalue"></span></div>
+<svg id="R" viewBox="0 0 500 136" role="img" aria-label="Two reference measurement discs"></svg>
+</div>
+<div id="results" class="box" aria-live="polite"><strong id="overlap"></strong><p id="contrast"></p></div>
+<p class="fine">The number beside each pair is the centre distance divided by two error radii. At 1 the discs touch. The diagrams rotate each pair onto its own horizontal axis and fit both to a common scale. Near 1, use the numbers to see tiny gaps.</p>
+<details><summary>How to read the comparison</summary><p id="stats"></p><p>The middle choice increases the amplitude of the differential force profile. The last spends the same additional allowance on a time pattern chosen to reduce the remaining separation. A separated pair only distinguishes these two histories. Overlap in both channels gives an obstruction for the selected budget. The values come from numerical solutions of the nonlinear equation.</p></details>
+</section>
+<section>
+<div class="kicker">03 &nbsp; / &nbsp; Wider simulations</div>
+<h2>Where the forecasts broke</h2>
+<p>Of 1,536 new settings, 681 called for a reference. We predicted a separate mismatch limit for each, then solved the nonlinear equations under deliberately challenging force histories. A setting passes only if every start survives all included histories and the allowed measurement errors.</p>
+<div id="bars"></div>
+<p class="fine">Counts out of 681 using the expanded tests. The two failures with a shared force are included at every higher cap. These are correlated simulation settings. Passing these tests provides evidence for a rule, without guaranteeing it for all possible histories.</p>
+</section>
+<footer><span>Working results awaiting independent review</span><a href="https://github.com/tripptytrip/golden-spectrum/tree/main/benchmarks/reference-mismatch">Proofs, code and data ↗</a></footer>
+</main>
+<script>
+const rows=__ROWS__, counts=__COUNTS__;
+const el=id=>document.getElementById(id),put=(id,v)=>el(id).textContent=v;
+let n,s,lo,hi,mode=1;
+function pressed(id,k){[...el(id).children].forEach((b,j)=>b.setAttribute('aria-pressed',String(k===j)))}
+function read(){
+ const v=+el('d').value, phase=v<=lo?0:v>=hi?2:1;
+ put('ppm',v.toFixed(3)+' ppm');el('d').setAttribute('aria-valuetext',v+' ppm');
+ el('pin').style.left=(40+20*(v-lo)/(hi-lo))+'%';
+ el('rule').dataset.phase=phase;
+ pressed('presets',phase);
+ put('verdict',['One reference projection is enough.','The finite threshold is still open.','No rule can always decide.'][phase]);
+ put('explanation',[
+ 'The rule works for every allowed force history and measurement error in this circular family.',
+ 'The proof leaves a narrow gap. The fine-grid formula suggests '+(13415.76587783*s).toFixed(3)+' ppm here. That estimate gives no finite guarantee.',
+ 'Two opposite starts can produce overlapping readings for the target and the reference, even with both reference coordinates measured at the specified noise level.'
+ ][phase]);
+}
+function preset(k){el('d').value=[160,162.5,165][k]*256/n;read()}
+function grid(){
+ n=+el('n').value;s=Math.sin(Math.PI/n);lo=13040*s;hi=13440*s;
+ el('d').min=(lo-2*(hi-lo)).toFixed(3);el('d').max=(hi+2*(hi-lo)).toFixed(3);
+ put('low','Through '+(Math.floor(1000*lo)/1000).toFixed(3)+' ppm');
+ put('high','From '+(Math.ceil(1000*hi)/1000).toFixed(3)+' ppm');
+ const delta=n===256?.001:s/12.5;
+ put('params','Individual allowance '+(1e6*delta).toFixed(3)+' ppm. Radius '+(delta/100).toPrecision(5)+'. The reference starts at label '+(n/4-1)+', counting from zero. These scales shrink with the grid.');
+ preset(0)
+}
+function plot(id,ratio,r){
+ put(id+'value',ratio.toFixed(5)+' ×');
+ const objects=[-1,1].map((a,j)=>{
+ const x=250+a*r*ratio,c=j?'#b44f30':'#08776f';
+ return '<circle cx="'+x+'" cy="68" r="'+r+'" fill="'+c+'" fill-opacity=".19" stroke="'+c+'" stroke-width="2.4"/><circle cx="'+x+'" cy="68" r="3.3" fill="'+c+'"/>';
+ });
+ el(id).innerHTML='<line x1="10" x2="490" y1="68" y2="68" stroke="#c0cec9" stroke-dasharray="3 4"/>'+objects.join('')+(ratio<=1?'<path d="M250 62 l6 6 -6 6 -6 -6 Z" fill="#102e36"/>':'');
+}
+function draw(){
+ const i=+el('flight').value,g=+el('grid').value;
+ const row=rows.find(q=>q[0]===i&&q[1]===g&&q[2]===mode),[, , ,t,h,d,z,v]=row;
+ const max=Math.max(t,h),r=Math.min(57,228/(1+max));
+ pressed('modes',mode);plot('T',t,r);plot('R',h,r);
+ put('overlap',max<=1?'Both pairs overlap. The same readings fit both starts.':'These two histories are distinguishable.');
+ put('contrast',[
+ 'The centre calculation predicts that the discs will just touch in the fine-grid limit. Try increasing the number of starts.',
+ 'Increasing the amplitude can move the endpoints past each other. Try using the extra allowance differently.',
+ 'The change acts at times chosen to close the remaining gap. The diamond marks a reading that both histories allow.'
+ ][mode]);
+ const rad=Math.sin(Math.PI/g)**2;
+ put('stats','The centre starts at height '+z+' and velocity '+v+'. Radius '+rad.toPrecision(5)+'. The predicted boundary is '+(1e6*d*rad**1.5).toPrecision(5)+' ppm. This test allows '+(1e6*d*rad**1.5*(mode?1.02:1)).toPrecision(5)+' ppm. Only time-dependent corrections are used.');
+}
+el('n').onchange=grid;el('d').oninput=read;
+[...el('presets').children].forEach((b,j)=>b.onclick=()=>preset(j));
+el('flight').onchange=draw;el('grid').onchange=draw;
+[...el('modes').children].forEach((b,j)=>b.onclick=()=>{mode=j;draw()});
+el('bars').innerHTML=counts.map((num,j)=>'<div class="line"><span>'+['Shared force','Half the limit','At the limit','1½ × limit'][j]+'</span><div class="bar"><div style="width:'+100*num/681+'%"></div></div><span class="count">'+num+'</span></div>').join('');
+grid();draw();
+</script>
+</html>

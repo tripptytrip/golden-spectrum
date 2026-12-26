@@ -58,6 +58,8 @@ The [four trained units](gs80/evidence.pdf#page=6) handled both selection goals.
 
 **[Two possible histories, one observation](benchmarks/uncertain-gravity/README.md)** Under a small uncertainty in the force, two different starts can give exactly the same final height and velocity. A [proof for a circular three-body family](benchmarks/uncertain-gravity/theorem.md) shows why one extra scalar from a known reference is necessary and sufficient. In [wider numerical tests](benchmarks/uncertain-gravity/experiment.md), 666 of 685 decisions passed all trials at 0.1% uncertainty. The tool withheld 851. [Interactive example](benchmarks/uncertain-gravity/explore.html) · [Run a forecast](benchmarks/uncertain-gravity/reproduce.md)
 
+**[How closely must a reference follow the target?](benchmarks/reference-mismatch/README.md)** In a [circular three-body example](benchmarks/reference-mismatch/theorem.md) with 256 possible starts, one reference projection guarantees the decision through 160 ppm of force mismatch. At 165 ppm even two full noisy states can agree for opposite answers. A [second proof](benchmarks/reference-mismatch/moving-centre.md) explains why a moving centre changes the scale. In [wider simulations](benchmarks/reference-mismatch/experiment.md) 679 of 681 rules passed the expanded tests at half their predicted limit. [Interactive comparison](benchmarks/reference-mismatch/explore.html) · [Run the predictions](benchmarks/reference-mismatch/reproduce.md)
+
 ## GS79 · One group out of 924
 
 **Two trained neurons and a grouping rule found all 32 useful six-way measurements without scoring all 924 possibilities.** Take question 1 and one question from each of five pairs. Every one of those choices reveals the same hidden bit.
