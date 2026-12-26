@@ -1,0 +1,20 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Joint.pair_lower' depends on axioms: [propext, Quot.sound]
+'Joint.width_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.single_lower' depends on axioms: [propext, Quot.sound]
+'Joint.fitted_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.clique_cost' depends on axioms: [propext, Quot.sound]
+'Joint.optimum31' depends on axioms: [propext, Quot.sound]
+'Joint.star472' depends on axioms: [propext, Quot.sound]
+'Joint.clique45' depends on axioms: [propext, Quot.sound]
+'Joint.Trial.projection50' does not depend on any axioms
+'Joint.Trial.projection51' does not depend on any axioms
+'Joint.Trial.projection60' does not depend on any axioms
+'Joint.Trial.equal50' does not depend on any axioms
+'Joint.Trial.equal51' does not depend on any axioms
+'Joint.Trial.equal60' does not depend on any axioms
+'Joint.Trial.separate50' does not depend on any axioms
+'Joint.Trial.separate51' does not depend on any axioms
+'Joint.Trial.separate60' does not depend on any axioms
+Checked dependencies for all 18 declarations.

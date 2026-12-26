@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which links should we read together? · Golden Spectrum</title>
+<style>
+:root{color-scheme:light dark;--paper:#f4f5ef;--ink:#162d2c;--muted:#4d6761;--rule:#c9d5ce;--panel:#fff;--tint:#d8ebe4;--accent:#006858;--on:#fff;--warm:#aa4623;--other:#ecefe9;--ring:#a15627}
+@media(prefers-color-scheme:dark){:root{--paper:#0e1b1b;--ink:#f2f1e7;--muted:#aac3bc;--rule:#384d48;--panel:#162926;--tint:#274a43;--accent:#88ddbf;--on:#102b22;--warm:#ffae88;--other:#22332f;--ring:#ffc591}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,sans-serif}
+main{width:min(1024px,94%);margin:26px auto 60px}
+header{padding:8px 0 10px}
+h1,h2,h3,p{margin:0 0 12px}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.06;letter-spacing:-.035em}
+h1{font-size:clamp(2.15rem,5vw,3.8rem)}
+h2{font-size:clamp(1.7rem,3vw,2.3rem)}
+h3{font-size:1.1rem}
+header p{max-width:74ch}
+.kicker{letter-spacing:.14em;color:var(--accent);font-weight:700;font-size:.76rem;text-transform:uppercase}
+.slab{background:var(--panel);padding:clamp(12px,2.6vw,28px);border-radius:18px;margin-bottom:18px}
+.flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top{justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:16px}
+button,select,textarea{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:9px;min-height:42px;max-width:100%;padding:6px 11px}
+select{width:100%}
+button,select{cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true],.main{background:var(--accent);color:var(--on);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.columns{display:grid;grid-template-columns:1fr 1.14fr;gap:clamp(18px,4vw,50px);margin-top:20px}
+.columns>*{min-width:0}
+small,.hint{color:var(--muted);font-size:.89rem}
+b,.num{font-variant-numeric:tabular-nums}
+#grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:12px}
+.cell{display:grid;place-items:center;aspect-ratio:1;background:var(--other);color:var(--muted);border-radius:5px;font-size:clamp(11px,1.45vw,15px);font-variant-numeric:tabular-nums}
+.seen{background:var(--tint);color:var(--ink)}
+.found{background:var(--warm);color:var(--on);font-weight:700}
+.missed{outline:2px dashed var(--warm);outline-offset:-2px;color:var(--warm)}
+.legend{font-size:.8rem;gap:7px 12px}
+.legend span{display:flex;align-items:center;gap:4px}
+i.cell{width:15px}
+#strip{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:8px 0 10px}
+#strip button{padding:1px;border-radius:6px;border:0;background:var(--other);min-height:37px}
+#strip .one{background:var(--tint);color:var(--ink)}
+#strip .many{background:var(--warm);color:var(--on)}
+#strip button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px;color:var(--ink)}
+#strip button.many[aria-pressed=true]{color:var(--on)}
+.verdict{padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:12px 0}
+#decision,#price{display:block;font-family:Georgia,serif;line-height:1.2;font-size:1.75rem;color:var(--accent);margin:4px 0}
+#truth,#decision.wrong{color:var(--warm)}
+.summary{margin:20px 0 4px;font-size:1rem}
+.counts{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 26px}
+.counts b{font-size:2.25rem;color:var(--accent);font-weight:500;letter-spacing:-.035em}
+textarea{display:block;width:100%;font:1rem/1.5 ui-monospace,monospace;resize:vertical;margin:8px 0;min-height:78px}
+.planner{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.planner>div{min-width:0}
+footer{font-size:.87rem;color:var(--muted)}
+a{color:var(--accent)}
+@media(max-width:760px){.columns,.planner{grid-template-columns:1fr}.columns>:first-child{max-width:410px;margin:auto;width:100%}#strip{grid-template-columns:repeat(6,1fr)}#strip button,button{min-height:44px}.counts b{font-size:1.85rem}.flex{gap:6px}main{margin-top:10px}.slab{border-radius:12px}.top .flex{display:grid;width:100%;grid-template-columns:1fr 1fr}.top button{padding:5px;font-size:.91rem}}
+@media(max-width:370px){#strip{grid-template-columns:repeat(5,1fr)}.legend{font-size:.76rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">Golden Spectrum · Joint measurements</p>
+<h1>Same specimens, different evidence</h1>
+<p>Every link reverses 1% of the time. On each of 29 specimens, you can inspect 51 of 100 links. Can you tell whether the ends of the chain always agree or always disagree?</p>
+</header>
+<section class="slab" aria-label="Compare fixed and changing panels">
+<div class="flex top">
+<div class="flex" role="group" aria-label="Panel selection"><button id="moving" aria-pressed="true">Change each time</button><button id="fixed" aria-pressed="false">Keep the first 51</button></div>
+<button id="next">New specimens ↻</button></div>
+<div class="columns">
+<div>
+<div class="flex" style="justify-content:space-between;margin-bottom:10px"><b id="cursor">Specimen 1</b><label class="hint"><input type="checkbox" id="reveal"> Reveal misses</label></div>
+<div id="grid" role="img" aria-label="Observed links"></div>
+<div class="flex legend"><span><i class="cell seen"></i>Inspected</span><span><i class="cell found"></i>Reversal</span><span><i class="cell"></i>Unread</span><span id="missKey"><i class="cell missed"></i>Missed</span></div>
+</div>
+<div>
+<label for="world" class="hint">Population</label>
+<select id="world"><option value="hard">Even · hidden across the panel</option><option value="odd">Odd · one reversal each time</option><option value="even">Even · a random pair or none</option><option value="rare">Even · all or none</option></select>
+<p id="description" class="hint" style="margin-top:8px"></p>
+<b>Reversals seen per specimen</b>
+<div id="strip" role="group" aria-label="Inspect a specimen"></div>
+<p class="hint">Select a count to inspect that specimen. Switching panels keeps all 29 specimens unchanged.</p>
+<div class="verdict" aria-live="polite"><div id="counts" class="hint"></div><strong id="decision"></strong><div id="truth"></div></div>
+<p><b>The rule</b> &nbsp;Any count of two or more means agreement. Otherwise, nine or more counts of one mean disagreement. Fewer mean agreement.</p>
+</div></div>
+<div class="summary"><div class="kicker">Minimum specimens for at most 1% error on each side</div>
+<div class="counts"><span><b>6,977</b> fixed panel</span><span><b>29</b> random panels</span></div>
+<p class="hint">The rule above has the guarantee only for independently random panels. The fixed minimum allows its own best rule. The examples are seeded illustrations. The guarantees come from exact bounds over independent, noiseless specimens with known marginal probabilities.</p></div>
+</section>
+<section class="slab">
+<p class="kicker">A separate problem · Exact population probabilities</p>
+<h2>Which pairs should we inspect?</h2>
+<p>Enter one positive weight per link. Each reversal probability is its weight divided by the total. The fitted network checks candidate sets of pairs for a guaranteed distinction. Each request supplies the exact joint distribution for that pair.</p>
+<div class="planner">
+<div><div class="flex"><button id="equal">100 equal</button><button id="uneven">1,022 uneven</button><button id="tiny">Six links</button></div>
+<label for="weights" class="hint">Integer weights. A multiplier repeats a weight.</label>
+<textarea id="weights" rows="2" spellcheck="false">2200*2 70*20 4*1000</textarea>
+<button class="main" id="run">Find the minimum</button></div>
+<div aria-live="polite"><strong id="price"></strong><p id="roles"></p><p id="why" class="hint"></p></div>
+</div></section>
+<footer>26 December 2026 · Research model for independent review · <a href="https://github.com/tripptytrip/golden-spectrum/tree/main/benchmarks/joint-measurements">Study, proofs and data</a></footer>
+</main>
+<script id="learned" type="application/json">[[1,0,0,-1,0],[1,1,-1,-1,0]]</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), units=JSON.parse(el('learned').textContent);
+let mode='moving',idx=0,seed=4,rows=[],panels=[],readings=[];
+function random(seed){
+  return function(){
+    let t=seed+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);
+    return ((t^t>>>14)>>>0)/4294967296;
+  };
+}
+const range=n=>Array.from({length:n},(_,j)=>j);
+function draw(r,n,k){
+  const p=range(n);
+  for(let i=0;i<k;i++){let j=i+Math.floor(r()*(n-i));[p[i],p[j]]=[p[j],p[i]];}
+  return p.slice(0,k);
+}
+const notes={
+  hard:'On 49% of specimens a reversal inside the first 51 is paired with one outside. On 0.04%, fifty of the first 51 reverse. The rest have none.',
+  odd:'A single uniformly placed reversal always changes the endpoint sign.',
+  even:'Half the time two distinct random links reverse. The other half have none.',
+  rare:'All 100 reverse on 1% of specimens. The other 99% are blank.'
+};
+function sample(){
+  const r=random(seed),p=random(seed+285713),w=el('world').value;
+  rows=range(29).map(()=>{
+    let u=r(),f=[];
+    if(w==='hard')f=u<.49?[Math.floor(51*r()),51+Math.floor(49*r())]:u<.4904?draw(r,51,50):[];
+    if(w==='odd')f=[Math.floor(100*r())];
+    if(w==='even'&&u<.5)f=draw(r,100,2);
+    if(w==='rare'&&u<.01)f=range(100);
+    return new Set(f);
+  });
+  panels=range(29).map(()=>new Set(draw(p,100,51)));
+  el('description').textContent=notes[w]; idx=Math.max(0,rows.findIndex((r,i)=>[...r].filter(j=>panels[i].has(j)).length>1)); show();
+}
+function inspected(i,j){return mode==='moving'?panels[i].has(j):j<51;}
+function see(i){
+  idx=i;
+  const reveal=el('reveal').checked;
+  el('cursor').textContent='Specimen '+(idx+1)+' of 29';
+  el('grid').setAttribute('aria-label','Specimen '+(i+1)+', '+readings[i]+' observed reversals'+(reveal?', '+(rows[i].size-readings[i])+' missed':''));
+  el('missKey').style.display=reveal?'flex':'none';
+  el('grid').replaceChildren(...range(100).map(j=>{
+    const b=document.createElement('span'), hit=rows[idx].has(j);
+    b.className='cell '+(inspected(idx,j)?(hit?'found':'seen'):hit&&reveal?'missed':'');
+    b.textContent=j+1;return b;
+  }));
+  Array.from(el('strip').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===idx)));
+}
+function show(){
+  for(const id of ['fixed','moving'])el(id).setAttribute('aria-pressed',String(mode===id));
+  readings=rows.map((r,i)=>[...r].filter(j=>inspected(i,j)).length);
+  el('strip').replaceChildren(...readings.map((v,i)=>{
+    let b=document.createElement('button');b.textContent=v;b.className=v>1?'many':v?'one':'';
+    b.setAttribute('aria-label','Specimen '+(i+1)+', '+v+' observed');b.onclick=()=>see(i);return b;
+  }));
+  const single=readings.filter(x=>x===1).length, multi=readings.filter(x=>x>=2).length;
+  const odd=!multi&&single>=9, right=odd===(el('world').value==='odd');
+  el('counts').textContent=single+' with one reversal · '+multi+' with two or more';
+  el('decision').textContent=odd?'Ends disagree':'Ends agree';
+  el('decision').className=right?'':'wrong';
+  el('truth').textContent=(right?'Correct':'Incorrect')+' on this batch'+(mode==='fixed'?' · outside this rule’s guarantee':'');
+  see(idx);
+}
+for(const id of ['moving','fixed'])el(id).onclick=()=>{mode=id;show();};
+el('next').onclick=()=>{seed++;sample();};el('reveal').onchange=()=>see(idx);el('world').onchange=sample;
+function rank(values){
+  const a=[...values].sort((x,y)=>y-x), n=a.length, sum=[0];
+  for(const v of a)sum.push(sum.at(-1)+v);
+  if(n<2||sum[n]<2*a[0])throw Error('Use at least two links, with no weight above half the total.');
+  let best=Infinity,ans;
+  for(let s=1;s<=n;s++){
+    const base=s*(s-1)/2;if(base>=best)break;
+    for(let u=s===1?1:0;s+u<=n&&base+s*u<best;u++){
+      const c=sum[s],p=sum[s+u]-c,b=u?a[s]:0,o=sum[n]-sum[s+u];
+      if(units.some(([i,j,k,l,t])=>i*c+j*b+k*(p-b)+l*o+t>0)){
+        best=base+s*u;ans={s,u,c,o,b,p,best,n};break;
+      }
+    }
+  }
+  return ans;
+}
+function plan(){
+  el('roles').textContent=el('why').textContent='';
+  try{
+    let a=[];
+    for(let tok of el('weights').value.trim().split(/[\s,]+/)){
+      const m=/^(\d+)(?:[x*×](\d+))?$/.exec(tok);
+      if(!m||+m[1]<1||+m[1]>1e8)throw Error('Use positive integers up to 100 million, such as 5 3 2*4.');
+      const r=m[2]===undefined?1:+m[2];if(!r||a.length+r>2000)throw Error('Use at most 2,000 links and positive repeat counts.');
+      for(let i=0;i<r;i++)a.push(+m[1]);
+    }
+    const {s,u,c,o,b,p,best,n}=rank(a);
+    el('price').textContent=best.toLocaleString('en-GB')+(best===1?' pair':' pairs')+' for '+n.toLocaleString('en-GB')+' links';
+    el('roles').textContent=(s===1?'Start with the heaviest link.':'Test every pair among the '+s+' heaviest links.')+(u?' Also test each of these '+s+' against each of the next '+u+' in order of weight.':'');
+    el('why').textContent=c>o?'The core weight '+c+' exceeds the omitted weight '+o+'.':'The core and largest partner weigh '+(c+b)+', more than the remaining '+(o+p-b)+'.';
+  }catch(e){el('price').textContent='Check the weights';el('why').textContent=e.message;}
+}
+for(const [id,value] of Object.entries({equal:'1*100',uneven:'2200*2 70*20 4*1000',tiny:'5 4 3 3 2 1'}))el(id).onclick=()=>{el('weights').value=value;plan();};
+el('run').onclick=plan;sample();plan();
+</script>
+</body>
+</html>

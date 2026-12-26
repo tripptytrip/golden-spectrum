@@ -11,6 +11,11 @@ The twenty-seven folders include source, saved observations, checksums, papers a
 * [Eleven Lean declarations](gs80/lean/Evidence.lean) check the policy after the structural reduction, local arithmetic and logical implications. The reduction, training and data checks remain outside Lean.
 * Quick mode checks the target policy, cell counts, verification witnesses and viewer. Full mode adds all transfer trials and feedback controls. Run `bash gs80/replay.sh --train` to refit the four units. Only the Python standard library is needed.
 
+## Joint measurements
+
+* The [study](benchmarks/joint-measurements/README.md) assumes known marginal probabilities, noiseless reversal indicators and fixed endpoint parity. The [sampling proof](benchmarks/joint-measurements/sampling.md) additionally assumes fresh independent specimens and a choice of links before reading each specimen. [Exact population requests](benchmarks/joint-measurements/proof.md) have a separate cost.
+* Run `python3 -B benchmarks/joint-measurements/verify.py --full` with Python 3.12 for the standard-library replay, including training and integer checks. Add `--lean` to check [18 declarations](benchmarks/joint-measurements/lean/checks.txt) on the numerical bounds for changing panels, width implications and selector arithmetic. The graph and probability reductions are proved in prose. The large fixed-panel cutoffs are checked in Python.
+
 ## Composing measurements
 
 * The [study](benchmarks/compose-measurements/README.md) separates a supplied search over sizes from a learned rule for signed comparisons. The latter assumes a reusable update and three states at deployment. The [noise tests](benchmarks/compose-measurements/noise.md) relax the calibration assumptions.

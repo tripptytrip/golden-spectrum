@@ -26,6 +26,8 @@ The [four trained units](gs80/evidence.pdf#page=6) handled both selection goals.
 
 **[How far can a learned relationship travel?](benchmarks/compose-measurements/README.md)** Repeating the earlier predictor recovered all eight missing settings. A second network trained on chains of one or two links learned a rule that works at every finite length in a controlled model. [Exactly 44 short tests](benchmarks/compose-measurements/proof.md) can certify this behaviour given three states and no extra memory. [What breaks under noise](benchmarks/compose-measurements/noise.md)
 
+**[Which links should we observe together?](benchmarks/joint-measurements/README.md)** In a 100-link model with known reversal rates, observing a fresh random set of 51 links per specimen cuts the minimum from 6,977 specimens to 29 for at most 1% error on each endpoint type. [Why 28 cannot suffice](benchmarks/joint-measurements/sampling.md) · [Learning to choose pairs](benchmarks/joint-measurements/proof.md)
+
 ## GS79 · One group out of 924
 
 **Two trained neurons and a grouping rule found all 32 useful six-way measurements without scoring all 924 possibilities.** Take question 1 and one question from each of five pairs. Every one of those choices reveals the same hidden bit.

@@ -2,6 +2,12 @@
 
 [Project overview](README.md) · [Current paper](gs80/evidence.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
 
+## 26 December 2026 · Joint measurements
+
+In the [100-link example](benchmarks/joint-measurements/README.md) the two endpoint types have identical reversal rates on every link. A fixed set of 50 links can conceal the distinction indefinitely. Randomly choosing 50 per independent specimen needs 30 specimens. With 51 links the [minimum budgets](benchmarks/joint-measurements/sampling.md) are 6,977 for a fixed panel and 29 for changing panels, with a 1% cap on each error.
+
+A separate [two-unit selector](benchmarks/joint-measurements/data/model.json) learned which pair schedules suffice given exact probabilities. It was optimal on all 734 new small probability profiles, where a simple complete group matched it. On a designed 1,022-link case, it used 31 pairs against 45 for the best complete group and 472 around a single anchor. The [proof](benchmarks/joint-measurements/proof.md) gives the optimum for arbitrary positive reversal probabilities summing to one.
+
 ## 26 December 2026 · Composing measurements
 
 A supplied loop took the [previous learner](benchmarks/learned-measurement/README.md) from 176 through the unavailable 88 to 44 and recovered all eight two-step choices. At six steps it reached all sixteen destinations while following just one fully correct route.
