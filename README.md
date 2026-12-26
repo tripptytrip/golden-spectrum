@@ -46,6 +46,8 @@ The [four trained units](gs80/evidence.pdf#page=6) handled both selection goals.
 
 **[Which way, or how far?](benchmarks/three-body-directions/README.md)** Asking about the size of a projected starting error beat every centred direction in 27 of 2,304 Sitnikov comparisons. In a selected case the best direction removed 1.07% of forecast error and a velocity magnitude question removed 75.40%. On the equal-mass figure eight a direction won all 216 comparisons. [Why the distinction matters](benchmarks/three-body-directions/mathematics.md) · [Two measurements of one ring](benchmarks/three-body-directions/example.svg)
 
+**[Can a network find the questions without seeing the circle?](benchmarks/hidden-directions/README.md)** A learned comparison combined with balanced line cuts and an orthogonality test recovered all 511 questions on 576 shuffled early views. Two later snapshots agreed on 511 questions and got 510 wrong. A check on one known pair of opposite starts rejected all 233 wrong complete copies on a fresh sample. [Why a perfect-looking order can be wrong](benchmarks/hidden-directions/mathematics.md) · [The two snapshots](benchmarks/hidden-directions/opposites.svg)
+
 ## GS79 · One group out of 924
 
 **Two trained neurons and a grouping rule found all 32 useful six-way measurements without scoring all 924 possibilities.** Take question 1 and one question from each of five pairs. Every one of those choices reveals the same hidden bit.
