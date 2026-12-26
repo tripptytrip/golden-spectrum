@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The last useful reading · Golden Spectrum</title>
+<style>
+:root{--ink:#162d37;--teal:#076f68;--rust:#af4525;--stone:#45616a;--rule:#cddbd8}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f4f4ee;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;padding:30px 24px;max-width:990px}
+header,footer,.flex{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid var(--rule)}
+header b{font:22px Georgia,serif}
+h1,h2,h3,.hero{font-family:Georgia,serif;font-weight:normal;line-height:1.07}
+h1{font-size:clamp(2.6rem,7vw,4.9rem);letter-spacing:-.04em;margin:32px 0 15px}
+h2{font-size:clamp(1.75rem,4vw,2.4rem);margin:8px 0 13px}
+h3{font-size:1.42rem;margin:8px 0}
+p{max-width:76ch;margin:0 0 14px}
+.lead{font-size:1.15rem;max-width:72ch;margin-bottom:26px}
+section{background:white;border:1px solid var(--rule);border-radius:14px;padding:clamp(18px,3.4vw,32px);margin-bottom:20px}
+.badge{font-size:12px;font-weight:720;letter-spacing:.13em;text-transform:uppercase;color:var(--teal)}
+.fine,footer,summary{font-size:14px;color:var(--stone)}
+summary{cursor:pointer;font-weight:660}
+details p{margin:10px 0;font-size:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px 25px;margin:17px 0}
+label{display:block;font-weight:650}
+output{float:right;color:var(--teal)}
+input[type=range]{width:100%;accent-color:var(--teal);height:34px;cursor:pointer;display:block;margin:3px 0}
+button,select{font:inherit;font-weight:570;color:var(--ink);background:#f2f6f5;border:1px solid #acc1bd;padding:8px 13px;border-radius:6px;cursor:pointer}
+select{display:block;width:100%;margin-top:5px}
+button:hover,select:hover{border-color:var(--teal)}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid #cb761d;outline-offset:3px}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+.eyebrow{color:var(--stone);font-size:14px}
+.numbers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:21px 0 12px}
+.numbers>div{border-left:3px solid var(--teal);padding-left:15px}
+.numbers>div+div{border-color:var(--rust)}
+.hero{font-size:clamp(1.1rem,4.8vw,2.8rem);margin:2px 0;font-variant-numeric:lining-nums tabular-nums}
+.panel{background:#edf5f2;border-radius:8px;padding:16px 18px;margin:16px 0;border-left:4px solid var(--teal)}
+.panel[data-type="stop"]{background:#fcf0eb;border-color:var(--rust)}
+.panel[data-type="open"]{background:#fff8e0;border-color:#bd7d0a}
+.panel p{margin:4px 0}
+.eq{font-family:ui-monospace,monospace;font-size:clamp(.8rem,2vw,1.03rem);overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:630}
+.key span{display:flex;align-items:center;gap:6px}
+.key i{display:inline-block;width:18px;border-top:3px solid var(--teal)}
+.key span+span i{border-top:3px dashed var(--rust)}
+#chart{touch-action:pan-y;cursor:crosshair}
+a{color:var(--teal)}
+.bar{position:relative;height:16px;background:#e5edeb;border-radius:2px}
+.bar:after{content:"";position:absolute;left:66.6667%;top:-4px;height:24px;border-left:2px solid var(--ink)}
+.bar div{background:var(--teal);height:100%;border-radius:2px}
+.row{display:grid;grid-template-columns:125px 1fr 82px;align-items:center;gap:12px;margin:11px 0}
+.row output{text-align:right;font-weight:650}
+#ratios{margin:22px 0}
+@media(max-width:620px){
+main{padding:18px 12px}.pair{grid-template-columns:1fr;gap:8px}.eyebrow{font-size:12px}.numbers>div{padding-left:7px}.numbers{gap:6px}
+.choices button{font-size:14px;flex:1 0 auto;padding:8px 9px}.key{gap:12px;font-size:12px}.row{grid-template-columns:87px 1fr 63px;font-size:13px;gap:7px}
+}
+</style>
+<main>
+<header><b>Golden Spectrum</b><span class="badge">Three-body research &nbsp; / &nbsp; 26 Dec 2026</span></header>
+<h1>The last useful reading</h1>
+<p class="lead">Two different starts can lead to exactly the same final motion. How long can you wait before taking the one reading that will tell you which start was real?</p>
+<section>
+<div class="badge">01 &nbsp; / &nbsp; Proven bounds</div>
+<h2>Set the precision, then choose a time</h2>
+<p>A small body moves along the axis of a circular binary. Its starting height and velocity are one of 256 pairs. Did it begin above or below the centre of those starts? Gravity can differ from the expected value by up to 0.1%.</p>
+<p class="fine">One orbit takes 2π time units. We zoom into the first 0.24% of the orbit. Error is shown as a percentage of h, half the smallest gap between the two starting heights across the boundary.</p>
+<div class="pair">
+<div><label for="error">Reading error <output id="ef"></output></label><input id="error" type="range" min="0" max="70" step="1" value="25"></div>
+<div><label for="time">Observation time <output id="tf"></output></label><input type="range" id="time" min="0" max="1500000" step="1" value="1100000"></div>
+</div>
+<div class="choices" id="settings"><button>Allow clock error</button><button>Last safe time shown</button><button>Too late</button><button>Perfect sensor</button></div>
+<div class="numbers">
+<div><span class="eyebrow">Guaranteed through</span><div class="hero" id="lo"></div></div>
+<div><span class="eyebrow">Impossible from</span><div class="hero" id="hi"></div></div>
+</div>
+<div class="fine">These rounded bounds enclose the exact contact time. At 25% error the equations give approximately 0.01149076535.</div>
+<div style="margin:22px 0 6px"><div class="key"><span><i></i>Height and velocity</span><span><i></i>Height only</span></div>
+<svg id="chart" role="img" aria-label="Error allowance versus time for two earlier measurements"></svg></div>
+<p class="fine">Each curve shows a sufficient precision limit. A point below the curve works. Click the plot to move the observation time.</p>
+<div class="panel" id="decision" aria-live="polite"><strong id="title"></strong><p id="why"></p><p id="formula" class="eq"></p><p id="clock" class="fine"></p></div>
+<details><summary>What the reading means</summary>
+<p>Use one unit projection of height z and velocity v. Subtract the same projection of the nominal central trajectory at the scheduled time. A positive result means the body started above the central height. The coefficients shown here are rounded. The calculation in instrument.py checks the direction, comparison threshold and available margin.</p>
+<p>The central start has height 1/√8 and velocity zero. The ring radius is 0.00001, and h is about 1.22715 × 10⁻⁷. The time bounds assume exact timing. The separate clock example allows a timing error with its own budget. The target can differ from a nominal reference by the full allowed force error.</p></details>
+</section>
+<section>
+<div class="badge">02 &nbsp; / &nbsp; Why waiting fails</div>
+<h2>Different starts, identical futures</h2>
+<p>Here are two possible histories, one from each group. The allowed force changes first bring the bodies together, then match their velocities. At the meeting point the same force acts on both from then on.</p>
+<svg id="paths" role="img" aria-label="Two constructed height offsets converge smoothly to zero, where they remain"></svg>
+<p id="meeting" class="fine"></p>
+<p>The dashed vertical line follows the observation time above. This pair establishes the perfect-sensor limit. With measurement error, a different pair can share a reported reading even before the trajectories meet.</p>
+</section>
+<section>
+<div class="badge">03 &nbsp; / &nbsp; Numerical experiments</div>
+<h2>Does the predicted time hold up?</h2>
+<p>These are separate examples with different starts and force allowances. We used a central flight to predict when opposite answers would fit the same reading, then ran the nonlinear equations for chosen pairs.</p>
+<div class="pair">
+<label for="example">Central flight<select id="example"></select></label>
+<label for="labels">Possible starts<select id="labels"><option>256</option><option>1024</option><option>4096</option><option>16384</option></select></label>
+</div>
+<div class="choices" id="tests"><button>2% before</button><button>Predicted time</button><button>2% after</button></div>
+<div id="ratios"></div>
+<p class="fine">Each bar shows a pair’s distance divided by two error radii. The dark line marks 1. At or below it, the two measurements can agree. The final bar uses the larger of the two final ratios.</p>
+<div class="panel"><strong id="testTitle"></strong><p id="testResult"></p></div>
+<p class="fine">Across 64 fresh settings, the proposed reading separated the tested pairs in all 64 at 2% before the prediction. In all 64, both early and final readings could agree at 2% after. These tests use selected histories and cannot certify all possible forces.</p>
+</section>
+<footer><span>Working results awaiting independent review</span><a href="https://github.com/tripptytrip/golden-spectrum/tree/main/benchmarks/latest-reading">Proofs, code and data ↗</a></footer>
+</main>
+<script>
+const times=__TIMES__, data=__DATA__;
+const $=id=>document.getElementById(id), put=(id,val)=>$(id).textContent=val;
+const pi=Math.PI,h=1e-5*Math.sin(pi/256),u=1e-5*Math.cos(pi/256),A=.001*8/Math.sqrt(27),B=A*1.000001,I=A*.9999994;
+const n=t=>Math.hypot(1,t);
+const unit=t=>t/1e8, show=t=>unit(t).toFixed(8);
+let mode=1;
+function toggle(id,k){[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k))}
+function tilt(t,eps){
+ let l=(t+u/B)/2;
+ for(let k=0;k<9;k++)l=(t+(u-eps*l/n(l))/B)/2;
+ return Math.min(l,t);
+}
+function gap(t,l){return (h-u*(t-l)-B*((t-l)**2+l*l)/2)/n(l)}
+function limit(t){
+ let eps=h;
+ for(let j=0;j<6;j++)eps=gap(t,tilt(t,eps));
+ return Math.max(eps/h,0);
+}
+const line=(x,y,x2,y2,c='#c9d6d5',dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="1.35" stroke-dasharray="'+dash+'"/>';
+const text=(x,y,s,anchor='middle',c='#425a60')=>'<text x="'+x+'" y="'+y+'" font-size="12" fill="'+c+'" text-anchor="'+anchor+'">'+s+'</text>';
+function path(fn,x,y,to,c,dash=''){
+ let d='';
+ for(let j=0;j<=250;j++){let t=to*j/250; d+=(j?'L':'M')+x(t).toFixed(3)+','+y(fn(t)).toFixed(3)+' ';}
+ return '<path fill="none" stroke="'+c+'" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="'+dash+'" d="'+d+'"/>';
+}
+function frame(id,height){
+ const W=Math.max($(id).clientWidth,240), L=43, R=W-13, x=t=>L+(R-L)*t/.015;
+ $(id).setAttribute('viewBox','0 0 '+W+' '+height);
+ return {W,L,R,x};
+}
+function chart(t,p,yes){
+ const H=235,{W,L,R,x}=frame('chart',H);
+ const y=q=>H-40-q*(H-63);
+ let out='';
+ for(let j=0;j<=4;j++){let b=j/4;out+=line(L,y(b),R,y(b))+text(L-6,y(b)+4,(j*25)+'%','end')}
+ for(let j=0;j<=3;j++){let a=j*.005;out+=text(x(a),H-22,a?a.toFixed(3):'0',j===3?'end':'middle')}
+ out+=text((L+R)/2,H-3,'Time from start');
+ out+=path(limit,x,y,.015,'#076f68')+path(t=>Math.max(0,gap(t,0)/h),x,y,.015,'#af4525','5 6');
+ out+=line(x(t),y(0),x(t),y(1),'#183944','4 3')+line(L,y(p),R,y(p),'#183944','4 3');
+ out+='<circle cx="'+x(t)+'" cy="'+y(p)+'" r="6" fill="'+(yes?'#076f68':'#af4525')+'" stroke="white" stroke-width="1.7"/>';
+ $('chart').innerHTML=out;
+}
+function paths(t){
+ const H=190,{W,L,R,x}=frame('paths',H), y=q=>81-59*q;
+ const tau=Math.sqrt(2*(u/I)**2+4*h/I)-u/I, sw=(tau-u/I)/2;
+ const a=q=>q>=tau?0:q>=sw?I*(tau-q)**2/(2*h):(h-u*q-I*q*q/2)/h;
+ let out=line(L,y(0),R,y(0))+text(L-7,y(1)+4,'+h','end')+text(L-7,y(-1)+4,'−h','end')+text(L-7,y(0)+4,'0','end');
+ out+=path(a,x,y,tau,'#076f68')+path(q=>-a(q),x,y,tau,'#af4525');
+ out+='<path d="M'+x(tau)+' '+y(0)+' H'+R+'" stroke="#162d37" stroke-width="3" fill="none"/>';
+ out+=line(x(t),10,x(t),150,'#183944','4 3')+text(L,172,'Start','start')+text(x(tau),172,'Match at 0.013585','end');
+ for(let dir of [-1,1])out+='<circle cx="'+x(t)+'" cy="'+y(dir*a(t))+'" r="4" fill="'+(dir>0?'#076f68':'#af4525')+'"/>';
+ $('paths').innerHTML=out;
+ put('meeting','Height relative to the central trajectory. At this time the two heights are '+(t>=tau?'identical.':(2*a(t)).toPrecision(4)+' h apart.'));
+}
+function update(){
+ const k=+$('error').value, ticks=+$('time').value,t=unit(ticks),p=k/100,[lo,hi]=times[k],yes=ticks<=lo,late=ticks>=hi;
+ const ell=tilt(t,p*h);
+ put('ef',k+'% of h');put('tf',show(ticks));put('lo',show(lo));put('hi',show(hi));
+ toggle('settings',k===25&&ticks===1100000?0:k===0&&ticks===lo?3:ticks===lo?1:ticks===hi?2:-1);
+ $('decision').dataset.type=yes?'safe':late?'stop':'open';
+ put('title',yes?'One projection is sufficient.':late?'Too late to guarantee the answer.':'Inside the numerical bracket.');
+ put('why',yes?'Measure along the direction below. Keep total absolute reading error within '+(Math.floor(p*h*1e15)/1e15).toPrecision(8)+' in model units.':late?'Even an exact final state can agree for opposite starts. At the chosen time both histories can produce the same reading.':'This time lies between the two bounds. The instrument withholds a decision.');
+ put('formula',yes?'Reading ≈ '+(1/n(ell)).toFixed(10)+' z − '+(ell/n(ell)).toFixed(10)+' v':'');
+ put('clock',yes&&k===25&&ticks===1100000?'Here the clock may be off by ±0.0000001 time units. Compare the reading with 0.35359485760059284 using the full precision coefficients in the study.':yes?'This setting assumes exact timing. Use the calculation in the study for the full coefficients.':'');
+ chart(t,p,yes);paths(t);
+}
+function test(){
+ const idx=+$('example').value,size=+$('labels').value,r=data.filter(q=>q[0]===idx&&q[1]===size)[mode];
+ toggle('tests',mode);
+ $('ratios').innerHTML=r.slice(7,10).map((v,k)=>'<div class="row"><span>'+['Upper arc','Lower arc','At the end'][k]+'</span><div class="bar"><div style="width:'+Math.min(100,v*100/1.5)+'%"></div></div><output>'+v.toFixed(6)+'</output></div>').join('');
+ put('testTitle',mode===1?'Near the predicted contact':mode===0?'The proposed projection separates both pairs.':'The same readings can fit opposite answers.');
+ put('testResult','At time '+r[3].toFixed(6)+', the chosen direction reads '+r[5].toFixed(6)+' z − '+(-r[6]).toFixed(6)+' v. The simple short-time formula predicts contact at '+r[4].toFixed(6)+'. Using the changing force along the flight gives '+(r[3]/r[2]).toFixed(6)+'.');
+}
+for(let i=0;i<20;i++)$('example').add(new Option((i<4?'Pilot ':'Fresh ')+i+' · '+(i===3||i>=12?'plane crossing':'off the plane'),i));
+$('example').value='4';
+$('time').oninput=$('error').oninput=update;$('labels').onchange=$('example').onchange=test;
+[...$('settings').children].forEach((b,i)=>b.onclick=()=>{
+ if(i===0)$('error').value=25;
+ if(i===3)$('error').value=0;
+ $('time').value=i===0?1100000:times[+$('error').value][i===2?1:0];update()
+});
+[...$('tests').children].forEach((b,i)=>b.onclick=()=>{mode=i;test()});
+$('chart').onclick=e=>{
+ let box=$('chart').getBoundingClientRect(),v=(e.clientX-box.left-43)/(box.width-56);
+ $('time').value=Math.round(1500000*v);update()
+};
+window.onresize=update;
+update();test();
+</script>
+</html>

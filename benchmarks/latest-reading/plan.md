@@ -1,0 +1,17 @@
+# Study record · 26 December 2026
+
+Follow-up to [reference mismatch](../reference-mismatch/README.md). Keep the full final target measurement, the option of the final known reference and the same decision about the starting side. Ask when a single earlier measurement of the target will still suffice, what unit projection to take and what absolute error can be allowed. Choose time and direction before seeing any data. Start with the previous moving-centre limit for time-dependent force corrections. Include an obstruction for all later times, so a local loss of separation is not mistaken for a deadline.
+
+Compare a projection using height and velocity against height alone. Separate perfect precision, equal precision to the terminal instrument and a more precise instrument that could help very close to the end. Test for a change in the timing law when the central acceleration starts at zero. Seek a separate finite nonlinear example with rigorous bounds.
+
+Numerical development uses the three centres in the previous study and a flight that starts on the plane. Compare predictions from the equations with nonlinear solutions, checking both sides of a proposed limit. Distinguish the choices of force histories tested from arbitrary histories in a theorem. Choose fresh cases and record the test before scoring them. Retain numerical failures. No claim about experimental data or learned reconstruction.
+
+## Before scoring the nonlinear flights
+
+The pilot central calculations used the prior three flights (indices 0, 1, 2) and a crossing at eccentricity 0.2, height 0 and velocity 1.05 (index 3). The leading short-time estimate could differ substantially from a calculation along the actual nominal orbit. One initial root search failed on flight 2 as its central force changed sign. Alternative starting points recovered a contact satisfying the same residual and sign checks. Keep the single-switch check and report withheld cases.
+
+Freeze 16 additional central starts drawn by NumPy default_rng(26001250) with coordinates uniform between (0,0.06,0.5) and (0.35,0.28,1.45). Set the last eight heights to zero. For each pilot and fresh case take N = 256, 1024, 4096 and 16384, r = sin(π/N)² and δ = sin(π/N)^(5/2), mismatch cap D = δ. The reference stays nominal. Use extra and final target error h/4, h = r sin(π/N). Predict time, direction and opposing force profiles from the central variational flow. Use 98%, 100% and 102% of the predicted local contact time. Fit the history after the observation using 16 bins of eccentric anomaly, before integrating the perturbed trajectories. Test both boundary pairs with opposite signs and each of the two possible arc velocities.
+
+At contact compare the actual half distances with h/4. Before contact test the proposed signed measurement against the selected pair histories. After contact check for overlapping full states both at the reading and at one orbit. Also compare the raw short-time estimate with the finite variational prediction and check its trend at much finer grids using variational calculations alone. These are tests of particular adversarial pairs. The experiment does not exhaust all controls or prove a global deadline for each sampled system.
+
+All 240 protocols were stored in data/plans.csv before trajectory scoring. No grids were withheld. The recorded SHA-256 digest was 23e8d00fcfb36a146ff24e02567ad6492cd06c25a41d098eb8c024f0000a6b8f.
