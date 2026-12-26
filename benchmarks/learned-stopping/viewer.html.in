@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When to stop reading · Golden Spectrum</title>
+<style>
+:root{--ink:#152e37;--muted:#45616a;--teal:#00685f;--paper:#f6f6f0;--tint:#e0f3ec;--line:#cad6d1;--pale:#eef2ef;--warm:#9c4224}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:0 30px 40px}header,footer,.row,.options,.trail,.sample{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{padding:22px 0 15px;border-bottom:1px solid #99afaa}
+.kicker,header,footer{font-size:11px;letter-spacing:.13em;font-weight:700;text-transform:uppercase;color:var(--teal)}
+.brand{display:flex;align-items:center;gap:10px}.seal{width:24px;height:24px;border-radius:50%;border:2px solid var(--teal);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 5px var(--teal);background:linear-gradient(90deg,transparent 45%,var(--teal) 45% 56%,transparent 56%);transform:rotate(35deg)}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.035em}h1{font-size:clamp(36px,5.35vw,62px);margin:32px 0 12px}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:18px;line-height:1.25}.intro{max-width:810px;font-size:18px;color:var(--muted);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:1.07fr 1fr;gap:16px}section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:23px;min-width:0}.panel{display:flex;flex-direction:column;gap:18px}.options{gap:5px;justify-content:flex-start}button{font:inherit;font-weight:600;background:#fff;color:var(--ink);cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:8px 13px;transition:background .15s}button:hover{background:var(--pale)}button:focus-visible,summary:focus-visible{outline:3px solid #ca7020;outline-offset:3px}
+.options button{font-size:14px;min-width:38px;min-height:39px;padding:7px 9px}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}.sample{border-bottom:1px solid var(--line);padding-bottom:14px}.sample label{font-size:14px;font-weight:600}
+.one{background:var(--ink);border:0;color:white;min-height:48px;padding:10px 20px;flex:1}.one:hover{background:var(--teal)}button:disabled{color:#83908e;background:#f8faf9;cursor:default}
+.box{background:var(--tint);padding:18px;border-radius:12px}.box h2{margin:8px 0}.box p{font-size:15px;color:#315651;min-height:46px}.metrics{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:4px;padding-top:14px;margin-top:13px;border-top:1px solid #b2d3c7}.metrics small{display:block;margin-bottom:2px;font-size:12px;color:#385e5a}.metrics b{font-size:24px;font-weight:600}
+.trail{gap:6px;justify-content:flex-start;min-height:55px;margin-top:6px}.trail span{color:var(--muted);font-size:14px}.trail .stone{border:1px solid var(--line);border-radius:11px;padding:5px 9px;font-size:15px;color:var(--ink);line-height:1.3;background:#fff}
+.stone strong{display:block;text-align:center}.stone i,.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--dot);margin-right:4px}
+.actions{display:flex;gap:8px;margin-top:auto}.muted,.note{color:var(--muted);font-size:14px}.note{font-size:13px}.effects{display:flex;flex-direction:column;gap:13px}
+.bar{display:grid;grid-template-columns:26px 1fr 46px;align-items:center;gap:10px;margin:9px 0}.bar b{text-align:center;border-radius:7px;padding:2px;background:var(--pale);font-size:14px}.bar.hot b{color:#fff;background:var(--teal)}.track{background:var(--pale);border-radius:5px;height:13px}.track i{display:block;border-radius:5px;height:100%;background:#85aaa3}.hot i{background:var(--teal)}.bar em{font-size:14px;font-style:normal;text-align:right}.done b,.done em{color:#627776}
+.caption{border-left:3px solid var(--teal);padding-left:12px;color:var(--muted);font-size:14px;margin-top:auto}
+details{border-top:1px solid var(--line);padding-top:14px;font-size:14px}summary{color:var(--teal);font-weight:650;cursor:pointer}details p{margin-top:10px}
+.results{margin-top:16px;display:grid;grid-template-columns:.93fr 1.07fr;gap:35px}.results h2{margin:9px 0 12px}.results p{margin:12px 0}.table{display:grid;align-content:center}.result{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:4px;align-items:center;background:#fff;border-bottom:1px solid var(--line);padding:12px 0;font-size:15px}.result span{text-align:right}.result.head{font-size:13px;color:var(--muted);line-height:1.25;padding-top:0}.result em{font-style:normal;font-weight:bold;color:var(--teal)}footer{margin-top:25px;font-size:10px;color:var(--muted);line-height:1.6}.under{font-size:14px;color:var(--muted);padding:18px 3px 0;max-width:970px}.under strong{color:var(--ink)}
+@media(max-width:820px){main{max-width:660px;padding:0 18px 30px}.grid,.results{grid-template-columns:1fr}.results{gap:18px}h1{margin-top:24px}.intro{font-size:16px}.panel{gap:15px}.bar{margin:6px 0}.box p{min-height:0}}
+@media(max-width:460px){main{padding:0 11px 25px}section{padding:16px}header{font-size:10px;letter-spacing:.09em;gap:5px}.intro{font-size:15px}.metrics b{font-size:21px}.metrics small{font-size:11px}.metrics{grid-template-columns:1fr 1.35fr 1fr}.result{font-size:13px}.result.head{font-size:12px}.box{padding:13px}.one{padding:10px}.trail .stone{padding:5px 7px}.options button{font-size:13px}.row,.sample{gap:7px}.trail{min-height:40px}.panel{gap:13px}.effects{gap:9px}h1{font-size:35px}}
+</style>
+</head>
+<body><main>
+<header><span class="brand"><i class="seal"></i>Golden Spectrum</span><span>Active measurement &nbsp; / &nbsp; 26 Dec 2026</span></header>
+<h1>How many questions are enough?</h1>
+<p class="intro">Seven buttons. Four colours each. One hidden sign. Let the trained network choose what to read and when to stop. Each reading costs 0.05 of the point it earns for a correct guess.</p>
+<div class="grid">
+<section class="panel">
+<div class="sample"><label id="which">Withheld example</label><div id="samples" class="options" role="group" aria-labelledby="which">
+<button data-id="0">1</button><button data-id="1">2</button><button data-id="2">3</button><button data-id="3">4</button></div></div>
+<div class="box" aria-live="polite">
+<div id="stage" class="kicker"></div><h2 id="choice"></h2><p id="explain"></p>
+<div class="metrics">
+<div><small>Read so far</small><b id="reads"></b></div>
+<div><small>Expected left</small><b id="left"></b></div>
+<div><small id="metric">Cost</small><b id="cost"></b></div>
+</div>
+</div>
+<div><div class="kicker">Observed replies</div><div class="trail" id="path"></div></div>
+<div class="actions"><button id="next" class="one">Take a reading</button><button id="undo">Back</button><button id="reset">Reset</button></div>
+<details id="branch"><summary>Choose a different reply</summary>
+<p id="prompt">Try an alternative colour for this reading.</p>
+<div id="colours" class="options" style="margin-top:10px"></div></details>
+</section>
+<section class="effects">
+<div class="kicker">Inside the fitted predictor</div>
+<h3>How much could each button matter?</h3>
+<div class="options" id="view"><button data-mode="last" aria-pressed="true">If read last</button><button data-mode="now" aria-pressed="false">If read next</button></div>
+<div id="chart"></div>
+<p class="caption" id="caption"></p>
+<details><summary>How to read the numbers</summary>
+<p>Imagine every possible completion of the replies so far. Hold all but one button fixed, vary that button and measure the variance in the fitted answer. Average this over the completions. That gives its effect if read last.</p>
+<p>For the true rule in this experiment the effect equals the chance of using that button. The sum for unread buttons is the expected number of readings left. The predictor is approximate, so a value may slightly exceed one.</p>
+<p>The trained decision layer compares the two guesses, scored as ±6.742 times the mean prediction, with each reading, scored as 6.267 times its effect plus 1.529. The estimate of remaining length is for us to see. The decision layer never receives a length.</p>
+<p id="debug"></p></details>
+</section>
+</div>
+<p class="under"><strong>Try examples 1 and 4.</strong> They start from the same blank panel. Switch to “If read next” for a view of what the next colour alone would tell you. The network keeps using the effects if read last. Change a reply to explore another branch.</p>
+<section class="results">
+<div><div class="kicker">A separate test &nbsp; / &nbsp; 12 new layouts</div>
+<h2>What if practice has gaps?</h2>
+<p class="muted">Choose how many buttons were visible on each practice case. All seven were available at test time. A correct guess can hide a detour.</p>
+<div id="amount" class="options" role="group" aria-label="Colours visible per practice case"><button data-k="7">All seven</button><button data-k="6">Six</button><button data-k="5">Five</button></div>
+</div>
+<div class="table"><div class="result head"><strong>Model</strong><span>Correct</span><span>Exact</span><span>Mean reads</span></div><div id="scores"></div><p class="note">Each row covers 98,304 withheld cases. Exact means the required buttons in order, the right stopping point and a correct answer.</p></div>
+</section>
+<p class="under"><strong>What transferred?</strong> The decision layer practised only on a two-reading task. Each new layout needed a fitted outcome model and 8,192 practice labels. On the main test with complete records, the 24-product network and a direct planner both found the exact route and answer on all 163,840 withheld cases. The earlier network missed every five-reading route in its stress test.</p>
+<footer><span>Running locally &nbsp; / &nbsp; Fitted weights from layout 4100</span><span>Synthetic study &nbsp; · &nbsp; Working note for review</span></footer>
+</main>
+<script>
+'use strict';
+const fit=@@FITTED@@;
+const $=id=>document.getElementById(id), labels="ABCDEFG", palette=['#086b8b','#cc7122','#8255aa','#288557'];
+const empty=()=>Array(7).fill(4), sum=a=>a.reduce((r,v)=>r+v,0);
+// Only observed entries enter inference. For a blank row, use colour moments.
+function predict(z,w=fit.w,head=fit.head){
+ const v=Array(7).fill(0), now=Array(7).fill(0);
+ const mu=w.map((a,i)=>z[i]===4?a[0].map((_,k)=>sum(a.map(b=>b[k]))/4):a[z[i]]);
+ let m=0;
+ for(let r=0;r<24;r++){
+   m+=mu.reduce((p,b)=>p*b[r],1);
+   for(let t=0;t<24;t++){
+     const outer=mu.map(b=>b[r]*b[t]);
+     const second=w.map((a,j)=>z[j]===4?sum(a.map(b=>b[r]*b[t]))/4:outer[j]);
+     for(let i=0;i<7;i++)if(z[i]===4){
+       let x=second[i]-outer[i], q=x;
+       for(let j=0;j<7;j++)if(j!==i){x*=second[j];q*=outer[j]}
+       v[i]+=x;now[i]+=q;
+     }
+   }
+ }
+ const read=v.map((s,i)=>z[i]===4?head[1]*s+head[2]:-Infinity);
+ const top=Math.max(...read),stop=Math.abs(head[0]*m);
+ return {m,last:v,now,next:stop>=top?-1:read.indexOf(top),sign:m>=0?1:-1,stop,top};
+}
+// The answer key is used for feedback only once the policy chooses to stop.
+function answer(z){
+ let j=fit.check.start,s=1;
+ while(j>=0){
+    if(z[j]===4)throw Error('The reference route still needs a reply');
+    let c=fit.check.code[j][z[j]];s*=1-2*(c%2);j=fit.check.child[j][c>>1];
+ }
+ return s;
+}
+let sample=3, steps=[],mode='last',action;
+function flag(selector,key,value){
+ for(const b of document.querySelectorAll(selector))b.setAttribute('aria-pressed',String(b.dataset[key]===String(value)));
+}
+function render(){
+ let z=empty();
+ for(const [i,r] of steps)z[i]=r;
+ const a=predict(z); action=a.next;
+ const n=steps.length,finished=action<0, cost=.05*n;
+ const custom=steps.some(([i,c])=>fit.examples[sample][i]!==c);
+ flag('#samples button','id',sample);flag('#view button','mode',mode);
+ $('stage').textContent=(custom?'Edited replies':'Case '+(fit.ids[sample]+1))+'  /  '+(finished?'Decision reached':'Choice '+(n+1));
+ $('choice').textContent=finished?'Stop and guess '+(a.sign===1?'+':'−'):'Read button '+labels[action];
+ $('reads').textContent=n;
+ $('left').textContent=sum(a.last).toFixed(3);
+ $('metric').textContent=finished?'Payoff':'Cost';
+ $('cost').textContent=((finished?Number(a.sign===answer(z)):0)+(finished?-cost:cost)).toFixed(2);
+ $('explain').textContent=finished?'Correct. Both guesses were possible until this reply. The remaining buttons can add nothing to the answer.':
+   n===0?'No single reply can improve a blind guess. One button still matters on every route.':
+   sum(a.last)<1.3?'The odds are still even. One more well-chosen reading can settle the sign.':
+   'The odds are still even. The replies have changed which question the network should ask next.';
+ $('path').innerHTML=n?steps.map(([i,r])=>'<span class="stone"><strong>'+labels[i]+'</strong><i style="--dot:'+palette[r]+'"></i>'+r+'</span>').join(''):'<span>All seven buttons are still blank.</span>';
+ $('next').textContent=finished?'Next example →':'Reveal '+labels[action]+' →';
+ $('undo').disabled=$('reset').disabled=n===0;
+ $('branch').hidden=finished;
+ if(!finished)$('prompt').textContent='Set the colour of '+labels[action]+' for this reading. The other unrevealed colours stay fixed.';
+ $('chart').innerHTML=Array.from(labels,(name,i)=>{
+   const done=z[i]!==4, value=Math.max(0,a[mode][i]);
+   return '<div class="bar '+(done?'done':i===action?'hot':'')+'"><b>'+name+'</b><div class="track"><i style="width:'+Math.min(100,value*100)+'%"></i></div><em>'+(done?'read':value.toFixed(3))+'</em></div>';
+ }).join('');
+ $('caption').textContent=mode==='last'?(finished?'The fitted effects of all unused buttons have dropped close to zero.':'The network chooses the highlighted button. Its reply could matter even if every other colour were known.'):(finished?'There is no useful immediate effect left.':Math.max(...a.now)<.001?'All immediate effects round close to zero. A colour can guide the next choice while revealing nothing about the sign.':'One more reply can change the prediction directly. The earlier replies made this possible.');
+ $('debug').textContent='Current mean prediction '+a.m.toFixed(4)+'. Best guess score '+a.stop.toFixed(3)+'. Best reading score '+a.top.toFixed(3)+'.';
+}
+function take(c){if(action<0)return;steps.push([action,c]);render()}
+function choose(i){sample=i;steps=[];render()}
+for(const b of document.querySelectorAll('[data-id]'))b.onclick=()=>choose(Number(b.dataset.id));
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{mode=b.dataset.mode;render()};
+$('next').onclick=()=>action<0?choose((sample+1)%4):take(fit.examples[sample][action]);
+$('undo').onclick=()=>{steps.pop();render()};$('reset').onclick=()=>choose(sample);
+for(let j=0;j<4;j++){
+ const button=document.createElement('button');button.innerHTML='<i class="dot" style="--dot:'+palette[j]+'"></i>'+j;
+ button.onclick=()=>take(j);$('colours').append(button);
+}
+function show(k){
+ flag('#amount button','k',k);
+ $('scores').innerHTML=fit.table[k].map((r,i)=>'<div class="result"><em>'+['24 products','8 products','Direct'][i]+'</em><span>'+(100*r.accuracy).toFixed(2)+'%</span><span>'+(100*r.ordered/98304).toFixed(2)+'%</span><span>'+r.average.toFixed(3)+'</span></div>').join('');
+}
+for(const b of document.querySelectorAll('[data-k]'))b.onclick=()=>show(b.dataset.k);
+render();show(7);
+</script>
+</body>
+</html>

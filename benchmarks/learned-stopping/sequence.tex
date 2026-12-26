@@ -1,0 +1,361 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[top=25mm,bottom=24mm,left=23mm,right=23mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{162F38}
+\definecolor{teal}{HTML}{006860}
+\definecolor{shade}{HTML}{E8F3F0}
+\definecolor{rust}{HTML}{984321}
+\definecolor{slate}{HTML}{425866}
+\definecolor{sky}{HTML}{214D90}
+\hypersetup{colorlinks,urlcolor=sky,linkcolor=sky,pdftitle={When to stop reading},pdfauthor={Golden Spectrum research project}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.16}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}GOLDEN SPECTRUM\quad\textcolor{slate}{/}\quad ACTIVE MEASUREMENT}
+\fancyhead[R]{\sffamily\small\color{slate}26 December 2026}
+\fancyfoot[L]{\sffamily\small\color{slate}Working note for independent review}
+\fancyfoot[R]{\sffamily\small\color{teal}\bfseries \thepage\ \textcolor{slate}{/}\ 10}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\titleline}[1]{\par{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#1\par}\vspace{1pt}}
+\newcommand{\sub}[1]{\par\addvspace{6pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\key}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-20pt}{\color{ink}#1}}\endgroup\par}
+\newcommand{\smallnote}[1]{\par{\small\sffamily\color{slate}#1\par}}
+\newcommand{\sheet}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\titleline{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\plus}[1]{[#1]_+}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{The question}{summary}
+{\fontsize{29}{33}\selectfont\bfseries When to stop reading\par}
+{\large\sffamily\color{teal}Learning a sequence of questions from the final answer\par}
+\vspace{4pt}
+Seven unmarked buttons return colours. A correct guess earns one point. Each button used costs five hundredths of a point. On some cases two readings suffice. Others take five. Nothing lights up to say the last useful button has been pressed.
+
+\key{\textbf{Can the learner choose the first reading, change course with the replies and stop at the right moment?} On 20 new synthetic layouts a decision rule trained on a single two-reading task took the exact route and answered correctly on all 163,840 withheld cases. Each new layout required its own fitted predictor.}
+
+\sub{A case where the odds barely move}
+On the tenth withheld case of layout 4100 the trained system did the following. The letters name the buttons. The numerals are arbitrary colour codes.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Replies so far & Mean prediction & Largest effect & Choice\\
+\midrule
+None & $0.0000$ & $0.9986$ & Read C\\
+C1 & $-0.0002$ & $0.9984$ & Read A\\
+C1 A0 & $-0.0009$ & $0.9985$ & Read B\\
+C1 A0 B0 & $-0.0010$ & $1.0004$ & Read D\\
+C1 A0 B0 D2 & $-0.0002$ & $1.0050$ & Read F\\
+C1 A0 B0 D2 F0 & $-1.0029$ & $0.0000$ & Stop and guess $-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The true answer is equally likely to be $+$ or $-$ until F is read. The effect column measures how much an answer can matter \emph{if we knew all the others}. The system calculates it from the fitted predictor. No unrevealed colour of this case enters that calculation. Fitted values can overshoot one.
+
+\sub{What the experiment establishes}
+The first, less structured networks missed every longest route in a stress test. We supplied the second model with a way to measure interactions. For this family the exact measurement has a simple interpretation. It is the probability that the button will be needed. Adding the effects gives the expected number of readings still needed. The largest error in that estimate was under 0.018 of a reading. Pages 7--8 give the result and a finite error certificate.
+
+A direct planner also achieved the full score. Practice used random guesses with binary success feedback, equivalent to known answer labels. The evidence concerns discovery of the route and its length under these conditions. It leaves open learning with a limited budget for collecting the practice data.
+
+\smallnote{Golden Spectrum research project \enspace / \enspace AI-assisted working note for independent review. All data are synthetic. Full protocols, code, fitted weights and an offline viewer accompany this note.}
+
+\sheet{What the learner can see}{task}
+\sub{The test interface}
+Each case has seven independent, uniformly distributed colours $X_i\in\{0,1,2,3\}$. The agent sees seven blank positions at the start. It can request the colour in any blank position or guess either sign and finish. A position may be requested only once. This supplies a ceiling of seven, with no target number of readings.
+
+The score for $T$ requests and a guess $G$ is
+\[
+  \ind\{G=Y\}-cT,\qquad c=0.05.
+\]
+There is no intermediate credit for a useful reading. We use the entire ordered list of requests, the number of requests, the final answer and the score to evaluate the policy. An exact success requires \emph{both} the reference list, in order, and the correct sign.
+
+\sub{The concealed mechanism}
+A hidden permutation at each button turns its four colours into the four possible pairs of a fair sign and an independent fair branch bit. Button names are also shuffled. The answer $Y$ is the product of all signs on a path. At a gate the branch bit selects the next button. A terminal button contributes its sign and ends the path. The agent never sees a gate, a terminal flag, a branch bit or a sign.
+
+\begin{center}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Layout & Gate & Branch 0 & Branch 1\\
+\midrule
+Both & $G_1$ & $L_0$ & $G_2$\\
+Both & $G_2$ & $L_1$ & $G_3$\\
+Standard & $G_3$ & $L_2$ & $L_3$\\
+Extended & $G_3$ & $L_2$ & $G_4$\\
+Extended & $G_4$ & $L_0$ & $L_1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Start at $G_1$. Each $L$ denotes a terminal. The extended layout reuses two terminals on disjoint branches. No button repeats on any one path. The standard lengths $2,3,4$ have probabilities $1/2,1/4,1/4$. The extended lengths $2,3,4,5$ have probabilities $1/2,1/4,1/8,1/8$.
+
+\sub{Practice and testing}
+Shuffle the $4^7=16{,}384$ possible reply vectors separately per layout. The first half provides practice. A record contains the replies, an independent random guess $G$ and a win bit $W$. The learner can recover $Y=G(2W-1)$. In the main experiment practice includes all seven replies. Page 9 removes some of them.
+
+The other half supplies the withheld cases. We also enumerate the entire population, which includes the practice half. Counts across layouts are layout--case pairs. Layouts reuse two underlying shapes and the same finite colour alphabet.
+
+\sheet{What a perfect policy earns}{optimum}
+\sub{An unread sign makes the answer fair}
+Fix any deterministic policy, or fix its internal random seed. At a stopping history, trace the true path as far as the revealed colours permit. If a required colour is missing, the identity of the first missing button is already fixed. Even conditional on every branch bit, its sign is an independent fair bit. It appears exactly once. Hence the guess is correct with probability $1/2$ at every such history, even if the policy read other buttons out of order.
+
+Let $D$ be the required length and $C$ the event that every required button was read. Completing the path gives at most one point before charges. Thus the difference between the ideal strategy's payoff and a policy's expected payoff is at least
+\[
+  \E\left[\ind_{C^c}\left(\tfrac12-cD+cT\right)+\ind_C\,c(T-D)\right].
+\]
+On a completed path $T\ge D$. If $c>0$ and $c\max D<1/2$, both terms are nonnegative and failure to complete costs strictly more. Following the true path and stopping at its end attains the optimum $1-c\E D$. Equality requires completion, no extra readings and the right guess almost surely. Our ordered metric additionally checks the order.
+
+\sub{The price of a fixed commitment}
+A policy committed to exactly $k$ requests can still choose them adaptively. It can complete at most the paths with $D\le k$. It can complete all such paths by following the true rule and filling unused slots arbitrarily. A policy committed to a fixed set $S$ succeeds for certain exactly when that set covers the path $P$. The best respective payoffs are
+\[
+ \max_k\left(\tfrac12+\tfrac12\Prob(D\le k)-ck\right),\qquad
+ \max_S\left(\tfrac12+\tfrac12\Prob(P\subseteq S)-c|S|\right).
+\]
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Population & $\E D$ & Adaptive stop & Fixed length & Fixed set\\
+\midrule
+Standard & 2.750 & 0.86250 & 0.80000 & 0.67500\\
+Extended & 2.875 & 0.85625 & 0.75000 & 0.67500\\
+\bottomrule
+\end{tabular}
+\end{center}
+A calculator that requires the very next reading to improve the chance of a correct guess stops immediately. Every first reading leaves the target fair in these layouts. Its expected payoff is $0.5$.
+
+\sub{Direct comparison}
+The empirical planner uses only practice records. At a partial history it compares each guess with the average best child value minus the charge, using compatible record counts. Work backwards through $5^7=78{,}125$ partial vectors, including blank positions. An exact population version also checks the optimum, including the high-price control.
+
+\sheet{An unrestricted choice at every step}{raw}
+\sub{Learning the action scores}
+The first network takes the 28 indicator bits of a partial reply vector. Blanks give four zeros. Two hidden layers of 96 rectified units predict a signed guess score $g$ and seven reading values $q_i$. The legal choices have scores $g,-g$ and $q_i$ for unread $i$. The network can stop even on the first move.
+
+We train by replaying masked practice cases. For each partial history $h$ the regression target for $g$ is the mean signed label on compatible records. In the units $2\,\text{payoff}-1$, the reading targets are
+\[
+ q_i^*(h)=-2c+\sum_x\widehat{\Prob}(X_i=x\mid h)
+     \operatorname{clip}_{[0,1]}\max\bigl\{|g(h,x)|,\max_j q_j(h,x)\bigr\}.
+\]
+Here $(h,x)$ adds the hypothetical reply to $i$. Only legal extensions enter the inner maximum. We refresh targets every 30 updates, train for 1,800 updates with Adam and weight the guess error threefold. A batch samples equally across available numbers of blanks, up to 512 histories. The pilot preceded the 12 standard layouts below.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Withheld, 98,304 cases & Correct & Exact success & Reads & Payoff\\
+\midrule
+First fit per layout & 98,279 & 90,201 & 2.882 & 0.85566\\
+Mean scores of five & 98,304 & 97,559 & 2.757 & 0.86215\\
+Direct planner & 98,304 & 98,304 & 2.749 & 0.86257\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first fit found every starting button. It made 25 wrong guesses and took extra readings in 7,847 cases. Across five fits scored individually 456,690 of 491,520 decisions were exact successes. Averaging action scores before choosing eliminated the wrong guesses. Every remaining departure started at the fourth decision.
+
+\sub{Controls}
+Four layouts each required one reading, two, either two or three, or exactly three with every pair uninformative. The first fit matched all 32,768 withheld routes and answers in each group. Reducing practice to 2,048 complete records on four standard layouts reduced its accuracy to 92.33\%.
+
+Raising the price to $0.20$ and refitting made all four networks stop immediately, attaining the population optimum $0.5$. Four layouts with fresh independent fair labels also produced immediate stopping. This implements the planned shuffled-label control with independent coins. Its score is integrated over fresh labels.
+
+\sheet{The fifth reading breaks the first method}{stress}
+\sub{A repair for the fourth move}
+In 745 cases the five-fit policy chose a distraction instead of a button that could settle the answer. We added an explicit check. Consider all four possible replies to a candidate button and compute the value of stopping after it. Use the larger of this estimate and the original reading score,
+\[
+   q_i'(h)=\max\left\{q_i(h),\ -2c+\tfrac14\sum_x\min(1,|g(h,x)|)\right\}.
+\]
+The check uses the known uniform reply law. Score averaging precedes the check. It fixed every detour on the original cases. Replacing the whole reading value by a one-step backup that also considers future requests reduced exact successes to 93,702. The broader calculation shifted errors to the third decision.
+
+\sub{New layouts with the check fixed in advance}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Standard, 12 new layouts & Correct & Exact success & Reads\\
+\midrule
+First fit & 98,304 & 90,939 & 2.873\\
+First fit with check & 98,304 & 96,662 & 2.769\\
+Five fits & 98,304 & 97,890 & 2.755\\
+Five fits with check & 98,304 & 98,304 & 2.749\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Four extended layouts with the same seven buttons}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Required length & Withheld & Correct & Exact success\\
+\midrule
+2 & 16,426 & 16,426 & 16,426\\
+3 & 8,061 & 8,061 & 8,061\\
+4 & 4,069 & 4,069 & 4,069\\
+5 & 4,212 & 2,388 & 0\\
+\midrule
+All & 32,768 & 30,944 & 28,556\\
+\bottomrule
+\end{tabular}
+\end{center}
+These five-fit results were identical with and without the check. The direct planner matched all 32,768 withheld routes and labels. The training data therefore contained enough evidence for a different procedure to succeed.
+
+\key{The first failure was one unnecessary question. The second was the loss of an entire branch. A single accuracy figure of 94.43\% would hide that distinction.}
+
+\sheet{What changes if a button is read last?}{model}
+\sub{A predictor that can learn products}
+We designed a second model after seeing the stress failure. A separate network per layout fits the recovered sign on 8,192 practice cases by squared error. Its 24 product units give
+\[
+             f(X)=\sum_{r=1}^{24}\prod_{i=1}^7 W_{i,X_i,r}.
+\]
+All 672 weights are learned. No unit has a designated subset of buttons. Adam trains each of three starts for 1,200 updates with batches of 128. The smallest practice loss selects the fit. All three losses are recorded.
+
+\sub{Two questions about an unread button}
+At a history $h$ let $m=\E[f\mid h]$. Conditional expectations average the unread colours independently and uniformly. Compare
+\[
+  I_i=\operatorname{Var}(\E[f\mid h,X_i]\mid h),\qquad
+  S_i=\E[\operatorname{Var}(f\mid h,X_{-i})\mid h].
+\]
+$I_i$ asks how far the prediction could move after the next reply. $S_i$ asks how far it could move if $i$ were the only reply still unknown, averaging over those imagined circumstances. This is the unnormalised total variance effect on the restricted function. It includes interactions. We supplied this statistic.
+
+The product form makes the calculation small. Write $w_i$ for the 24-vector of factors at button $i$, $\mu_i=\E[w_i\mid h]$ and $M_i=\E[w_iw_i^\top\mid h]$. A revealed row is fixed. Otherwise average its four possibilities. Independence gives
+\[
+ m=\sum_r\prod_i\mu_{i,r},\quad
+ S_i=\sum_{r,t}(M_i-\mu_i\mu_i^\top)_{rt}\prod_{j\ne i}M_{j,rt}.
+\]
+Replace the other $M_j$ by $\mu_j\mu_j^\top$ to compute $I_i$. The policy sees none of the true hidden replies.
+
+\sub{One decision layer for every layout}
+The two guess scores are $gm,-gm$. The reading score for $i$ is $aS_i+b$. Starting at zero, we learned the three shared coefficients by sampling softmax actions and using the final payoff times the gradient of the log trajectory probability, with a moving baseline. Each of 600 updates used 256 sampled practice cases from layout 1300. The correct path there always takes two readings. No path or length labels were supplied.
+
+The first run learned to stop without looking. We then made the first 200 updates free, raised the price linearly over 200 updates and ran the last 200 at full price. We fixed this amendment before testing the 20 new layouts.
+
+\sheet{A two-reading decision rule transfers}{transfer}
+The first run under the amended schedule gave
+\[
+      (g,a,b)=(6.742469,\ 6.267016,\ 1.528798)
+\]
+to six decimals. We froze these weights, refitted only $f$ on each new layout, and selected the largest legal score deterministically. No further policy training took place. The four extra seeds were diagnostics. With fees from the start two of five runs ended with positive reading slopes and positive offsets. The gradual schedule produced five of five.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+20 layouts, withheld & Correct & Exact success & Reads & Payoff\\
+\midrule
+Frozen rule using $S_i$ & 163,840 & 163,840 & 2.823 & 0.85886\\
+Same rule using $I_i$ & 163,840 & 30,061 & 3.794 & 0.81028\\
+Direct planner & 163,840 & 163,840 & 2.823 & 0.85886\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first full-price fit requested nothing and scored 0.49811. Changing $S_i$ to $I_i$ holds the coefficients fixed. It measures the dependence of this trained policy on its input. A differently trained policy might use $I_i$ better.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Required readings & 2 & 3 & 4 & 5\\
+\midrule
+Withheld cases & 82,146 & 40,788 & 28,689 & 12,217\\
+Exact successes with $S_i$ & 82,146 & 40,788 & 28,689 & 12,217\\
+\bottomrule
+\end{tabular}
+\end{center}
+Across all $20\times16{,}384$ vectors the fitted rule and direct planner both attained the population optimum. The mean length was 2.825 and payoff 0.85875, weighting 12 extended and eight standard layouts equally per layout.
+
+\sub{Why the effect identifies a required button}
+Fix a true path prefix and all colours except an unread $i$. Reaching $i$ is already determined because its own reply is only consulted after reaching it. If skipped, changing $i$ leaves $Y$ fixed. If reached, for each branch the sign of $i$ can flip independently, with no revisit. The four possible targets are $u,-u,v,-v$, with $u,v\in\{-1,1\}$. Their variance is one. Averaging the two possibilities gives
+\[
+    \boxed{S_i(Y\mid h)=\Prob(i\text{ is on the remaining path}\mid h).}
+\]
+The next required button scores one. A later button need only be reached on some continuations.
+\sub{An estimate of remaining length without length labels}
+If $t$ readings have been made along the true path, the indicators of future visits sum to $D-t$. Take conditional expectations to get
+\[
+ \sum_{i\text{ unread}} S_i(Y\mid h)=\E[D-t\mid h].
+\]
+This predicts a mean over possible replies. At the start of an extended layout it gives $2.875$ even though every individual case takes an integer number of readings.
+
+\sheet{A guarantee for imperfect predictors}{guarantee}
+\sub{A sufficient condition}
+Consider any finite layout with the independent sign and branch rule, without revisits. Assume that at each unfinished true prefix every button after the next is reached with probability at most $5/8$. Suppose further that the conditional root mean squared prediction error satisfies
+\[
+       \|f-Y\|_{2,h}=\sqrt{\E[(f-Y)^2\mid h]} \le 1/10
+\]
+at every true prefix, including completed paths. For any $6<g,a<7$ and $1<b<2$, the largest-score policy of page 6 reads exactly the reference path, stops at its end and gives the correct sign. The claim is independent of the number of levels. Optimality for the charged objective also uses the price condition on page 3.
+
+\sub{Proof}
+The mean error is at most $1/10$ by Cauchy--Schwarz. In the conditional distribution at $h$, subtracting the conditional mean given $X_{-i}$ is an orthogonal projection. Its norm on $f$ equals $\sqrt{S_i(f\mid h)}$. The reverse triangle inequality and contraction give
+\[
+ \left|\sqrt{S_i(f\mid h)}-\sqrt{S_i(Y\mid h)}\right|\le\|f-Y\|_{2,h}.
+\]
+Before completion the true mean is zero. Either guess scores at most $0.7$. The next required reading has fitted effect at least $0.9^2=0.81$. Every later reading has effect at most $(\sqrt{5/8}+0.1)^2<0.81$, since $5/8<0.8^2$. The positive shared slope preserves order. The winning reading scores at least $6(0.81)+1=5.86$.
+
+After completion the signed mean in the correct direction is at least $0.9$, so the correct guess scores at least $5.4$. Every unread button has true effect zero and fitted effect at most $0.01$. Its score is at most $2.07$. Induction from the empty prefix proves the result. \hfill$\square$
+
+For $u$ unread buttons and conditional prediction error $\epsilon_h$, apply the reverse triangle inequality to the two vectors of square roots of effects. The component bound above gives
+\[
+ \left|\sqrt{\sum_i S_i(f\mid h)}-\sqrt{\E[D-t\mid h]}\right|\le \sqrt{u}\,\epsilon_h .
+\]
+\sub{Checking every premise on the 20 layouts}
+The most frequently reused later terminal is reached with probability $1/2+1/8=5/8$ after the first continuing branch. We enumerated every prefix, including the empty and finished histories. There are $12(245)+8(117)=3{,}876$. For each we summed squared errors over all compatible vectors using exact integers after scaling the saved binary weights to a common denominator.
+
+\key{The largest conditional root mean squared error was 0.073802 rounded upwards. The comparison with 0.10 is exact. The proof concerns the mathematical scores. Separate floating-point replay agreed on all 327,680 vectors, with a minimum winning margin above 2.32.}
+
+We also computed each fitted effect exactly by grouping all vectors in fours that differ only at the chosen button. Across the 3,876 prefixes the estimated remaining length had maximum absolute error $0.017794$ rounded upwards and mean absolute error $0.0009172$ with equal weight per prefix. This extra diagnostic was developed after the transfer experiment.
+\sheet{What missing practice records cost}{missing}
+\sub{A paired test of the frozen rule}
+Twelve new extended layouts each use the same practice and withheld split at all three levels of coverage. For each practice case independently order the buttons at random. Retain the first $k$ replies and terminal feedback. For missing buttons, the fitted predictor uses the average of its four factor rows. Train on this conditional mean and compare two widths. The decision layer remains the same one from the complete two-reading source task.
+
+\begin{center}
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+$k$ & Model & Correct & Exact successes / 98,304 & Payoff\\
+\midrule
+7 & 24 products & 100.00\% & 98,304 & 0.85627\\
+  & 8 products & 99.42\% & 96,709 & 0.84950\\
+  & Direct & 100.00\% & 98,304 & 0.85627\\
+\midrule
+6 & 24 products & 99.26\% & 94,309 & 0.84532\\
+  & 8 products & 96.93\% & 89,982 & 0.82003\\
+  & Direct & 99.03\% & 96,956 & 0.84661\\
+\midrule
+5 & 24 products & 84.32\% & 13,697 & 0.58704\\
+  & 8 products & 92.42\% & 68,645 & 0.75618\\
+  & Direct & 93.61\% & 83,932 & 0.79455\\
+\bottomrule
+\end{tabular}
+\end{center}
+The direct comparison estimates each extension from compatible records that include the additional reading. With six replies, the largest network gets more answers right but spends more on readings. Its 2.947 reads per case exceed the planner's 2.875. In an earlier eight-layout test on standard cases the first model's raw accuracy fell from 100\% to 88.39\% with random gaps in every practice case.
+
+\sub{A genuine information limit}
+Take a standard layout and reverse the sign coding on both length-four terminals. The two mechanisms now disagree on exactly one quarter of cases. Their joint laws of revealed replies and target are identical for any fixed set of at most three buttons. Indeed, condition on all branch bits. On a differing route at least one of the four independent signs is missing and makes the target fair. Elsewhere the targets coincide.
+
+An adaptive transcript of at most three readings fixes one such set and its replies. With independent fresh practice cases, even infinitely many such transcripts cannot identify the mechanism. Under an equal prior, even a fully observed fresh test case allows accuracy at most $3/4+(1/4)(1/2)=87.5\%$. This argument assumes independent sampling. Our finite shuffled practice halves use sampling without replacement.
+
+\sheet{Scope and independent checks}{scope}
+\sub{What was learned and what was supplied}
+The original networks received no special feature for a route. They discovered the required length on several layouts, including cases where two readings together still leave a fair guess. The strongest result uses additional structure. We designed the product architecture, supplied the conditional means and variance effects, and specified the form of the three scores. The learner fitted the colour interactions, choice coefficients and sign of the final prediction.
+
+A hand-set triple inside the proven interval would also work. The direct planner matched the main result. Transfer here means one small decision layer moving across layouts and depths. Every new arrangement still required labelled experience. The 20 layouts are random recodings of two mechanisms, with a common independent reply law. A different law, noisy signs, unequal fees or overlapping paths may change which question has the highest value.
+
+\sub{How to check this note}
+The accompanying repository contains the staged plans, individual scores, 204 action networks, 20 fitted outcome predictors, and code to refit the models. The plans record local decisions. These are internal tests. The complete records and guesses regenerate from seeds.
+
+\texttt{audit.py} checks all route prefixes, compares the moment formula with direct enumeration on 64 histories and checks replay counts on 384 partial records. For the paired mechanisms of page 9 it enumerates all button sets through size four. Exactly two of the 35 four-button sets distinguish the mechanisms. The Lean file checks eleven component claims including the variance calculation, its finite sum, price comparisons and the two-mechanism bound. The probability, projection and learning arguments are in this note.
+
+\sub{Where this fits}
+The sequential task is a form of active feature acquisition. See
+\href{https://proceedings.neurips.cc/paper/2018/hash/e5841df2166dd424a57127423d276bbe-Abstract.html}{Shim, Hwang and Yang (2018)}
+and \href{https://proceedings.mlr.press/v235/valancius24a.html}{Valancius, Lennon and Oliva (2024)} on choices with delayed benefits. The first model uses fitted action values in the tradition of
+\href{https://www.jmlr.org/papers/v6/ernst05a.html}{Ernst, Geurts and Wehenkel (2005)}.
+
+For variance effects see \href{https://arxiv.org/abs/1205.1774}{Owen on Sobol' indices}. For greedy decision tree construction with influential variables see
+\href{https://proceedings.mlr.press/v178/open-problem-blanc22a/open-problem-blanc22a.pdf#page=3}{Blanc, Lange, Qiao and Tan (2022), page 3}.
+The specific claim to check here is the equality between a conditional variance effect and visit probability for the sign-routing model, together with the resulting error guarantee. We make no priority claim.
+
+\key{\textbf{Next test.} Can a learner discover a useful interaction statistic from experience and collect the practice readings itself? A stringent test would charge for practice and include layouts where the most influential button is a poor first purchase.}
+\end{document}

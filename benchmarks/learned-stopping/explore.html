@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When to stop reading · Golden Spectrum</title>
+<style>
+:root{--ink:#152e37;--muted:#45616a;--teal:#00685f;--paper:#f6f6f0;--tint:#e0f3ec;--line:#cad6d1;--pale:#eef2ef;--warm:#9c4224}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:0 30px 40px}header,footer,.row,.options,.trail,.sample{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{padding:22px 0 15px;border-bottom:1px solid #99afaa}
+.kicker,header,footer{font-size:11px;letter-spacing:.13em;font-weight:700;text-transform:uppercase;color:var(--teal)}
+.brand{display:flex;align-items:center;gap:10px}.seal{width:24px;height:24px;border-radius:50%;border:2px solid var(--teal);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 5px var(--teal);background:linear-gradient(90deg,transparent 45%,var(--teal) 45% 56%,transparent 56%);transform:rotate(35deg)}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.035em}h1{font-size:clamp(36px,5.35vw,62px);margin:32px 0 12px}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:18px;line-height:1.25}.intro{max-width:810px;font-size:18px;color:var(--muted);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:1.07fr 1fr;gap:16px}section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:23px;min-width:0}.panel{display:flex;flex-direction:column;gap:18px}.options{gap:5px;justify-content:flex-start}button{font:inherit;font-weight:600;background:#fff;color:var(--ink);cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:8px 13px;transition:background .15s}button:hover{background:var(--pale)}button:focus-visible,summary:focus-visible{outline:3px solid #ca7020;outline-offset:3px}
+.options button{font-size:14px;min-width:38px;min-height:39px;padding:7px 9px}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}.sample{border-bottom:1px solid var(--line);padding-bottom:14px}.sample label{font-size:14px;font-weight:600}
+.one{background:var(--ink);border:0;color:white;min-height:48px;padding:10px 20px;flex:1}.one:hover{background:var(--teal)}button:disabled{color:#83908e;background:#f8faf9;cursor:default}
+.box{background:var(--tint);padding:18px;border-radius:12px}.box h2{margin:8px 0}.box p{font-size:15px;color:#315651;min-height:46px}.metrics{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:4px;padding-top:14px;margin-top:13px;border-top:1px solid #b2d3c7}.metrics small{display:block;margin-bottom:2px;font-size:12px;color:#385e5a}.metrics b{font-size:24px;font-weight:600}
+.trail{gap:6px;justify-content:flex-start;min-height:55px;margin-top:6px}.trail span{color:var(--muted);font-size:14px}.trail .stone{border:1px solid var(--line);border-radius:11px;padding:5px 9px;font-size:15px;color:var(--ink);line-height:1.3;background:#fff}
+.stone strong{display:block;text-align:center}.stone i,.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--dot);margin-right:4px}
+.actions{display:flex;gap:8px;margin-top:auto}.muted,.note{color:var(--muted);font-size:14px}.note{font-size:13px}.effects{display:flex;flex-direction:column;gap:13px}
+.bar{display:grid;grid-template-columns:26px 1fr 46px;align-items:center;gap:10px;margin:9px 0}.bar b{text-align:center;border-radius:7px;padding:2px;background:var(--pale);font-size:14px}.bar.hot b{color:#fff;background:var(--teal)}.track{background:var(--pale);border-radius:5px;height:13px}.track i{display:block;border-radius:5px;height:100%;background:#85aaa3}.hot i{background:var(--teal)}.bar em{font-size:14px;font-style:normal;text-align:right}.done b,.done em{color:#627776}
+.caption{border-left:3px solid var(--teal);padding-left:12px;color:var(--muted);font-size:14px;margin-top:auto}
+details{border-top:1px solid var(--line);padding-top:14px;font-size:14px}summary{color:var(--teal);font-weight:650;cursor:pointer}details p{margin-top:10px}
+.results{margin-top:16px;display:grid;grid-template-columns:.93fr 1.07fr;gap:35px}.results h2{margin:9px 0 12px}.results p{margin:12px 0}.table{display:grid;align-content:center}.result{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:4px;align-items:center;background:#fff;border-bottom:1px solid var(--line);padding:12px 0;font-size:15px}.result span{text-align:right}.result.head{font-size:13px;color:var(--muted);line-height:1.25;padding-top:0}.result em{font-style:normal;font-weight:bold;color:var(--teal)}footer{margin-top:25px;font-size:10px;color:var(--muted);line-height:1.6}.under{font-size:14px;color:var(--muted);padding:18px 3px 0;max-width:970px}.under strong{color:var(--ink)}
+@media(max-width:820px){main{max-width:660px;padding:0 18px 30px}.grid,.results{grid-template-columns:1fr}.results{gap:18px}h1{margin-top:24px}.intro{font-size:16px}.panel{gap:15px}.bar{margin:6px 0}.box p{min-height:0}}
+@media(max-width:460px){main{padding:0 11px 25px}section{padding:16px}header{font-size:10px;letter-spacing:.09em;gap:5px}.intro{font-size:15px}.metrics b{font-size:21px}.metrics small{font-size:11px}.metrics{grid-template-columns:1fr 1.35fr 1fr}.result{font-size:13px}.result.head{font-size:12px}.box{padding:13px}.one{padding:10px}.trail .stone{padding:5px 7px}.options button{font-size:13px}.row,.sample{gap:7px}.trail{min-height:40px}.panel{gap:13px}.effects{gap:9px}h1{font-size:35px}}
+</style>
+</head>
+<body><main>
+<header><span class="brand"><i class="seal"></i>Golden Spectrum</span><span>Active measurement &nbsp; / &nbsp; 26 Dec 2026</span></header>
+<h1>How many questions are enough?</h1>
+<p class="intro">Seven buttons. Four colours each. One hidden sign. Let the trained network choose what to read and when to stop. Each reading costs 0.05 of the point it earns for a correct guess.</p>
+<div class="grid">
+<section class="panel">
+<div class="sample"><label id="which">Withheld example</label><div id="samples" class="options" role="group" aria-labelledby="which">
+<button data-id="0">1</button><button data-id="1">2</button><button data-id="2">3</button><button data-id="3">4</button></div></div>
+<div class="box" aria-live="polite">
+<div id="stage" class="kicker"></div><h2 id="choice"></h2><p id="explain"></p>
+<div class="metrics">
+<div><small>Read so far</small><b id="reads"></b></div>
+<div><small>Expected left</small><b id="left"></b></div>
+<div><small id="metric">Cost</small><b id="cost"></b></div>
+</div>
+</div>
+<div><div class="kicker">Observed replies</div><div class="trail" id="path"></div></div>
+<div class="actions"><button id="next" class="one">Take a reading</button><button id="undo">Back</button><button id="reset">Reset</button></div>
+<details id="branch"><summary>Choose a different reply</summary>
+<p id="prompt">Try an alternative colour for this reading.</p>
+<div id="colours" class="options" style="margin-top:10px"></div></details>
+</section>
+<section class="effects">
+<div class="kicker">Inside the fitted predictor</div>
+<h3>How much could each button matter?</h3>
+<div class="options" id="view"><button data-mode="last" aria-pressed="true">If read last</button><button data-mode="now" aria-pressed="false">If read next</button></div>
+<div id="chart"></div>
+<p class="caption" id="caption"></p>
+<details><summary>How to read the numbers</summary>
+<p>Imagine every possible completion of the replies so far. Hold all but one button fixed, vary that button and measure the variance in the fitted answer. Average this over the completions. That gives its effect if read last.</p>
+<p>For the true rule in this experiment the effect equals the chance of using that button. The sum for unread buttons is the expected number of readings left. The predictor is approximate, so a value may slightly exceed one.</p>
+<p>The trained decision layer compares the two guesses, scored as ±6.742 times the mean prediction, with each reading, scored as 6.267 times its effect plus 1.529. The estimate of remaining length is for us to see. The decision layer never receives a length.</p>
+<p id="debug"></p></details>
+</section>
+</div>
+<p class="under"><strong>Try examples 1 and 4.</strong> They start from the same blank panel. Switch to “If read next” for a view of what the next colour alone would tell you. The network keeps using the effects if read last. Change a reply to explore another branch.</p>
+<section class="results">
+<div><div class="kicker">A separate test &nbsp; / &nbsp; 12 new layouts</div>
+<h2>What if practice has gaps?</h2>
+<p class="muted">Choose how many buttons were visible on each practice case. All seven were available at test time. A correct guess can hide a detour.</p>
+<div id="amount" class="options" role="group" aria-label="Colours visible per practice case"><button data-k="7">All seven</button><button data-k="6">Six</button><button data-k="5">Five</button></div>
+</div>
+<div class="table"><div class="result head"><strong>Model</strong><span>Correct</span><span>Exact</span><span>Mean reads</span></div><div id="scores"></div><p class="note">Each row covers 98,304 withheld cases. Exact means the required buttons in order, the right stopping point and a correct answer.</p></div>
+</section>
+<p class="under"><strong>What transferred?</strong> The decision layer practised only on a two-reading task. Each new layout needed a fitted outcome model and 8,192 practice labels. On the main test with complete records, the 24-product network and a direct planner both found the exact route and answer on all 163,840 withheld cases. The earlier network missed every five-reading route in its stress test.</p>
+<footer><span>Running locally &nbsp; / &nbsp; Fitted weights from layout 4100</span><span>Synthetic study &nbsp; · &nbsp; Working note for review</span></footer>
+</main>
+<script>
+'use strict';
+const fit={"head":[6.742468895673826,6.267016057596263,1.5287983752868917],"w":[[[0.004289056413525632,-0.8102160704084285,0.11307441737544247,0.9004256169364628,-0.8774306880512874,-0.016457663904705124,0.625282347748634,-0.11059513011770572,-1.0448593356570273,0.13914914483254096,-0.541356592996264,-0.42158922689047107,-0.04781161278950162,1.358316061711961,-0.44781623229276707,-0.7284771046893237,-0.6957106898078125,-0.7660293689875101,-0.4673671839758328,0.1065630653035905,-1.1028355781442807,0.17416849994118017,-0.7411812946088102,-0.05799465390751898],[-0.039146176461608964,-0.681859210326002,0.04745513311874977,0.06074258339573002,0.0007307765194403299,-1.0493668239165477,0.6257524268777918,-0.08159547541220816,0.00033680377128063885,-1.0996612127685808,0.469542770364801,0.25249598876699325,-0.13701877153724143,-0.0003499226401184714,-0.7768493761527152,0.5490987393947512,1.0386978746739135,0.34875710647091557,0.3862733476617473,0.3349328715318592,-0.44790076803241247,-0.39614717610360445,0.09940785977636506,-0.10710415477054423],[-0.0448969554287134,0.26939174471419125,0.3616064478013879,0.034303021651339236,0.8780866800869922,0.025294418875379646,0.6253965066597253,0.011728366993165148,1.0457850541675682,-0.18817118899213453,-0.48702489229772256,0.2964994952446842,0.3887124739256861,-1.3597601723385024,0.6680989072804958,-0.041841428706065234,0.04830313831413101,0.4373043656534772,0.3842470431685035,-0.08149899794398952,0.8633865098399326,0.0913425455950197,-0.10059361460050542,-0.20334869588808602],[0.004787756191970433,0.6137849670326033,-0.2267770774610699,0.3002236220252286,-0.00020155796302790665,1.0695401247965144,0.6254715744688921,0.5756442237522191,-0.0004860946612426503,0.9746848471369194,-0.47575521701119183,-0.2822707235627444,0.2588421683866851,-0.0014858599027469128,-0.5158637155624912,0.3376104814125316,-0.2533054949249624,0.30137403868795226,0.022210685234144066,-0.3186191959490946,-0.8233577831189586,-0.22292029776478706,0.4044608755457541,0.02686690898184019]],[[0.24301688200270669,-0.005990507070867114,0.08864143653214906,0.08791166503754624,0.0009021200763620619,0.850996865328014,-1.079549134119844,-0.31822730934263765,-1.1465417434612932,-0.765905680786973,-0.009430640209317272,-0.09447949191930986,-0.15982288408280734,-0.9651970168741058,0.00991384644676196,0.13839013585523063,0.021978333846999307,-0.6533386478782256,0.7627545378234035,1.2018130296491103,-0.11702281532831971,-1.0572959998489933,-0.555668551429147,1.6214881636133978],[-0.9832088237509243,-0.2741844781834925,-0.02415679972272644,0.6751911007633433,1.0359498007747445,0.851896773697207,-1.0792343207052464,0.2739035316181914,-0.0010862576251857235,-0.8708392609578336,-0.058188357260119804,0.395869472228841,0.6621394175414165,-0.0008326485825627733,-0.16776488849013105,0.3825889775133816,-0.4232817622914577,-0.28056563613537033,0.04655656339788664,0.06183717536076178,0.46660921478076756,0.3395209197584167,0.21533989018217806,-0.33237538678258793],[-0.5512950363261571,-0.6475638980187421,-0.08966303428636999,-0.07018273819101259,-0.00044849319507875063,0.8394984225470193,-1.0797280465106631,1.1592969146066134,1.1463265455852276,-0.8950629876122678,0.30963786883776906,0.0042203767024096405,0.009769384067387235,0.9614253842601217,-0.001486695597697144,0.14895761406740338,0.6212148100334365,-0.15715454618757088,0.08107071932883744,0.7269760976211619,0.7651169712774799,-1.3674922421139133,-0.9898237333739945,-0.3740605581962282],[-0.04940774237347719,-0.1842300274321321,0.057108653251581355,-0.06758461610875055,-1.0357383724158382,0.8070417527441501,-1.0804173648760378,1.2377626223677054,0.00019971452937016544,-1.0700886511031684,-0.04500747926481639,-0.10794918697119979,-0.0849219152896762,-0.0015551895849895815,0.4598422992216281,-0.7079196522440502,-0.6295712751846341,0.4699059079085491,-0.8514856676197163,1.253111550422796,0.13150957965636909,0.5214046419789925,0.9045209345226733,-0.008253940346791507]],[[0.49803131932782757,-0.03586469159335402,0.23080982039996512,0.8925080299665012,0.0004961985471017856,0.003931621947842329,1.7884503125286244,-0.07135448268639506,0.00018126514986630403,-0.0029167401646057133,-0.2430377266982065,0.5869672091619418,-0.12624230481857332,2.878194449409336e-05,-1.516447415510744,0.1835686717654213,0.2820278789160581,-0.5997116404854322,-0.24752005579271566,0.18307248242173388,0.2419264962382874,0.26246226815401624,0.6214888555628052,-0.1585173731860638],[-0.3287341339009773,0.33482128099800834,0.306783290630825,0.007598126566175607,0.9230857152580896,1.183195420933846,-0.0005275574383003421,0.15558263369539815,-0.8424958130292433,0.6728123313296559,-0.6262347979258895,0.5585806989430505,-0.6366581219262916,-1.605845725618829,1.2258314572881548,-0.07546819898569772,-0.17124320909167992,-0.2824129358920369,0.46322327732498425,-0.8760493950749727,0.6146581377734284,-0.3046501038175186,0.5258717479432151,-0.5440622459960704],[0.35426986727390386,-0.048255825847037394,-0.6275759109419946,-0.2741376665021206,-0.9231916409020905,-1.185894368890931,0.0004475682226246263,0.7363849334101199,0.8424637415813608,-0.6728858225194209,0.14604280532844105,-0.6094004522916181,-0.48937117984780387,1.6074418478399572,-0.008839589438005231,-0.2851717618944008,0.4779239916328326,0.4578321363823996,-0.18712516291504333,0.7821260419386391,-0.321799673532011,0.0004953068802918661,0.4405465680145696,0.04357149683778505],[-0.3896887972297969,-0.08011428353618352,0.4979521824037054,0.18350949942186176,0.0011148924203882,0.008390097491721624,-1.7879104950113356,0.7151066165361298,-9.993035145520438e-05,-0.006191782884316515,-0.08105405219466226,-0.9466153006518163,-1.538418987015093,-0.0005192952934650885,0.37550079059325103,-0.2473582529287701,0.10339660686701786,-0.15341556272474088,0.7228862279636356,0.31530610783352475,-0.05580726649515288,-0.026179817299153148,-0.3428706261054209,0.0594468307544609]],[[0.10093237804691324,-0.8995755820232234,0.1826006410633851,-0.10707420409941784,-1.281062036688924,1.0617050469482014,1.1192951697947822,0.8327594824794895,-0.0032626148724071665,-0.6111039540266254,0.2530844997008852,-0.20366043124197059,-0.33430907099210955,0.644839834569829,0.4731625904440048,-0.15046338988486965,0.07398812263482885,-0.05621238232708959,-0.7936852216258984,0.5022676348113315,0.6610726653375301,0.3346649525376708,0.16127658751720203,-0.01392536192900641],[0.7656777275483377,-0.38985480561031927,1.217801858610391,-0.03691148280281841,-1.2803415998499064,1.0505055889568395,1.1197745294185288,-0.7279409630137154,-0.004912238228405735,-0.6461834766731264,-0.29230322006869,0.9012543060116859,0.3366511783265544,-0.6472689342458567,0.1412085339291193,-0.27158709012833004,-0.097202935926827,0.2819014340063091,0.663544234849543,0.612572991897353,0.019364738253300873,-0.735844398711173,-0.21752464588388465,0.3921023771440375],[-0.9047993442200731,0.43700334539317154,-0.46597673435054177,-0.1866366410891922,-1.2792607483310705,1.0419223581139205,1.1196968826092772,-0.05811871169177022,1.644735655730124,-0.6566148870023688,-0.13830185498946795,0.35346348251858917,0.010522454001953126,0.0010147385045139023,0.4897351045473677,-0.6173751164898114,-0.04980174225115185,-0.461943250653551,-0.05635569870070711,0.8285187170798657,-0.28024266735726056,-0.4267642550046617,-0.3311372074532305,0.2251840830393429],[-0.21325985783210397,-0.2961198901069705,-0.43156938408603496,0.1510884997470587,-1.280577139240385,1.0633075761362576,1.1196379113378185,0.9131535634085504,-1.656636076660722,-0.598122367017541,0.022122501318171475,0.5286493286104657,0.014636924860017008,0.00046436836268459286,0.1986755172360673,0.3245548603132257,0.021381852043288328,-0.25617564330180587,-0.4515178027134349,0.577205249486907,0.049792995615726525,0.8239774761063212,0.21464566689235032,-0.06730609469339173]],[[-0.19325925798189572,-0.6321034354119384,0.7676887817054843,-0.5385732737647164,0.7132260714834234,-1.1131456365180323,0.7429674025909366,-0.640667751381875,0.75556031909435,0.4904511617384895,-0.05647911544187177,-0.15386932100406064,0.28414250912759753,-1.1555757928990347,0.14959130915891156,0.23923234870508425,0.0011276910341054794,0.1497258647647262,0.11084003766221324,0.2636592323219543,-0.8437399629300489,-0.5130545472931064,-0.44456404568309194,-0.6510832253739396],[0.8968972509667192,0.1902098975083257,1.4102395729388644,0.1062591894615288,-0.7113259842940605,-1.1104934889383087,0.7430275729804063,0.045246581854857096,0.7558794616804025,0.4875698698570679,-0.034934059360554576,-0.20492480642825278,0.30165988051234804,-1.15781570201434,0.5015088267637497,0.012883038255883288,-0.6403042585642149,-0.24368374356674016,-0.028041044112406942,0.3290881117802089,-0.697472434489889,-0.27644706302496747,-0.2907914975014495,0.49311978028634645],[-1.089093393977637,0.11623746611712144,-0.4864686578549191,-0.4464989711557399,0.7114332898099855,-1.1103111241261336,0.7429138087886162,-0.15480795112790569,0.7555774510870802,0.5032267257226704,-0.4918214347959112,0.018978253368418647,-0.6931334252497724,-1.1590626991191546,-1.1858782998003516,-0.7632389119612177,1.0429432383397066,0.028578074633420093,-0.19559179728279563,0.22068323240142249,-0.48671874271930443,-0.8700046150550417,0.3528795701975716,0.24538394320052864],[-1.0669186957523962,-0.786096349478467,-1.0240495218048995,-0.011077553334701598,-0.7100490858105798,-1.113388733712527,0.7428818606531971,0.08462668802536494,0.7554524640991209,0.4781340176639142,0.7103324689033441,-0.4559376378607723,-0.36373860522005297,-1.1606457615066625,0.06604238746656639,0.479193703735336,0.42964899199319384,-1.8030100523039219,-0.003051948009457831,0.32485535317596936,0.6381025404579375,-0.03101559307462429,-0.38498178906561253,0.2271166428301741]],[[-0.6187434916223122,0.13378334554285728,-0.435605485038166,-0.5592171192896117,-0.967756773771409,0.8208895854012448,-0.9631935768339067,0.16203423486252821,-1.0277167275790398,1.2577174853922697,0.12821207024251013,-0.5228389027984063,0.6381344841966864,-0.8233935011890747,0.1455756786867329,-0.26421452252119104,0.4505496751712506,0.22938091862732868,-0.1503192859684526,-0.7608918021143883,-0.1541126047427686,0.20524749381502316,0.5482250349250493,0.9643355290225257],[1.256154311831031,-3.8661844365756386e-05,-0.5072987326911098,0.25667230420429565,-0.9685778536809098,-0.8273277708238386,-0.9633498678391479,-0.33808868499066724,1.0271568307258225,-1.2429929526800612,-0.3902057143309286,-0.4246552146885389,-0.17152687257377847,-0.8254483117523324,-0.0038008644574185012,-0.42393005344202594,-0.44377974005081433,0.14457243093414443,0.268529400850408,0.5023535183994241,-0.1602637116116366,-0.6598508137414568,0.14602134980416573,-0.7714219710804524],[0.5477899688867088,0.1562854395184293,-0.386389569441636,-0.24303018052626285,-0.9694274691557373,-0.84844123072223,-0.9642194044507966,0.09209160990058024,1.0272103382082816,-1.0698200069086856,-0.3658347122552167,0.43018846389348914,-0.23367091003673737,-0.8240841332955412,0.22212222927590974,-0.2333121143648417,0.8925298607623584,0.05170189593347707,-0.24775135083910918,0.44822723771731166,-0.07430240140136468,-0.02313755757308462,0.6571748533574601,-0.28116166218987704],[0.5712882402735037,0.4453583311742769,-0.3946221448874915,-0.02370463609938032,-0.9680681905624418,0.8446918707464528,-0.9635788340965145,0.2990079400665392,-1.0264434427237266,1.0624145713815372,-0.17557825326868484,-0.8608921764752238,-0.4116790092231552,-0.8226688770110396,0.22138567035429044,0.6141704200134032,0.18823521580058072,0.32776768232111736,-0.3611942768434749,-0.6420333236664922,-0.4525628574574366,-0.16633573534304183,-0.08351595152831018,-0.16359285018602562]],[[-0.1405778885595709,0.11193171936257033,-1.1074824940820616,1.4971580932697075,1.3491235836334843,-0.8323305872336603,-1.032050953373715,0.2424109283672525,-0.7725875651892106,0.6046118151563631,0.420557258722718,-0.7021428753030305,0.11535551317119722,0.7681066221731141,0.031220965911171586,-0.7604156162774413,0.13902157895630768,-0.02814621123528128,-0.36174089285947164,-0.31305082932624323,0.5615741785190681,-0.5451457397424596,-0.22175955601058273,0.741005194477006],[-0.3151253641657494,0.5613496083682915,-0.29611834625119715,0.5030163190226571,1.3494065436285818,-0.8471433278069236,1.0324516900343061,0.3758077335709882,-0.7732100388366762,0.5157160934994894,-0.6430225042495736,-0.09836106223065527,0.1447194574185695,-0.7690585053086473,0.16984858248426782,-0.6487248477973904,0.3034043749462869,0.22605147926437288,-1.4281296278441737,-0.5126954393409309,-0.1161545965373802,-0.007814338175023415,0.5050785283406151,-0.9259623407982548],[-0.3298246364586291,-0.9538865188513518,-1.1365223215341826,0.5315856993355176,1.3468046944667695,-0.828071384800999,-1.0322832416284802,0.04395286085029163,-0.7728702205129686,0.5821495549346574,-1.1641719886521233,-0.059792157817462534,1.1387117384311711,0.7685503198759566,0.44003251281154093,0.062462273022769584,-1.6356209079044235,-0.518488113481825,0.6747283218032032,-0.7010158855205321,0.02148746294907076,-0.31075516319740754,0.04746634255599463,0.07606061253791321],[0.17114101751858568,-0.2701241655581594,-0.26128435457301785,-0.10271835387455619,1.348196901918059,-0.819003640565344,1.0324519211704455,0.09082779437590396,-0.7731995807095537,0.6385418134797816,0.8581776617304767,-0.7320125565531879,-0.5846398493314333,-0.7711671176832485,0.24063951925458707,0.1540097131467558,-0.5085380503271533,-0.18459556288319753,-0.07906804046091985,-0.5519021400272308,0.019503457367518694,-0.5634358998051737,0.048656355239966184,-0.8860657960123213]]],"examples":[[0,0,0,2,3,0,1],[3,0,1,2,1,1,0],[2,3,2,0,2,1,0],[0,0,1,2,2,0,3]],"ids":[1,8,0,9],"table":{"5":[{"accuracy":0.8431905110677084,"ordered":13697,"average":5.123087565104167},{"accuracy":0.9242146809895834,"ordered":68645,"average":3.3607177734375},{"accuracy":0.9361368815104166,"ordered":83932,"average":2.8317667643229165}],"6":[{"accuracy":0.992645263671875,"ordered":94309,"average":2.946502685546875},{"accuracy":0.9693196614583334,"ordered":89982,"average":2.9857076009114585},{"accuracy":0.9903462727864584,"ordered":96956,"average":2.8746541341145835}],"7":[{"accuracy":1.0,"ordered":98304,"average":2.8746541341145835},{"accuracy":0.9942220052083334,"ordered":96709,"average":2.8944803873697915},{"accuracy":1.0,"ordered":98304,"average":2.8746541341145835}]},"check":{"start":2,"child":[[5,1],[4,3],[6,0],[6,5],[-1,-1],[-1,-1],[-1,-1]],"code":[[3,0,2,1],[3,0,2,1],[0,2,3,1],[1,0,2,3],[0,1,2,3],[1,2,0,3],[1,0,3,2]]}};
+const $=id=>document.getElementById(id), labels="ABCDEFG", palette=['#086b8b','#cc7122','#8255aa','#288557'];
+const empty=()=>Array(7).fill(4), sum=a=>a.reduce((r,v)=>r+v,0);
+// Only observed entries enter inference. For a blank row, use colour moments.
+function predict(z,w=fit.w,head=fit.head){
+ const v=Array(7).fill(0), now=Array(7).fill(0);
+ const mu=w.map((a,i)=>z[i]===4?a[0].map((_,k)=>sum(a.map(b=>b[k]))/4):a[z[i]]);
+ let m=0;
+ for(let r=0;r<24;r++){
+   m+=mu.reduce((p,b)=>p*b[r],1);
+   for(let t=0;t<24;t++){
+     const outer=mu.map(b=>b[r]*b[t]);
+     const second=w.map((a,j)=>z[j]===4?sum(a.map(b=>b[r]*b[t]))/4:outer[j]);
+     for(let i=0;i<7;i++)if(z[i]===4){
+       let x=second[i]-outer[i], q=x;
+       for(let j=0;j<7;j++)if(j!==i){x*=second[j];q*=outer[j]}
+       v[i]+=x;now[i]+=q;
+     }
+   }
+ }
+ const read=v.map((s,i)=>z[i]===4?head[1]*s+head[2]:-Infinity);
+ const top=Math.max(...read),stop=Math.abs(head[0]*m);
+ return {m,last:v,now,next:stop>=top?-1:read.indexOf(top),sign:m>=0?1:-1,stop,top};
+}
+// The answer key is used for feedback only once the policy chooses to stop.
+function answer(z){
+ let j=fit.check.start,s=1;
+ while(j>=0){
+    if(z[j]===4)throw Error('The reference route still needs a reply');
+    let c=fit.check.code[j][z[j]];s*=1-2*(c%2);j=fit.check.child[j][c>>1];
+ }
+ return s;
+}
+let sample=3, steps=[],mode='last',action;
+function flag(selector,key,value){
+ for(const b of document.querySelectorAll(selector))b.setAttribute('aria-pressed',String(b.dataset[key]===String(value)));
+}
+function render(){
+ let z=empty();
+ for(const [i,r] of steps)z[i]=r;
+ const a=predict(z); action=a.next;
+ const n=steps.length,finished=action<0, cost=.05*n;
+ const custom=steps.some(([i,c])=>fit.examples[sample][i]!==c);
+ flag('#samples button','id',sample);flag('#view button','mode',mode);
+ $('stage').textContent=(custom?'Edited replies':'Case '+(fit.ids[sample]+1))+'  /  '+(finished?'Decision reached':'Choice '+(n+1));
+ $('choice').textContent=finished?'Stop and guess '+(a.sign===1?'+':'−'):'Read button '+labels[action];
+ $('reads').textContent=n;
+ $('left').textContent=sum(a.last).toFixed(3);
+ $('metric').textContent=finished?'Payoff':'Cost';
+ $('cost').textContent=((finished?Number(a.sign===answer(z)):0)+(finished?-cost:cost)).toFixed(2);
+ $('explain').textContent=finished?'Correct. Both guesses were possible until this reply. The remaining buttons can add nothing to the answer.':
+   n===0?'No single reply can improve a blind guess. One button still matters on every route.':
+   sum(a.last)<1.3?'The odds are still even. One more well-chosen reading can settle the sign.':
+   'The odds are still even. The replies have changed which question the network should ask next.';
+ $('path').innerHTML=n?steps.map(([i,r])=>'<span class="stone"><strong>'+labels[i]+'</strong><i style="--dot:'+palette[r]+'"></i>'+r+'</span>').join(''):'<span>All seven buttons are still blank.</span>';
+ $('next').textContent=finished?'Next example →':'Reveal '+labels[action]+' →';
+ $('undo').disabled=$('reset').disabled=n===0;
+ $('branch').hidden=finished;
+ if(!finished)$('prompt').textContent='Set the colour of '+labels[action]+' for this reading. The other unrevealed colours stay fixed.';
+ $('chart').innerHTML=Array.from(labels,(name,i)=>{
+   const done=z[i]!==4, value=Math.max(0,a[mode][i]);
+   return '<div class="bar '+(done?'done':i===action?'hot':'')+'"><b>'+name+'</b><div class="track"><i style="width:'+Math.min(100,value*100)+'%"></i></div><em>'+(done?'read':value.toFixed(3))+'</em></div>';
+ }).join('');
+ $('caption').textContent=mode==='last'?(finished?'The fitted effects of all unused buttons have dropped close to zero.':'The network chooses the highlighted button. Its reply could matter even if every other colour were known.'):(finished?'There is no useful immediate effect left.':Math.max(...a.now)<.001?'All immediate effects round close to zero. A colour can guide the next choice while revealing nothing about the sign.':'One more reply can change the prediction directly. The earlier replies made this possible.');
+ $('debug').textContent='Current mean prediction '+a.m.toFixed(4)+'. Best guess score '+a.stop.toFixed(3)+'. Best reading score '+a.top.toFixed(3)+'.';
+}
+function take(c){if(action<0)return;steps.push([action,c]);render()}
+function choose(i){sample=i;steps=[];render()}
+for(const b of document.querySelectorAll('[data-id]'))b.onclick=()=>choose(Number(b.dataset.id));
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{mode=b.dataset.mode;render()};
+$('next').onclick=()=>action<0?choose((sample+1)%4):take(fit.examples[sample][action]);
+$('undo').onclick=()=>{steps.pop();render()};$('reset').onclick=()=>choose(sample);
+for(let j=0;j<4;j++){
+ const button=document.createElement('button');button.innerHTML='<i class="dot" style="--dot:'+palette[j]+'"></i>'+j;
+ button.onclick=()=>take(j);$('colours').append(button);
+}
+function show(k){
+ flag('#amount button','k',k);
+ $('scores').innerHTML=fit.table[k].map((r,i)=>'<div class="result"><em>'+['24 products','8 products','Direct'][i]+'</em><span>'+(100*r.accuracy).toFixed(2)+'%</span><span>'+(100*r.ordered/98304).toFixed(2)+'%</span><span>'+r.average.toFixed(3)+'</span></div>').join('');
+}
+for(const b of document.querySelectorAll('[data-k]'))b.onclick=()=>show(b.dataset.k);
+render();show(7);
+</script>
+</body>
+</html>

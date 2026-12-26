@@ -38,6 +38,8 @@ The [four trained units](gs80/evidence.pdf#page=6) handled both selection goals.
 
 **[Can a network learn the value of a first reading?](benchmarks/delayed-value/README.md)** Every button alone leaves the decision at 50%. With 16 buttons the best fixed pair reaches 53.33%. Five policies trained on 3–5 buttons reached 99.979% using labelled calibration on new layouts. A direct calculation matched them and beat them on a harder task. [Interactive example](benchmarks/delayed-value/explore.html) · [Paper and sharp bound for any reading budget](benchmarks/delayed-value/delayed.pdf)
 
+**[Can a network learn a whole sequence and when to stop?](benchmarks/learned-stopping/README.md)** A decision layer trained on a two-reading task took the exact route and answered correctly on all 163,840 withheld cases requiring two to five readings. We supplied a measure of interactions and fitted an outcome predictor per layout. A direct planner matched the result. Adding the button effects estimates how many readings remain. [Try different replies](benchmarks/learned-stopping/explore.html) · [Proof and tests](benchmarks/learned-stopping/sequence.pdf)
+
 ## GS79 · One group out of 924
 
 **Two trained neurons and a grouping rule found all 32 useful six-way measurements without scoring all 924 possibilities.** Take question 1 and one question from each of five pairs. Every one of those choices reveals the same hidden bit.

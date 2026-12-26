@@ -11,6 +11,12 @@ The twenty-seven folders include source, saved observations, checksums, papers a
 * [Eleven Lean declarations](gs80/lean/Evidence.lean) check the policy after the structural reduction, local arithmetic and logical implications. The reduction, training and data checks remain outside Lean.
 * Quick mode checks the target policy, cell counts, verification witnesses and viewer. Full mode adds all transfer trials and feedback controls. Run `bash gs80/replay.sh --train` to refit the four units. Only the Python standard library is needed.
 
+## When to stop reading
+
+* The [first plan](benchmarks/learned-stopping/plan.md) preceded the primary layouts. A [new model and amended price schedule](benchmarks/learned-stopping/interactions.md) followed a five-reading failure. The shared decision layer trained on one two-reading task. The outcome predictor used full labelled practice records on each of the 20 transfer layouts. [Incomplete practice](benchmarks/learned-stopping/gaps.md) was a separate test.
+* [Full replay](benchmarks/learned-stopping/README.md#reproduce) refits the policies, reproduces the comparisons, and checks decisions on the 327,680 layout–case pairs in the transfer population. The [integer audit](benchmarks/learned-stopping/audit.py) checks conditional squared error, visit frequencies and the estimate of remaining length on all 3,876 true route prefixes.
+* [Eleven Lean declarations](benchmarks/learned-stopping/lean/Sequence.lean) cover parts of the variance, counting, decision and indistinguishability arguments. The [working paper](benchmarks/learned-stopping/sequence.pdf) supplies the probability model, projection bound, and interpretation of the fitted scores.
+
 ## The value of a first reading
 
 * The [local test plan](benchmarks/delayed-value/plan.md) preceded the five fits. The network received a two-step architecture, labelled calibration tables and a final vote. Policy updates used terminal success. The [additional comparison](benchmarks/delayed-value/follow-up.md) followed inspection of the primary results. All tasks are synthetic.

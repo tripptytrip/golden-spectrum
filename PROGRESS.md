@@ -2,6 +2,12 @@
 
 [Project overview](README.md) · [Current paper](gs80/evidence.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
 
+## 26 December 2026 · When to stop reading
+
+[The first sequence learner](benchmarks/learned-stopping/README.md) made only 25 wrong guesses in 98,304 cases but missed every five-reading route in a harder test. A new product model with a supplied measure of interactions and a decision layer trained on one two-reading task subsequently matched all 163,840 withheld paths and labels on 20 new synthetic layouts. Each layout needed a predictor fitted to 8,192 complete practice cases. Direct planning matched the result. [Removing practice readings](benchmarks/learned-stopping/sequence.pdf#page=9) exposed large losses.
+
+[For this family](benchmarks/learned-stopping/sequence.pdf#page=7), a button’s variance effect if read last equals its chance of being needed. Adding the effects gives the expected number of readings still required. The fitted sum was within 0.018 of a reading on all 3,876 route histories. [Follow a case and change its replies](benchmarks/learned-stopping/explore.html).
+
 ## 26 December 2026 · The value of a first reading
 
 [Five small networks](benchmarks/delayed-value/README.md) learned which reading to take when every single observation is worthless by itself. All five found the routing button on all 512 larger layouts at the main budget. At 16 buttons the test used 864,000 labelled calibration examples per layout. A direct rule using the same data matched the expected 99.979% final accuracy.

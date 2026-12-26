@@ -1,0 +1,8606 @@
+[
+ {
+  "layout": 5100,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 0,
+      "long": 4108,
+      "ordered": 0,
+      "payoff": 0.6462999026290166,
+      "readings": 5.1265822784810124,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9026290165530672,
+      "total": 4108
+     },
+     "3": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 0,
+      "long": 2062,
+      "ordered": 0,
+      "payoff": 0.49498060135790495,
+      "readings": 6.269156159068865,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.8084384093113482,
+      "total": 2062
+     },
+     "4": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 0,
+      "long": 1022,
+      "ordered": 0,
+      "payoff": 0.4938356164383561,
+      "readings": 6.405088062622309,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.8140900195694716,
+      "total": 1022
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 0,
+      "long": 1000,
+      "ordered": 0,
+      "payoff": 0.18714999999999998,
+      "readings": 6.817,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.528,
+      "total": 1000
+     }
+    },
+    "held": {
+     "exact_and_correct": 0,
+     "exact_set": 0,
+     "first": 0,
+     "long": 8192,
+     "ordered": 0,
+     "payoff": 0.53314208984375,
+     "readings": 5.780029296875,
+     "right_length": 0,
+     "short": 0,
+     "stops": 0,
+     "success": 0.8221435546875,
+     "total": 8192
+    },
+    "losses": [
+     0.6118025737749995,
+     0.6186126736409205,
+     0.6104588294731199
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 3609,
+      "exact_set": 3609,
+      "first": 4108,
+      "long": 499,
+      "ordered": 3609,
+      "payoff": 0.8830817916260953,
+      "readings": 2.265335929892892,
+      "right_length": 3609,
+      "short": 0,
+      "stops": 0,
+      "success": 0.99634858812074,
+      "total": 4108
+     },
+     "3": {
+      "exact_and_correct": 919,
+      "exact_set": 919,
+      "first": 2062,
+      "long": 1143,
+      "ordered": 919,
+      "payoff": 0.7562318137730359,
+      "readings": 4.177012609117361,
+      "right_length": 919,
+      "short": 0,
+      "stops": 0,
+      "success": 0.965082444228904,
+      "total": 2062
+     },
+     "4": {
+      "exact_and_correct": 737,
+      "exact_set": 737,
+      "first": 1022,
+      "long": 285,
+      "ordered": 737,
+      "payoff": 0.7682974559686888,
+      "readings": 4.457925636007828,
+      "right_length": 737,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9911937377690803,
+      "total": 1022
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1000,
+      "long": 1000,
+      "ordered": 0,
+      "payoff": 0.13084999999999997,
+      "readings": 6.903,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.476,
+      "total": 1000
+     }
+    },
+    "held": {
+     "exact_and_correct": 5265,
+     "exact_set": 5265,
+     "first": 8192,
+     "long": 2927,
+     "ordered": 5265,
+     "payoff": 0.74500732421875,
+     "readings": 3.586181640625,
+     "right_length": 5265,
+     "short": 0,
+     "stops": 0,
+     "success": 0.92431640625,
+     "total": 8192
+    },
+    "losses": [
+     0.6652773701962154,
+     0.6591995585477519,
+     0.6585705289908261
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4108,
+      "exact_set": 4108,
+      "first": 4108,
+      "long": 0,
+      "ordered": 4108,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4108,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4108
+     },
+     "3": {
+      "exact_and_correct": 2062,
+      "exact_set": 2062,
+      "first": 2062,
+      "long": 0,
+      "ordered": 2062,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2062,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2062
+     },
+     "4": {
+      "exact_and_correct": 753,
+      "exact_set": 1022,
+      "first": 1022,
+      "long": 0,
+      "ordered": 753,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1022,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1022
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1000,
+      "long": 0,
+      "ordered": 0,
+      "payoff": 0.24649999999999997,
+      "readings": 4.75,
+      "right_length": 750,
+      "short": 250,
+      "stops": 0,
+      "success": 0.484,
+      "total": 1000
+     }
+    },
+    "held": {
+     "exact_and_correct": 6923,
+     "exact_set": 7192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 6923,
+     "payoff": 0.795166015625,
+     "readings": 2.8369140625,
+     "right_length": 7942,
+     "short": 250,
+     "stops": 0,
+     "success": 0.93701171875,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 5
+ },
+ {
+  "layout": 5100,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4108,
+      "exact_set": 4108,
+      "first": 4108,
+      "long": 0,
+      "ordered": 4108,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4108,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4108
+     },
+     "3": {
+      "exact_and_correct": 2062,
+      "exact_set": 2062,
+      "first": 2062,
+      "long": 0,
+      "ordered": 2062,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2062,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2062
+     },
+     "4": {
+      "exact_and_correct": 1022,
+      "exact_set": 1022,
+      "first": 1022,
+      "long": 0,
+      "ordered": 1022,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1022,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1022
+     },
+     "5": {
+      "exact_and_correct": 635,
+      "exact_set": 635,
+      "first": 1000,
+      "long": 365,
+      "ordered": 635,
+      "payoff": 0.62195,
+      "readings": 5.621,
+      "right_length": 635,
+      "short": 0,
+      "stops": 0,
+      "success": 0.903,
+      "total": 1000
+     }
+    },
+    "held": {
+     "exact_and_correct": 7827,
+     "exact_set": 7827,
+     "first": 8192,
+     "long": 365,
+     "ordered": 7827,
+     "payoff": 0.840997314453125,
+     "readings": 2.9432373046875,
+     "right_length": 7827,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9881591796875,
+     "total": 8192
+    },
+    "losses": [
+     0.36700646651699254,
+     0.3659042870914223,
+     0.37189172000842674
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4108,
+      "exact_set": 4108,
+      "first": 4108,
+      "long": 0,
+      "ordered": 4108,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4108,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4108
+     },
+     "3": {
+      "exact_and_correct": 2062,
+      "exact_set": 2062,
+      "first": 2062,
+      "long": 0,
+      "ordered": 2062,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2062,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2062
+     },
+     "4": {
+      "exact_and_correct": 1022,
+      "exact_set": 1022,
+      "first": 1022,
+      "long": 0,
+      "ordered": 1022,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1022,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1022
+     },
+     "5": {
+      "exact_and_correct": 57,
+      "exact_set": 471,
+      "first": 1000,
+      "long": 382,
+      "ordered": 57,
+      "payoff": 0.44484999999999997,
+      "readings": 5.623,
+      "right_length": 618,
+      "short": 0,
+      "stops": 0,
+      "success": 0.726,
+      "total": 1000
+     }
+    },
+    "held": {
+     "exact_and_correct": 7249,
+     "exact_set": 7663,
+     "first": 8192,
+     "long": 382,
+     "ordered": 7249,
+     "payoff": 0.819378662109375,
+     "readings": 2.9434814453125,
+     "right_length": 7810,
+     "short": 0,
+     "stops": 0,
+     "success": 0.966552734375,
+     "total": 8192
+    },
+    "losses": [
+     0.41778493005820827,
+     0.7733416757756619,
+     0.48313718235414616
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4108,
+      "exact_set": 4108,
+      "first": 4108,
+      "long": 0,
+      "ordered": 4108,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4108,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4108
+     },
+     "3": {
+      "exact_and_correct": 2062,
+      "exact_set": 2062,
+      "first": 2062,
+      "long": 0,
+      "ordered": 2062,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2062,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2062
+     },
+     "4": {
+      "exact_and_correct": 1022,
+      "exact_set": 1022,
+      "first": 1022,
+      "long": 0,
+      "ordered": 1022,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1022,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1022
+     },
+     "5": {
+      "exact_and_correct": 905,
+      "exact_set": 929,
+      "first": 1000,
+      "long": 0,
+      "ordered": 929,
+      "payoff": 0.687,
+      "readings": 5.0,
+      "right_length": 1000,
+      "short": 0,
+      "stops": 0,
+      "success": 0.937,
+      "total": 1000
+     }
+    },
+    "held": {
+     "exact_and_correct": 8097,
+     "exact_set": 8121,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8121,
+     "payoff": 0.84893798828125,
+     "readings": 2.867431640625,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9923095703125,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 6
+ },
+ {
+  "layout": 5100,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4108,
+      "exact_set": 4108,
+      "first": 4108,
+      "long": 0,
+      "ordered": 4108,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4108,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4108
+     },
+     "3": {
+      "exact_and_correct": 2062,
+      "exact_set": 2062,
+      "first": 2062,
+      "long": 0,
+      "ordered": 2062,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2062,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2062
+     },
+     "4": {
+      "exact_and_correct": 1022,
+      "exact_set": 1022,
+      "first": 1022,
+      "long": 0,
+      "ordered": 1022,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1022,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1022
+     },
+     "5": {
+      "exact_and_correct": 1000,
+      "exact_set": 1000,
+      "first": 1000,
+      "long": 0,
+      "ordered": 1000,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1000,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1000
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.85662841796875,
+     "readings": 2.867431640625,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": [
+     4.5844335221340355e-05,
+     5.3390513555239853e-05,
+     3.865698893606165e-05
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4108,
+      "exact_set": 4108,
+      "first": 4108,
+      "long": 0,
+      "ordered": 4108,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4108,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4108
+     },
+     "3": {
+      "exact_and_correct": 2062,
+      "exact_set": 2062,
+      "first": 2062,
+      "long": 0,
+      "ordered": 2062,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2062,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2062
+     },
+     "4": {
+      "exact_and_correct": 1022,
+      "exact_set": 1022,
+      "first": 1022,
+      "long": 0,
+      "ordered": 1022,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1022,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1022
+     },
+     "5": {
+      "exact_and_correct": 1000,
+      "exact_set": 1000,
+      "first": 1000,
+      "long": 0,
+      "ordered": 1000,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1000,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1000
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.85662841796875,
+     "readings": 2.867431640625,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": [
+     0.00014548037976924459,
+     0.062176977427350864,
+     0.06350243385227855
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4108,
+      "exact_set": 4108,
+      "first": 4108,
+      "long": 0,
+      "ordered": 4108,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4108,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4108
+     },
+     "3": {
+      "exact_and_correct": 2062,
+      "exact_set": 2062,
+      "first": 2062,
+      "long": 0,
+      "ordered": 2062,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2062,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2062
+     },
+     "4": {
+      "exact_and_correct": 1022,
+      "exact_set": 1022,
+      "first": 1022,
+      "long": 0,
+      "ordered": 1022,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1022,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1022
+     },
+     "5": {
+      "exact_and_correct": 1000,
+      "exact_set": 1000,
+      "first": 1000,
+      "long": 0,
+      "ordered": 1000,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1000,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1000
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.85662841796875,
+     "readings": 2.867431640625,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 7
+ },
+ {
+  "layout": 5101,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 2575,
+      "exact_set": 2575,
+      "first": 4103,
+      "long": 1528,
+      "ordered": 2575,
+      "payoff": 0.7931635388739946,
+      "readings": 3.1715817694369974,
+      "right_length": 2575,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9517426273458445,
+      "total": 4103
+     },
+     "3": {
+      "exact_and_correct": 650,
+      "exact_set": 650,
+      "first": 2047,
+      "long": 1397,
+      "ordered": 650,
+      "payoff": 0.637762579384465,
+      "readings": 4.978016609672692,
+      "right_length": 650,
+      "short": 0,
+      "stops": 0,
+      "success": 0.8866634098680997,
+      "total": 2047
+     },
+     "4": {
+      "exact_and_correct": 98,
+      "exact_set": 98,
+      "first": 1025,
+      "long": 927,
+      "ordered": 98,
+      "payoff": 0.49029268292682926,
+      "readings": 6.135609756097561,
+      "right_length": 98,
+      "short": 0,
+      "stops": 0,
+      "success": 0.7970731707317074,
+      "total": 1025
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1017,
+      "long": 1014,
+      "ordered": 0,
+      "payoff": 0.25899705014749264,
+      "readings": 6.599803343166175,
+      "right_length": 3,
+      "short": 0,
+      "stops": 0,
+      "success": 0.5889872173058014,
+      "total": 1017
+     }
+    },
+    "held": {
+     "exact_and_correct": 3323,
+     "exact_set": 3323,
+     "first": 8192,
+     "long": 4866,
+     "ordered": 3323,
+     "payoff": 0.6501220703125,
+     "readings": 4.41943359375,
+     "right_length": 3326,
+     "short": 0,
+     "stops": 0,
+     "success": 0.87109375,
+     "total": 8192
+    },
+    "losses": [
+     0.6048334382024096,
+     0.6087481056067359,
+     0.6180598212434478
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4103,
+      "exact_set": 4103,
+      "first": 4103,
+      "long": 0,
+      "ordered": 4103,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4103,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4103
+     },
+     "3": {
+      "exact_and_correct": 639,
+      "exact_set": 639,
+      "first": 2047,
+      "long": 1408,
+      "ordered": 639,
+      "payoff": 0.7303859306301905,
+      "readings": 4.385930630190523,
+      "right_length": 639,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9496824621397166,
+      "total": 2047
+     },
+     "4": {
+      "exact_and_correct": 612,
+      "exact_set": 832,
+      "first": 1025,
+      "long": 193,
+      "ordered": 612,
+      "payoff": 0.7472682926829268,
+      "readings": 4.35219512195122,
+      "right_length": 832,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9648780487804878,
+      "total": 1025
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1017,
+      "long": 1017,
+      "ordered": 0,
+      "payoff": 0.1527531956735496,
+      "readings": 6.6597836774827925,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.4857423795476893,
+      "total": 1017
+     }
+    },
+    "held": {
+     "exact_and_correct": 5354,
+     "exact_set": 5574,
+     "first": 8192,
+     "long": 2618,
+     "ordered": 5354,
+     "payoff": 0.74573974609375,
+     "readings": 3.468994140625,
+     "right_length": 5574,
+     "short": 0,
+     "stops": 0,
+     "success": 0.919189453125,
+     "total": 8192
+    },
+    "losses": [
+     0.6616884529156417,
+     0.6633231238621659,
+     0.652698122898494
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4103,
+      "exact_set": 4103,
+      "first": 4103,
+      "long": 0,
+      "ordered": 4103,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4103,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4103
+     },
+     "3": {
+      "exact_and_correct": 2047,
+      "exact_set": 2047,
+      "first": 2047,
+      "long": 0,
+      "ordered": 2047,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2047,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2047
+     },
+     "4": {
+      "exact_and_correct": 764,
+      "exact_set": 1025,
+      "first": 1025,
+      "long": 0,
+      "ordered": 764,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1025,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1025
+     },
+     "5": {
+      "exact_and_correct": 47,
+      "exact_set": 164,
+      "first": 1017,
+      "long": 0,
+      "ordered": 55,
+      "payoff": 0.29621435594886913,
+      "readings": 4.577187807276303,
+      "right_length": 587,
+      "short": 430,
+      "stops": 0,
+      "success": 0.5250737463126843,
+      "total": 1017
+     }
+    },
+    "held": {
+     "exact_and_correct": 6961,
+     "exact_set": 7339,
+     "first": 8192,
+     "long": 0,
+     "ordered": 6969,
+     "payoff": 0.80003662109375,
+     "readings": 2.820068359375,
+     "right_length": 7762,
+     "short": 430,
+     "stops": 0,
+     "success": 0.9410400390625,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 5
+ },
+ {
+  "layout": 5101,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4103,
+      "exact_set": 4103,
+      "first": 4103,
+      "long": 0,
+      "ordered": 4103,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4103,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4103
+     },
+     "3": {
+      "exact_and_correct": 2047,
+      "exact_set": 2047,
+      "first": 2047,
+      "long": 0,
+      "ordered": 2047,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2047,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2047
+     },
+     "4": {
+      "exact_and_correct": 695,
+      "exact_set": 695,
+      "first": 1025,
+      "long": 330,
+      "ordered": 695,
+      "payoff": 0.7084878048780487,
+      "readings": 4.718048780487805,
+      "right_length": 695,
+      "short": 0,
+      "stops": 0,
+      "success": 0.944390243902439,
+      "total": 1025
+     },
+     "5": {
+      "exact_and_correct": 873,
+      "exact_set": 873,
+      "first": 1017,
+      "long": 144,
+      "ordered": 873,
+      "payoff": 0.7107177974434611,
+      "readings": 5.235004916420846,
+      "right_length": 873,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9724680432645034,
+      "total": 1017
+     }
+    },
+    "held": {
+     "exact_and_correct": 7718,
+     "exact_set": 7718,
+     "first": 8192,
+     "long": 474,
+     "ordered": 7718,
+     "payoff": 0.840045166015625,
+     "readings": 2.9915771484375,
+     "right_length": 7718,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9896240234375,
+     "total": 8192
+    },
+    "losses": [
+     0.3586420122790869,
+     0.3716607871838828,
+     0.36208852174661554
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4103,
+      "exact_set": 4103,
+      "first": 4103,
+      "long": 0,
+      "ordered": 4103,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4103,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4103
+     },
+     "3": {
+      "exact_and_correct": 2047,
+      "exact_set": 2047,
+      "first": 2047,
+      "long": 0,
+      "ordered": 2047,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2047,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2047
+     },
+     "4": {
+      "exact_and_correct": 503,
+      "exact_set": 1025,
+      "first": 1025,
+      "long": 0,
+      "ordered": 503,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1025,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1025
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1017,
+      "long": 1017,
+      "ordered": 0,
+      "payoff": 0.12620452310717795,
+      "readings": 6.994100294985251,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.4759095378564405,
+      "total": 1017
+     }
+    },
+    "held": {
+     "exact_and_correct": 6653,
+     "exact_set": 7175,
+     "first": 8192,
+     "long": 1017,
+     "ordered": 6653,
+     "payoff": 0.7789306640625,
+     "readings": 3.1201171875,
+     "right_length": 7175,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9349365234375,
+     "total": 8192
+    },
+    "losses": [
+     0.4525635284072126,
+     0.4737758487663255,
+     0.43008883306630746
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4103,
+      "exact_set": 4103,
+      "first": 4103,
+      "long": 0,
+      "ordered": 4103,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4103,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4103
+     },
+     "3": {
+      "exact_and_correct": 2047,
+      "exact_set": 2047,
+      "first": 2047,
+      "long": 0,
+      "ordered": 2047,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2047,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2047
+     },
+     "4": {
+      "exact_and_correct": 1025,
+      "exact_set": 1025,
+      "first": 1025,
+      "long": 0,
+      "ordered": 1025,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1025,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1025
+     },
+     "5": {
+      "exact_and_correct": 974,
+      "exact_set": 1017,
+      "first": 1017,
+      "long": 0,
+      "ordered": 1017,
+      "payoff": 0.7077187807276303,
+      "readings": 5.0,
+      "right_length": 1017,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9577187807276303,
+      "total": 1017
+     }
+    },
+    "held": {
+     "exact_and_correct": 8149,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.851123046875,
+     "readings": 2.87255859375,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9947509765625,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 6
+ },
+ {
+  "layout": 5101,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4103,
+      "exact_set": 4103,
+      "first": 4103,
+      "long": 0,
+      "ordered": 4103,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4103,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4103
+     },
+     "3": {
+      "exact_and_correct": 2047,
+      "exact_set": 2047,
+      "first": 2047,
+      "long": 0,
+      "ordered": 2047,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2047,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2047
+     },
+     "4": {
+      "exact_and_correct": 1025,
+      "exact_set": 1025,
+      "first": 1025,
+      "long": 0,
+      "ordered": 1025,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1025,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1025
+     },
+     "5": {
+      "exact_and_correct": 1017,
+      "exact_set": 1017,
+      "first": 1017,
+      "long": 0,
+      "ordered": 1017,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1017,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1017
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.8563720703125,
+     "readings": 2.87255859375,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": [
+     6.564373554289285e-05,
+     7.118619437031188e-05,
+     7.145644106173466e-05
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4103,
+      "exact_set": 4103,
+      "first": 4103,
+      "long": 0,
+      "ordered": 4103,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4103,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4103
+     },
+     "3": {
+      "exact_and_correct": 2047,
+      "exact_set": 2047,
+      "first": 2047,
+      "long": 0,
+      "ordered": 2047,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2047,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2047
+     },
+     "4": {
+      "exact_and_correct": 1025,
+      "exact_set": 1025,
+      "first": 1025,
+      "long": 0,
+      "ordered": 1025,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1025,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1025
+     },
+     "5": {
+      "exact_and_correct": 246,
+      "exact_set": 514,
+      "first": 1017,
+      "long": 503,
+      "ordered": 246,
+      "payoff": 0.43220255653883977,
+      "readings": 5.947885939036381,
+      "right_length": 514,
+      "short": 0,
+      "stops": 0,
+      "success": 0.7295968534906588,
+      "total": 1017
+     }
+    },
+    "held": {
+     "exact_and_correct": 7421,
+     "exact_set": 7689,
+     "first": 8192,
+     "long": 503,
+     "ordered": 7421,
+     "payoff": 0.8169189453125,
+     "readings": 2.990234375,
+     "right_length": 7689,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9664306640625,
+     "total": 8192
+    },
+    "losses": [
+     0.06215666554877103,
+     0.12474073865205529,
+     0.12574747735278452
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4103,
+      "exact_set": 4103,
+      "first": 4103,
+      "long": 0,
+      "ordered": 4103,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4103,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4103
+     },
+     "3": {
+      "exact_and_correct": 2047,
+      "exact_set": 2047,
+      "first": 2047,
+      "long": 0,
+      "ordered": 2047,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2047,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2047
+     },
+     "4": {
+      "exact_and_correct": 1025,
+      "exact_set": 1025,
+      "first": 1025,
+      "long": 0,
+      "ordered": 1025,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1025,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1025
+     },
+     "5": {
+      "exact_and_correct": 1017,
+      "exact_set": 1017,
+      "first": 1017,
+      "long": 0,
+      "ordered": 1017,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1017,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1017
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.8563720703125,
+     "readings": 2.87255859375,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 7
+ },
+ {
+  "layout": 5102,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 1543,
+      "exact_set": 1543,
+      "first": 4158,
+      "long": 2615,
+      "ordered": 1543,
+      "payoff": 0.7435425685425686,
+      "readings": 3.868927368927369,
+      "right_length": 1543,
+      "short": 0,
+      "stops": 0,
+      "success": 0.936988936988937,
+      "total": 4158
+     },
+     "3": {
+      "exact_and_correct": 259,
+      "exact_set": 259,
+      "first": 2045,
+      "long": 1786,
+      "ordered": 259,
+      "payoff": 0.555403422982885,
+      "readings": 5.752567237163814,
+      "right_length": 259,
+      "short": 0,
+      "stops": 0,
+      "success": 0.8430317848410758,
+      "total": 2045
+     },
+     "4": {
+      "exact_and_correct": 126,
+      "exact_set": 126,
+      "first": 994,
+      "long": 868,
+      "ordered": 126,
+      "payoff": 0.5081488933601609,
+      "readings": 6.054325955734407,
+      "right_length": 126,
+      "short": 0,
+      "stops": 0,
+      "success": 0.8108651911468813,
+      "total": 994
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 995,
+      "long": 995,
+      "ordered": 0,
+      "payoff": 0.20633165829145722,
+      "readings": 6.787939698492463,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.5457286432160804,
+      "total": 995
+     }
+    },
+    "held": {
+     "exact_and_correct": 1928,
+     "exact_set": 1928,
+     "first": 8192,
+     "long": 6264,
+     "ordered": 1928,
+     "payoff": 0.602764892578125,
+     "readings": 4.9588623046875,
+     "right_length": 1928,
+     "short": 0,
+     "stops": 0,
+     "success": 0.8507080078125,
+     "total": 8192
+    },
+    "losses": [
+     0.6226712999237392,
+     0.617006165246844,
+     0.6165074532577823
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4158,
+      "exact_set": 4158,
+      "first": 4158,
+      "long": 0,
+      "ordered": 4158,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4158,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4158
+     },
+     "3": {
+      "exact_and_correct": 1910,
+      "exact_set": 1910,
+      "first": 2045,
+      "long": 135,
+      "ordered": 1910,
+      "payoff": 0.838997555012225,
+      "readings": 3.122249388753056,
+      "right_length": 1910,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9951100244498777,
+      "total": 2045
+     },
+     "4": {
+      "exact_and_correct": 644,
+      "exact_set": 906,
+      "first": 994,
+      "long": 88,
+      "ordered": 644,
+      "payoff": 0.7842052313883299,
+      "readings": 4.154929577464789,
+      "right_length": 906,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9919517102615694,
+      "total": 994
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 995,
+      "long": 825,
+      "ordered": 0,
+      "payoff": 0.16472361809045227,
+      "readings": 6.514572864321608,
+      "right_length": 142,
+      "short": 28,
+      "stops": 0,
+      "success": 0.4904522613065327,
+      "total": 995
+     }
+    },
+    "held": {
+     "exact_and_correct": 6712,
+     "exact_set": 6974,
+     "first": 8192,
+     "long": 1048,
+     "ordered": 6712,
+     "payoff": 0.781414794921875,
+     "readings": 3.0899658203125,
+     "right_length": 7116,
+     "short": 28,
+     "stops": 0,
+     "success": 0.9359130859375,
+     "total": 8192
+    },
+    "losses": [
+     0.6625889885958123,
+     0.6806060822518243,
+     0.6627300946101132
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4158,
+      "exact_set": 4158,
+      "first": 4158,
+      "long": 0,
+      "ordered": 4158,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4158,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4158
+     },
+     "3": {
+      "exact_and_correct": 2045,
+      "exact_set": 2045,
+      "first": 2045,
+      "long": 0,
+      "ordered": 2045,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2045,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2045
+     },
+     "4": {
+      "exact_and_correct": 504,
+      "exact_set": 994,
+      "first": 994,
+      "long": 0,
+      "ordered": 504,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 994,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 994
+     },
+     "5": {
+      "exact_and_correct": 37,
+      "exact_set": 59,
+      "first": 995,
+      "long": 0,
+      "ordered": 59,
+      "payoff": 0.2632663316582915,
+      "readings": 4.704522613065326,
+      "right_length": 701,
+      "short": 294,
+      "stops": 0,
+      "success": 0.4984924623115578,
+      "total": 995
+     }
+    },
+    "held": {
+     "exact_and_correct": 6744,
+     "exact_set": 7256,
+     "first": 8192,
+     "long": 0,
+     "ordered": 6766,
+     "payoff": 0.798046875,
+     "readings": 2.82080078125,
+     "right_length": 7898,
+     "short": 294,
+     "stops": 0,
+     "success": 0.9390869140625,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 5
+ },
+ {
+  "layout": 5102,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4158,
+      "exact_set": 4158,
+      "first": 4158,
+      "long": 0,
+      "ordered": 4158,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4158,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4158
+     },
+     "3": {
+      "exact_and_correct": 1784,
+      "exact_set": 1784,
+      "first": 2045,
+      "long": 261,
+      "ordered": 1784,
+      "payoff": 0.8243276283618582,
+      "readings": 3.259168704156479,
+      "right_length": 1784,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9872860635696822,
+      "total": 2045
+     },
+     "4": {
+      "exact_and_correct": 962,
+      "exact_set": 962,
+      "first": 994,
+      "long": 32,
+      "ordered": 962,
+      "payoff": 0.7941649899396379,
+      "readings": 4.056338028169014,
+      "right_length": 962,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9969818913480886,
+      "total": 994
+     },
+     "5": {
+      "exact_and_correct": 921,
+      "exact_set": 921,
+      "first": 995,
+      "long": 74,
+      "ordered": 921,
+      "payoff": 0.727889447236181,
+      "readings": 5.1206030150753765,
+      "right_length": 921,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9839195979899498,
+      "total": 995
+     }
+    },
+    "held": {
+     "exact_and_correct": 7825,
+     "exact_set": 7825,
+     "first": 8192,
+     "long": 367,
+     "ordered": 7825,
+     "payoff": 0.84736328125,
+     "readings": 2.94287109375,
+     "right_length": 7825,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9945068359375,
+     "total": 8192
+    },
+    "losses": [
+     0.3795534726234835,
+     0.3813613311779256,
+     0.3764709313534478
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4158,
+      "exact_set": 4158,
+      "first": 4158,
+      "long": 0,
+      "ordered": 4158,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4158,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4158
+     },
+     "3": {
+      "exact_and_correct": 2045,
+      "exact_set": 2045,
+      "first": 2045,
+      "long": 0,
+      "ordered": 2045,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2045,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2045
+     },
+     "4": {
+      "exact_and_correct": 994,
+      "exact_set": 994,
+      "first": 994,
+      "long": 0,
+      "ordered": 994,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 994,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 994
+     },
+     "5": {
+      "exact_and_correct": 504,
+      "exact_set": 513,
+      "first": 995,
+      "long": 482,
+      "ordered": 513,
+      "payoff": 0.45407035175879396,
+      "readings": 5.933668341708542,
+      "right_length": 513,
+      "short": 0,
+      "stops": 0,
+      "success": 0.7507537688442211,
+      "total": 995
+     }
+    },
+    "held": {
+     "exact_and_correct": 7701,
+     "exact_set": 7710,
+     "first": 8192,
+     "long": 482,
+     "ordered": 7710,
+     "payoff": 0.821221923828125,
+     "readings": 2.9700927734375,
+     "right_length": 7710,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9697265625,
+     "total": 8192
+    },
+    "losses": [
+     0.4225249264223273,
+     0.4436773350984463,
+     0.4719451502291132
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4158,
+      "exact_set": 4158,
+      "first": 4158,
+      "long": 0,
+      "ordered": 4158,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4158,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4158
+     },
+     "3": {
+      "exact_and_correct": 2045,
+      "exact_set": 2045,
+      "first": 2045,
+      "long": 0,
+      "ordered": 2045,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2045,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2045
+     },
+     "4": {
+      "exact_and_correct": 994,
+      "exact_set": 994,
+      "first": 994,
+      "long": 0,
+      "ordered": 994,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 994,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 994
+     },
+     "5": {
+      "exact_and_correct": 831,
+      "exact_set": 877,
+      "first": 995,
+      "long": 0,
+      "ordered": 877,
+      "payoff": 0.6384422110552764,
+      "readings": 5.0,
+      "right_length": 995,
+      "short": 0,
+      "stops": 0,
+      "success": 0.8884422110552764,
+      "total": 995
+     }
+    },
+    "held": {
+     "exact_and_correct": 8028,
+     "exact_set": 8074,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8074,
+     "payoff": 0.84361572265625,
+     "readings": 2.856689453125,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9864501953125,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 6
+ },
+ {
+  "layout": 5102,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4158,
+      "exact_set": 4158,
+      "first": 4158,
+      "long": 0,
+      "ordered": 4158,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4158,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4158
+     },
+     "3": {
+      "exact_and_correct": 2045,
+      "exact_set": 2045,
+      "first": 2045,
+      "long": 0,
+      "ordered": 2045,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2045,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2045
+     },
+     "4": {
+      "exact_and_correct": 994,
+      "exact_set": 994,
+      "first": 994,
+      "long": 0,
+      "ordered": 994,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 994,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 994
+     },
+     "5": {
+      "exact_and_correct": 995,
+      "exact_set": 995,
+      "first": 995,
+      "long": 0,
+      "ordered": 995,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 995,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 995
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.85716552734375,
+     "readings": 2.856689453125,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": [
+     0.00017664430913242127,
+     0.0002776140063285746,
+     8.023613629969176e-05
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4158,
+      "exact_set": 4158,
+      "first": 4158,
+      "long": 0,
+      "ordered": 4158,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4158,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4158
+     },
+     "3": {
+      "exact_and_correct": 2045,
+      "exact_set": 2045,
+      "first": 2045,
+      "long": 0,
+      "ordered": 2045,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2045,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2045
+     },
+     "4": {
+      "exact_and_correct": 994,
+      "exact_set": 994,
+      "first": 994,
+      "long": 0,
+      "ordered": 994,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 994,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 994
+     },
+     "5": {
+      "exact_and_correct": 171,
+      "exact_set": 491,
+      "first": 995,
+      "long": 504,
+      "ordered": 171,
+      "payoff": 0.4060301507537688,
+      "readings": 5.989949748743719,
+      "right_length": 491,
+      "short": 0,
+      "stops": 0,
+      "success": 0.7055276381909548,
+      "total": 995
+     }
+    },
+    "held": {
+     "exact_and_correct": 7368,
+     "exact_set": 7688,
+     "first": 8192,
+     "long": 504,
+     "ordered": 7368,
+     "payoff": 0.815386962890625,
+     "readings": 2.9769287109375,
+     "right_length": 7688,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9642333984375,
+     "total": 8192
+    },
+    "losses": [
+     0.24488306232225893,
+     0.06407533001357894,
+     0.0612504498630568
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4158,
+      "exact_set": 4158,
+      "first": 4158,
+      "long": 0,
+      "ordered": 4158,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4158,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4158
+     },
+     "3": {
+      "exact_and_correct": 2045,
+      "exact_set": 2045,
+      "first": 2045,
+      "long": 0,
+      "ordered": 2045,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2045,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2045
+     },
+     "4": {
+      "exact_and_correct": 994,
+      "exact_set": 994,
+      "first": 994,
+      "long": 0,
+      "ordered": 994,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 994,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 994
+     },
+     "5": {
+      "exact_and_correct": 995,
+      "exact_set": 995,
+      "first": 995,
+      "long": 0,
+      "ordered": 995,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 995,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 995
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.85716552734375,
+     "readings": 2.856689453125,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 7
+ },
+ {
+  "layout": 5103,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 499,
+      "exact_set": 499,
+      "first": 4061,
+      "long": 3562,
+      "ordered": 499,
+      "payoff": 0.6614380694410243,
+      "readings": 4.835754740211771,
+      "right_length": 499,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9032258064516129,
+      "total": 4061
+     },
+     "3": {
+      "exact_and_correct": 123,
+      "exact_set": 257,
+      "first": 2087,
+      "long": 1830,
+      "ordered": 123,
+      "payoff": 0.5858648778150455,
+      "readings": 5.417345471969334,
+      "right_length": 257,
+      "short": 0,
+      "stops": 0,
+      "success": 0.8567321514135122,
+      "total": 2087
+     },
+     "4": {
+      "exact_and_correct": 87,
+      "exact_set": 87,
+      "first": 1010,
+      "long": 923,
+      "ordered": 87,
+      "payoff": 0.425990099009901,
+      "readings": 6.311881188118812,
+      "right_length": 87,
+      "short": 0,
+      "stops": 0,
+      "success": 0.7415841584158416,
+      "total": 1010
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1034,
+      "long": 1034,
+      "ordered": 0,
+      "payoff": 0.16639264990328823,
+      "readings": 6.768858800773694,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.504835589941973,
+      "total": 1034
+     }
+    },
+    "held": {
+     "exact_and_correct": 709,
+     "exact_set": 843,
+     "first": 8192,
+     "long": 7349,
+     "ordered": 709,
+     "payoff": 0.55067138671875,
+     "readings": 5.409912109375,
+     "right_length": 843,
+     "short": 0,
+     "stops": 0,
+     "success": 0.8211669921875,
+     "total": 8192
+    },
+    "losses": [
+     0.6190366020883853,
+     0.6239250585855198,
+     0.6152954270564321
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4061,
+      "exact_set": 4061,
+      "first": 4061,
+      "long": 0,
+      "ordered": 4061,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4061,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4061
+     },
+     "3": {
+      "exact_and_correct": 0,
+      "exact_set": 1275,
+      "first": 2087,
+      "long": 812,
+      "ordered": 0,
+      "payoff": 0.7732630570196455,
+      "readings": 3.8447532343076185,
+      "right_length": 1275,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9655007187350264,
+      "total": 2087
+     },
+     "4": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1010,
+      "long": 1010,
+      "ordered": 0,
+      "payoff": 0.5991584158415841,
+      "readings": 5.799009900990099,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.8891089108910891,
+      "total": 1010
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1034,
+      "long": 1034,
+      "ordered": 0,
+      "payoff": 0.15918762088974853,
+      "readings": 6.932301740812379,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.5058027079303675,
+      "total": 1034
+     }
+    },
+    "held": {
+     "exact_and_correct": 4061,
+     "exact_set": 5336,
+     "first": 8192,
+     "long": 2856,
+     "ordered": 4061,
+     "payoff": 0.737115478515625,
+     "readings": 3.5609130859375,
+     "right_length": 5336,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9151611328125,
+     "total": 8192
+    },
+    "losses": [
+     0.6767699069904862,
+     0.7437886056948078,
+     0.6677490942397667
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4061,
+      "exact_set": 4061,
+      "first": 4061,
+      "long": 0,
+      "ordered": 4061,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4061,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4061
+     },
+     "3": {
+      "exact_and_correct": 2087,
+      "exact_set": 2087,
+      "first": 2087,
+      "long": 0,
+      "ordered": 2087,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2087,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2087
+     },
+     "4": {
+      "exact_and_correct": 726,
+      "exact_set": 1010,
+      "first": 1010,
+      "long": 0,
+      "ordered": 764,
+      "payoff": 0.7623762376237624,
+      "readings": 4.0,
+      "right_length": 1010,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9623762376237623,
+      "total": 1010
+     },
+     "5": {
+      "exact_and_correct": 29,
+      "exact_set": 37,
+      "first": 1034,
+      "long": 0,
+      "ordered": 37,
+      "payoff": 0.2559961315280464,
+      "readings": 4.5899419729206965,
+      "right_length": 610,
+      "short": 424,
+      "stops": 0,
+      "success": 0.48549323017408125,
+      "total": 1034
+     }
+    },
+    "held": {
+     "exact_and_correct": 6903,
+     "exact_set": 7195,
+     "first": 8192,
+     "long": 0,
+     "ordered": 6949,
+     "payoff": 0.789007568359375,
+     "readings": 2.8282470703125,
+     "right_length": 7768,
+     "short": 424,
+     "stops": 0,
+     "success": 0.930419921875,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 5
+ },
+ {
+  "layout": 5103,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4061,
+      "exact_set": 4061,
+      "first": 4061,
+      "long": 0,
+      "ordered": 4061,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4061,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4061
+     },
+     "3": {
+      "exact_and_correct": 2087,
+      "exact_set": 2087,
+      "first": 2087,
+      "long": 0,
+      "ordered": 2087,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2087,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2087
+     },
+     "4": {
+      "exact_and_correct": 830,
+      "exact_set": 830,
+      "first": 1010,
+      "long": 180,
+      "ordered": 830,
+      "payoff": 0.7521782178217822,
+      "readings": 4.342574257425743,
+      "right_length": 830,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9693069306930693,
+      "total": 1010
+     },
+     "5": {
+      "exact_and_correct": 860,
+      "exact_set": 860,
+      "first": 1034,
+      "long": 174,
+      "ordered": 860,
+      "payoff": 0.7029497098646034,
+      "readings": 5.264023210831722,
+      "right_length": 860,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9661508704061895,
+      "total": 1034
+     }
+    },
+    "held": {
+     "exact_and_correct": 7838,
+     "exact_set": 7838,
+     "first": 8192,
+     "long": 354,
+     "ordered": 7838,
+     "payoff": 0.8441650390625,
+     "readings": 2.95556640625,
+     "right_length": 7838,
+     "short": 0,
+     "stops": 0,
+     "success": 0.991943359375,
+     "total": 8192
+    },
+    "losses": [
+     0.38009252609072586,
+     0.38607744645118963,
+     0.38470073730972204
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4061,
+      "exact_set": 4061,
+      "first": 4061,
+      "long": 0,
+      "ordered": 4061,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4061,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4061
+     },
+     "3": {
+      "exact_and_correct": 2087,
+      "exact_set": 2087,
+      "first": 2087,
+      "long": 0,
+      "ordered": 2087,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2087,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2087
+     },
+     "4": {
+      "exact_and_correct": 1010,
+      "exact_set": 1010,
+      "first": 1010,
+      "long": 0,
+      "ordered": 1010,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1010,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1010
+     },
+     "5": {
+      "exact_and_correct": 792,
+      "exact_set": 792,
+      "first": 1034,
+      "long": 242,
+      "ordered": 792,
+      "payoff": 0.6955029013539651,
+      "readings": 5.412959381044487,
+      "right_length": 792,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9661508704061895,
+      "total": 1034
+     }
+    },
+    "held": {
+     "exact_and_correct": 7950,
+     "exact_set": 7950,
+     "first": 8192,
+     "long": 242,
+     "ordered": 7950,
+     "payoff": 0.84912109375,
+     "readings": 2.93212890625,
+     "right_length": 7950,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9957275390625,
+     "total": 8192
+    },
+    "losses": [
+     0.42561041409918965,
+     0.6275862498731809,
+     0.44866641266625185
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4061,
+      "exact_set": 4061,
+      "first": 4061,
+      "long": 0,
+      "ordered": 4061,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4061,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4061
+     },
+     "3": {
+      "exact_and_correct": 2087,
+      "exact_set": 2087,
+      "first": 2087,
+      "long": 0,
+      "ordered": 2087,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2087,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2087
+     },
+     "4": {
+      "exact_and_correct": 1010,
+      "exact_set": 1010,
+      "first": 1010,
+      "long": 0,
+      "ordered": 1010,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1010,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1010
+     },
+     "5": {
+      "exact_and_correct": 910,
+      "exact_set": 930,
+      "first": 1034,
+      "long": 0,
+      "ordered": 930,
+      "payoff": 0.675531914893617,
+      "readings": 5.0,
+      "right_length": 1034,
+      "short": 0,
+      "stops": 0,
+      "success": 0.925531914893617,
+      "total": 1034
+     }
+    },
+    "held": {
+     "exact_and_correct": 8068,
+     "exact_set": 8088,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8088,
+     "payoff": 0.846600341796875,
+     "readings": 2.8800048828125,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9906005859375,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 6
+ },
+ {
+  "layout": 5103,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4061,
+      "exact_set": 4061,
+      "first": 4061,
+      "long": 0,
+      "ordered": 4061,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4061,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4061
+     },
+     "3": {
+      "exact_and_correct": 2087,
+      "exact_set": 2087,
+      "first": 2087,
+      "long": 0,
+      "ordered": 2087,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2087,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2087
+     },
+     "4": {
+      "exact_and_correct": 1010,
+      "exact_set": 1010,
+      "first": 1010,
+      "long": 0,
+      "ordered": 1010,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1010,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1010
+     },
+     "5": {
+      "exact_and_correct": 1034,
+      "exact_set": 1034,
+      "first": 1034,
+      "long": 0,
+      "ordered": 1034,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1034,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1034
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.855999755859375,
+     "readings": 2.8800048828125,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": [
+     5.7689064162944424e-05,
+     5.6002517761201734e-05,
+     0.0002182504859353644
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4061,
+      "exact_set": 4061,
+      "first": 4061,
+      "long": 0,
+      "ordered": 4061,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4061,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4061
+     },
+     "3": {
+      "exact_and_correct": 2087,
+      "exact_set": 2087,
+      "first": 2087,
+      "long": 0,
+      "ordered": 2087,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2087,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2087
+     },
+     "4": {
+      "exact_and_correct": 1010,
+      "exact_set": 1010,
+      "first": 1010,
+      "long": 0,
+      "ordered": 1010,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1010,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1010
+     },
+     "5": {
+      "exact_and_correct": 1034,
+      "exact_set": 1034,
+      "first": 1034,
+      "long": 0,
+      "ordered": 1034,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1034,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1034
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.855999755859375,
+     "readings": 2.8800048828125,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": [
+     1.8263521769310786e-05,
+     0.061860461739859596,
+     0.12254132341460428
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4061,
+      "exact_set": 4061,
+      "first": 4061,
+      "long": 0,
+      "ordered": 4061,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4061,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4061
+     },
+     "3": {
+      "exact_and_correct": 2087,
+      "exact_set": 2087,
+      "first": 2087,
+      "long": 0,
+      "ordered": 2087,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2087,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2087
+     },
+     "4": {
+      "exact_and_correct": 1010,
+      "exact_set": 1010,
+      "first": 1010,
+      "long": 0,
+      "ordered": 1010,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1010,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1010
+     },
+     "5": {
+      "exact_and_correct": 1034,
+      "exact_set": 1034,
+      "first": 1034,
+      "long": 0,
+      "ordered": 1034,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1034,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1034
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.855999755859375,
+     "readings": 2.8800048828125,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 7
+ },
+ {
+  "layout": 5104,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 2071,
+      "exact_set": 2071,
+      "first": 4123,
+      "long": 2052,
+      "ordered": 2071,
+      "payoff": 0.8006063545961678,
+      "readings": 3.2408440455978655,
+      "right_length": 2071,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9626485568760611,
+      "total": 4123
+     },
+     "3": {
+      "exact_and_correct": 0,
+      "exact_set": 366,
+      "first": 2018,
+      "long": 1652,
+      "ordered": 0,
+      "payoff": 0.6314420218037661,
+      "readings": 5.111496531219029,
+      "right_length": 366,
+      "short": 0,
+      "stops": 0,
+      "success": 0.8870168483647175,
+      "total": 2018
+     },
+     "4": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1016,
+      "long": 1016,
+      "ordered": 0,
+      "payoff": 0.50625,
+      "readings": 6.193897637795276,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.8159448818897638,
+      "total": 1016
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1035,
+      "long": 1035,
+      "ordered": 0,
+      "payoff": 0.13309178743961353,
+      "readings": 6.78743961352657,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.47246376811594204,
+      "total": 1035
+     }
+    },
+    "held": {
+     "exact_and_correct": 2071,
+     "exact_set": 2437,
+     "first": 8192,
+     "long": 5755,
+     "ordered": 2071,
+     "payoff": 0.638092041015625,
+     "readings": 4.5159912109375,
+     "right_length": 2437,
+     "short": 0,
+     "stops": 0,
+     "success": 0.8638916015625,
+     "total": 8192
+    },
+    "losses": [
+     0.6129734061517292,
+     0.6084775618898919,
+     0.6158402369792484
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 3591,
+      "exact_set": 3591,
+      "first": 4123,
+      "long": 532,
+      "ordered": 3591,
+      "payoff": 0.8823429541595925,
+      "readings": 2.260975018190638,
+      "right_length": 3591,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9953917050691244,
+      "total": 4123
+     },
+     "3": {
+      "exact_and_correct": 1658,
+      "exact_set": 1658,
+      "first": 2018,
+      "long": 360,
+      "ordered": 1658,
+      "payoff": 0.8183102081268582,
+      "readings": 3.3761149653121905,
+      "right_length": 1658,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9871159563924677,
+      "total": 2018
+     },
+     "4": {
+      "exact_and_correct": 797,
+      "exact_set": 797,
+      "first": 1016,
+      "long": 219,
+      "ordered": 797,
+      "payoff": 0.758218503937008,
+      "readings": 4.40255905511811,
+      "right_length": 797,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9783464566929134,
+      "total": 1016
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1035,
+      "long": 894,
+      "ordered": 0,
+      "payoff": 0.15826086956521734,
+      "readings": 6.535265700483092,
+      "right_length": 141,
+      "short": 0,
+      "stops": 0,
+      "success": 0.485024154589372,
+      "total": 1035
+     }
+    },
+    "held": {
+     "exact_and_correct": 6046,
+     "exact_set": 6046,
+     "first": 8192,
+     "long": 2005,
+     "ordered": 6046,
+     "payoff": 0.7596923828125,
+     "readings": 3.34130859375,
+     "right_length": 6187,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9267578125,
+     "total": 8192
+    },
+    "losses": [
+     0.6691523441938616,
+     0.6728148562101759,
+     0.6571644227222957
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4123,
+      "exact_set": 4123,
+      "first": 4123,
+      "long": 0,
+      "ordered": 4123,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4123,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4123
+     },
+     "3": {
+      "exact_and_correct": 2018,
+      "exact_set": 2018,
+      "first": 2018,
+      "long": 0,
+      "ordered": 2018,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2018,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2018
+     },
+     "4": {
+      "exact_and_correct": 760,
+      "exact_set": 942,
+      "first": 1016,
+      "long": 32,
+      "ordered": 760,
+      "payoff": 0.7600393700787401,
+      "readings": 4.031496062992126,
+      "right_length": 984,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9616141732283464,
+      "total": 1016
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1035,
+      "long": 0,
+      "ordered": 0,
+      "payoff": 0.2483091787439613,
+      "readings": 4.695652173913044,
+      "right_length": 720,
+      "short": 315,
+      "stops": 0,
+      "success": 0.4830917874396135,
+      "total": 1035
+     }
+    },
+    "held": {
+     "exact_and_correct": 6901,
+     "exact_set": 7083,
+     "first": 8192,
+     "long": 32,
+     "ordered": 6901,
+     "payoff": 0.78798828125,
+     "readings": 2.8388671875,
+     "right_length": 7845,
+     "short": 315,
+     "stops": 0,
+     "success": 0.929931640625,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 5
+ },
+ {
+  "layout": 5104,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4123,
+      "exact_set": 4123,
+      "first": 4123,
+      "long": 0,
+      "ordered": 4123,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4123,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4123
+     },
+     "3": {
+      "exact_and_correct": 1650,
+      "exact_set": 1650,
+      "first": 2018,
+      "long": 368,
+      "ordered": 1650,
+      "payoff": 0.820589692765114,
+      "readings": 3.3503468780971257,
+      "right_length": 1650,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9881070366699702,
+      "total": 2018
+     },
+     "4": {
+      "exact_and_correct": 897,
+      "exact_set": 897,
+      "first": 1016,
+      "long": 119,
+      "ordered": 897,
+      "payoff": 0.7700787401574803,
+      "readings": 4.224409448818897,
+      "right_length": 897,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9812992125984252,
+      "total": 1016
+     },
+     "5": {
+      "exact_and_correct": 970,
+      "exact_set": 970,
+      "first": 1035,
+      "long": 65,
+      "ordered": 970,
+      "payoff": 0.7306763285024155,
+      "readings": 5.096618357487923,
+      "right_length": 970,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9855072463768116,
+      "total": 1035
+     }
+    },
+    "held": {
+     "exact_and_correct": 7640,
+     "exact_set": 7640,
+     "first": 8192,
+     "long": 552,
+     "ordered": 7640,
+     "payoff": 0.84293212890625,
+     "readings": 2.999755859375,
+     "right_length": 7640,
+     "short": 0,
+     "stops": 0,
+     "success": 0.992919921875,
+     "total": 8192
+    },
+    "losses": [
+     0.3745000301670089,
+     0.3861865303223059,
+     0.36606276730691467
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4123,
+      "exact_set": 4123,
+      "first": 4123,
+      "long": 0,
+      "ordered": 4123,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4123,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4123
+     },
+     "3": {
+      "exact_and_correct": 2018,
+      "exact_set": 2018,
+      "first": 2018,
+      "long": 0,
+      "ordered": 2018,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2018,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2018
+     },
+     "4": {
+      "exact_and_correct": 1016,
+      "exact_set": 1016,
+      "first": 1016,
+      "long": 0,
+      "ordered": 1016,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1016,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1016
+     },
+     "5": {
+      "exact_and_correct": 57,
+      "exact_set": 505,
+      "first": 1035,
+      "long": 530,
+      "ordered": 57,
+      "payoff": 0.4570048309178744,
+      "readings": 5.932367149758454,
+      "right_length": 505,
+      "short": 0,
+      "stops": 0,
+      "success": 0.7536231884057971,
+      "total": 1035
+     }
+    },
+    "held": {
+     "exact_and_correct": 7214,
+     "exact_set": 7662,
+     "first": 8192,
+     "long": 530,
+     "ordered": 7214,
+     "payoff": 0.8193115234375,
+     "readings": 2.9912109375,
+     "right_length": 7662,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9688720703125,
+     "total": 8192
+    },
+    "losses": [
+     0.41850889961117943,
+     0.48613421425813186,
+     0.5776444868608106
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4123,
+      "exact_set": 4123,
+      "first": 4123,
+      "long": 0,
+      "ordered": 4123,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4123,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4123
+     },
+     "3": {
+      "exact_and_correct": 2018,
+      "exact_set": 2018,
+      "first": 2018,
+      "long": 0,
+      "ordered": 2018,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2018,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2018
+     },
+     "4": {
+      "exact_and_correct": 1016,
+      "exact_set": 1016,
+      "first": 1016,
+      "long": 0,
+      "ordered": 1016,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1016,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1016
+     },
+     "5": {
+      "exact_and_correct": 985,
+      "exact_set": 1035,
+      "first": 1035,
+      "long": 0,
+      "ordered": 1035,
+      "payoff": 0.7016908212560387,
+      "readings": 5.0,
+      "right_length": 1035,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9516908212560387,
+      "total": 1035
+     }
+    },
+    "held": {
+     "exact_and_correct": 8142,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.850225830078125,
+     "readings": 2.8734130859375,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 0.993896484375,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 6
+ },
+ {
+  "layout": 5104,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4123,
+      "exact_set": 4123,
+      "first": 4123,
+      "long": 0,
+      "ordered": 4123,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4123,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4123
+     },
+     "3": {
+      "exact_and_correct": 2018,
+      "exact_set": 2018,
+      "first": 2018,
+      "long": 0,
+      "ordered": 2018,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2018,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2018
+     },
+     "4": {
+      "exact_and_correct": 1016,
+      "exact_set": 1016,
+      "first": 1016,
+      "long": 0,
+      "ordered": 1016,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1016,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1016
+     },
+     "5": {
+      "exact_and_correct": 1035,
+      "exact_set": 1035,
+      "first": 1035,
+      "long": 0,
+      "ordered": 1035,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1035,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1035
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.856329345703125,
+     "readings": 2.8734130859375,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": [
+     0.00011184045395021386,
+     4.795305329521998e-05,
+     4.227863280511536e-05
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4123,
+      "exact_set": 4123,
+      "first": 4123,
+      "long": 0,
+      "ordered": 4123,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4123,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4123
+     },
+     "3": {
+      "exact_and_correct": 2018,
+      "exact_set": 2018,
+      "first": 2018,
+      "long": 0,
+      "ordered": 2018,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2018,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2018
+     },
+     "4": {
+      "exact_and_correct": 1016,
+      "exact_set": 1016,
+      "first": 1016,
+      "long": 0,
+      "ordered": 1016,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1016,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1016
+     },
+     "5": {
+      "exact_and_correct": 1035,
+      "exact_set": 1035,
+      "first": 1035,
+      "long": 0,
+      "ordered": 1035,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1035,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1035
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.856329345703125,
+     "readings": 2.8734130859375,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": [
+     3.086981638470905e-05,
+     0.059872990805515544,
+     0.00012694660794375714
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4123,
+      "exact_set": 4123,
+      "first": 4123,
+      "long": 0,
+      "ordered": 4123,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4123,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4123
+     },
+     "3": {
+      "exact_and_correct": 2018,
+      "exact_set": 2018,
+      "first": 2018,
+      "long": 0,
+      "ordered": 2018,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2018,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2018
+     },
+     "4": {
+      "exact_and_correct": 1016,
+      "exact_set": 1016,
+      "first": 1016,
+      "long": 0,
+      "ordered": 1016,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1016,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1016
+     },
+     "5": {
+      "exact_and_correct": 1035,
+      "exact_set": 1035,
+      "first": 1035,
+      "long": 0,
+      "ordered": 1035,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1035,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1035
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.856329345703125,
+     "readings": 2.8734130859375,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 7
+ },
+ {
+  "layout": 5105,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 0,
+      "long": 4103,
+      "ordered": 0,
+      "payoff": 0.6892273945893248,
+      "readings": 4.718986107726054,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9251766999756276,
+      "total": 4103
+     },
+     "3": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 0,
+      "long": 2035,
+      "ordered": 0,
+      "payoff": 0.45710073710073706,
+      "readings": 6.307616707616708,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.7724815724815725,
+      "total": 2035
+     },
+     "4": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 0,
+      "long": 1040,
+      "ordered": 0,
+      "payoff": 0.5276923076923077,
+      "readings": 6.234615384615385,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.8394230769230769,
+      "total": 1040
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 0,
+      "long": 1014,
+      "ordered": 0,
+      "payoff": 0.14289940828402364,
+      "readings": 6.846153846153846,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.48520710059171596,
+      "total": 1014
+     }
+    },
+    "held": {
+     "exact_and_correct": 0,
+     "exact_set": 0,
+     "first": 0,
+     "long": 8192,
+     "ordered": 0,
+     "payoff": 0.5434326171874999,
+     "readings": 5.5693359375,
+     "right_length": 0,
+     "short": 0,
+     "stops": 0,
+     "success": 0.8218994140625,
+     "total": 8192
+    },
+    "losses": [
+     0.6065631131317282,
+     0.6063816116419629,
+     0.6101413309594657
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 3580,
+      "exact_set": 3580,
+      "first": 4103,
+      "long": 523,
+      "ordered": 3580,
+      "payoff": 0.88108700950524,
+      "readings": 2.246648793565684,
+      "right_length": 3580,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9934194491835242,
+      "total": 4103
+     },
+     "3": {
+      "exact_and_correct": 2035,
+      "exact_set": 2035,
+      "first": 2035,
+      "long": 0,
+      "ordered": 2035,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2035,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2035
+     },
+     "4": {
+      "exact_and_correct": 517,
+      "exact_set": 859,
+      "first": 1040,
+      "long": 181,
+      "ordered": 517,
+      "payoff": 0.755625,
+      "readings": 4.349038461538462,
+      "right_length": 859,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9730769230769231,
+      "total": 1040
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1014,
+      "long": 1007,
+      "ordered": 0,
+      "payoff": 0.15803747534516766,
+      "readings": 6.839250493096647,
+      "right_length": 7,
+      "short": 0,
+      "stops": 0,
+      "success": 0.5,
+      "total": 1014
+     }
+    },
+    "held": {
+     "exact_and_correct": 6132,
+     "exact_set": 6474,
+     "first": 8192,
+     "long": 1711,
+     "ordered": 6132,
+     "payoff": 0.767938232421875,
+     "readings": 3.2691650390625,
+     "right_length": 6481,
+     "short": 0,
+     "stops": 0,
+     "success": 0.931396484375,
+     "total": 8192
+    },
+    "losses": [
+     0.6563595492065928,
+     0.6686658074324211,
+     0.7293516056510619
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4103,
+      "exact_set": 4103,
+      "first": 4103,
+      "long": 0,
+      "ordered": 4103,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4103,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4103
+     },
+     "3": {
+      "exact_and_correct": 2035,
+      "exact_set": 2035,
+      "first": 2035,
+      "long": 0,
+      "ordered": 2035,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2035,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2035
+     },
+     "4": {
+      "exact_and_correct": 1040,
+      "exact_set": 1040,
+      "first": 1040,
+      "long": 0,
+      "ordered": 1040,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1040,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1040
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 167,
+      "first": 1014,
+      "long": 0,
+      "ordered": 0,
+      "payoff": 0.30325443786982254,
+      "readings": 4.5266272189349115,
+      "right_length": 534,
+      "short": 480,
+      "stops": 0,
+      "success": 0.5295857988165681,
+      "total": 1014
+     }
+    },
+    "held": {
+     "exact_and_correct": 7178,
+     "exact_set": 7345,
+     "first": 8192,
+     "long": 0,
+     "ordered": 7178,
+     "payoff": 0.801019287109375,
+     "readings": 2.8150634765625,
+     "right_length": 7712,
+     "short": 480,
+     "stops": 0,
+     "success": 0.9417724609375,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 5
+ },
+ {
+  "layout": 5105,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4103,
+      "exact_set": 4103,
+      "first": 4103,
+      "long": 0,
+      "ordered": 4103,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4103,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4103
+     },
+     "3": {
+      "exact_and_correct": 2035,
+      "exact_set": 2035,
+      "first": 2035,
+      "long": 0,
+      "ordered": 2035,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2035,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2035
+     },
+     "4": {
+      "exact_and_correct": 970,
+      "exact_set": 970,
+      "first": 1040,
+      "long": 70,
+      "ordered": 970,
+      "payoff": 0.7839423076923078,
+      "readings": 4.128846153846154,
+      "right_length": 970,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9903846153846154,
+      "total": 1040
+     },
+     "5": {
+      "exact_and_correct": 905,
+      "exact_set": 905,
+      "first": 1014,
+      "long": 109,
+      "ordered": 905,
+      "payoff": 0.7185897435897436,
+      "readings": 5.154832347140039,
+      "right_length": 905,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9763313609467456,
+      "total": 1014
+     }
+    },
+    "held": {
+     "exact_and_correct": 8013,
+     "exact_set": 8013,
+     "first": 8192,
+     "long": 179,
+     "ordered": 8013,
+     "payoff": 0.850390625,
+     "readings": 2.9091796875,
+     "right_length": 8013,
+     "short": 0,
+     "stops": 0,
+     "success": 0.995849609375,
+     "total": 8192
+    },
+    "losses": [
+     0.38806501474052235,
+     0.38215508875085225,
+     0.3764234445811545
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4103,
+      "exact_set": 4103,
+      "first": 4103,
+      "long": 0,
+      "ordered": 4103,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4103,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4103
+     },
+     "3": {
+      "exact_and_correct": 2035,
+      "exact_set": 2035,
+      "first": 2035,
+      "long": 0,
+      "ordered": 2035,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2035,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2035
+     },
+     "4": {
+      "exact_and_correct": 1040,
+      "exact_set": 1040,
+      "first": 1040,
+      "long": 0,
+      "ordered": 1040,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1040,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1040
+     },
+     "5": {
+      "exact_and_correct": 478,
+      "exact_set": 478,
+      "first": 1014,
+      "long": 520,
+      "ordered": 478,
+      "payoff": 0.455621301775148,
+      "readings": 5.877712031558185,
+      "right_length": 494,
+      "short": 0,
+      "stops": 0,
+      "success": 0.7495069033530573,
+      "total": 1014
+     }
+    },
+    "held": {
+     "exact_and_correct": 7656,
+     "exact_set": 7656,
+     "first": 8192,
+     "long": 520,
+     "ordered": 7656,
+     "payoff": 0.819879150390625,
+     "readings": 2.9822998046875,
+     "right_length": 7672,
+     "short": 0,
+     "stops": 0,
+     "success": 0.968994140625,
+     "total": 8192
+    },
+    "losses": [
+     0.4212029338887565,
+     0.43575613832947,
+     0.42284876615477907
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4103,
+      "exact_set": 4103,
+      "first": 4103,
+      "long": 0,
+      "ordered": 4103,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4103,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4103
+     },
+     "3": {
+      "exact_and_correct": 2035,
+      "exact_set": 2035,
+      "first": 2035,
+      "long": 0,
+      "ordered": 2035,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2035,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2035
+     },
+     "4": {
+      "exact_and_correct": 1040,
+      "exact_set": 1040,
+      "first": 1040,
+      "long": 0,
+      "ordered": 1040,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1040,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1040
+     },
+     "5": {
+      "exact_and_correct": 897,
+      "exact_set": 951,
+      "first": 1014,
+      "long": 0,
+      "ordered": 951,
+      "payoff": 0.6632149901380671,
+      "readings": 5.0,
+      "right_length": 1014,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9132149901380671,
+      "total": 1014
+     }
+    },
+    "held": {
+     "exact_and_correct": 8075,
+     "exact_set": 8129,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8129,
+     "payoff": 0.845574951171875,
+     "readings": 2.8736572265625,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9892578125,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 6
+ },
+ {
+  "layout": 5105,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4103,
+      "exact_set": 4103,
+      "first": 4103,
+      "long": 0,
+      "ordered": 4103,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4103,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4103
+     },
+     "3": {
+      "exact_and_correct": 2035,
+      "exact_set": 2035,
+      "first": 2035,
+      "long": 0,
+      "ordered": 2035,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2035,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2035
+     },
+     "4": {
+      "exact_and_correct": 1040,
+      "exact_set": 1040,
+      "first": 1040,
+      "long": 0,
+      "ordered": 1040,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1040,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1040
+     },
+     "5": {
+      "exact_and_correct": 1014,
+      "exact_set": 1014,
+      "first": 1014,
+      "long": 0,
+      "ordered": 1014,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1014,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1014
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.856317138671875,
+     "readings": 2.8736572265625,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": [
+     0.00020252085049749966,
+     9.275222369704264e-05,
+     6.639181893815318e-05
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4103,
+      "exact_set": 4103,
+      "first": 4103,
+      "long": 0,
+      "ordered": 4103,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4103,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4103
+     },
+     "3": {
+      "exact_and_correct": 2035,
+      "exact_set": 2035,
+      "first": 2035,
+      "long": 0,
+      "ordered": 2035,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2035,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2035
+     },
+     "4": {
+      "exact_and_correct": 1040,
+      "exact_set": 1040,
+      "first": 1040,
+      "long": 0,
+      "ordered": 1040,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1040,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1040
+     },
+     "5": {
+      "exact_and_correct": 1014,
+      "exact_set": 1014,
+      "first": 1014,
+      "long": 0,
+      "ordered": 1014,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1014,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1014
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.856317138671875,
+     "readings": 2.8736572265625,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": [
+     0.061442048622870934,
+     0.00010787110230337212,
+     0.026802880848425015
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4103,
+      "exact_set": 4103,
+      "first": 4103,
+      "long": 0,
+      "ordered": 4103,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4103,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4103
+     },
+     "3": {
+      "exact_and_correct": 2035,
+      "exact_set": 2035,
+      "first": 2035,
+      "long": 0,
+      "ordered": 2035,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2035,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2035
+     },
+     "4": {
+      "exact_and_correct": 1040,
+      "exact_set": 1040,
+      "first": 1040,
+      "long": 0,
+      "ordered": 1040,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1040,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1040
+     },
+     "5": {
+      "exact_and_correct": 1014,
+      "exact_set": 1014,
+      "first": 1014,
+      "long": 0,
+      "ordered": 1014,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1014,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1014
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.856317138671875,
+     "readings": 2.8736572265625,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 7
+ },
+ {
+  "layout": 5106,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 498,
+      "exact_set": 498,
+      "first": 4072,
+      "long": 3574,
+      "ordered": 498,
+      "payoff": 0.706507858546169,
+      "readings": 4.445481335952849,
+      "right_length": 498,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9287819253438114,
+      "total": 4072
+     },
+     "3": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 2064,
+      "long": 2064,
+      "ordered": 0,
+      "payoff": 0.5038275193798449,
+      "readings": 6.1734496124031,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.8125,
+      "total": 2064
+     },
+     "4": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1019,
+      "long": 1019,
+      "ordered": 0,
+      "payoff": 0.4712463199214916,
+      "readings": 6.473012757605495,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.7948969578017664,
+      "total": 1019
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1037,
+      "long": 1037,
+      "ordered": 0,
+      "payoff": 0.23037608486017358,
+      "readings": 6.732883317261331,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.5670202507232401,
+      "total": 1037
+     }
+    },
+    "held": {
+     "exact_and_correct": 498,
+     "exact_set": 498,
+     "first": 8192,
+     "long": 7694,
+     "ordered": 498,
+     "payoff": 0.56590576171875,
+     "readings": 5.422607421875,
+     "right_length": 498,
+     "short": 0,
+     "stops": 0,
+     "success": 0.8370361328125,
+     "total": 8192
+    },
+    "losses": [
+     0.6043085564847014,
+     0.6000678369804553,
+     0.6025102080711988
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4072,
+      "exact_set": 4072,
+      "first": 4072,
+      "long": 0,
+      "ordered": 4072,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4072,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4072
+     },
+     "3": {
+      "exact_and_correct": 1802,
+      "exact_set": 1802,
+      "first": 2064,
+      "long": 262,
+      "ordered": 1802,
+      "payoff": 0.8320251937984496,
+      "readings": 3.252906976744186,
+      "right_length": 1802,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9946705426356589,
+      "total": 2064
+     },
+     "4": {
+      "exact_and_correct": 0,
+      "exact_set": 886,
+      "first": 1019,
+      "long": 133,
+      "ordered": 0,
+      "payoff": 0.7696761530912659,
+      "readings": 4.272816486751718,
+      "right_length": 886,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9833169774288518,
+      "total": 1019
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1037,
+      "long": 945,
+      "ordered": 0,
+      "payoff": 0.16393442622950816,
+      "readings": 6.518804243008679,
+      "right_length": 92,
+      "short": 0,
+      "stops": 0,
+      "success": 0.48987463837994216,
+      "total": 1037
+     }
+    },
+    "held": {
+     "exact_and_correct": 5874,
+     "exact_set": 6760,
+     "first": 8192,
+     "long": 1340,
+     "ordered": 5874,
+     "payoff": 0.773486328125,
+     "readings": 3.17041015625,
+     "right_length": 6852,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9320068359375,
+     "total": 8192
+    },
+    "losses": [
+     0.6542705052077388,
+     0.6608088106206862,
+     0.650014731207055
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4072,
+      "exact_set": 4072,
+      "first": 4072,
+      "long": 0,
+      "ordered": 4072,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4072,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4072
+     },
+     "3": {
+      "exact_and_correct": 2064,
+      "exact_set": 2064,
+      "first": 2064,
+      "long": 0,
+      "ordered": 2064,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2064,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2064
+     },
+     "4": {
+      "exact_and_correct": 1019,
+      "exact_set": 1019,
+      "first": 1019,
+      "long": 0,
+      "ordered": 1019,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1019,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1019
+     },
+     "5": {
+      "exact_and_correct": 79,
+      "exact_set": 331,
+      "first": 1037,
+      "long": 0,
+      "ordered": 131,
+      "payoff": 0.2829315332690454,
+      "readings": 4.736740597878495,
+      "right_length": 764,
+      "short": 273,
+      "stops": 0,
+      "success": 0.5197685631629702,
+      "total": 1037
+     }
+    },
+    "held": {
+     "exact_and_correct": 7234,
+     "exact_set": 7486,
+     "first": 8192,
+     "long": 0,
+     "ordered": 7286,
+     "payoff": 0.7968505859375,
+     "readings": 2.84716796875,
+     "right_length": 7919,
+     "short": 273,
+     "stops": 0,
+     "success": 0.939208984375,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 5
+ },
+ {
+  "layout": 5106,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4072,
+      "exact_set": 4072,
+      "first": 4072,
+      "long": 0,
+      "ordered": 4072,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4072,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4072
+     },
+     "3": {
+      "exact_and_correct": 2064,
+      "exact_set": 2064,
+      "first": 2064,
+      "long": 0,
+      "ordered": 2064,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2064,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2064
+     },
+     "4": {
+      "exact_and_correct": 864,
+      "exact_set": 864,
+      "first": 1019,
+      "long": 155,
+      "ordered": 864,
+      "payoff": 0.7707065750736015,
+      "readings": 4.271835132482826,
+      "right_length": 864,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9842983316977428,
+      "total": 1019
+     },
+     "5": {
+      "exact_and_correct": 868,
+      "exact_set": 868,
+      "first": 1037,
+      "long": 169,
+      "ordered": 868,
+      "payoff": 0.6994214079074252,
+      "readings": 5.240115718418515,
+      "right_length": 868,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9614271938283511,
+      "total": 1037
+     }
+    },
+    "held": {
+     "exact_and_correct": 7868,
+     "exact_set": 7868,
+     "first": 8192,
+     "long": 324,
+     "ordered": 7868,
+     "payoff": 0.845928955078125,
+     "readings": 2.9447021484375,
+     "right_length": 7868,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9931640625,
+     "total": 8192
+    },
+    "losses": [
+     0.3707491433155956,
+     0.366083055493096,
+     0.38261197753756415
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4072,
+      "exact_set": 4072,
+      "first": 4072,
+      "long": 0,
+      "ordered": 4072,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4072,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4072
+     },
+     "3": {
+      "exact_and_correct": 2064,
+      "exact_set": 2064,
+      "first": 2064,
+      "long": 0,
+      "ordered": 2064,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2064,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2064
+     },
+     "4": {
+      "exact_and_correct": 1019,
+      "exact_set": 1019,
+      "first": 1019,
+      "long": 0,
+      "ordered": 1019,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1019,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1019
+     },
+     "5": {
+      "exact_and_correct": 458,
+      "exact_set": 525,
+      "first": 1037,
+      "long": 512,
+      "ordered": 458,
+      "payoff": 0.43775313404050137,
+      "readings": 5.96046287367406,
+      "right_length": 525,
+      "short": 0,
+      "stops": 0,
+      "success": 0.7357762777242044,
+      "total": 1037
+     }
+    },
+    "held": {
+     "exact_and_correct": 7613,
+     "exact_set": 7680,
+     "first": 8192,
+     "long": 512,
+     "ordered": 7613,
+     "payoff": 0.816448974609375,
+     "readings": 3.0020751953125,
+     "right_length": 7680,
+     "short": 0,
+     "stops": 0,
+     "success": 0.966552734375,
+     "total": 8192
+    },
+    "losses": [
+     0.4187212148110931,
+     0.45535973058173645,
+     0.43046702763417566
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4072,
+      "exact_set": 4072,
+      "first": 4072,
+      "long": 0,
+      "ordered": 4072,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4072,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4072
+     },
+     "3": {
+      "exact_and_correct": 2064,
+      "exact_set": 2064,
+      "first": 2064,
+      "long": 0,
+      "ordered": 2064,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2064,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2064
+     },
+     "4": {
+      "exact_and_correct": 1019,
+      "exact_set": 1019,
+      "first": 1019,
+      "long": 0,
+      "ordered": 1019,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1019,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1019
+     },
+     "5": {
+      "exact_and_correct": 986,
+      "exact_set": 1004,
+      "first": 1037,
+      "long": 0,
+      "ordered": 1004,
+      "payoff": 0.7143201542912246,
+      "readings": 5.0,
+      "right_length": 1037,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9643201542912246,
+      "total": 1037
+     }
+    },
+    "held": {
+     "exact_and_correct": 8141,
+     "exact_set": 8159,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8159,
+     "payoff": 0.851458740234375,
+     "readings": 2.8804931640625,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9954833984375,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 6
+ },
+ {
+  "layout": 5106,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4072,
+      "exact_set": 4072,
+      "first": 4072,
+      "long": 0,
+      "ordered": 4072,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4072,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4072
+     },
+     "3": {
+      "exact_and_correct": 2064,
+      "exact_set": 2064,
+      "first": 2064,
+      "long": 0,
+      "ordered": 2064,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2064,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2064
+     },
+     "4": {
+      "exact_and_correct": 1019,
+      "exact_set": 1019,
+      "first": 1019,
+      "long": 0,
+      "ordered": 1019,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1019,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1019
+     },
+     "5": {
+      "exact_and_correct": 1037,
+      "exact_set": 1037,
+      "first": 1037,
+      "long": 0,
+      "ordered": 1037,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1037,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1037
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.855975341796875,
+     "readings": 2.8804931640625,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": [
+     5.929670854759882e-05,
+     4.534919122612767e-05,
+     8.18628785089965e-05
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4072,
+      "exact_set": 4072,
+      "first": 4072,
+      "long": 0,
+      "ordered": 4072,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4072,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4072
+     },
+     "3": {
+      "exact_and_correct": 2064,
+      "exact_set": 2064,
+      "first": 2064,
+      "long": 0,
+      "ordered": 2064,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2064,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2064
+     },
+     "4": {
+      "exact_and_correct": 1019,
+      "exact_set": 1019,
+      "first": 1019,
+      "long": 0,
+      "ordered": 1019,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1019,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1019
+     },
+     "5": {
+      "exact_and_correct": 1037,
+      "exact_set": 1037,
+      "first": 1037,
+      "long": 0,
+      "ordered": 1037,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1037,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1037
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.855975341796875,
+     "readings": 2.8804931640625,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": [
+     0.056911646317964,
+     2.2538999429100196e-05,
+     2.8235655509099373e-05
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4072,
+      "exact_set": 4072,
+      "first": 4072,
+      "long": 0,
+      "ordered": 4072,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4072,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4072
+     },
+     "3": {
+      "exact_and_correct": 2064,
+      "exact_set": 2064,
+      "first": 2064,
+      "long": 0,
+      "ordered": 2064,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2064,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2064
+     },
+     "4": {
+      "exact_and_correct": 1019,
+      "exact_set": 1019,
+      "first": 1019,
+      "long": 0,
+      "ordered": 1019,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1019,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1019
+     },
+     "5": {
+      "exact_and_correct": 1037,
+      "exact_set": 1037,
+      "first": 1037,
+      "long": 0,
+      "ordered": 1037,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1037,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1037
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.855975341796875,
+     "readings": 2.8804931640625,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 7
+ },
+ {
+  "layout": 5107,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 2556,
+      "exact_set": 2556,
+      "first": 4122,
+      "long": 1566,
+      "ordered": 2556,
+      "payoff": 0.8303857350800582,
+      "readings": 2.9216399805919457,
+      "right_length": 2556,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9764677341096555,
+      "total": 4122
+     },
+     "3": {
+      "exact_and_correct": 262,
+      "exact_set": 262,
+      "first": 2025,
+      "long": 1763,
+      "ordered": 262,
+      "payoff": 0.5796543209876543,
+      "readings": 5.562469135802469,
+      "right_length": 262,
+      "short": 0,
+      "stops": 0,
+      "success": 0.8577777777777778,
+      "total": 2025
+     },
+     "4": {
+      "exact_and_correct": 120,
+      "exact_set": 120,
+      "first": 1039,
+      "long": 919,
+      "ordered": 120,
+      "payoff": 0.48565928777670836,
+      "readings": 6.0327237728585175,
+      "right_length": 120,
+      "short": 0,
+      "stops": 0,
+      "success": 0.7872954764196343,
+      "total": 1039
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1006,
+      "long": 1006,
+      "ordered": 0,
+      "payoff": 0.17365805168986082,
+      "readings": 6.7654075546719685,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.5119284294234593,
+      "total": 1006
+     }
+    },
+    "held": {
+     "exact_and_correct": 2938,
+     "exact_set": 2938,
+     "first": 8192,
+     "long": 5254,
+     "ordered": 2938,
+     "payoff": 0.644036865234375,
+     "readings": 4.4410400390625,
+     "right_length": 2938,
+     "short": 0,
+     "stops": 0,
+     "success": 0.8660888671875,
+     "total": 8192
+    },
+    "losses": [
+     0.6064528761666548,
+     0.6145415476143288,
+     0.614596867562119
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4122,
+      "exact_set": 4122,
+      "first": 4122,
+      "long": 0,
+      "ordered": 4122,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4122,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4122
+     },
+     "3": {
+      "exact_and_correct": 1785,
+      "exact_set": 1785,
+      "first": 2025,
+      "long": 240,
+      "ordered": 1785,
+      "payoff": 0.832,
+      "readings": 3.211851851851852,
+      "right_length": 1785,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9925925925925926,
+      "total": 2025
+     },
+     "4": {
+      "exact_and_correct": 871,
+      "exact_set": 871,
+      "first": 1039,
+      "long": 168,
+      "ordered": 871,
+      "payoff": 0.7558229066410009,
+      "readings": 4.34456207892204,
+      "right_length": 871,
+      "short": 0,
+      "stops": 0,
+      "success": 0.973051010587103,
+      "total": 1039
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1006,
+      "long": 947,
+      "ordered": 0,
+      "payoff": 0.14811133200795223,
+      "readings": 6.6600397614314115,
+      "right_length": 59,
+      "short": 0,
+      "stops": 0,
+      "success": 0.48111332007952284,
+      "total": 1006
+     }
+    },
+    "held": {
+     "exact_and_correct": 6778,
+     "exact_set": 6778,
+     "first": 8192,
+     "long": 1355,
+     "ordered": 6778,
+     "payoff": 0.77257080078125,
+     "readings": 3.169189453125,
+     "right_length": 6837,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9310302734375,
+     "total": 8192
+    },
+    "losses": [
+     0.6677662703331788,
+     0.6729336032976744,
+     0.6578304340813881
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4122,
+      "exact_set": 4122,
+      "first": 4122,
+      "long": 0,
+      "ordered": 4122,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4122,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4122
+     },
+     "3": {
+      "exact_and_correct": 2025,
+      "exact_set": 2025,
+      "first": 2025,
+      "long": 0,
+      "ordered": 2025,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2025,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2025
+     },
+     "4": {
+      "exact_and_correct": 764,
+      "exact_set": 890,
+      "first": 1039,
+      "long": 68,
+      "ordered": 764,
+      "payoff": 0.7226179018286815,
+      "readings": 4.065447545717036,
+      "right_length": 971,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9258902791145333,
+      "total": 1039
+     },
+     "5": {
+      "exact_and_correct": 44,
+      "exact_set": 162,
+      "first": 1006,
+      "long": 0,
+      "ordered": 58,
+      "payoff": 0.2823558648111332,
+      "readings": 4.710735586481113,
+      "right_length": 715,
+      "short": 291,
+      "stops": 0,
+      "success": 0.5178926441351889,
+      "total": 1006
+     }
+    },
+    "held": {
+     "exact_and_correct": 6955,
+     "exact_set": 7199,
+     "first": 8192,
+     "long": 68,
+     "ordered": 6969,
+     "payoff": 0.78929443359375,
+     "readings": 2.842041015625,
+     "right_length": 7833,
+     "short": 291,
+     "stops": 0,
+     "success": 0.931396484375,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 5
+ },
+ {
+  "layout": 5107,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4122,
+      "exact_set": 4122,
+      "first": 4122,
+      "long": 0,
+      "ordered": 4122,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4122,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4122
+     },
+     "3": {
+      "exact_and_correct": 2025,
+      "exact_set": 2025,
+      "first": 2025,
+      "long": 0,
+      "ordered": 2025,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2025,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2025
+     },
+     "4": {
+      "exact_and_correct": 1004,
+      "exact_set": 1004,
+      "first": 1039,
+      "long": 35,
+      "ordered": 1004,
+      "payoff": 0.7917709335899904,
+      "readings": 4.068334937439846,
+      "right_length": 1004,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9951876804619827,
+      "total": 1039
+     },
+     "5": {
+      "exact_and_correct": 831,
+      "exact_set": 831,
+      "first": 1006,
+      "long": 175,
+      "ordered": 831,
+      "payoff": 0.687872763419483,
+      "readings": 5.288270377733598,
+      "right_length": 831,
+      "short": 0,
+      "stops": 0,
+      "success": 0.952286282306163,
+      "total": 1006
+     }
+    },
+    "held": {
+     "exact_and_correct": 7982,
+     "exact_set": 7982,
+     "first": 8192,
+     "long": 210,
+     "ordered": 7982,
+     "payoff": 0.84786376953125,
+     "readings": 2.913330078125,
+     "right_length": 7982,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9935302734375,
+     "total": 8192
+    },
+    "losses": [
+     0.38724063508752793,
+     0.3742904750106046,
+     0.3910654376420816
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4122,
+      "exact_set": 4122,
+      "first": 4122,
+      "long": 0,
+      "ordered": 4122,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4122,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4122
+     },
+     "3": {
+      "exact_and_correct": 2025,
+      "exact_set": 2025,
+      "first": 2025,
+      "long": 0,
+      "ordered": 2025,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2025,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2025
+     },
+     "4": {
+      "exact_and_correct": 1039,
+      "exact_set": 1039,
+      "first": 1039,
+      "long": 0,
+      "ordered": 1039,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1039,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1039
+     },
+     "5": {
+      "exact_and_correct": 986,
+      "exact_set": 986,
+      "first": 1006,
+      "long": 20,
+      "ordered": 986,
+      "payoff": 0.7435387673956262,
+      "readings": 5.029821073558648,
+      "right_length": 986,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9950298210735586,
+      "total": 1006
+     }
+    },
+    "held": {
+     "exact_and_correct": 8172,
+     "exact_set": 8172,
+     "first": 8192,
+     "long": 20,
+     "ordered": 8172,
+     "payoff": 0.855743408203125,
+     "readings": 2.8729248046875,
+     "right_length": 8172,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9993896484375,
+     "total": 8192
+    },
+    "losses": [
+     0.4348085967607805,
+     0.43429189858256834,
+     0.4032754838904804
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4122,
+      "exact_set": 4122,
+      "first": 4122,
+      "long": 0,
+      "ordered": 4122,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4122,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4122
+     },
+     "3": {
+      "exact_and_correct": 2025,
+      "exact_set": 2025,
+      "first": 2025,
+      "long": 0,
+      "ordered": 2025,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2025,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2025
+     },
+     "4": {
+      "exact_and_correct": 1039,
+      "exact_set": 1039,
+      "first": 1039,
+      "long": 0,
+      "ordered": 1039,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1039,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1039
+     },
+     "5": {
+      "exact_and_correct": 932,
+      "exact_set": 972,
+      "first": 1006,
+      "long": 0,
+      "ordered": 972,
+      "payoff": 0.6923459244532804,
+      "readings": 5.0,
+      "right_length": 1006,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9423459244532804,
+      "total": 1006
+     }
+    },
+    "held": {
+     "exact_and_correct": 8118,
+     "exact_set": 8158,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8158,
+     "payoff": 0.849456787109375,
+     "readings": 2.8692626953125,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 0.992919921875,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 6
+ },
+ {
+  "layout": 5107,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4122,
+      "exact_set": 4122,
+      "first": 4122,
+      "long": 0,
+      "ordered": 4122,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4122,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4122
+     },
+     "3": {
+      "exact_and_correct": 2025,
+      "exact_set": 2025,
+      "first": 2025,
+      "long": 0,
+      "ordered": 2025,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2025,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2025
+     },
+     "4": {
+      "exact_and_correct": 1039,
+      "exact_set": 1039,
+      "first": 1039,
+      "long": 0,
+      "ordered": 1039,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1039,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1039
+     },
+     "5": {
+      "exact_and_correct": 1006,
+      "exact_set": 1006,
+      "first": 1006,
+      "long": 0,
+      "ordered": 1006,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1006,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1006
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.856536865234375,
+     "readings": 2.8692626953125,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": [
+     8.34498264299328e-05,
+     0.00011693019978428407,
+     9.45343429787971e-05
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4122,
+      "exact_set": 4122,
+      "first": 4122,
+      "long": 0,
+      "ordered": 4122,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4122,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4122
+     },
+     "3": {
+      "exact_and_correct": 2025,
+      "exact_set": 2025,
+      "first": 2025,
+      "long": 0,
+      "ordered": 2025,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2025,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2025
+     },
+     "4": {
+      "exact_and_correct": 1039,
+      "exact_set": 1039,
+      "first": 1039,
+      "long": 0,
+      "ordered": 1039,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1039,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1039
+     },
+     "5": {
+      "exact_and_correct": 1006,
+      "exact_set": 1006,
+      "first": 1006,
+      "long": 0,
+      "ordered": 1006,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1006,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1006
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.856536865234375,
+     "readings": 2.8692626953125,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": [
+     0.06180967795234036,
+     0.06124533200739332,
+     2.6782073168700606e-05
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4122,
+      "exact_set": 4122,
+      "first": 4122,
+      "long": 0,
+      "ordered": 4122,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4122,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4122
+     },
+     "3": {
+      "exact_and_correct": 2025,
+      "exact_set": 2025,
+      "first": 2025,
+      "long": 0,
+      "ordered": 2025,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2025,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2025
+     },
+     "4": {
+      "exact_and_correct": 1039,
+      "exact_set": 1039,
+      "first": 1039,
+      "long": 0,
+      "ordered": 1039,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1039,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1039
+     },
+     "5": {
+      "exact_and_correct": 1006,
+      "exact_set": 1006,
+      "first": 1006,
+      "long": 0,
+      "ordered": 1006,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1006,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1006
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.856536865234375,
+     "readings": 2.8692626953125,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 7
+ },
+ {
+  "layout": 5108,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 1534,
+      "exact_set": 1534,
+      "first": 4089,
+      "long": 2555,
+      "ordered": 1534,
+      "payoff": 0.7656517485937882,
+      "readings": 3.752751283932502,
+      "right_length": 1534,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9532893127904133,
+      "total": 4089
+     },
+     "3": {
+      "exact_and_correct": 0,
+      "exact_set": 368,
+      "first": 2071,
+      "long": 1703,
+      "ordered": 0,
+      "payoff": 0.6715354901014002,
+      "readings": 4.937228392081121,
+      "right_length": 368,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9183969097054563,
+      "total": 2071
+     },
+     "4": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1009,
+      "long": 1009,
+      "ordered": 0,
+      "payoff": 0.5073835480673934,
+      "readings": 6.244796828543112,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.819623389494549,
+      "total": 1009
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1023,
+      "long": 1021,
+      "ordered": 0,
+      "payoff": 0.20381231671554245,
+      "readings": 6.695992179863148,
+      "right_length": 2,
+      "short": 0,
+      "stops": 0,
+      "success": 0.5386119257086999,
+      "total": 1023
+     }
+    },
+    "held": {
+     "exact_and_correct": 1534,
+     "exact_set": 1902,
+     "first": 8192,
+     "long": 6288,
+     "ordered": 1534,
+     "payoff": 0.639886474609375,
+     "readings": 4.7266845703125,
+     "right_length": 1904,
+     "short": 0,
+     "stops": 0,
+     "success": 0.876220703125,
+     "total": 8192
+    },
+    "losses": [
+     0.6190799388385209,
+     0.6205303203606845,
+     0.616415413581986
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4089,
+      "exact_set": 4089,
+      "first": 4089,
+      "long": 0,
+      "ordered": 4089,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4089,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4089
+     },
+     "3": {
+      "exact_and_correct": 1038,
+      "exact_set": 1698,
+      "first": 2071,
+      "long": 373,
+      "ordered": 1038,
+      "payoff": 0.8226702076291647,
+      "readings": 3.3437952679864797,
+      "right_length": 1698,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9898599710284887,
+      "total": 2071
+     },
+     "4": {
+      "exact_and_correct": 415,
+      "exact_set": 415,
+      "first": 1009,
+      "long": 594,
+      "ordered": 415,
+      "payoff": 0.6900396432111001,
+      "readings": 4.970267591674926,
+      "right_length": 415,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9385530227948464,
+      "total": 1009
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1023,
+      "long": 1023,
+      "ordered": 0,
+      "payoff": 0.15391006842619742,
+      "readings": 6.872922776148583,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.4975562072336266,
+      "total": 1023
+     }
+    },
+    "held": {
+     "exact_and_correct": 5542,
+     "exact_set": 6202,
+     "first": 8192,
+     "long": 1990,
+     "ordered": 5542,
+     "payoff": 0.761419677734375,
+     "readings": 3.3140869140625,
+     "right_length": 6202,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9271240234375,
+     "total": 8192
+    },
+    "losses": [
+     0.6752198017674407,
+     0.6581164097839031,
+     0.6714997777364873
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4089,
+      "exact_set": 4089,
+      "first": 4089,
+      "long": 0,
+      "ordered": 4089,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4089,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4089
+     },
+     "3": {
+      "exact_and_correct": 2071,
+      "exact_set": 2071,
+      "first": 2071,
+      "long": 0,
+      "ordered": 2071,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2071,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2071
+     },
+     "4": {
+      "exact_and_correct": 757,
+      "exact_set": 1009,
+      "first": 1009,
+      "long": 0,
+      "ordered": 757,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1009,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1009
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 154,
+      "first": 1023,
+      "long": 0,
+      "ordered": 0,
+      "payoff": 0.2898338220918866,
+      "readings": 4.701857282502444,
+      "right_length": 718,
+      "short": 305,
+      "stops": 0,
+      "success": 0.5249266862170088,
+      "total": 1023
+     }
+    },
+    "held": {
+     "exact_and_correct": 6917,
+     "exact_set": 7323,
+     "first": 8192,
+     "long": 0,
+     "ordered": 6917,
+     "payoff": 0.798846435546875,
+     "readings": 2.8365478515625,
+     "right_length": 7887,
+     "short": 305,
+     "stops": 0,
+     "success": 0.940673828125,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 5
+ },
+ {
+  "layout": 5108,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4089,
+      "exact_set": 4089,
+      "first": 4089,
+      "long": 0,
+      "ordered": 4089,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4089,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4089
+     },
+     "3": {
+      "exact_and_correct": 2071,
+      "exact_set": 2071,
+      "first": 2071,
+      "long": 0,
+      "ordered": 2071,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2071,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2071
+     },
+     "4": {
+      "exact_and_correct": 943,
+      "exact_set": 943,
+      "first": 1009,
+      "long": 66,
+      "ordered": 943,
+      "payoff": 0.789643211100099,
+      "readings": 4.088206144697721,
+      "right_length": 943,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9940535183349851,
+      "total": 1009
+     },
+     "5": {
+      "exact_and_correct": 854,
+      "exact_set": 854,
+      "first": 1023,
+      "long": 169,
+      "ordered": 854,
+      "payoff": 0.6927663734115348,
+      "readings": 5.264907135874878,
+      "right_length": 854,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9560117302052786,
+      "total": 1023
+     }
+    },
+    "held": {
+     "exact_and_correct": 7957,
+     "exact_set": 7957,
+     "first": 8192,
+     "long": 235,
+     "ordered": 7957,
+     "payoff": 0.84788818359375,
+     "readings": 2.917724609375,
+     "right_length": 7957,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9937744140625,
+     "total": 8192
+    },
+    "losses": [
+     0.390679291209576,
+     0.37105400312183834,
+     0.37453635063208535
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4089,
+      "exact_set": 4089,
+      "first": 4089,
+      "long": 0,
+      "ordered": 4089,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4089,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4089
+     },
+     "3": {
+      "exact_and_correct": 2071,
+      "exact_set": 2071,
+      "first": 2071,
+      "long": 0,
+      "ordered": 2071,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2071,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2071
+     },
+     "4": {
+      "exact_and_correct": 979,
+      "exact_set": 979,
+      "first": 1009,
+      "long": 30,
+      "ordered": 979,
+      "payoff": 0.7966303270564915,
+      "readings": 4.047571853320119,
+      "right_length": 979,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9990089197224975,
+      "total": 1009
+     },
+     "5": {
+      "exact_and_correct": 485,
+      "exact_set": 485,
+      "first": 1023,
+      "long": 538,
+      "ordered": 485,
+      "payoff": 0.4331867057673509,
+      "readings": 5.940371456500489,
+      "right_length": 485,
+      "short": 0,
+      "stops": 0,
+      "success": 0.7302052785923754,
+      "total": 1023
+     }
+    },
+    "held": {
+     "exact_and_correct": 7624,
+     "exact_set": 7624,
+     "first": 8192,
+     "long": 568,
+     "ordered": 7624,
+     "payoff": 0.8163330078125,
+     "readings": 2.9970703125,
+     "right_length": 7624,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9661865234375,
+     "total": 8192
+    },
+    "losses": [
+     0.4190342087031807,
+     0.44203869176385135,
+     0.48627233440407774
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4089,
+      "exact_set": 4089,
+      "first": 4089,
+      "long": 0,
+      "ordered": 4089,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4089,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4089
+     },
+     "3": {
+      "exact_and_correct": 2071,
+      "exact_set": 2071,
+      "first": 2071,
+      "long": 0,
+      "ordered": 2071,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2071,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2071
+     },
+     "4": {
+      "exact_and_correct": 1009,
+      "exact_set": 1009,
+      "first": 1009,
+      "long": 0,
+      "ordered": 1009,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1009,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1009
+     },
+     "5": {
+      "exact_and_correct": 947,
+      "exact_set": 983,
+      "first": 1023,
+      "long": 0,
+      "ordered": 983,
+      "payoff": 0.6933040078201369,
+      "readings": 5.0,
+      "right_length": 1023,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9433040078201369,
+      "total": 1023
+     }
+    },
+    "held": {
+     "exact_and_correct": 8116,
+     "exact_set": 8152,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8152,
+     "payoff": 0.84923095703125,
+     "readings": 2.873779296875,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 0.992919921875,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 6
+ },
+ {
+  "layout": 5108,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4089,
+      "exact_set": 4089,
+      "first": 4089,
+      "long": 0,
+      "ordered": 4089,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4089,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4089
+     },
+     "3": {
+      "exact_and_correct": 2071,
+      "exact_set": 2071,
+      "first": 2071,
+      "long": 0,
+      "ordered": 2071,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2071,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2071
+     },
+     "4": {
+      "exact_and_correct": 1009,
+      "exact_set": 1009,
+      "first": 1009,
+      "long": 0,
+      "ordered": 1009,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1009,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1009
+     },
+     "5": {
+      "exact_and_correct": 1023,
+      "exact_set": 1023,
+      "first": 1023,
+      "long": 0,
+      "ordered": 1023,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1023,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1023
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.85631103515625,
+     "readings": 2.873779296875,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": [
+     7.582625588704934e-05,
+     7.96913933149669e-05,
+     4.785575760242723e-05
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4089,
+      "exact_set": 4089,
+      "first": 4089,
+      "long": 0,
+      "ordered": 4089,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4089,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4089
+     },
+     "3": {
+      "exact_and_correct": 2071,
+      "exact_set": 2071,
+      "first": 2071,
+      "long": 0,
+      "ordered": 2071,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2071,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2071
+     },
+     "4": {
+      "exact_and_correct": 1009,
+      "exact_set": 1009,
+      "first": 1009,
+      "long": 0,
+      "ordered": 1009,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1009,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1009
+     },
+     "5": {
+      "exact_and_correct": 1023,
+      "exact_set": 1023,
+      "first": 1023,
+      "long": 0,
+      "ordered": 1023,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1023,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1023
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.85631103515625,
+     "readings": 2.873779296875,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": [
+     0.00013055303205413495,
+     1.2236833358416863e-05,
+     2.896606251415405e-05
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4089,
+      "exact_set": 4089,
+      "first": 4089,
+      "long": 0,
+      "ordered": 4089,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4089,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4089
+     },
+     "3": {
+      "exact_and_correct": 2071,
+      "exact_set": 2071,
+      "first": 2071,
+      "long": 0,
+      "ordered": 2071,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2071,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2071
+     },
+     "4": {
+      "exact_and_correct": 1009,
+      "exact_set": 1009,
+      "first": 1009,
+      "long": 0,
+      "ordered": 1009,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1009,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1009
+     },
+     "5": {
+      "exact_and_correct": 1023,
+      "exact_set": 1023,
+      "first": 1023,
+      "long": 0,
+      "ordered": 1023,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1023,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1023
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.85631103515625,
+     "readings": 2.873779296875,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 7
+ },
+ {
+  "layout": 5109,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 0,
+      "exact_set": 507,
+      "first": 0,
+      "long": 3548,
+      "ordered": 0,
+      "payoff": 0.7052034525277435,
+      "readings": 4.48039457459926,
+      "right_length": 507,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9292231812577065,
+      "total": 4055
+     },
+     "3": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 0,
+      "long": 2056,
+      "ordered": 0,
+      "payoff": 0.5538910505836576,
+      "readings": 5.877431906614786,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.8477626459143969,
+      "total": 2056
+     },
+     "4": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 0,
+      "long": 1041,
+      "ordered": 0,
+      "payoff": 0.4340057636887608,
+      "readings": 6.3823246878001925,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.7531219980787704,
+      "total": 1041
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 0,
+      "long": 1040,
+      "ordered": 0,
+      "payoff": 0.13168269230769225,
+      "readings": 6.789423076923077,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.47115384615384615,
+      "total": 1040
+     }
+    },
+    "held": {
+     "exact_and_correct": 0,
+     "exact_set": 507,
+     "first": 0,
+     "long": 7685,
+     "ordered": 0,
+     "payoff": 0.559954833984375,
+     "readings": 5.3658447265625,
+     "right_length": 507,
+     "short": 0,
+     "stops": 0,
+     "success": 0.8282470703125,
+     "total": 8192
+    },
+    "losses": [
+     0.6056785272697778,
+     0.6076230305191161,
+     0.6033957090594833
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4055,
+      "exact_set": 4055,
+      "first": 4055,
+      "long": 0,
+      "ordered": 4055,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4055,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4055
+     },
+     "3": {
+      "exact_and_correct": 1001,
+      "exact_set": 1131,
+      "first": 2056,
+      "long": 925,
+      "ordered": 1001,
+      "payoff": 0.7016536964980544,
+      "readings": 4.332684824902723,
+      "right_length": 1131,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9182879377431906,
+      "total": 2056
+     },
+     "4": {
+      "exact_and_correct": 234,
+      "exact_set": 487,
+      "first": 1041,
+      "long": 554,
+      "ordered": 234,
+      "payoff": 0.660566762728146,
+      "readings": 5.059558117195005,
+      "right_length": 487,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9135446685878963,
+      "total": 1041
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1040,
+      "long": 1036,
+      "ordered": 0,
+      "payoff": 0.14817307692307685,
+      "readings": 6.8634615384615385,
+      "right_length": 4,
+      "short": 0,
+      "stops": 0,
+      "success": 0.4913461538461538,
+      "total": 1040
+     }
+    },
+    "held": {
+     "exact_and_correct": 5290,
+     "exact_set": 5673,
+     "first": 8192,
+     "long": 2515,
+     "ordered": 5290,
+     "payoff": 0.724346923828125,
+     "readings": 3.5916748046875,
+     "right_length": 5677,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9039306640625,
+     "total": 8192
+    },
+    "losses": [
+     0.6492477940843018,
+     0.6666895816218713,
+     0.6523211832594626
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4055,
+      "exact_set": 4055,
+      "first": 4055,
+      "long": 0,
+      "ordered": 4055,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4055,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4055
+     },
+     "3": {
+      "exact_and_correct": 2056,
+      "exact_set": 2056,
+      "first": 2056,
+      "long": 0,
+      "ordered": 2056,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2056,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2056
+     },
+     "4": {
+      "exact_and_correct": 1041,
+      "exact_set": 1041,
+      "first": 1041,
+      "long": 0,
+      "ordered": 1041,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1041,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1041
+     },
+     "5": {
+      "exact_and_correct": 11,
+      "exact_set": 66,
+      "first": 1040,
+      "long": 0,
+      "ordered": 26,
+      "payoff": 0.255625,
+      "readings": 4.618269230769231,
+      "right_length": 643,
+      "short": 397,
+      "stops": 0,
+      "success": 0.48653846153846153,
+      "total": 1040
+     }
+    },
+    "held": {
+     "exact_and_correct": 7163,
+     "exact_set": 7218,
+     "first": 8192,
+     "long": 0,
+     "ordered": 7178,
+     "payoff": 0.792938232421875,
+     "readings": 2.8375244140625,
+     "right_length": 7795,
+     "short": 397,
+     "stops": 0,
+     "success": 0.934814453125,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 5
+ },
+ {
+  "layout": 5109,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4055,
+      "exact_set": 4055,
+      "first": 4055,
+      "long": 0,
+      "ordered": 4055,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4055,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4055
+     },
+     "3": {
+      "exact_and_correct": 2056,
+      "exact_set": 2056,
+      "first": 2056,
+      "long": 0,
+      "ordered": 2056,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2056,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2056
+     },
+     "4": {
+      "exact_and_correct": 1041,
+      "exact_set": 1041,
+      "first": 1041,
+      "long": 0,
+      "ordered": 1041,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1041,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1041
+     },
+     "5": {
+      "exact_and_correct": 864,
+      "exact_set": 864,
+      "first": 1040,
+      "long": 176,
+      "ordered": 864,
+      "payoff": 0.7117788461538461,
+      "readings": 5.2451923076923075,
+      "right_length": 864,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9740384615384615,
+      "total": 1040
+     }
+    },
+    "held": {
+     "exact_and_correct": 8016,
+     "exact_set": 8016,
+     "first": 8192,
+     "long": 176,
+     "ordered": 8016,
+     "payoff": 0.850848388671875,
+     "readings": 2.9171142578125,
+     "right_length": 8016,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9967041015625,
+     "total": 8192
+    },
+    "losses": [
+     0.3706857844689825,
+     0.3653395787931832,
+     0.3689835830740483
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4055,
+      "exact_set": 4055,
+      "first": 4055,
+      "long": 0,
+      "ordered": 4055,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4055,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4055
+     },
+     "3": {
+      "exact_and_correct": 2056,
+      "exact_set": 2056,
+      "first": 2056,
+      "long": 0,
+      "ordered": 2056,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2056,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2056
+     },
+     "4": {
+      "exact_and_correct": 1008,
+      "exact_set": 1008,
+      "first": 1041,
+      "long": 33,
+      "ordered": 1008,
+      "payoff": 0.7901536983669548,
+      "readings": 4.062439961575408,
+      "right_length": 1008,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9932756964457252,
+      "total": 1041
+     },
+     "5": {
+      "exact_and_correct": 55,
+      "exact_set": 492,
+      "first": 1040,
+      "long": 522,
+      "ordered": 55,
+      "payoff": 0.4157692307692308,
+      "readings": 5.915384615384616,
+      "right_length": 518,
+      "short": 0,
+      "stops": 0,
+      "success": 0.7115384615384616,
+      "total": 1040
+     }
+    },
+    "held": {
+     "exact_and_correct": 7174,
+     "exact_set": 7611,
+     "first": 8192,
+     "long": 555,
+     "ordered": 7174,
+     "payoff": 0.812017822265625,
+     "readings": 3.0101318359375,
+     "right_length": 7637,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9625244140625,
+     "total": 8192
+    },
+    "losses": [
+     0.4251915388346314,
+     0.4238434522198816,
+     0.40806456957007187
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4055,
+      "exact_set": 4055,
+      "first": 4055,
+      "long": 0,
+      "ordered": 4055,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4055,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4055
+     },
+     "3": {
+      "exact_and_correct": 2056,
+      "exact_set": 2056,
+      "first": 2056,
+      "long": 0,
+      "ordered": 2056,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2056,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2056
+     },
+     "4": {
+      "exact_and_correct": 1041,
+      "exact_set": 1041,
+      "first": 1041,
+      "long": 0,
+      "ordered": 1041,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1041,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1041
+     },
+     "5": {
+      "exact_and_correct": 725,
+      "exact_set": 774,
+      "first": 1040,
+      "long": 0,
+      "ordered": 774,
+      "payoff": 0.5663461538461538,
+      "readings": 5.0,
+      "right_length": 1040,
+      "short": 0,
+      "stops": 0,
+      "success": 0.8163461538461538,
+      "total": 1040
+     }
+    },
+    "held": {
+     "exact_and_correct": 7877,
+     "exact_set": 7926,
+     "first": 8192,
+     "long": 0,
+     "ordered": 7926,
+     "payoff": 0.83238525390625,
+     "readings": 2.885986328125,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9766845703125,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 6
+ },
+ {
+  "layout": 5109,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4055,
+      "exact_set": 4055,
+      "first": 4055,
+      "long": 0,
+      "ordered": 4055,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4055,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4055
+     },
+     "3": {
+      "exact_and_correct": 2056,
+      "exact_set": 2056,
+      "first": 2056,
+      "long": 0,
+      "ordered": 2056,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2056,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2056
+     },
+     "4": {
+      "exact_and_correct": 1041,
+      "exact_set": 1041,
+      "first": 1041,
+      "long": 0,
+      "ordered": 1041,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1041,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1041
+     },
+     "5": {
+      "exact_and_correct": 1040,
+      "exact_set": 1040,
+      "first": 1040,
+      "long": 0,
+      "ordered": 1040,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1040,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1040
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.85570068359375,
+     "readings": 2.885986328125,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": [
+     7.57978521010159e-05,
+     6.105937471137675e-05,
+     4.5043146248985425e-05
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4055,
+      "exact_set": 4055,
+      "first": 4055,
+      "long": 0,
+      "ordered": 4055,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4055,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4055
+     },
+     "3": {
+      "exact_and_correct": 2056,
+      "exact_set": 2056,
+      "first": 2056,
+      "long": 0,
+      "ordered": 2056,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2056,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2056
+     },
+     "4": {
+      "exact_and_correct": 1041,
+      "exact_set": 1041,
+      "first": 1041,
+      "long": 0,
+      "ordered": 1041,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1041,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1041
+     },
+     "5": {
+      "exact_and_correct": 1040,
+      "exact_set": 1040,
+      "first": 1040,
+      "long": 0,
+      "ordered": 1040,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1040,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1040
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.85570068359375,
+     "readings": 2.885986328125,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": [
+     1.9566568875337243e-05,
+     6.766301310212808e-06,
+     1.1710210381935315e-05
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4055,
+      "exact_set": 4055,
+      "first": 4055,
+      "long": 0,
+      "ordered": 4055,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4055,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4055
+     },
+     "3": {
+      "exact_and_correct": 2056,
+      "exact_set": 2056,
+      "first": 2056,
+      "long": 0,
+      "ordered": 2056,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2056,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2056
+     },
+     "4": {
+      "exact_and_correct": 1041,
+      "exact_set": 1041,
+      "first": 1041,
+      "long": 0,
+      "ordered": 1041,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1041,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1041
+     },
+     "5": {
+      "exact_and_correct": 1040,
+      "exact_set": 1040,
+      "first": 1040,
+      "long": 0,
+      "ordered": 1040,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1040,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1040
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.85570068359375,
+     "readings": 2.885986328125,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 7
+ },
+ {
+  "layout": 5110,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 539,
+      "exact_set": 539,
+      "first": 4114,
+      "long": 3575,
+      "ordered": 539,
+      "payoff": 0.6871779290228488,
+      "readings": 4.559795819154108,
+      "right_length": 539,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9151677199805542,
+      "total": 4114
+     },
+     "3": {
+      "exact_and_correct": 128,
+      "exact_set": 128,
+      "first": 2014,
+      "long": 1886,
+      "ordered": 128,
+      "payoff": 0.5699106256206554,
+      "readings": 5.592850049652433,
+      "right_length": 128,
+      "short": 0,
+      "stops": 0,
+      "success": 0.8495531281032771,
+      "total": 2014
+     },
+     "4": {
+      "exact_and_correct": 29,
+      "exact_set": 190,
+      "first": 1016,
+      "long": 826,
+      "ordered": 29,
+      "payoff": 0.5483267716535433,
+      "readings": 5.746062992125984,
+      "right_length": 190,
+      "short": 0,
+      "stops": 0,
+      "success": 0.8356299212598425,
+      "total": 1016
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1048,
+      "long": 1041,
+      "ordered": 0,
+      "payoff": 0.19355916030534348,
+      "readings": 6.815839694656488,
+      "right_length": 7,
+      "short": 0,
+      "stops": 0,
+      "success": 0.5343511450381679,
+      "total": 1048
+     }
+    },
+    "held": {
+     "exact_and_correct": 696,
+     "exact_set": 857,
+     "first": 8192,
+     "long": 7328,
+     "ordered": 696,
+     "payoff": 0.5779785156249999,
+     "readings": 5.24951171875,
+     "right_length": 864,
+     "short": 0,
+     "stops": 0,
+     "success": 0.8404541015625,
+     "total": 8192
+    },
+    "losses": [
+     0.6118097715861361,
+     0.5938856060164197,
+     0.60377343360701
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4114,
+      "exact_set": 4114,
+      "first": 4114,
+      "long": 0,
+      "ordered": 4114,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4114,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4114
+     },
+     "3": {
+      "exact_and_correct": 1633,
+      "exact_set": 1633,
+      "first": 2014,
+      "long": 381,
+      "ordered": 1633,
+      "payoff": 0.8053376365441907,
+      "readings": 3.4563058589870903,
+      "right_length": 1633,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9781529294935452,
+      "total": 2014
+     },
+     "4": {
+      "exact_and_correct": 215,
+      "exact_set": 792,
+      "first": 1016,
+      "long": 224,
+      "ordered": 215,
+      "payoff": 0.7312992125984251,
+      "readings": 4.488188976377953,
+      "right_length": 792,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9557086614173228,
+      "total": 1016
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1048,
+      "long": 979,
+      "ordered": 0,
+      "payoff": 0.17041984732824428,
+      "readings": 6.5534351145038165,
+      "right_length": 69,
+      "short": 0,
+      "stops": 0,
+      "success": 0.49809160305343514,
+      "total": 1048
+     }
+    },
+    "held": {
+     "exact_and_correct": 5962,
+     "exact_set": 6539,
+     "first": 8192,
+     "long": 1584,
+     "ordered": 5962,
+     "payoff": 0.762469482421875,
+     "readings": 3.2491455078125,
+     "right_length": 6608,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9249267578125,
+     "total": 8192
+    },
+    "losses": [
+     0.6676515270234388,
+     0.6469446648259272,
+     0.6475912268152564
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4114,
+      "exact_set": 4114,
+      "first": 4114,
+      "long": 0,
+      "ordered": 4114,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4114,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4114
+     },
+     "3": {
+      "exact_and_correct": 2014,
+      "exact_set": 2014,
+      "first": 2014,
+      "long": 0,
+      "ordered": 2014,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2014,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2014
+     },
+     "4": {
+      "exact_and_correct": 760,
+      "exact_set": 955,
+      "first": 1016,
+      "long": 16,
+      "ordered": 760,
+      "payoff": 0.7716535433070867,
+      "readings": 4.015748031496063,
+      "right_length": 1000,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9724409448818898,
+      "total": 1016
+     },
+     "5": {
+      "exact_and_correct": 24,
+      "exact_set": 48,
+      "first": 1048,
+      "long": 0,
+      "ordered": 29,
+      "payoff": 0.2755725190839695,
+      "readings": 4.50763358778626,
+      "right_length": 532,
+      "short": 516,
+      "stops": 0,
+      "success": 0.5009541984732825,
+      "total": 1048
+     }
+    },
+    "held": {
+     "exact_and_correct": 6912,
+     "exact_set": 7131,
+     "first": 8192,
+     "long": 16,
+     "ordered": 6917,
+     "payoff": 0.79190673828125,
+     "readings": 2.816650390625,
+     "right_length": 7660,
+     "short": 516,
+     "stops": 0,
+     "success": 0.9327392578125,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 5
+ },
+ {
+  "layout": 5110,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4114,
+      "exact_set": 4114,
+      "first": 4114,
+      "long": 0,
+      "ordered": 4114,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4114,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4114
+     },
+     "3": {
+      "exact_and_correct": 2014,
+      "exact_set": 2014,
+      "first": 2014,
+      "long": 0,
+      "ordered": 2014,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2014,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2014
+     },
+     "4": {
+      "exact_and_correct": 921,
+      "exact_set": 921,
+      "first": 1016,
+      "long": 95,
+      "ordered": 921,
+      "payoff": 0.7790846456692914,
+      "readings": 4.16240157480315,
+      "right_length": 921,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9872047244094488,
+      "total": 1016
+     },
+     "5": {
+      "exact_and_correct": 933,
+      "exact_set": 933,
+      "first": 1048,
+      "long": 115,
+      "ordered": 933,
+      "payoff": 0.7168893129770992,
+      "readings": 5.166030534351145,
+      "right_length": 933,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9751908396946565,
+      "total": 1048
+     }
+    },
+    "held": {
+     "exact_and_correct": 7982,
+     "exact_set": 7982,
+     "first": 8192,
+     "long": 210,
+     "ordered": 7982,
+     "payoff": 0.849285888671875,
+     "readings": 2.9190673828125,
+     "right_length": 7982,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9952392578125,
+     "total": 8192
+    },
+    "losses": [
+     0.35983746648037,
+     0.3717178235769802,
+     0.3584811556620139
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4114,
+      "exact_set": 4114,
+      "first": 4114,
+      "long": 0,
+      "ordered": 4114,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4114,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4114
+     },
+     "3": {
+      "exact_and_correct": 2014,
+      "exact_set": 2014,
+      "first": 2014,
+      "long": 0,
+      "ordered": 2014,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2014,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2014
+     },
+     "4": {
+      "exact_and_correct": 1016,
+      "exact_set": 1016,
+      "first": 1016,
+      "long": 0,
+      "ordered": 1016,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1016,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1016
+     },
+     "5": {
+      "exact_and_correct": 190,
+      "exact_set": 527,
+      "first": 1048,
+      "long": 521,
+      "ordered": 190,
+      "payoff": 0.4501908396946565,
+      "readings": 5.958015267175573,
+      "right_length": 527,
+      "short": 0,
+      "stops": 0,
+      "success": 0.7480916030534351,
+      "total": 1048
+     }
+    },
+    "held": {
+     "exact_and_correct": 7334,
+     "exact_set": 7671,
+     "first": 8192,
+     "long": 521,
+     "ordered": 7334,
+     "payoff": 0.81776123046875,
+     "readings": 3.000244140625,
+     "right_length": 7671,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9677734375,
+     "total": 8192
+    },
+    "losses": [
+     0.42928688303478874,
+     0.41140283011099427,
+     0.4086742084402118
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4114,
+      "exact_set": 4114,
+      "first": 4114,
+      "long": 0,
+      "ordered": 4114,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4114,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4114
+     },
+     "3": {
+      "exact_and_correct": 2014,
+      "exact_set": 2014,
+      "first": 2014,
+      "long": 0,
+      "ordered": 2014,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2014,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2014
+     },
+     "4": {
+      "exact_and_correct": 1016,
+      "exact_set": 1016,
+      "first": 1016,
+      "long": 0,
+      "ordered": 1016,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1016,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1016
+     },
+     "5": {
+      "exact_and_correct": 961,
+      "exact_set": 988,
+      "first": 1048,
+      "long": 0,
+      "ordered": 988,
+      "payoff": 0.6984732824427481,
+      "readings": 5.0,
+      "right_length": 1048,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9484732824427481,
+      "total": 1048
+     }
+    },
+    "held": {
+     "exact_and_correct": 8105,
+     "exact_set": 8132,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8132,
+     "payoff": 0.84952392578125,
+     "readings": 2.877685546875,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 0.993408203125,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 6
+ },
+ {
+  "layout": 5110,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4114,
+      "exact_set": 4114,
+      "first": 4114,
+      "long": 0,
+      "ordered": 4114,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4114,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4114
+     },
+     "3": {
+      "exact_and_correct": 2014,
+      "exact_set": 2014,
+      "first": 2014,
+      "long": 0,
+      "ordered": 2014,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2014,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2014
+     },
+     "4": {
+      "exact_and_correct": 1016,
+      "exact_set": 1016,
+      "first": 1016,
+      "long": 0,
+      "ordered": 1016,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1016,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1016
+     },
+     "5": {
+      "exact_and_correct": 1048,
+      "exact_set": 1048,
+      "first": 1048,
+      "long": 0,
+      "ordered": 1048,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1048,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1048
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.85611572265625,
+     "readings": 2.877685546875,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": [
+     6.367910420462691e-05,
+     7.382101786717544e-05,
+     8.835723995361109e-05
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4114,
+      "exact_set": 4114,
+      "first": 4114,
+      "long": 0,
+      "ordered": 4114,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4114,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4114
+     },
+     "3": {
+      "exact_and_correct": 2014,
+      "exact_set": 2014,
+      "first": 2014,
+      "long": 0,
+      "ordered": 2014,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2014,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2014
+     },
+     "4": {
+      "exact_and_correct": 1016,
+      "exact_set": 1016,
+      "first": 1016,
+      "long": 0,
+      "ordered": 1016,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1016,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1016
+     },
+     "5": {
+      "exact_and_correct": 1048,
+      "exact_set": 1048,
+      "first": 1048,
+      "long": 0,
+      "ordered": 1048,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1048,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1048
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.85611572265625,
+     "readings": 2.877685546875,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": [
+     0.0049341795489926,
+     0.06171574989928919,
+     0.06228466979731037
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4114,
+      "exact_set": 4114,
+      "first": 4114,
+      "long": 0,
+      "ordered": 4114,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4114,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4114
+     },
+     "3": {
+      "exact_and_correct": 2014,
+      "exact_set": 2014,
+      "first": 2014,
+      "long": 0,
+      "ordered": 2014,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2014,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2014
+     },
+     "4": {
+      "exact_and_correct": 1016,
+      "exact_set": 1016,
+      "first": 1016,
+      "long": 0,
+      "ordered": 1016,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1016,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1016
+     },
+     "5": {
+      "exact_and_correct": 1048,
+      "exact_set": 1048,
+      "first": 1048,
+      "long": 0,
+      "ordered": 1048,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1048,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1048
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.85611572265625,
+     "readings": 2.877685546875,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 7
+ },
+ {
+  "layout": 5111,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 0,
+      "long": 4091,
+      "ordered": 0,
+      "payoff": 0.6579320459545344,
+      "readings": 4.92006844292349,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9039354681007089,
+      "total": 4091
+     },
+     "3": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 0,
+      "long": 2004,
+      "ordered": 0,
+      "payoff": 0.4944860279441118,
+      "readings": 6.19810379241517,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.8043912175648703,
+      "total": 2004
+     },
+     "4": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 0,
+      "long": 1046,
+      "ordered": 0,
+      "payoff": 0.532265774378585,
+      "readings": 6.08508604206501,
+      "right_length": 0,
+      "short": 0,
+      "stops": 0,
+      "success": 0.8365200764818356,
+      "total": 1046
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 0,
+      "long": 1042,
+      "ordered": 0,
+      "payoff": 0.16332064700285442,
+      "readings": 6.762131303520457,
+      "right_length": 9,
+      "short": 0,
+      "stops": 0,
+      "success": 0.5014272121788773,
+      "total": 1051
+     }
+    },
+    "held": {
+     "exact_and_correct": 0,
+     "exact_set": 0,
+     "first": 0,
+     "long": 8183,
+     "ordered": 0,
+     "payoff": 0.538446044921875,
+     "readings": 5.6177978515625,
+     "right_length": 9,
+     "short": 0,
+     "stops": 0,
+     "success": 0.8193359375,
+     "total": 8192
+    },
+    "losses": [
+     0.6193318892535364,
+     0.6087892355738882,
+     0.6084387213037955
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 3083,
+      "exact_set": 3083,
+      "first": 4091,
+      "long": 1008,
+      "ordered": 3083,
+      "payoff": 0.8495966756294304,
+      "readings": 2.6414079687118064,
+      "right_length": 3083,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9816670740650207,
+      "total": 4091
+     },
+     "3": {
+      "exact_and_correct": 2004,
+      "exact_set": 2004,
+      "first": 2004,
+      "long": 0,
+      "ordered": 2004,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2004,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2004
+     },
+     "4": {
+      "exact_and_correct": 542,
+      "exact_set": 575,
+      "first": 1046,
+      "long": 471,
+      "ordered": 542,
+      "payoff": 0.6674952198852773,
+      "readings": 4.852772466539197,
+      "right_length": 575,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9101338432122371,
+      "total": 1046
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 0,
+      "first": 1051,
+      "long": 1045,
+      "ordered": 0,
+      "payoff": 0.19876308277830634,
+      "readings": 6.586108468125595,
+      "right_length": 6,
+      "short": 0,
+      "stops": 0,
+      "success": 0.5280685061845861,
+      "total": 1051
+     }
+    },
+    "held": {
+     "exact_and_correct": 5629,
+     "exact_set": 5662,
+     "first": 8192,
+     "long": 2524,
+     "ordered": 5629,
+     "payoff": 0.7429443359375,
+     "readings": 3.517578125,
+     "right_length": 5668,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9188232421875,
+     "total": 8192
+    },
+    "losses": [
+     0.6555353710811386,
+     0.654771432730628,
+     0.6664826593207199
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4091,
+      "exact_set": 4091,
+      "first": 4091,
+      "long": 0,
+      "ordered": 4091,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4091,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4091
+     },
+     "3": {
+      "exact_and_correct": 2004,
+      "exact_set": 2004,
+      "first": 2004,
+      "long": 0,
+      "ordered": 2004,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2004,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2004
+     },
+     "4": {
+      "exact_and_correct": 1046,
+      "exact_set": 1046,
+      "first": 1046,
+      "long": 0,
+      "ordered": 1046,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1046,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1046
+     },
+     "5": {
+      "exact_and_correct": 0,
+      "exact_set": 87,
+      "first": 1051,
+      "long": 0,
+      "ordered": 0,
+      "payoff": 0.264605137963844,
+      "readings": 4.660323501427212,
+      "right_length": 694,
+      "short": 357,
+      "stops": 0,
+      "success": 0.49762131303520457,
+      "total": 1051
+     }
+    },
+    "held": {
+     "exact_and_correct": 7141,
+     "exact_set": 7228,
+     "first": 8192,
+     "long": 0,
+     "ordered": 7141,
+     "payoff": 0.7934814453125,
+     "readings": 2.84130859375,
+     "right_length": 7835,
+     "short": 357,
+     "stops": 0,
+     "success": 0.935546875,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 5
+ },
+ {
+  "layout": 5111,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4091,
+      "exact_set": 4091,
+      "first": 4091,
+      "long": 0,
+      "ordered": 4091,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4091,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4091
+     },
+     "3": {
+      "exact_and_correct": 2004,
+      "exact_set": 2004,
+      "first": 2004,
+      "long": 0,
+      "ordered": 2004,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2004,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2004
+     },
+     "4": {
+      "exact_and_correct": 854,
+      "exact_set": 854,
+      "first": 1046,
+      "long": 192,
+      "ordered": 854,
+      "payoff": 0.7491873804971318,
+      "readings": 4.38527724665392,
+      "right_length": 854,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9684512428298279,
+      "total": 1046
+     },
+     "5": {
+      "exact_and_correct": 694,
+      "exact_set": 694,
+      "first": 1051,
+      "long": 357,
+      "ordered": 694,
+      "payoff": 0.6476213130352045,
+      "readings": 5.5442435775451955,
+      "right_length": 694,
+      "short": 0,
+      "stops": 0,
+      "success": 0.9248334919124643,
+      "total": 1051
+     }
+    },
+    "held": {
+     "exact_and_correct": 7643,
+     "exact_set": 7643,
+     "first": 8192,
+     "long": 549,
+     "ordered": 7643,
+     "payoff": 0.8361328125,
+     "readings": 3.00390625,
+     "right_length": 7643,
+     "short": 0,
+     "stops": 0,
+     "success": 0.986328125,
+     "total": 8192
+    },
+    "losses": [
+     0.36447130894971663,
+     0.38786967567424074,
+     0.3693251532427146
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4091,
+      "exact_set": 4091,
+      "first": 4091,
+      "long": 0,
+      "ordered": 4091,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4091,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4091
+     },
+     "3": {
+      "exact_and_correct": 2004,
+      "exact_set": 2004,
+      "first": 2004,
+      "long": 0,
+      "ordered": 2004,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2004,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2004
+     },
+     "4": {
+      "exact_and_correct": 1046,
+      "exact_set": 1046,
+      "first": 1046,
+      "long": 0,
+      "ordered": 1046,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1046,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1046
+     },
+     "5": {
+      "exact_and_correct": 501,
+      "exact_set": 501,
+      "first": 1051,
+      "long": 550,
+      "ordered": 501,
+      "payoff": 0.42659372026641296,
+      "readings": 5.949571836346337,
+      "right_length": 501,
+      "short": 0,
+      "stops": 0,
+      "success": 0.7240723120837298,
+      "total": 1051
+     }
+    },
+    "held": {
+     "exact_and_correct": 7642,
+     "exact_set": 7642,
+     "first": 8192,
+     "long": 550,
+     "ordered": 7642,
+     "payoff": 0.814263916015625,
+     "readings": 3.0067138671875,
+     "right_length": 7642,
+     "short": 0,
+     "stops": 0,
+     "success": 0.964599609375,
+     "total": 8192
+    },
+    "losses": [
+     0.46594812926956974,
+     0.41548748950140546,
+     0.464791569101621
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4091,
+      "exact_set": 4091,
+      "first": 4091,
+      "long": 0,
+      "ordered": 4091,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4091,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4091
+     },
+     "3": {
+      "exact_and_correct": 2004,
+      "exact_set": 2004,
+      "first": 2004,
+      "long": 0,
+      "ordered": 2004,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2004,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2004
+     },
+     "4": {
+      "exact_and_correct": 1046,
+      "exact_set": 1046,
+      "first": 1046,
+      "long": 0,
+      "ordered": 1046,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1046,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1046
+     },
+     "5": {
+      "exact_and_correct": 899,
+      "exact_set": 983,
+      "first": 1051,
+      "long": 0,
+      "ordered": 983,
+      "payoff": 0.6367745004757374,
+      "readings": 5.0,
+      "right_length": 1051,
+      "short": 0,
+      "stops": 0,
+      "success": 0.8867745004757374,
+      "total": 1051
+     }
+    },
+    "held": {
+     "exact_and_correct": 8040,
+     "exact_set": 8124,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8124,
+     "payoff": 0.841229248046875,
+     "readings": 2.8848876953125,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 0.9854736328125,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 6
+ },
+ {
+  "layout": 5111,
+  "results": {
+   "24": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4091,
+      "exact_set": 4091,
+      "first": 4091,
+      "long": 0,
+      "ordered": 4091,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4091,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4091
+     },
+     "3": {
+      "exact_and_correct": 2004,
+      "exact_set": 2004,
+      "first": 2004,
+      "long": 0,
+      "ordered": 2004,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2004,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2004
+     },
+     "4": {
+      "exact_and_correct": 1046,
+      "exact_set": 1046,
+      "first": 1046,
+      "long": 0,
+      "ordered": 1046,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1046,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1046
+     },
+     "5": {
+      "exact_and_correct": 1051,
+      "exact_set": 1051,
+      "first": 1051,
+      "long": 0,
+      "ordered": 1051,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1051,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1051
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.855755615234375,
+     "readings": 2.8848876953125,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": [
+     6.103474361748169e-05,
+     4.207448749879257e-05,
+     7.722763563461514e-05
+    ]
+   },
+   "8": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4091,
+      "exact_set": 4091,
+      "first": 4091,
+      "long": 0,
+      "ordered": 4091,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4091,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4091
+     },
+     "3": {
+      "exact_and_correct": 2004,
+      "exact_set": 2004,
+      "first": 2004,
+      "long": 0,
+      "ordered": 2004,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2004,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2004
+     },
+     "4": {
+      "exact_and_correct": 1046,
+      "exact_set": 1046,
+      "first": 1046,
+      "long": 0,
+      "ordered": 1046,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1046,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1046
+     },
+     "5": {
+      "exact_and_correct": 1051,
+      "exact_set": 1051,
+      "first": 1051,
+      "long": 0,
+      "ordered": 1051,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1051,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1051
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.855755615234375,
+     "readings": 2.8848876953125,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": [
+     0.04584927320006792,
+     2.412523743246497e-05,
+     5.439889601859885e-05
+    ]
+   },
+   "direct": {
+    "depth": {
+     "2": {
+      "exact_and_correct": 4091,
+      "exact_set": 4091,
+      "first": 4091,
+      "long": 0,
+      "ordered": 4091,
+      "payoff": 0.9,
+      "readings": 2.0,
+      "right_length": 4091,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 4091
+     },
+     "3": {
+      "exact_and_correct": 2004,
+      "exact_set": 2004,
+      "first": 2004,
+      "long": 0,
+      "ordered": 2004,
+      "payoff": 0.85,
+      "readings": 3.0,
+      "right_length": 2004,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 2004
+     },
+     "4": {
+      "exact_and_correct": 1046,
+      "exact_set": 1046,
+      "first": 1046,
+      "long": 0,
+      "ordered": 1046,
+      "payoff": 0.8,
+      "readings": 4.0,
+      "right_length": 1046,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1046
+     },
+     "5": {
+      "exact_and_correct": 1051,
+      "exact_set": 1051,
+      "first": 1051,
+      "long": 0,
+      "ordered": 1051,
+      "payoff": 0.75,
+      "readings": 5.0,
+      "right_length": 1051,
+      "short": 0,
+      "stops": 0,
+      "success": 1.0,
+      "total": 1051
+     }
+    },
+    "held": {
+     "exact_and_correct": 8192,
+     "exact_set": 8192,
+     "first": 8192,
+     "long": 0,
+     "ordered": 8192,
+     "payoff": 0.855755615234375,
+     "readings": 2.8848876953125,
+     "right_length": 8192,
+     "short": 0,
+     "stops": 0,
+     "success": 1.0,
+     "total": 8192
+    },
+    "losses": []
+   }
+  },
+  "visible": 7
+ }
+]

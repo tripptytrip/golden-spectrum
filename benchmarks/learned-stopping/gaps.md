@@ -1,0 +1,7 @@
+# Can the transfer work with incomplete practice?
+
+After the transfer run, two pilot layouts (3200, 3201) suggested mixed performance on incomplete records, with a smaller product model sometimes doing better. The pilot looked at widths 5, 8, 12, 24 with one fit each. Keep the two-reading head from the transfer test. Its original source task still had complete records. Use new five-level layouts 5100 through 5111 and the standard random half split.
+
+For each new practice object choose a uniform random ordering independent of the replies. Retain the first five, six or seven replies and a terminal guess with its win bit. Never fill missing values from the environment. Fit by squared error on the conditional prediction given only those replies, integrating every missing button uniformly. Compare 24 and 8 products, each with the existing three restarts and lowest practice error selection. The primary outcome is the exact ordered path with a correct guess. Test on all held-out cases. Also report accuracy, mean length, net reward and breakdown by required length.
+
+Compare with direct empirical backward induction, estimating each continuation using the compatible records where that button was also recorded. Skip unobserved extensions. Evaluate the same policy on complete records as a cross-check against the original direct planner. These exploratory comparisons assess missing observations in a new layout. They do not change the policy training data from the two-reading source task.
