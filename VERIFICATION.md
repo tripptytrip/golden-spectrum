@@ -11,6 +11,11 @@ The twenty-seven folders include source, saved observations, checksums, papers a
 * [Eleven Lean declarations](gs80/lean/Evidence.lean) check the policy after the structural reduction, local arithmetic and logical implications. The reduction, training and data checks remain outside Lean.
 * Quick mode checks the target policy, cell counts, verification witnesses and viewer. Full mode adds all transfer trials and feedback controls. Run `bash gs80/replay.sh --train` to refit the four units. Only the Python standard library is needed.
 
+## Learning without reversal rates
+
+* [Training and test design](benchmarks/blind-measurements/methods.md) describe the information given to the two scorers and the separate complementary-panel trial. [Error bounds](benchmarks/blind-measurements/safety.md) assume mean one reversal per specimen, fixed parity, noiseless readings and fresh independent draws. [Conditional coverage](benchmarks/blind-measurements/selection.md) assumes one persistent group.
+* Run `python3 -B benchmarks/blind-measurements/verify.py` for the standard-library recount. Add `--full` with [NumPy](benchmarks/blind-measurements/requirements.txt) and a C++17 compiler to refit and replay all decisions. Add `--lean` for the [nine checks](benchmarks/blind-measurements/lean/checks.txt) of the selected joint model and numerical bounds. The probability reductions are in prose.
+
 ## Joint measurements
 
 * The [study](benchmarks/joint-measurements/README.md) assumes known marginal probabilities, noiseless reversal indicators and fixed endpoint parity. The [sampling proof](benchmarks/joint-measurements/sampling.md) additionally assumes fresh independent specimens and a choice of links before reading each specimen. [Exact population requests](benchmarks/joint-measurements/proof.md) have a separate cost.

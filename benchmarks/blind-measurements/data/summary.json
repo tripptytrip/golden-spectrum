@@ -1,0 +1,277 @@
+{
+  "totals": {
+    "0": {
+      "uniform": {
+        "n": 16384,
+        "errors": 101,
+        "witness": 14420,
+        "panels": 143641,
+        "bits": 7325691,
+        "mean": 8.76715087890625,
+        "se_uniform": 0.0,
+        "se_individual": 0.02654304898021737
+      },
+      "joint": {
+        "n": 16384,
+        "errors": 75,
+        "witness": 14510,
+        "panels": 129345,
+        "bits": 6596595,
+        "mean": 7.89459228515625,
+        "se_uniform": 0.026561419085910132,
+        "se_individual": 0.013377886555412445
+      },
+      "pair": {
+        "n": 16384,
+        "errors": 71,
+        "witness": 14511,
+        "panels": 129256,
+        "bits": 6592056,
+        "mean": 7.88916015625,
+        "se_uniform": 0.026568531208732968,
+        "se_individual": 0.013400978985866655
+      },
+      "individual": {
+        "n": 16384,
+        "errors": 70,
+        "witness": 14509,
+        "panels": 129219,
+        "bits": 6590169,
+        "mean": 7.88690185546875,
+        "se_uniform": 0.02654304898021737,
+        "se_individual": 0.0
+      },
+      "frequency": {
+        "n": 16384,
+        "errors": 78,
+        "witness": 14504,
+        "panels": 129526,
+        "bits": 6605826,
+        "mean": 7.9056396484375,
+        "se_uniform": 0.026397462586483466,
+        "se_individual": 0.012022545346888869
+      },
+      "compatible": {
+        "n": 16384,
+        "errors": 73,
+        "witness": 14508,
+        "panels": 128668,
+        "bits": 6562068,
+        "mean": 7.853271484375,
+        "se_uniform": 0.026989614389391004,
+        "se_individual": 0.011813104360681734
+      }
+    },
+    "1": {
+      "uniform": {
+        "n": 16384,
+        "errors": 152,
+        "witness": 0,
+        "panels": 475005,
+        "bits": 24225255,
+        "mean": 28.99200439453125,
+        "se_uniform": 0.0,
+        "se_individual": 0.0006790747603867803
+      },
+      "joint": {
+        "n": 16384,
+        "errors": 89,
+        "witness": 0,
+        "panels": 475045,
+        "bits": 24227295,
+        "mean": 28.99444580078125,
+        "se_uniform": 0.0006791122784774305,
+        "se_individual": 0.0004485230826044595
+      },
+      "pair": {
+        "n": 16384,
+        "errors": 92,
+        "witness": 0,
+        "panels": 475038,
+        "bits": 24226938,
+        "mean": 28.9940185546875,
+        "se_uniform": 0.0006424988328511976,
+        "se_individual": 0.00036101828743392346
+      },
+      "individual": {
+        "n": 16384,
+        "errors": 83,
+        "witness": 0,
+        "panels": 475049,
+        "bits": 24227499,
+        "mean": 28.99468994140625,
+        "se_uniform": 0.0006790747603867803,
+        "se_individual": 0.0
+      },
+      "frequency": {
+        "n": 16384,
+        "errors": 89,
+        "witness": 0,
+        "panels": 475049,
+        "bits": 24227499,
+        "mean": 28.99468994140625,
+        "se_uniform": 0.0006567400170557466,
+        "se_individual": 0.00029904040854580925
+      },
+      "compatible": {
+        "n": 16384,
+        "errors": 81,
+        "witness": 0,
+        "panels": 475050,
+        "bits": 24227550,
+        "mean": 28.9947509765625,
+        "se_uniform": 0.000670743992842556,
+        "se_individual": 0.00022003230411891345
+      }
+    }
+  },
+  "probe": {
+    "joint0": {
+      "n": 3491,
+      "both": 984,
+      "detection": 0.30516467972134537,
+      "against_individual": {
+        "mean": -0.025849976522840764,
+        "se": 0.0015509716041299314
+      },
+      "against_shuffle": {
+        "mean": 0.002969343850313177,
+        "se": 0.0006562369940593622
+      }
+    },
+    "pair0": {
+      "n": 3491,
+      "both": 1347,
+      "detection": 0.331775079955231,
+      "against_individual": {
+        "mean": 0.000760423711044896,
+        "se": 0.0010695655358127336
+      },
+      "against_shuffle": {
+        "mean": 0.005624920635389381,
+        "se": 0.0007600553329238095
+      }
+    },
+    "individual0": {
+      "n": 3491,
+      "both": 1348,
+      "detection": 0.3310146562441861,
+      "against_individual": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "against_shuffle": {
+        "mean": 0.0,
+        "se": 0.0
+      }
+    },
+    "frequency0": {
+      "n": 3491,
+      "both": 1240,
+      "detection": 0.3230272541764242,
+      "against_individual": {
+        "mean": -0.007987402067761874,
+        "se": 0.0008842754561603107
+      },
+      "against_shuffle": {
+        "mean": 0.0,
+        "se": 0.0
+      }
+    },
+    "compatible0": {
+      "n": 3491,
+      "both": 1352,
+      "detection": 0.33227784553505774,
+      "against_individual": {
+        "mean": 0.0012631892908716669,
+        "se": 0.0009238345290219559
+      },
+      "against_shuffle": {
+        "mean": 0.003654463465701199,
+        "se": 0.0007264279897125084
+      }
+    },
+    "joint1": {
+      "n": 3491,
+      "both": 939,
+      "detection": 0.30219533587103214,
+      "against_individual": {
+        "mean": -0.02881932037315394,
+        "se": 0.0014610617319424134
+      },
+      "against_shuffle": {
+        "mean": 0.0,
+        "se": 0.0
+      }
+    },
+    "pair1": {
+      "n": 3491,
+      "both": 1273,
+      "detection": 0.3261501593198416,
+      "against_individual": {
+        "mean": -0.004864496924344486,
+        "se": 0.0008592577256299658
+      },
+      "against_shuffle": {
+        "mean": 0.0,
+        "se": 0.0
+      }
+    },
+    "individual1": {
+      "n": 3491,
+      "both": 1348,
+      "detection": 0.3310146562441861,
+      "against_individual": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "against_shuffle": {
+        "mean": 0.0,
+        "se": 0.0
+      }
+    },
+    "frequency1": {
+      "n": 3491,
+      "both": 1240,
+      "detection": 0.3230272541764242,
+      "against_individual": {
+        "mean": -0.007987402067761874,
+        "se": 0.0008842754561603107
+      },
+      "against_shuffle": {
+        "mean": 0.0,
+        "se": 0.0
+      }
+    },
+    "compatible1": {
+      "n": 3491,
+      "both": 1304,
+      "detection": 0.32862338206935654,
+      "against_individual": {
+        "mean": -0.002391274174829532,
+        "se": 0.0008217396051510608
+      },
+      "against_shuffle": {
+        "mean": 0.0,
+        "se": 0.0
+      }
+    }
+  },
+  "matched": {
+    "joint": {
+      "1-1": 98
+    },
+    "pair": {
+      "1-1": 98
+    },
+    "individual": {
+      "98-1": 98
+    },
+    "frequency": {
+      "99-1": 98
+    },
+    "compatible": {
+      "1-1": 98
+    }
+  }
+}

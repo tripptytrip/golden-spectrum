@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One reversal, two observations · Golden Spectrum</title>
+<style>
+:root{color-scheme:light dark;--ink:#112f31;--note:#486264;--paper:#f4f4ec;--card:#fff;--low:#dce5df;--cool:#cbece4;--ok:#00634f;--on:white;--warm:#a73a16;--line:#cfdbd5}
+@media(prefers-color-scheme:dark){:root{--ink:#e9f4ed;--note:#b5ccc2;--paper:#0c191b;--card:#152829;--low:#304244;--cool:#22554b;--ok:#85e3bd;--on:#09251d;--warm:#ffa97e;--line:#395350}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.52 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+main{width:min(94%,1010px);margin:28px auto 60px}
+p,h1,h2{margin:0 0 12px}
+h1,h2,.num{font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em;line-height:1.08}
+h1{font-size:clamp(2.15rem,5.5vw,3.7rem)}
+h2{font-size:clamp(1.55rem,4vw,2rem)}
+.kicker{text-transform:uppercase;font-weight:750;font-size:.77rem;letter-spacing:.14em;color:var(--ok)}
+.lead{max-width:74ch;margin-bottom:20px}
+section{background:var(--card);padding:clamp(12px,2.7vw,30px);border-radius:16px;margin:0 0 17px}
+.setup,.buttons,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.setup{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px}
+button,select{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:7px 13px;border-radius:9px;min-height:44px;max-width:100%;cursor:pointer}
+button:hover{border-color:var(--ok)}
+button[aria-pressed=true]{background:var(--ok);color:var(--on);border-color:var(--ok)}
+.columns{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(15px,3vw,42px);margin:20px 0 0}
+.columns>div{min-width:0}
+#grid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;margin:12px auto;max-width:450px}
+.cell{background:var(--low);border-radius:5px;display:grid;place-items:center;font-size:clamp(11px,1.3vw,15px);aspect-ratio:1;color:var(--note);font-variant-numeric:tabular-nums}
+.other{background:var(--cool);color:var(--ink)}
+.hit{background:var(--warm);color:var(--on);font-weight:700}
+.kept{box-shadow:inset 0 0 0 2px var(--ok)}
+.known{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.legend{font-size:.82rem;gap:5px 13px}
+.legend span{display:flex;align-items:center;gap:5px}
+i{width:15px}
+.note,footer{color:var(--note);font-size:.91rem}
+.count{margin:14px 0}
+.num{color:var(--ok);font-size:2.4rem;font-variant-numeric:tabular-nums;display:block}
+#mode{margin:0 0 18px}
+table{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums;margin-bottom:12px}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:6px}
+th:first-child,td:first-child{text-align:left}
+tr.best{background:var(--cool);font-weight:650}
+a{color:var(--ok)}
+@media(max-width:700px){.columns{grid-template-columns:1fr}.setup,.buttons{gap:6px}main{margin-top:18px}button{padding:6px 10px}.cell{border-radius:4px}#grid{gap:3px}table{font-size:.86rem}th,td{padding:5px 3px}}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">Golden Spectrum · Learning where to look</p>
+<h1>One hit, many possible partners</h1>
+<p class="lead">A hidden pair reverses together or stays quiet. We inspect half the links on one specimen and the other half on a second specimen. Only one reversal is visible. Which links should we read on a third specimen?</p>
+<section>
+<div class="setup">
+<label>Links <select id="size"><option>8</option><option>16</option><option>36</option><option>64</option><option selected>100</option></select></label>
+<div class="buttons"><button id="regroup">Reshuffle panels</button><button id="new">Move the hit</button></div>
+</div>
+<div class="columns">
+<div>
+<div id="title"></div>
+<div id="grid" role="img"></div>
+<div class="legend"><span><i class="cell hit"></i>Visible hit</span><span id="labA"><i class="cell"></i>First panel</span><span id="labB"><i class="cell other"></i>Second panel</span><span><i class="cell kept"></i>Chosen next</span></div>
+</div>
+<div>
+<div class="buttons" id="mode" role="group" aria-label="Information given to the selector">
+<button id="net" aria-pressed="true">Joint history</button><button id="marginal" aria-pressed="false">Counts only</button>
+</div>
+<p class="kicker" id="name"></p>
+<h2 id="action"></h2>
+<div class="count" aria-live="polite"><span class="num" id="fraction"></span><span>chance of including the pair</span></div>
+<p id="why"></p>
+<p class="note" id="explain"></p>
+<p class="note">This is the chance of covering a uniformly located hidden pair, conditional on one observed hit. If the pair fires on half the specimens, the chance of seeing both next is half the displayed value.</p>
+</div></div>
+</section>
+<section>
+<p class="kicker">Inside the trained network</p>
+<h2>Five kinds of pair</h2>
+<p>The same weights score every pair. Each link takes its highest incident score. Selecting the top <b id="take"></b> links gives the next panel. Scores below are logits, with larger values preferred.</p>
+<table>
+<thead><tr><th scope="col">Type</th><th scope="col">Pairs</th><th scope="col">Pair score</th><th scope="col">Panel score</th></tr></thead>
+<tbody id="body"></tbody>
+</table>
+<p class="note">“Same” means a clear link on the hit specimen. “Other” means a link inspected on the second specimen. Both outputs pick the same winning type. The counts-only comparison uses the optimal direct rule when panel identities are removed.</p>
+</section>
+<footer>Frozen weights trained on 16-link systems · 26 December 2026 · <a href="https://github.com/tripptytrip/golden-spectrum/tree/main/benchmarks/blind-measurements">Study and checks</a></footer>
+</main>
+<script id="weights" type="application/json">[[[0.6007375546542215,-0.339843546455425,-0.14005604215122944,0.37336954061416994,0.16830895180357103,-0.10952958698905407,-0.6144199282874266,-0.05728452249966432,-0.5687634872701128,-0.9459344342178703,0.39620807534964925,0.4483085578602994,-0.03301317845414058,0.10124022758911612,0.13737788563578865,0.020723314328908223,-0.09553927031023601,0.2593732357634917,0.0538552328164036,-0.5195267867328515,-0.1817654013347719,0.18546908277047244,-0.033154984109382356,-0.0714206169911467],[-0.12201065141545542,-0.6130523211060998,0.08377862519869742,0.11737005605987016,-0.08161731648641732,-0.11915480733910755,-0.23219943976967264,0.1266727580730767,-0.010747928046131483,-0.43023579771922704,-0.21515214974543742,0.21534892475704476,-0.07383617618957855,-0.10197873437305686,-0.05116100804894281,0.0016096826507771833,-0.08410628725467537,-0.22982274794991844,0.2561376052138388,-0.012109763874783418,-0.2840368110092314,0.14991932604734903,0.14997478433592928,0.04162335629869887],[-0.4801107732393966,0.5074290654908576,0.2734355936550915,-0.012791102376581046,-0.4394410037815382,-0.12559787692816757,-0.10358241409590987,0.18502676512997204,0.062229232057156365,-0.025078154125124204,-0.09869532249808437,0.5669561416875698,-0.10206890931988499,0.23970789648393423,0.01068613003809891,-0.01272076927579854,-0.21369213662576875,-0.2962324313759771,-0.127591316866778,-0.21212547162402823,-0.1452907850715628,0.09721649293953223,-0.35035987146677894,-0.0703135217105756],[-0.062007648282545784,0.40850390174351026,0.10644177815076933,-0.1583687831696629,-0.2919718756431898,0.7681970095247227,0.47241944723991997,-0.1208904819755477,0.29478711982164596,-0.0049430334720445175,-0.06882607309853842,0.004139284270472812,-0.12950607392625132,-0.4544987090113561,-0.8836738120450134,0.06417076511550135,0.23264593879081172,0.2593114826943018,-0.2696099423919012,0.49551309971987734,0.7231312459718532,-0.42811003665177344,0.04658242415399851,-1.8245771515676803],[-0.39869715767738106,-0.15938509421471886,0.21494784703909914,-0.13452967082487624,-0.06299344697121477,0.16829401871408178,0.5867596314964306,0.14125150364434874,-0.2503725693606402,-0.5951313089513859,-0.16596818044327116,-0.4225589126119877,-0.14214848418215806,-0.15529419914661274,-1.6291928708542822,-0.30705427370238153,0.547793499703649,0.5472094540115278,-0.679258532833923,0.290812799232474,0.7493077834244185,-0.14103919576713092,0.0749992547582383,0.11847831046927579],[-0.8479529603534174,0.26754807947396897,0.2935711888508007,-0.11415149432759122,0.3564832351859707,0.2804823007116059,0.214320508712886,-0.5739720099428619,-0.42471211082848376,0.4379842173025339,-0.1051030022436107,-0.4730965992262013,0.03998794812605346,0.16302622125682306,-0.6986476647298828,-1.8494958841389042,0.39554282059360146,0.2866013433003625,-0.728238380017843,0.25205875100415287,0.9123760132483589,-0.49131379403779385,-0.46151854927657066,0.577030293699731],[0.6386711456328892,-0.8231610662675924,0.1042383009764687,-0.07634703185437967,0.6500813317132201,0.3625283948511445,-0.45076714706953147,-1.1586209447353744,-0.30253878826385366,0.005348010946454317,0.052827644878712054,-0.3482159378441484,0.25201290895554584,1.0903236422149833,0.621351251811787,0.8186087100001774,0.5264229105824008,0.17535420021316298,0.14919453132690408,0.3125037083295466,0.5194143504505186,0.4840451055241783,-0.7002696612151904,-1.1129683005982438],[-1.26696773075469,-0.10085500908572297,0.09153071343956204,-0.0796710076854608,1.0223120667432501,0.4549656082986184,-0.355244946443211,0.07859963811121479,-0.22609058343176133,0.12462834329655903,-0.39328423429414133,0.3137913542265948,-0.11900280384397513,-1.42660561708863,-1.4285861150816703,0.6385724369105473,0.6671222473846515,0.18673736823096876,-0.23057885085620183,-0.2687836550356607,0.277232545661609,-1.1056379344096752,0.32988191627131014,-0.8985364314238989]],[0.044519786218167316,-0.37596592030318643,-0.7393858935288887,0.12217817608312974,-0.43199504606946787,-0.2316662246852059,-0.1935888855614088,0.35110296629496396,-0.17936432238050556,-0.3211248842571851,-0.2217516531218518,0.10695096518759303,0.14549132983878868,-0.22735203276484364,0.3864748475424791,0.685336423440295,-0.5831341352451054,-0.09719105893646275,-0.053941496597749286,0.1238929760362013,0.21293405522316264,0.2991221398433256,0.007821262388600293,0.2572343559311081],[[0.18058006362008003,0.019715698697307608],[-0.12744557095071182,-0.10674838433935631],[-0.1631546892772789,-0.08410020343740982],[0.08832631730574468,0.06524981944474618],[-0.35978780622911766,-0.4398347333717395],[-0.5365655608224676,-0.14409812951788042],[-0.4289413661278044,-0.24123883638477409],[-0.49021264389211067,0.04541062432523335],[-0.17241711220996706,-0.016408361433154675],[-0.16088427956487392,-0.022261314062516302],[-0.0009546861363692671,-0.03168802710524249],[0.07726992900830207,0.1803274092645402],[0.05040981027899081,-0.015505210793783373],[0.287558677403825,-0.01146677379362638],[0.7466443700897984,0.16184186946983176],[0.4823821480403833,0.2898245880698843],[-0.37016037672020596,-0.2969235914646483],[-0.2998433792086207,-0.11211146357128077],[0.09818254834870463,0.12378186374327152],[-0.019938435726401978,-0.14584984038222829],[-0.19259118856489763,-0.3064949119195358],[0.4642336533607436,0.028288648561275095],[-0.124585911856859,0.034256402747481145],[-0.500140064414011,0.14803669586220222]],[-6.544129631754843,-2.7684632209675204]]</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),[a,b,c,d]=JSON.parse(el('weights').textContent);
+const range=n=>Array.from({length:n},(_,i)=>i);
+function score(i,j){
+ const h=b.map((v,k)=>Math.max(0,v+a[i][k]+a[j][k]));
+ return d.map((v,r)=>Math.round(1e6*h.reduce((s,t,k)=>s+t*c[k][r],v))/1e6);
+}
+const types=['Same + same','Same + other','Hit + same','Other + other','Hit + other'];
+const bins=[[5,0],[4,1],[7,0],[3,2],[6,1]];
+const scores=bins.map(v=>score(...v));
+let n=100,hit=25,version=0,mode='net',chosen=[],classes=[];
+function shuffle(arr,key){
+ let x=key>>>0;
+ for(let j=arr.length-1;j>0;j--){
+   x=(Math.imul(1664525,x)+1013904223)>>>0;
+   let i=Math.floor((x/4294967296)*(j+1));[arr[i],arr[j]]=[arr[j],arr[i]];
+ }
+ return arr;
+}
+function update(){
+ const joint=mode==='net',half=n/2,others=range(n).filter(i=>i!==hit);
+ const split=shuffle([...others],423763+version*3121+hit);
+ classes=range(n).map(i=>i===hit?1:split.indexOf(i)<half-1?0:2);
+ const kinds=[[0,2,1],[2,-1,4],[1,4,3]];
+ let top=range(n).map(()=>-Infinity),counts=[0,0,0,0,0];
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+   let t=kinds[classes[i]][classes[j]];counts[t]++;
+   for(const u of [i,j])top[u]=Math.max(top[u],scores[t][0]);
+ }
+ chosen=joint?range(n).sort((i,j)=>top[j]-top[i]).slice(0,half+1):[hit,...shuffle([...others],91949+hit).slice(0,half)];
+ for(const id of ['net','marginal'])el(id).setAttribute('aria-pressed',String(id===mode));
+ el('title').textContent='Link '+(hit+1)+' reversed. Read '+(half+1)+' links next.';
+ el('take').textContent=half+1;
+ el('labA').style.display=el('labB').style.display=joint?'flex':'none';
+ el('grid').style.setProperty('--n',n===8?4:Math.sqrt(n));
+ el('grid').setAttribute('aria-label','Selected links '+chosen.map(x=>x+1).sort((x,y)=>x-y).join(', '));
+ el('grid').replaceChildren(...range(n).map(i=>{
+    const q=document.createElement('span');
+    q.textContent=i+1;
+    q.className='cell '+(i===hit?'hit':joint?(classes[i]===2?'other':''):'known')+(chosen.includes(i)?' kept':'');
+    return q;
+ }));
+ el('name').textContent=joint?'Frozen network':'Optimal count rule';
+ el('action').textContent=joint?'Keep the hit and the other panel':'Keep the hit and choose '+half+' others';
+ el('fraction').textContent=joint?'100%':(100*half/(n-1)).toFixed(1)+'%';
+ el('why').textContent=joint?'The hit tells us the pair was active. Every clear link beside it is ruled out. All '+half+' links tested on the other specimen are still possible.':'Every other link was inspected once and showed no reversal. Without the panel labels, the '+(n-1)+' candidates have identical records.';
+ el('explain').textContent=joint?'Reshuffle the panels. The individual counts stay fixed while the chosen links change.':'Reshuffling the hidden panels leaves this selection unchanged. The example uses one fixed tie order.';
+ el('body').replaceChildren(...types.map((name,t)=>{
+   const tr=document.createElement('tr');
+   if(scores[t][0]===Math.max(...scores.map(s=>s[0])))tr.className='best';
+   for(const v of [name,counts[t],...scores[t].map(s=>s.toFixed(3))]){
+     const td=document.createElement('td');td.textContent=v;tr.append(td);
+   }return tr;
+ }));
+}
+el('size').onchange=()=>{n=Number(el('size').value);hit=25%n;version=0;update();};
+el('new').onclick=()=>{hit=(hit+7)%n;update();};
+el('regroup').onclick=()=>{version++;update();};
+for(const id of ['net','marginal'])el(id).onclick=()=>{mode=id;update();};
+update();
+</script>
+</body>
+</html>

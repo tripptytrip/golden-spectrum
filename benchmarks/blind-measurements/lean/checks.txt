@@ -1,0 +1,11 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Blind.Risk.uniform_bounds' does not depend on any axioms
+'Blind.Risk.adaptive_bounds' does not depend on any axioms
+'Blind.Risk.all_coefficients' does not depend on any axioms
+'Blind.Risk.odd_safe' does not depend on any axioms
+'Blind.Risk.odd_counterexample' does not depend on any axioms
+'Blind.Model.all_scores' depends on axioms: [propext]
+'Blind.Model.winners' does not depend on any axioms
+'Blind.Model.selected_set' depends on axioms: [propext, Quot.sound]
+'Blind.Model.forced_cover' does not depend on any axioms
+Checked dependencies for all 9 declarations.

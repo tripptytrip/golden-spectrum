@@ -28,6 +28,8 @@ The [four trained units](gs80/evidence.pdf#page=6) handled both selection goals.
 
 **[Which links should we observe together?](benchmarks/joint-measurements/README.md)** In a 100-link model with known reversal rates, observing a fresh random set of 51 links per specimen cuts the minimum from 6,977 specimens to 29 for at most 1% error on each endpoint type. [Why 28 cannot suffice](benchmarks/joint-measurements/sampling.md) · [Learning to choose pairs](benchmarks/joint-measurements/proof.md)
 
+**[Can the learner choose without knowing reversal rates?](benchmarks/blind-measurements/README.md)** After one hit on two complementary panels, a network trained on 16 links selected every possible hidden partner on 100. The [selection proof](benchmarks/blind-measurements/selection.md) works at any even size. In a separate test, [nine of the 29 panels](benchmarks/blind-measurements/safety.md) can include a learned pair while preserving the 1% error limits.
+
 ## GS79 · One group out of 924
 
 **Two trained neurons and a grouping rule found all 32 useful six-way measurements without scoring all 924 possibilities.** Take question 1 and one question from each of five pairs. Every one of those choices reveals the same hidden bit.

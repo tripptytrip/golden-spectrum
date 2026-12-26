@@ -1,0 +1,457 @@
+{
+  "one": {
+    "n": 8192,
+    "first": 991,
+    "second": 1009,
+    "conditional": 2088,
+    "cost": 1085442,
+    "results": {
+      "pair": {
+        "conditional": 1049,
+        "all": 3966,
+        "paired_diff": {
+          "mean": 0.3682950191570881,
+          "se": 0.010558296379372748
+        }
+      },
+      "joint": {
+        "conditional": 1049,
+        "all": 3966,
+        "paired_diff": {
+          "mean": 0.3682950191570881,
+          "se": 0.010558296379372748
+        }
+      },
+      "individual_pair": {
+        "conditional": 280,
+        "all": 3197,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "individual": {
+        "conditional": 280,
+        "all": 3197,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "uniform": {
+        "conditional": 280,
+        "all": 2825,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "frequency": {
+        "conditional": 280,
+        "all": 3197,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "compatible": {
+        "conditional": 1049,
+        "all": 3966,
+        "paired_diff": {
+          "mean": 0.3682950191570881,
+          "se": 0.010558296379372748
+        }
+      }
+    }
+  },
+  "leak": {
+    "n": 8192,
+    "first": 991,
+    "second": 996,
+    "conditional": 2130,
+    "cost": 1086105,
+    "results": {
+      "pair": {
+        "conditional": 981,
+        "all": 3841,
+        "paired_diff": {
+          "mean": 0.336150234741784,
+          "se": 0.010742479989432603
+        }
+      },
+      "joint": {
+        "conditional": 981,
+        "all": 3841,
+        "paired_diff": {
+          "mean": 0.336150234741784,
+          "se": 0.010742479989432603
+        }
+      },
+      "individual_pair": {
+        "conditional": 265,
+        "all": 3125,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "individual": {
+        "conditional": 265,
+        "all": 3125,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "uniform": {
+        "conditional": 265,
+        "all": 2788,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "frequency": {
+        "conditional": 265,
+        "all": 3125,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "compatible": {
+        "conditional": 981,
+        "all": 3841,
+        "paired_diff": {
+          "mean": 0.336150234741784,
+          "se": 0.010742479989432603
+        }
+      }
+    }
+  },
+  "three": {
+    "n": 8192,
+    "first": 1046,
+    "second": 973,
+    "conditional": 2278,
+    "cost": 1081723,
+    "results": {
+      "pair": {
+        "conditional": 644,
+        "all": 3256,
+        "paired_diff": {
+          "mean": 0.15320456540825286,
+          "se": 0.01006563192128117
+        }
+      },
+      "joint": {
+        "conditional": 644,
+        "all": 3256,
+        "paired_diff": {
+          "mean": 0.15320456540825286,
+          "se": 0.01006563192128117
+        }
+      },
+      "individual_pair": {
+        "conditional": 295,
+        "all": 2907,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "individual": {
+        "conditional": 295,
+        "all": 2907,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "uniform": {
+        "conditional": 295,
+        "all": 2807,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "frequency": {
+        "conditional": 295,
+        "all": 2907,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "compatible": {
+        "conditional": 644,
+        "all": 3256,
+        "paired_diff": {
+          "mean": 0.15320456540825286,
+          "se": 0.01006563192128117
+        }
+      }
+    }
+  },
+  "hub": {
+    "n": 8192,
+    "first": 1016,
+    "second": 940,
+    "conditional": 2535,
+    "cost": 1086436,
+    "results": {
+      "pair": {
+        "conditional": 750,
+        "all": 3259,
+        "paired_diff": {
+          "mean": 0.1621301775147929,
+          "se": 0.009811377511618032
+        }
+      },
+      "joint": {
+        "conditional": 750,
+        "all": 3259,
+        "paired_diff": {
+          "mean": 0.1621301775147929,
+          "se": 0.009811377511618032
+        }
+      },
+      "individual_pair": {
+        "conditional": 339,
+        "all": 2848,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "individual": {
+        "conditional": 339,
+        "all": 2848,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "uniform": {
+        "conditional": 339,
+        "all": 2772,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "frequency": {
+        "conditional": 339,
+        "all": 2848,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "compatible": {
+        "conditional": 750,
+        "all": 3259,
+        "paired_diff": {
+          "mean": 0.1621301775147929,
+          "se": 0.009811377511618032
+        }
+      }
+    }
+  },
+  "matching": {
+    "n": 8192,
+    "first": 1001,
+    "second": 914,
+    "conditional": 2584,
+    "cost": 1089277,
+    "results": {
+      "pair": {
+        "conditional": 350,
+        "all": 2731,
+        "paired_diff": {
+          "mean": 0.0027089783281733747,
+          "se": 0.008800935719468701
+        }
+      },
+      "joint": {
+        "conditional": 350,
+        "all": 2731,
+        "paired_diff": {
+          "mean": 0.0027089783281733747,
+          "se": 0.008800935719468701
+        }
+      },
+      "individual_pair": {
+        "conditional": 343,
+        "all": 2724,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "individual": {
+        "conditional": 343,
+        "all": 2724,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "uniform": {
+        "conditional": 343,
+        "all": 2725,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "frequency": {
+        "conditional": 343,
+        "all": 2724,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "compatible": {
+        "conditional": 350,
+        "all": 2731,
+        "paired_diff": {
+          "mean": 0.0027089783281733747,
+          "se": 0.008800935719468701
+        }
+      }
+    }
+  },
+  "uniform": {
+    "n": 8192,
+    "first": 1037,
+    "second": 878,
+    "conditional": 2533,
+    "cost": 1087477,
+    "results": {
+      "pair": {
+        "conditional": 310,
+        "all": 2735,
+        "paired_diff": {
+          "mean": -0.007106198183971575,
+          "se": 0.008577538954688815
+        }
+      },
+      "joint": {
+        "conditional": 310,
+        "all": 2735,
+        "paired_diff": {
+          "mean": -0.007106198183971575,
+          "se": 0.008577538954688815
+        }
+      },
+      "individual_pair": {
+        "conditional": 328,
+        "all": 2753,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "individual": {
+        "conditional": 328,
+        "all": 2753,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "uniform": {
+        "conditional": 328,
+        "all": 2752,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "frequency": {
+        "conditional": 328,
+        "all": 2753,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "compatible": {
+        "conditional": 310,
+        "all": 2735,
+        "paired_diff": {
+          "mean": -0.007106198183971575,
+          "se": 0.008577538954688815
+        }
+      }
+    }
+  },
+  "four": {
+    "n": 8192,
+    "first": 1425,
+    "second": 1247,
+    "conditional": 733,
+    "cost": 1029470,
+    "results": {
+      "pair": {
+        "conditional": 179,
+        "all": 3736,
+        "paired_diff": {
+          "mean": 0.06002728512960437,
+          "se": 0.008779634451728318
+        }
+      },
+      "joint": {
+        "conditional": 179,
+        "all": 3736,
+        "paired_diff": {
+          "mean": 0.06002728512960437,
+          "se": 0.008779634451728318
+        }
+      },
+      "individual_pair": {
+        "conditional": 135,
+        "all": 3692,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "individual": {
+        "conditional": 135,
+        "all": 3692,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "uniform": {
+        "conditional": 135,
+        "all": 3692,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "frequency": {
+        "conditional": 135,
+        "all": 3692,
+        "paired_diff": {
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "compatible": {
+        "conditional": 179,
+        "all": 3736,
+        "paired_diff": {
+          "mean": 0.06002728512960437,
+          "se": 0.008779634451728318
+        }
+      }
+    }
+  }
+}

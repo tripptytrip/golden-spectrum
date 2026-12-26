@@ -2,6 +2,12 @@
 
 [Project overview](README.md) · [Current paper](gs80/evidence.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
 
+## 26 December 2026 · Learning without reversal rates
+
+A [network trained on 16 links](benchmarks/blind-measurements/README.md) found the unique minimum cover of a persistent group after one hit on two complementary panels. On 2,088 eligible hidden-pair trials it observed 1,049 joint reversals on the next specimen. A direct rule using individual counts observed 547. An explicit compatibility rule matched the learner. [Selection and controls](benchmarks/blind-measurements/selection.md)
+
+In the [29-specimen test](benchmarks/blind-measurements/safety.md) nine panels can reserve two positions each for a learned policy with no individual rate inputs. The guarantee assumes mean one reversal per specimen. On 32,768 synthetic episodes the primary model used 2.3% fewer panels than uniform selection. The individual-count model and simple heuristics were competitive. [Full comparison](benchmarks/blind-measurements/methods.md)
+
 ## 26 December 2026 · Joint measurements
 
 In the [100-link example](benchmarks/joint-measurements/README.md) the two endpoint types have identical reversal rates on every link. A fixed set of 50 links can conceal the distinction indefinitely. Randomly choosing 50 per independent specimen needs 30 specimens. With 51 links the [minimum budgets](benchmarks/joint-measurements/sampling.md) are 6,977 for a fixed panel and 29 for changing panels, with a 1% cap on each error.
