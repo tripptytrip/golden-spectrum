@@ -1,0 +1,418 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[top=25mm,bottom=24mm,left=23mm,right=23mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{162F38}
+\definecolor{teal}{HTML}{006860}
+\definecolor{shade}{HTML}{E8F3F0}
+\definecolor{rust}{HTML}{984321}
+\definecolor{slate}{HTML}{425866}
+\definecolor{sky}{HTML}{214D90}
+\hypersetup{colorlinks,urlcolor=sky,linkcolor=sky,pdftitle={When does a visible relationship matter?},pdfauthor={Golden Spectrum research project}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.16}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}GOLDEN SPECTRUM\quad\textcolor{slate}{/}\quad DECISION THEORY}
+\fancyhead[R]{\sffamily\small\color{slate}26 December 2026}
+\fancyfoot[L]{\sffamily\small\color{slate}Working note for independent review}
+\fancyfoot[R]{\sffamily\small\color{teal}\bfseries \thepage\ \textcolor{slate}{/}\ 13}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\titleline}[1]{\par{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#1\par}\vspace{1pt}}
+\newcommand{\sub}[1]{\par\addvspace{6pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\key}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-20pt}{\color{ink}#1}}\endgroup\par}
+\newcommand{\smallnote}[1]{\par{\small\sffamily\color{slate}#1\par}}
+\newcommand{\sheet}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\titleline{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\action}{\mathcal A}
+\newcommand{\yes}{\textcolor{teal}{\textsf{\bfseries Yes}}}
+\newcommand{\non}{\textcolor{rust}{\textsf{\bfseries No}}}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{Summary}{summary}
+{\fontsize{31}{34}\selectfont\bfseries When does a visible\\relationship matter?\par}
+\smallnote{A counterexample, an exact criterion and a way to measure the relevant information}
+\vspace{3pt}
+In our two-link model the hidden division of buttons into specimens disappeared from the data exactly when the choice of division stopped affecting the best score. Is that coincidence universal?
+
+\key{\textbf{No.} Three links suffice to separate the two effects, even with the same objective, reading price, fixed parity and one expected reversal on each specimen. The correct general question is whether the information a signal carries can change the best decision.}
+
+\sub{A small experiment with a decisive answer}
+There are three links, each readable on either of two specimens. On each trial the two specimens share a hidden type. With probability \(4/7\) each specimen independently shows either no reversals or a random pair, with equal chances. Otherwise each shows one uniformly chosen reversal. Plan both panels in advance. Earn one point for any visible reversal and pay \(1/9\) per reading.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+What we compare & Same specimen & Different specimens\\
+\midrule
+Two distinct links both reverse & \(6/63\) & \(7/63\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The difference reveals which readings belong together. Yet reading any three of the six buttons gives the same hit probability \(5/7\) and the same optimal net score \(8/21\). Even an oracle that disclosed the division for free could not improve this decision.
+
+\sub{What survives}
+\textbf{For any finite decision problem,} a free signal has positive expected value exactly when no one action is optimal after every possible signal. We also characterise the decisions that benefit from every informative signal.
+
+\textbf{For the original panels,} the earlier coincidence extends to every specimen-symmetric law with at most two active links. Three is the sharp boundary for a guarantee based only on that limit. We also give an exact criterion for more general pattern families.
+
+\textbf{For learning,} choosing observations from the same menu as the decisions recovers every score difference from sole hits. No independence among reversals is needed. With tied actions and \(d\) distinct observation laws, any useful independent repeat experiment gives some gain within \(d-1\) readings.
+
+\vfill
+\smallnote{Pages 2--4 give the general results. Pages 5--7 prove the panel result and illustrate its limits. Pages 8--10 classify the exceptions and turn one observation into a better choice. Pages 11--12 bound the first useful sample size. Page 13 records the checks and sources.}
+
+\sheet{What information is worth}{value}
+Fix a finite hidden state \(\theta\) with prior \(\pi\), a free finite signal \(Y\) with law \(P_\theta\) and a finite nonempty action set \(\action\). Let \(u(\theta,a)\) be the expected payoff on a fresh decision, conditional on the state. The signal has no direct effect on this payoff. Define
+\[
+ b_y(a)=\sum_\theta\pi(\theta)P_\theta(y)u(\theta,a),\qquad
+ V(Y)=\sum_y\max_{a} b_y(a)-\max_{a}\sum_y b_y(a).
+\]
+The first term lets us act after seeing the signal. The second is the best expected payoff without it. Using the state itself as signal instead gives the value of perfect information \(V(\theta)\). An observation can reveal only part of what an oracle could tell us.
+
+\key{\textbf{Theorem 1.} \(V(Y)=0\) exactly when some fixed action maximises \(b_y\) for every signal of positive probability. With perfect information, this means there is a common optimal action for every state of positive prior probability.}
+
+\textbf{Proof.} Take a best fixed action \(a_0\). Each gap \(\max_a b_y(a)-b_y(a_0)\) is nonnegative and their sum is \(V(Y)\). Their sum is zero exactly when each vanishes. Conversely a common maximiser attains both terms. Zero-probability signals contribute zero to every action. \(\square\)
+
+\sub{Two different quantifiers}
+For equal prior odds on two states with signal laws \(P,Q\), write
+\(\TV(P,Q)=\frac12\sum_y|P(y)-Q(y)|\). Over all finite tasks with payoffs in \([0,1]\),
+\[
+                     \sup_{u} V(Y)=\tfrac12\TV(P,Q).
+\]
+To see the upper bound, choose the best action after each \(y\), with payoffs \(u_0(y),u_1(y)\). Compare this to drawing a fictitious signal from \((P+Q)/2\) independently of the state and using the same rule. The best fixed action does at least as well as this randomised baseline. The improvement over that baseline is
+\(\frac14\sum_y(P(y)-Q(y))(u_0(y)-u_1(y))\le\TV(P,Q)/2\).
+Guessing the state attains the bound, since the chance of success is \(\frac12\sum_y\max(P(y),Q(y))\).
+
+Thus every observable distinction is useful for \emph{some} decision. Its value for a specified decision may be zero. Conversely, if two states look identical but the reward is for guessing the hidden state, the available signal is worthless while perfect knowledge is valuable.
+
+\sub{When a single direction always holds}
+If each action's payoff is the expectation of a known function of an accessible observation, identical observation laws imply identical action scores. An unobservable distinction then has zero value even to an oracle choosing between those actions. The counterexample on page 6 shows how the converse can fail under this very condition.
+
+\sheet{When does every informative signal help?}{span}
+Fix the decision and allow \emph{any} finite signal about its hidden state. Discard states of zero prior probability and write \(m\) for the remaining number. A signal is informative if some outcome has different likelihoods in two such states. We ask for strictly positive expected value even when that difference is arbitrarily small.
+
+\sub{A test using the best actions alone}
+Each action \(a\) has a vector \(u_a\) of payoffs, one entry per state. Let \(A_*\) contain the actions tied for highest prior expectation. Pick any \(a_0\in A_*\) and put
+\[
+  W=\operatorname{span}\{u_a-u_{a_0}:a\in A_*\},\qquad
+  H=\{d:\E_\pi d=0\}.
+\]
+Every difference in \(W\) has mean zero, so \(W\subseteq H\). There are \(m-1\) independent directions in \(H\).
+
+\key{\textbf{Theorem 2.} Every informative signal has positive decision value if and only if \(\dim W=m-1\). In particular, at least \(m\) actions must tie for first place before the observation. The number of ties on its own is insufficient.}
+
+\textbf{Proof of sufficiency.} If the value were zero, every previously optimal action would be optimal after every outcome by the gap argument on page 2. Thus each likelihood \(\ell_y(\theta)=P_\theta(y)\) satisfies \(\E_\pi[\ell_y d]=0\) for all \(d\in W\). If \(W=H\), take \(d=\ell_y-\E_\pi\ell_y\). This makes the variance of every likelihood zero. The signal is uninformative.
+
+\textbf{Proof of necessity.} Suppose \(W\) is smaller. Choose a nonzero \(h\in H\) orthogonal to \(W\) under the inner product \(\E_\pi[hd]\). Offer a binary signal with likelihoods
+\[
+          P_\theta(\pm)=\tfrac12\pm\varepsilon h(\theta).
+\]
+For sufficiently small positive \(\varepsilon\) these are valid probabilities. All the prior winners stay tied for both outcomes. At \(\varepsilon=0\) every other action loses strictly for both outcomes. There are only finitely many inequalities, so they all stay strict for small enough \(\varepsilon\). Hence \(a_0\) remains optimal whatever the signal, although the signal is informative. \(\square\)
+
+\sub{Reading the condition}
+With a uniform prior, guessing which of \(m\) states occurred passes this test. All \(m\) guesses tie and their payoff differences span \(H\). A unique favourite fails whenever \(m>1\). Information can still overturn that favourite, but it must be strong enough.
+
+For three equally likely states and three actions with each payoff in \(\{0,1,2\}\), 831 of 19,683 tables had three prior winners. Only 408 passed the dimension test. The other 423 had an informative binary signal that left every choice tied. This explains why counting winners can miss the distinction.
+
+For example, take payoff vectors \((2,0,1),(1,1,1),(0,2,1)\). All average one point. Learning with certainty whether the third state occurred still leaves all three actions worth one point. Each difference is a multiple of \((1,-1,0)\), so a signal must distinguish the first two states to help. A signal that does so always helps in this example.
+
+\sheet{Which relationship does a decision need?}{overlap}
+Suppose all fixed actions have the same prior expectation. Theorem 1 sharpens to
+\[
+ V(Y)>0 \quad\Longleftrightarrow\quad
+ \exists\,y,a,b:\ \E_{\pi}\!\left[P_\theta(y)\{u(\theta,a)-u(\theta,b)\}\right]\ne0 .
+\]
+Indeed, if \(V(Y)=0\), every fixed action is optimal before the signal and hence after each signal by the same zero-sum argument. In the opposite direction, identical contributions at every signal leave no possible improvement. This is an exact test for shared variation between likelihoods and payoff differences.
+
+\sub{A uniform hidden orientation}
+Let \(g\) be uniform on the sign cube \(G=\{-1,1\}^n\). An action \(x\in G\) earns \(f(gx)\), with multiplication coordinate by coordinate. All actions tie in advance. Define \(\ell_y(g)=P_g(y)\) and, for each \(S\subseteq\{1,\ldots,n\}\),
+\[
+     \chi_S(g)=\prod_{i\in S}g_i,\qquad
+     \wh f(S)=\E_g[f(g)\chi_S(g)] .
+\]
+The products of signs form an orthonormal basis under uniform averaging. Insert the expansion \(f(gx)=\sum_S\wh f(S)\chi_S(g)\chi_S(x)\) into \(b_y(x)\). Its coefficient at \(S\) is precisely \(\wh f(S)\wh\ell_y(S)\).
+
+\key{\textbf{Theorem 3.} A free signal improves the decision exactly when some nonempty set \(S\) has both \(\wh f(S)\ne0\) and \(\wh\ell_y(S)\ne0\) for some outcome \(y\). The signal can reveal the wrong relationship perfectly and still have zero decision value.}
+
+For perfect knowledge of the orientation, the value is \(\max_x f(x)-\E_x f(x)\), positive exactly when the score is nonconstant. More generally, for an actual signal the test above requires a common nonconstant coefficient. This is a use of the usual convolution identity on the cube.
+
+For a division into two interchangeable specimens, \(g\) and \(-g\) describe the same state. Only even sign products occur in an exchange-invariant score. Every signal informative about this division helps if and only if \emph{every nonempty even coefficient} of \(f\) is nonzero. Indeed, any nonconstant likelihood on divisions has a nonzero even coefficient. Conversely the signal \(\chi_S(g)\) for a missing even set reveals that product perfectly and has zero value. For example, a score built from pairs alone cannot use a report giving only the product of four independent uniform signs.
+
+\sub{One observation or several?}
+Consider \(n\) independent uniform hidden signs. The decision is to guess their product. Each free observation identifies a random coordinate and its sign, independently choosing a coordinate with replacement. Until every coordinate has been seen, an independent sign remains and each guess succeeds with probability \(1/2\). Once all have appeared, success is certain. The gain after \(t\) observations is exactly half the chance that every coordinate has appeared. It first becomes positive at \(t=n\).
+
+This example also explains why it matters to specify the signal. For \(t\) repeated observations, use the full transcript as \(Y\) in Theorem 1 or 3. A signal that is worthless once need not be worthless in combination.
+
+\sheet{Why two active links suffice}{pairs}
+There are \(n\) links, each with two buttons, one per specimen. To isolate the question, fix the two buttons belonging to each link. Their orientations are unknown. The raw outcome \(R\) is the random subset of buttons that would show a reversal. An orientation change swaps the two buttons on selected links. We assume the law is invariant under simultaneously exchanging A and B on all links.
+
+An action is \emph{complementary} if it reads one button per link. Represent it by a sign vector \(x\). Its score \(f(x)\) is the chance of any hit. The equal reading cost is omitted here. Under hidden orientation \(g\), this becomes \(f(gx)\). The value of knowing the full orientation under a uniform prior is positive exactly when \(f\) varies.
+
+\sub{What counts as observable}
+With arbitrary masks the sole-hit channel has the same population identifiability as the raw law. For a mask \(M\) and \(i\notin M\),
+\[
+ \Pr(\text{hit on }M\cup\{i\})-\Pr(\text{hit on }M)
+       =\Pr(\text{sole hit at }i\text{ on }M\cup\{i\}).
+\]
+Summing from the empty mask recovers every hit probability. The miss probability on the complement of \(T\) is \(\Pr(R\subseteq T)\). Subtract the masses of all strict subsets, in order of increasing size, to recover the entire distribution. This argument requires population probabilities, with every required mask accessible.
+
+\sub{A theorem for an arbitrary pair law}
+Call a link active if either of its buttons fires. Suppose at most two links are active per trial. There is no independence, homogeneity or random-pair assumption here. When a link fires on both specimens, every complementary mask hits. If there is another active link, its single-hit orientation is fair by global exchange. Such patterns contain no orientation information.
+
+The only remaining orientation dependence occurs when exactly links \(i,j\) fire, once each. Let the probabilities of these exact patterns be \(a_{ij}\) for each of AA and BB and \(b_{ij}\) for each of AB and BA. Put \(w_{ij}=a_{ij}-b_{ij}\). Changing the two readings from the same specimen to opposite specimens reduces the miss probability by \(w_{ij}\). Therefore
+\[
+       f(x)=f(\mathbf{1})+\sum_{i<j}w_{ij}\ind\{x_i\ne x_j\}.
+\]
+
+\key{\textbf{Theorem 4.} A swap on a subset of links preserves the raw law exactly when it preserves every complementary score. Indeed the raw law changes precisely when a nonzero edge \(w_{ij}\) crosses the subset. In \(f\), the coefficient of \(x_ix_j\) is \(-w_{ij}/2\). The swap negates just the crossing coefficients, and distinct sign products cannot cancel as functions. \(\square\)}
+
+This proves the earlier equivalence for the whole two-active-link class. Under the uniform orientation prior a single nonzero edge suffices for positive perfect-information value. Full recovery up to global exchange additionally requires the graph of nonzero edges to be connected.
+
+\sheet{A counterexample with three links}{triple}
+Choose a hidden triple uniformly among the \(n\ge3\) links. Outside it every reading is clear. Conditional on the triple, choose one common mechanism for both specimens. Draw their outcomes independently given that mechanism.
+\begin{itemize}\setlength\itemsep{0pt}
+\item With probability \(p\), each specimen is quiet with probability \(1/2\) or reverses a uniformly random pair with probability \(1/2\).
+\item With probability \(1-p\), each specimen reverses one uniformly random link.
+\end{itemize}
+As before, reversal parity is fixed within a trial. Each mechanism averages one reversal per specimen, and every reading has marginal probability \(1/n\). Charge \(1/(3n)\) per reading and plan both panels in advance.
+
+\sub{The wiring can be seen at \(p=4/7\)}
+Start with \(n=3\). For two distinct links the same-specimen probability of two hits is \(p/6=6/63\). On opposite specimens both conditional marginals are \(1/3\), giving \(1/9=7/63\). Even the frequencies of a sole hit on a two-button probe differ, since the individual marginals agree. For general \(n\) multiply both joint probabilities by \(6/[n(n-1)]\), the chance the triple includes both links. The division is identifiable up to global exchange, with the pairing fixed.
+
+\sub{Knowing the division buys nothing}
+The probabilities that a single panel misses when reading \(j=0,1,2,3\) triple members are
+\[
+ e=(1,2/3,1/2,1/2), \qquad o=(1,2/3,1/3,0)
+\]
+in the two mechanisms. For local panel sizes \(a,b\), the local net score is
+\(L(a,b)=1-(4e_a e_b+3o_a o_b)/7-(a+b)/9\).
+Here are all scores in units of \(1/63\), including overlaps and omissions.
+\begin{center}
+\begin{tabular}{@{}c|rrrr@{}}
+\(a\backslash b\)&0&1&2&3\\ \midrule
+0&0&14&22&\textbf{24}\\
+1&14&21&\textbf{24}&23\\
+2&22&\textbf{24}&23&19\\
+3&\textbf{24}&23&19&12
+\end{tabular}
+\end{center}
+
+Every three-button choice attains the optimum, with net \(24/63=8/21\). For general \(n\), the average of these local scores over triples equals the global score. Each pressed button lies in a fraction \(3/n\) of triples, so the average local price is exactly the global price. Thus no plan beats \(8/21\), and every complementary plan attains it for every orientation.
+
+\key{\textbf{Sharpness.} For \(n\ge4\) these are exactly the maximisers. Equality forces every triple to contain three readings. Comparing triples sharing two links makes all link counts equal, hence one. The example separates visibility and value even when the learner can choose \emph{any} mask.}
+
+\sheet{Three different thresholds}{thresholds}
+In the three-link experiment, let \(\Delta\) be the gain from a \(2+1\) split instead of \(3+0\). The price is unchanged. All three readings on A miss with probability \(p/2\). The split misses with probability \((2+p)/9\). For distinct links write \(J\) for the same-specimen joint hit probability minus the opposite-specimen probability. Then
+\[
+ \Delta=\frac{7p-4}{18},\qquad J=\frac p6-\frac19=\frac{3p-2}{18}.
+\]
+
+\sub{The statistic learned with independent fair presses}
+In the earlier model each button was pressed independently with probability \(1/2\). Let \(Y_i\) indicate that button \(i\) supplied the only visible hit. The suppression statistic was \(H_{ij}=\E[Y_i(1-2X_j)]\) for press \(X_j\), with \(i\ne j\). Conditional on the raw outcome \(R\), its expectation is \(\ind\{i,j\in R\}2^{-|R|}\). If \(j\) would stay clear, the two press states cancel. If both would hit, just \(i\) must be pressed among the hits.
+
+For different links on one specimen, two-hit and four-hit raw patterns both contribute. On opposite specimens a two-hit pattern requires the odd mechanism, and a four-hit pattern requires a pair on each specimen. Thus
+\[
+ H_{\rm same}=\frac{p}{12\cdot4}+\frac{p}{12\cdot16},\qquad
+ H_{\rm cross}=\frac{1-p}{9\cdot4}+\frac{p}{9\cdot16},\qquad
+ H_{\rm same}-H_{\rm cross}=\frac{27p-16}{576}.
+\]
+In the quadratic predictor the split changes two cross-link terms, each by four times this contrast. The predicted gain is \(8(H_{\rm same}-H_{\rm cross})\).
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\(p\) & True split gain & Predicted gain & What happens\\ \midrule
+\(4/7\) & \(0\) & \(-1/126\)& All splits tie\\
+\(7/12\) & \(\textcolor{teal}{+1/216}\)& \(\textcolor{rust}{-1/288}\)& Wrong direction\\
+\(16/27\) & \(+2/243\)& \(0\)& Quadratic fit is blind\\
+\(2/3\) & \(+1/27\)& \(+1/36\)& Ordinary correlation ties\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\key{The earlier predictor favours the wrong split throughout \(4/7<p<16/27\), even with exact population moments. More trials alone cannot fix this.}
+
+\sub{The full law remains informative}
+For \(p>0\), consider the event that one link fires twice and the other two each fire once on opposite specimens. Each such labelled pattern has mass \(p/36\). Flip just one of the two single-hit links. The pattern would require three hits on one specimen, which is impossible. When \(p=0\), two single hits on opposite specimens similarly reveal orientation. A zero in one statistic is weaker than invisibility of the full experiment.
+
+\sheet{Exactly when the equivalence survives}{supports}
+Here is a classification for families specified only by which types of raw pattern may occur. Let \(B\) contain the links that fire on both specimens, and \(D\) those firing on just one. All other links stay clear. The signs \(t\in\{-1,1\}^{D}\) say which specimen fires on each single-hit link. An allowed pair \((B,D)\) admits arbitrary nonnegative masses \(p_{B,D}(t)\) with \(p_{B,D}(t)=p_{B,D}(-t)\), subject to overall normalisation. The masses include the probability of the type itself.
+
+A complementary choice \(x\) misses exactly when \(B=\varnothing\) and \(t=-x_D\). Its miss probability is \(M(x)=\sum_D p_{\varnothing,D}(-x_D)\). For every nonempty even set \(S\),
+\[
+  \wh M(S)=\sum_{D\supseteq S}\wh p_{\varnothing,D}(S),
+  \qquad
+  \wh p_{B,D}(S)=2^{-|D|}\sum_t p_{B,D}(t)\chi_S(t).
+\]
+Odd coefficients vanish by the common specimen exchange. A swap \(g\) changes the raw law if some nonzero term for some \((B,D,S)\) has \(\chi_S(g)=-1\). It changes scores if a corresponding \emph{sum} for \(M\) is nonzero. This is an exact test for each law.
+
+\key{\textbf{Theorem 5.} Every allowed law has exactly the same orientation symmetries in the raw data and complementary scores if and only if both conditions hold.
+\begin{enumerate}\setlength\itemsep{1pt}\setlength\parskip{0pt}
+\item Whenever \(B\ne\varnothing\), at most one link lies in \(D\).
+\item Two distinct allowed sets \(D,D'\) with \(B=\varnothing\) share at most one link.
+\end{enumerate}}
+\textbf{Proof.} Under the two conditions no varying coefficient is discarded and every displayed sum contains at most one term. Conversely, if the first fails, place a constant plus a small multiple of \(t_i t_j\) on that pattern type, for two indices of \(D\). Its orientation is detectable but each complementary action already hits. If the second fails, take two shared indices \(i,j\). Add \(\epsilon t_i t_j\) to one type's masses and subtract it from the other. Start from positive constants large enough for nonnegativity and normalise globally. The perturbations cancel in \(M\), but reversing \(i\) changes both raw tables. Both examples respect global exchange. \(\square\)
+
+\sub{Counting the directions that disappear}
+Among all globally exchangeable laws the dimension of orientation-dependent variation is \((4^n+2^n)/2-3^n\). There are \(4^n\) patterns, \(2^n\) fixed by global exchange, and \(3^n\) classes under independent swaps. Normalisation cancels in the difference. The complementary score preserves only \(2^{n-1}-1\) dimensions, one per nonempty even set. All are attained by taking \(D\) to be every link and \(B\) empty. At three links this leaves six of nine varying directions invisible to the score. This count concerns the whole class. Page 6 treats just one family.
+
+\sheet{Measuring exactly what a decision needs}{repair}
+The earlier learner fitted a quadratic to observations from independently pressed buttons. For the new question let the training choices range over the \emph{complementary} masks themselves. This requires knowing which two buttons belong to each link. The specimen labels may stay hidden. Assume that the raw outcomes do not depend on the chosen readings and that both readings of a link cost the same.
+
+Let \(x\) be a complementary choice, \(x^{(i)}\) the choice with link \(i\) switched, \(G\) the indicator of any visible hit and \(Y_i\) the indicator that the reading at link \(i\) supplied the only visible hit. Write \(f(x)=\E[G\mid x]\) and \(s_i(x)=\E[Y_i\mid x]\).
+
+\key{\textbf{Theorem 6.} For any joint law of raw outcomes,
+\[
+ f(x)-f(x^{(i)})=s_i(x)-s_i(x^{(i)}),\qquad
+ \wh f(S)=\wh s_i(S)\quad(i\in S).
+\]
+Consequently the sole-hit frequencies determine every score difference, with no assumptions on independence or exchangeability of the reversals.}
+
+\textbf{Proof.} On each raw pattern \(G-Y_i\) indicates that some \emph{other} link hits. It is unchanged when the reading on \(i\) switches. Average to obtain the first identity. The function \(f-s_i\) is independent of sign \(i\), so its coefficient against every product containing that sign vanishes. This gives the second identity. One can also sum the first identity along any path of single switches. \(\square\)
+
+\sub{What this buys for a learner}
+With a uniform hidden orientation, a single uniformly random complementary choice and its sole-hit report already have positive expected value for a fresh decision whenever \(f\) is nonconstant. Indeed for any nonempty \(S\) with nonzero \(\wh f(S)\), choose \(i\in S\). The likelihood for observing the chosen mask \(x\) and sole hit \(i\) is \(2^{-n}s_i(gx)\), whose coefficient at \(S\) is nonzero. Apply Theorem 3. This is a statement about expected value at zero acquisition cost. It gives no finite-sample guarantee of identifying the best mask.
+
+If at most \(k\) links are active, each realised hit indicator on complementary masks depends on at most \(k\) signs. Thus degrees above \(k\) vanish. With global exchange only even degrees remain. In particular, the correct pair statistics suffice for \emph{three} active links too. At \(p=7/12\) this recovers the actual \(+1/216\) gain in place of the old prediction \(-1/288\).
+
+\sub{Why no fixed order works in general}
+For any even \(r\ge2\), stay quiet with probability \(1-2/r\). Otherwise every link fires on exactly one specimen, uniformly among orientations of product \(+1\). There is still one expected hit per specimen. A complementary choice misses an active trial only on its exact opposite. Hence
+\[
+        f(x)=\frac{2}{r}-\frac{2}{r2^r}\left(1+\prod_{i=1}^r x_i\right).
+\]
+The only nonconstant score term has order \(r\). This rules out a universal bound on the order of the score expansion. It is not a lower bound on the cost of every learning strategy.
+
+\sheet{Turning one report into a better choice}{gain}
+Take any two complementary plans differing only on link \(i\). The wiring and the distribution of reversals stay fixed across trials. Each trial draws fresh outcomes independently. Let \(f,g\) denote the hit probabilities and \(s,t\) the probabilities of the link \(i\) sole-hit report under these two plans, respectively.
+
+\key{\textbf{A two-trial rule.} Pick one plan by a fair coin. Repeat that plan on the next trial if \(i\) supplied the only hit. In every other case use the other plan. We need to know the two buttons of link \(i\). No probabilities or specimen labels are required.}
+
+\sub{A square gives the exact gain}
+The first trial has the same expectation as a fair coin. For the second trial, the improvement over choosing again by fair coin is
+\[
+ \frac{sf+(1-s)g+tg+(1-t)f}{2}-\frac{f+g}{2}
+ =\frac{(s-t)(f-g)}{2}=\frac{(f-g)^2}{2}.
+\]
+Fresh draws justify the expression on the left. The last step is the sole-hit identity on page 9. This is a form of the classical rule of repeating after success, with a specialised definition of success. Any pair of observable events with the same rate difference as the scores gives the same calculation.
+
+\sub{A guarantee without choosing a special pair}
+Draw \(x\) uniformly from the complementary plans and \(i\) uniformly from the links. Use \(x\) and \(x^{(i)}\) as the two plans. On averaging the gain over this choice, we obtain
+\[
+  \frac{1}{2n}\sum_{i=1}^n \E_x\big(f(x)-f(x^{(i)})\big)^2
+       =\frac{2}{n}\sum_{S}|S|\,\wh f(S)^2 .
+\]
+Flipping \(i\) doubles each term containing \(i\) in the difference and removes all others. Orthogonality gives the equality. The gain is positive exactly when the score varies. With a uniform hidden orientation the baseline equals the best fixed complementary score. This proves the one-report result constructively. At a fixed orientation the comparison is against a uniform random plan. The best known plan may do better.
+
+\sub{How much of the potential can one report capture?}
+In the three-link example half of the single-link switches change the split type. The rule gains \(\Delta^2/4\). At \(p=7/12\), averaging over a uniform hidden orientation, the improvement in hit probability on the second trial is
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Two-trial rule & Best use of one sole-hit report & Perfect orientation\\ \midrule
+\(1/186624\) & \(1/20736\) & \(1/864\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the middle entry fix any complementary first plan by symmetry. In specimen labels it becomes a uniform \(x\). For each report \(y\), maximise \(\E_x[s_y(x)f(xz)]\) over the eight possible switches \(z\), with \(s_0=1-\sum_i s_i\) for the empty report. Add the four maxima and subtract the baseline. The calculation assumes knowledge of the law apart from orientation. All plans have equal reading cost. A separate charge for acquiring the report could exceed its value.
+
+\sheet{How long can useful information hide?}{repeat}
+Suppose a fixed state produces independent repetitions of the same finite experiment. Group the states of positive prior probability by their observation laws. Let \(C\) be the resulting class, \(q_1,\ldots,q_d\) the distinct probability vectors, and \(V_t\) the value of \(t\) free observations for a fresh decision.
+
+\key{\textbf{Theorem 7.} For any finite decision problem, \(V_t\) increases weakly to \(V(C)\). If all actions tie before the experiment, then
+\[
+       V_{d-1}=0 \ \Longleftrightarrow\ V(C)=0
+                  \ \Longleftrightarrow\ V_t=0\ \text{ for every }t.
+\]
+When useful information exists, \(d-1\) readings suffice for the first strictly positive gain. This bound is sharp for every \(d\ge2\). Full recovery can take longer.}
+
+\sub{The limit}
+Extra observations can be ignored. Someone given \(C\) can simulate the whole transcript, so \(V_t\le V(C)\). When \(d>1\), the distinct probability vectors are separated by a positive minimum distance. Choose the vector closest to the empirical frequencies. Conditional on each class, these frequencies converge in probability to its vector. The error probability goes to zero. Acting optimally for the estimated class therefore approaches the value with the class known, as payoffs are bounded. The case \(d=1\) gives zero at every length.
+
+\sub{Why the first gain has a finite bound under ties}
+Let \(D(\theta)\) be a payoff difference between actions, and write \(q_C\) for the observation law. Under ties, zero value at length \(t\) implies
+\[
+        \E_\pi\!\left[D(\theta)\prod_{j=1}^t q_C(y_j)\right]=0
+              \qquad\text{for every transcript }(y_1,\ldots,y_t)
+\]
+by page 4. Summing over unused outcomes gives all shorter products. By linearity the same holds for every polynomial of degree at most \(t\) in the entries of \(q_C\).
+
+Fix class \(a\). For each \(b\ne a\) choose an outcome \(y_b\) where \(q_a\) and \(q_b\) differ. The polynomial
+\[
+     L_a(q)=\prod_{b\ne a}
+       \frac{q(y_b)-q_b(y_b)}{q_a(y_b)-q_b(y_b)}
+\]
+is one on class \(a\) and zero on every other class. At length \(d-1\), zero value forces \(\E_\pi[D(\theta)\ind\{C=a\}]=0\) for every difference and class. All actions still tie given the class, proving the claim. \(\square\)
+
+\sub{Why the tie matters}
+Guess a binary state at prior odds \(2:1\). For any chosen horizon \(T\), use distinct positive binary laws so close that the largest likelihood ratio in favour of the minority is below \(2^{1/T}\). No transcript of length \(T\) can overturn the favourite. With sufficiently many draws the class becomes effectively known. Two laws alone can therefore delay the first gain arbitrarily long.
+
+\sheet{An example that reaches the bound}{anonymous}
+Hide \(m\) independent fair bits. Each observation picks a position uniformly with replacement and returns its bit. The decision is to guess the parity of all \(m\) hidden bits. Page 4 gave the value when each observation names its position. Now remove the names.
+
+If the hidden string contains \(j\) ones, the anonymous observations are independent Bernoulli draws with parameter \(j/m\). There are precisely \(d=m+1\) distinct laws. The state remains fixed during all the observations.
+
+\key{\textbf{The first useful reading is number \(m=d-1\).} At that point, revealing the positions adds exactly zero decision value. One reading later the positions strictly help whenever \(m\ge3\).}
+
+\sub{At the threshold}
+Until every position has been sampled, a fair bit is still missing even if we give the observer all the position names. For fewer than \(m\) draws this is certain. In \(m\) draws, the probability that every position occurs is \(m!/m^m\). When this happens, the parity of the observed bits is correct. Otherwise it succeeds with probability \(1/2\) because an independent bit is missing.
+
+This rule does not use the position names and achieves the best possible result even with the names. Both experiments have value \(m!/(2m^m)\) above random guessing. This proves sharpness on page 11. For \(m=3\), both gains are \(1/9\).
+
+\sub{What changes one reading later}
+Write \(L=m+1\). Conditional on covering all positions, precisely one position appears twice. The repeated pair of observation times is uniform among the \(\binom{L}{2}\) pairs. Given that pair, each compatible length-\(L\) bit string has probability \(2^{-m}\). For a string with \(k\) ones, the duplicated bit is one in \(\binom{k}{2}\) cases and zero in \(\binom{L-k}{2}\) cases. If both are possible they imply opposite answers. Histories with missing positions contribute no preference.
+
+The anonymous gain divided by the labelled gain is therefore the sum of the absolute differences of these two masses conditional on coverage,
+\[
+ \frac{\sum_{k=0}^L\binom Lk
+    \left|\binom{k}{2}-\binom{L-k}{2}\right|}{2^m\binom L2}
+  =2^{-m}\sum_{k=0}^L\left|\binom m{k-1}-\binom mk\right|
+  =\frac{2\binom m{\lfloor m/2\rfloor}}{2^m}.
+\]
+The first equality follows by cancelling factorials, with out-of-range entries set to zero. The second telescopes on either side of the largest binomial coefficient. The ratio is one for \(m=1,2\). For \(m\ge3\) some strings allow either duplicated bit with positive probability, so it is strictly below one.
+
+For three hidden bits and four observations the gain without names is \(1/6\), while with names it is \(2/9\). The value of the labels depends on what else has been observed, even though the goal and the sampling process stay fixed.
+
+\sheet{Checks and mathematical context}{checks}
+\sub{Exact checks}
+All checks below use synthetic laws and exact integer or rational arithmetic.
+\begin{center}
+\begin{tabular}{@{}p{.36\linewidth}p{.575\linewidth}@{}}
+\toprule
+Question & Finite check\\ \midrule
+Which decisions benefit from every informative signal? & All 19,683 three-state tables on page 3 against 30 weak binary signals each. All 19,275 deficient tables admit a zero-value witness.\\
+Which masks maximise the three-link example? & All 87,360 two-panel masks at sizes 3 through 8. Each maximum is \(8/21\).\\
+Does one shared coefficient capture the value of a signal? & All 65,536 pairs of deterministic binary signals and binary reward functions on three hidden signs, with the translated action menu of page 4.\\
+Can we recover each score contrast from sole hits? & All 1,364 point-mass patterns at sizes 1 through 5. Exact parity examples through order 10.\\
+How many varying directions survive? & Integer elimination on pattern differences for 2 through 6 links. All score ranks match the dimension argument on page 8.\\
+How much can one report earn? & Enumerate two fresh draws and compare with the squared differences for 12 mixtures and one asymmetric control. Also optimise the second choice for each report.\\
+When do repeats help? & 8,190 three-law contrasts. Direct posterior sums for the anonymous parity problem through 12 bits.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Of the 65,536 cases on three signs, 61,884 had positive value. A further 2,632 had nonconstant signals and nonconstant reward functions but zero value. The remaining 1,020 had a constant signal or constant task. These counts describe this enumeration only.
+
+\sub{Formal scope}
+Fifteen Lean declarations cover the finite zero-value and tied-action criteria on integer tables, the three-link count and optimum, aggregation of the local inequalities, and identities for the sign transform, sole hits and two-trial gain. The extension from local to global prices, the symmetry and support arguments, the probability interpretation and the general real-valued proofs are given in the text. The numerical checks supplement these arguments.
+
+\sub{Context and sources}
+{\small
+\textbf{Decision theory.} Michel De Lara and Olivier Gossner, \href{https://gossner.me/assets/papers/payoffs-beliefs-duality-and-the-value-of-information.pdf}{Payoffs-Beliefs Duality and the Value of Information}, Section 3, give the optimal-action criterion and define the indifference kernel in (3.5). Pages 2--3 give elementary finite versions and the full-rank test. For comparison across tasks see David Blackwell, \href{https://doi.org/10.1525/9780520411586-009}{Comparison of Experiments} (1951). For binary testing see John Duchi, \href{https://web.stanford.edu/class/stats311/lecture-notes.pdf\#page=31}{Lecture Notes on Statistics and Information Theory}, Chapter 2.
+
+\textbf{Methods.} Ryan O'Donnell, \href{https://arxiv.org/abs/2105.10386}{Analysis of Boolean Functions}, Chapter 1, for the sign basis and convolution. Herbert Robbins, \href{https://doi.org/10.1090/S0002-9904-1952-09620-8}{Some Aspects of the Sequential Design of Experiments} (1952), for background on sequential choices. For the independence of repeated product laws used on page 11, see Vandermeulen and Scott, \href{https://web.eecs.umich.edu/~cscott/pubs/aos_mixture.pdf\#page=11}{An Operator Theoretic Approach to Nonparametric Mixture Models}, Lemma 5.3. We make no claim of priority.
+
+\textbf{Project records.} \href{https://github.com/tripptytrip/golden-spectrum/tree/cdfa0dacdfd432432dcd45b10aed4ed01f55d924/benchmarks/learn-moves}{Earlier pair model and estimator}\enspace$\cdot$\enspace\href{https://github.com/tripptytrip/golden-spectrum/tree/main/benchmarks/observation-value}{Source, checks and interactive example}.\par}
+\end{document}

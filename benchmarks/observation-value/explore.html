@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>When does a visible relationship matter? · Golden Spectrum</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#133440;--teal:#00695d;--cool:#275789;--line:#cddad5;--soft:#52676d;--rust:#9b3c15;--mint:#dff2e9;--paper:#f5f6f0;--serif:Georgia,'Times New Roman',serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{margin:auto;width:min(948px,94%)}
+header{background:#11333b;color:#fcf9ec;padding:26px 0 30px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(2rem,4.6vw,3.15rem)/1.1 var(--serif);margin:.28em 0}
+header p{max-width:76ch;color:#d3e6e3}
+.eyebrow,.kicker{font-size:.75rem;letter-spacing:.11em;text-transform:uppercase;font-weight:750}
+.eyebrow{color:#93dfcd;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+section,.card,details{background:white;border:1px solid var(--line);border-radius:14px;padding:20px}
+main{display:grid;gap:15px;padding:18px 0 30px}
+h2{font:normal 1.55rem/1.22 var(--serif);margin:.25em 0}
+h3{font-size:1rem;line-height:1.4}
+.controls,.line,.presets,.row,.switch{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.controls{display:grid;grid-template-columns:auto 1fr;gap:10px 36px}
+.kicker{color:var(--teal)}
+button,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--teal);touch-action:manipulation}
+button{font-size:.94rem;font-weight:660;min-height:39px;border:1px solid #b8c9c6;background:white;padding:7px 13px;border-radius:8px}
+button:hover{border-color:var(--teal);background:#f1faf7}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c37715;outline-offset:3px}
+input{width:100%;margin:0;display:block;min-height:30px}
+label{font-weight:600}
+output{font-weight:760;font-size:1.04rem;color:var(--teal)}
+.presets{justify-content:start;flex-wrap:wrap;gap:6px}
+.presets button{min-height:34px;font-size:.88rem;padding:5px 10px}
+.controls>p{color:var(--soft);max-width:28ch;font-size:.88rem}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{display:flex;flex-direction:column}
+.small,.measure{color:var(--soft);font-size:.91rem}
+.card>p{margin:0 0 10px}
+.row{gap:5px;border-bottom:1px solid #dee7e2;padding:9px 0}
+.row>strong{font-size:1.15rem;min-width:3.5em;text-align:right}
+.row .pct{font-size:.91rem;min-width:4.25em;text-align:right}
+.symbols{display:flex;gap:4px;min-width:4.9em}
+.dot{width:1.65em;height:1.65em;display:grid;place-items:center;border-radius:50%;background:#d7f0e8;color:#005b50;font-size:.87rem;font-weight:740}
+.dot.b{background:#e0e9fa;color:#224f7f;border-radius:5px}
+.measure{flex:1}
+.metric{display:flex;justify-content:space-between;align-items:baseline;margin:13px 0 4px;gap:6px}
+.metric strong{color:var(--teal);font:normal 1.8rem var(--serif)}
+.verdict{margin:12px 0 0;background:var(--mint);border-radius:9px;padding:13px 16px}
+.verdict p{font-size:.95rem;margin-top:.2em}
+.verdict.alert{background:#fff0df;color:#733412}
+#explain{margin-top:auto;padding-top:10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:16px 0 12px}
+.grid>div{background:#f1f5f3;padding:14px;border-radius:10px;display:flex;flex-direction:column;gap:.25em}
+.grid b{font-size:.89rem}
+.grid strong{font:normal clamp(1.3rem,3vw,1.75rem)/1.28 var(--serif);color:var(--teal);overflow-wrap:anywhere}
+.track{height:7px;background:#dce7e3;border-radius:6px;margin:6px 0 2px;overflow:hidden}
+.track span{display:block;background:var(--teal);height:100%}
+.track span.ref{background:var(--cool)}
+.compare{display:grid;grid-template-columns:1fr repeat(2,6.5em);gap:8px;align-items:center;border-bottom:1px solid #dee7e2;padding:8px 0}
+.compare>span:nth-child(n+2){text-align:right}
+.compare>span:first-child{font-weight:600}
+.compare.head{color:var(--soft);font-size:.85rem;grid-template-columns:1fr repeat(2,7.65em)}
+.warn{color:var(--rust);font-weight:750}
+summary{font-weight:700;cursor:pointer}
+details p{margin:.65em 0 0;max-width:82ch}
+footer{font-size:.81rem;color:var(--soft)}
+.repeatControls{display:grid;grid-template-columns:1fr 1fr;gap:10px 34px;margin:18px 0 6px}
+@media(max-width:880px){
+ .repeatControls{grid-template-columns:1fr}
+ .duo{grid-template-columns:1fr}.controls{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+ .switch{justify-content:flex-start}.controls>p{max-width:none}
+ .grid{grid-template-columns:1fr;gap:8px}.grid>div{padding:10px 14px}
+ header{padding:22px 0}.symbols{min-width:4.9em}.dot{font-size:.8rem}
+ .row>strong{min-width:3.3em;font-size:1.08rem}
+}
+@media(max-width:465px){
+ section,.card,details{padding:14px}.kicker,.eyebrow{letter-spacing:.07em;font-size:.7rem}
+ .measure,.pct,.small,.card .pct{font-size:.83rem}
+ .line{flex-wrap:wrap;gap:3px}label,output{font-size:.92rem}
+ .compare{font-size:.85rem;grid-template-columns:1fr 4.9em 4.9em;gap:5px}
+ .compare.head{font-size:.79rem;grid-template-columns:1fr 5.3em 5.3em}
+ .presets button{padding:5px 7px}.metric strong{font-size:1.54rem}
+ .row{gap:4px}.symbols{min-width:auto}.dot{font-size:.76rem}
+ .row>strong{min-width:0;font-size:1rem}.row .pct{min-width:4.4em;text-align:right}
+}
+</style>
+</head>
+<body>
+<header><div>
+<div class="eyebrow"><span>Golden Spectrum &nbsp; / &nbsp; Decision theory</span><span>26 Dec 2026</span></div>
+<h1>When does a visible relationship matter?</h1>
+<p>Each link has two buttons. One reads specimen A and one reads B. Suppose you can learn which buttons belong together. Would that help you find at least one reversal?</p>
+</div></header>
+<main>
+<noscript>This comparison requires JavaScript. At 4/7 with three links the division is visible but the plans tie.</noscript>
+<section class="controls" aria-label="Choose an experiment">
+<div class="switch" role="group" aria-label="Number of links">
+<button data-n="2" aria-pressed="false">2 links</button><button data-n="3" aria-pressed="true">3 links</button>
+</div>
+<div>
+<div class="line"><label for="mix">Chance of the even rule</label><output id="rate" for="mix"></output></div>
+<input type="range" min="0" max="756" value="432" step="1" id="mix">
+</div>
+<p>Even means zero or two reversals per specimen. Odd means one.</p>
+<div class="presets" role="group" aria-label="Exact mixtures">
+<button data-p="378">1/2</button><button data-p="432">4/7</button><button data-p="441">7/12</button>
+<button data-p="448">16/27</button><button data-p="504">2/3</button>
+</div>
+</section>
+<div class="duo">
+<div class="card">
+<div class="kicker">01 &nbsp; Observation</div>
+<h2>Can you see the wiring?</h2>
+<p class="small">Compare the chance that two different links both reverse, depending on where you read them.</p>
+<div class="row"><div class="symbols" id="aa"></div><span class="measure">Same specimen</span><strong id="same"></strong><span class="pct" id="samePct"></span></div>
+<div class="row"><div class="symbols" id="ab"></div><span class="measure">Different specimens</span><strong id="cross"></strong><span class="pct" id="crossPct"></span></div>
+<div class="metric"><h3>Full distribution change</h3><strong id="tv"></strong></div>
+<p class="small">Total variation after swapping one link’s buttons. Zero means no observation can detect that swap.</p>
+</div>
+<div class="card">
+<div class="kicker">02 &nbsp; Decision</div>
+<h2>Does a split help?</h2>
+<p class="small">Read one button per link. Keep the cost fixed and compare the chance of seeing any reversal.</p>
+<div class="row"><div class="symbols" id="aaa"></div><span class="measure">All on A</span><strong id="together"></strong><span class="pct" id="togetherPct"></span></div>
+<div class="row"><div class="symbols" id="baa"></div><span class="measure">Move one to B</span><strong id="split"></strong><span class="pct" id="splitPct"></span></div>
+<div class="metric"><h3>Gain from splitting</h3><strong id="gap"></strong></div>
+<p class="small" id="explain"></p>
+</div>
+</div>
+<section>
+<div class="kicker">03 &nbsp; Reading the signal</div>
+<h2>Which measurement predicts the gain?</h2>
+<p class="small">The old calculation sampled each button by a fair coin. The new one compares how often the moved link supplies the only hit in each of the two plans.</p>
+<div class="compare head"><span>Method</span><span>Gain</span><span>Advice</span></div>
+<div class="compare"><span>Independent presses</span><span id="old"></span><span id="oldTip"></span></div>
+<div class="compare"><span>Sole hit on these plans</span><span id="sole"></span><span id="soleTip"></span></div>
+<div aria-live="polite" class="verdict" id="verdict"><h3 id="title"></h3><p id="reason"></p></div>
+</section>
+<section>
+<div class="kicker">04 &nbsp; The next trial</div>
+<h2>What is one observation worth?</h2>
+<p class="small">Suppose every hidden assignment is equally likely. These are gains in hit probability over a random plan on a fresh trial. The wiring stays fixed. Bar lengths show the fraction of the gain from perfect information.</p>
+<div class="grid">
+<div><b>Simple two-trial rule</b><strong id="rule"></strong><div class="track"><span id="ruleBar"></span></div><span class="small" id="rulePct"></span></div>
+<div><b>Best use of one report</b><strong id="best"></strong><div class="track"><span id="bestBar"></span></div><span class="small" id="bestPct"></span></div>
+<div><b>Perfect information</b><strong id="perfect"></strong><div class="track"><span id="perfectBar" class="ref"></span></div><span class="small" id="perfectPct"></span></div>
+</div>
+<p class="small" id="policy"></p>
+</section>
+<section id="anonymous">
+<div class="kicker">A second experiment &nbsp; / &nbsp; Repeated readings</div>
+<h2>When do position labels start to matter?</h2>
+<p class="small">Hide a row of fair bits. Guess whether it holds an odd number of ones. Each reading samples one position at random, with repeats possible. Compare seeing just the bit with also seeing its position.</p>
+<div class="repeatControls">
+  <div><div class="line"><label for="bits">Hidden bits</label><output id="bitsLabel" for="bits"></output></div><input id="bits" type="range" min="2" max="8" value="3"></div>
+  <div><div class="line"><label for="trials">Readings</label><output id="trialsLabel" for="trials"></output></div><input id="trials" type="range" min="0" max="4" value="3"></div>
+</div>
+<div class="presets" role="group" aria-label="Reading counts around the threshold">
+  <button data-offset="-1">One earlier</button><button data-offset="0">First gain</button><button data-offset="1">One later</button>
+</div>
+<div class="grid">
+  <div><b>Gain without labels</b><strong id="anon"></strong><span class="small" id="anonPct"></span></div>
+  <div><b>Gain with labels</b><strong id="named"></strong><span class="small" id="namedPct"></span></div>
+  <div><b>Extra gain from labels</b><strong id="extra"></strong><span class="small" id="extraPct"></span></div>
+</div>
+<div class="verdict" aria-live="polite"><h3 id="timing"></h3><p id="why"></p></div>
+<p class="small" style="margin-top:10px">Gains are measured above a 50% chance of guessing correctly. This experiment has <span id="laws"></span> distinct probabilities of seeing a one, depending on how many ones are hidden.</p>
+</section>
+<details>
+<summary>How the two-specimen experiment works</summary>
+<p>On every trial the specimens share a fresh random rule and draw reversals independently given that rule. Under the even rule a specimen is quiet half the time and otherwise reverses a random pair of links. Under the odd rule it reverses one random link. Each rule gives one expected reversal per specimen.</p>
+<p>The pairing of buttons into links is given. The A and B labels are hidden. They are shown above so you can compare the decisions. Each reading costs one point divided by three times the number of links. Any hit pays one point. At the three-link 4/7 mixture, any three buttons out of six attain the best net score of 8/21, even if you read a link twice.</p>
+<p>On a probe, the report names the link with the sole observed reversal. It is blank for zero or multiple hits. For the simple rule, pick a random plan and a random link. Keep the plan if that link supplies the only hit. Otherwise switch that link. The middle calculation chooses the best next plan separately for each report using the known mixture. The last calculation lets you see the wiring. All three calculations use one reading per link and assume the report is free.</p>
+<p>The slider uses multiples of 1/756. The page enumerates all reversal patterns and all plans with one reading per link. Fractions are exact. Displayed percentages are rounded.</p>
+</details>
+<footer>Golden Spectrum · Synthetic examples for independent review · Runs offline, with no data collection</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const scale=756;
+let n=3;
+function gcd(a,b){return b?gcd(b,a%b):a}
+function fraction(a,b,sign=false){
+  if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||b<=0)throw Error("Bad fraction");
+  const d=gcd(Math.abs(a),b);
+  return (a<0?'−':a>0&&sign?'+':'')+Math.abs(a)/d+(d===b?'':'/'+b/d);
+}
+function count(a){let t=0;while(a){a&=a-1;t++}return t}
+function dots(id,letters){
+  const box=$(id);box.replaceChildren();
+  for(const ch of letters){
+    const d=document.createElement('span');d.textContent=ch;d.className=ch==='B'?'dot b':'dot';box.append(d);
+  }
+}
+function show(id,a,b,signed=false,places=2){
+  const elem=$(id);elem.textContent=fraction(a,b,signed);elem.dataset.value=a/b;
+  if($(id+'Pct'))$(id+'Pct').textContent=(100*a/b).toFixed(places)+'%';
+}
+function experiment(k,p){
+  const N=1<<k, all=N-1, mass=Array(N*N).fill(0);
+  const even=k===2?[0,3]:[0,0,0,3,5,6], odd=k===2?[1,2]:[1,2,4];
+  for(const a of even)for(const b of even)mass[a+(b<<k)]+=p;
+  for(const a of odd)for(const b of odd)mass[a+(b<<k)]+=(scale-p)*(k===2?1:4);
+  const D=scale*even.length**2, hit=Array(N).fill(0);
+  const sole=Array.from({length:k+1},()=>Array(N).fill(0));
+  let same=0,cross=0,tv=0,H=0;
+  for(let raw=0;raw<mass.length;raw++){
+    const w=mass[raw],swap=((raw^(raw>>k))&1)*(1+N);
+    tv+=Math.abs(w-mass[raw^swap]);
+    if(!w)continue;
+    const aa=(raw&3)===3,ab=(raw&(1+2*N))===1+2*N;
+    if(aa)same+=w;
+    if(ab)cross+=w;
+    H+=(Number(aa)-Number(ab))*w*(16>>count(raw));
+    for(let x=0;x<N;x++){
+      const y=raw&((all^x)|(x<<k));
+      if(y) hit[x]+=w;
+      const link=count(y)===1?(31-Math.clz32(y))%k:k;
+      sole[link][x]+=w;
+    }
+  }
+  let energy=0,optimal=0;
+  const sum=arr=>arr.reduce((a,b)=>a+b,0);
+  for(let i=0;i<k;i++)for(let x=0;x<N;x++) energy+=(hit[x]-hit[x^(1<<i)])**2;
+  for(const report of sole){
+    optimal+=Math.max(...hit.map((_,z)=>sum(report.map((v,x)=>v*hit[x^z]))));
+  }
+  const perfect=N*Math.max(...hit)-sum(hit);
+  return {D,N,same,cross,tv:tv/2,H:H*4*(k-1),hit,sole,energy,
+    best:optimal-D*sum(hit),perfect};
+}
+function draw(){
+  const p=Number($('mix').value);
+  for(const b of document.querySelectorAll('[data-n]'))b.setAttribute('aria-pressed',+b.dataset.n===n);
+  for(const b of document.querySelectorAll('[data-p]'))b.setAttribute('aria-pressed',+b.dataset.p===p);
+  $('rate').textContent=fraction(p,scale)+' · '+(100*p/scale).toFixed(2)+'%';
+  $('mix').setAttribute('aria-valuetext',$('rate').textContent);
+  dots('aa','AA');dots('ab','AB');dots('aaa','A'.repeat(n));dots('baa','B'+'A'.repeat(n-1));
+  const {D,N,same,cross,tv,H,hit,sole,energy,best,perfect}=experiment(n,p);
+  const delta=hit[1]-hit[0],observed=sole[0][1]-sole[0][0];
+  show('same',same,D);show('cross',cross,D);show('tv',tv,D);
+  show('together',hit[0],D);show('split',hit[1],D);show('gap',delta,D,true);
+  show('old',H,16*D,true);show('sole',observed,D,true);
+  const tip=g=>g===0?'Tie':g>0?'Split':'All on one';
+  $('oldTip').textContent=tip(H);$('soleTip').textContent=tip(observed);
+  const wrong=tip(H)!==tip(delta);
+  $('oldTip').className=wrong?'warn':'';
+  $('verdict').classList.toggle('alert',wrong&&delta!==0);
+  $('explain').textContent=!delta?'Both plans are equally good. Knowing the division adds no value.':
+    'Moving one reading '+(delta>0?'increases':'reduces')+' the hit chance by '+(100*Math.abs(delta)/D).toFixed(3)+' percentage points.';
+  let title,reason;
+  if(!tv){
+    title='The wiring is invisible and the plans tie.';
+    reason='At the halfway mixture, swapping the buttons on any link preserves every raw probability in the two-link model.';
+  }else if(!delta){
+    title='The wiring is visible and the plans tie.';
+    reason='Two buttons reverse together in 6 out of 63 cases on the same specimen and 7 out of 63 on different ones. Yet every three-button plan has the same optimal net score of 8/21.';
+  }else if(!H){
+    title='The old predictor sees a tie where the score changes.';
+    reason='The two kinds of reversals cancel in the earlier statistic. The sole-hit difference still gives the exact gain.';
+  }else if(wrong){
+    title='The old predictor points the wrong way.';
+    reason='Between 4/7 and 16/27, the earlier calculation favours keeping all readings together. Splitting wins. More trials alone cannot fix this error.';
+  }else if(same===cross){
+    title='The pair rates tie and the split still wins.';
+    reason='A different part of the full distribution still reveals the wiring. Looking only at how often two links reverse together would miss it.';
+  }else{
+    title=delta>0?'Splitting helps.':'Keeping the readings together helps.';
+    reason=n===2?'With two links the joint contrast, the old prediction and the sole-hit difference all give the same gain.':'Both predictions pick the right direction here. Only the sole-hit difference is guaranteed to equal the actual gain.';
+  }
+  $('title').textContent=title;$('reason').textContent=reason;
+  show('rule',energy,2*n*N*D*D,false,5);show('best',best,N*D*D,false,5);show('perfect',perfect,N*D,false,5);
+  for(const id of ['rule','best','perfect']){
+    const ratio=perfect?Number($(id).dataset.value)/Number($('perfect').dataset.value):0;
+    $(id+'Bar').style.width=(100*ratio)+'%';
+  }
+  $('policy').textContent=!perfect?'No report could improve this choice, even if it identified the wiring perfectly.':
+    'The simple rule uses only the sole-hit report and the known button pairs. The best use of that report also assumes you know the reversal law. A separate measurement cost can exceed either gain.';
+}
+for(const b of document.querySelectorAll('[data-p]'))b.onclick=()=>{$('mix').value=b.dataset.p;draw()};
+for(const b of document.querySelectorAll('[data-n]'))b.onclick=()=>{n=Number(b.dataset.n);draw()};
+$('mix').oninput=draw;
+draw();
+function choose(n,k){
+  let c=1;
+  for(let i=1;i<=k;i++)c=c*(n-i+1)/i;
+  return c;
+}
+function repeated(reset=false){
+  const m=Number($('bits').value);
+  $('trials').max=m+1;
+  if(reset)$('trials').value=m;
+  const t=Number($('trials').value);
+  $('bitsLabel').textContent=m;$('trialsLabel').textContent=t;$('laws').textContent=m+1;
+  for(const b of document.querySelectorAll('[data-offset]'))b.setAttribute('aria-pressed',+b.dataset.offset===t-m);
+  // Anonymous optimum as half the absolute parity imbalance, grouped by count.
+  let anonymous=0;
+  for(let k=0;k<=t;k++){
+    let signed=0;
+    for(let j=0;j<=m;j++)signed+=(-1)**j*choose(m,j)*j**k*(m-j)**(t-k);
+    anonymous+=choose(t,k)*Math.abs(signed);
+  }
+  // Inclusion-exclusion counts transcripts covering every position.
+  let coverage=0;
+  for(let i=0;i<=m;i++)coverage+=(-1)**i*choose(m,i)*(m-i)**t;
+  const labelled=coverage*2**m,D=2**(m+1)*m**t;
+  show('anon',anonymous,D,false,4);show('named',labelled,D,false,4);show('extra',labelled-anonymous,D,false,4);
+  $('timing').textContent=t<m?'An unseen bit keeps the answer uncertain.':
+    t===m?'The readings help. Their labels add nothing.':
+    labelled>anonymous?'The labels now have value.':'The labels still add nothing.';
+  $('why').textContent=t<m?'Even a complete record of the positions leaves at least one fair bit unobserved.':
+    t===m?'Guess the parity of the bits you saw. If every position appeared once, you are right. Otherwise a missing bit makes it a fair guess. No use of the labels can do better.':
+    labelled>anonymous?'If you saw every position, one appeared twice. The labels let you count that bit only once. Without them, the same readings can favour conflicting answers.':
+    'With two positions and three readings, different bit values prove both appeared. When the values are all equal, guessing even is optimal with or without labels.';
+}
+$('bits').oninput=()=>repeated(true);
+$('trials').oninput=()=>repeated();
+for(const b of document.querySelectorAll('[data-offset]'))b.onclick=()=>{$('trials').value=Number($('bits').value)+Number(b.dataset.offset);repeated()};
+repeated();
+</script>
+</body>
+</html>

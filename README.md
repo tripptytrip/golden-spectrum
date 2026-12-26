@@ -34,6 +34,8 @@ The [four trained units](gs80/evidence.pdf#page=6) handled both selection goals.
 
 **[Can the learner discover which changes to make together?](benchmarks/learn-moves/README.md)** It fixed all 17 uneven splits with 31 paired edits and kept all three perfect splits. The benefit was small. At the neutral mixture the hidden specimen division becomes unobservable exactly where it stops affecting the best split. [Replay the changes](benchmarks/learn-moves/explore.html) · [Proof](benchmarks/learn-moves/proof.md)
 
+**[When does a visible relationship matter?](benchmarks/observation-value/README.md)** Three links break the coincidence in the pair model. At a mixture of 4/7 we can tell which readings belong together, yet perfect knowledge of that division improves the score by zero. We also prove when every informative signal helps and how long a useful signal can go unrewarded. [Proofs](benchmarks/observation-value/value.pdf) · [Try both experiments](benchmarks/observation-value/explore.html)
+
 ## GS79 · One group out of 924
 
 **Two trained neurons and a grouping rule found all 32 useful six-way measurements without scoring all 924 possibilities.** Take question 1 and one question from each of five pairs. Every one of those choices reveals the same hidden bit.

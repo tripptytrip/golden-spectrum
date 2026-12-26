@@ -11,6 +11,12 @@ The twenty-seven folders include source, saved observations, checksums, papers a
 * [Eleven Lean declarations](gs80/lean/Evidence.lean) check the policy after the structural reduction, local arithmetic and logical implications. The reduction, training and data checks remain outside Lean.
 * Quick mode checks the target policy, cell counts, verification witnesses and viewer. Full mode adds all transfer trials and feedback controls. Run `bash gs80/replay.sh --train` to refit the four units. Only the Python standard library is needed.
 
+## Observation and decision value
+
+* [The proofs](benchmarks/observation-value/value.pdf) separate full-law identifiability, the value of a specified signal and the value of perfect information. The panel score assumes a fixed outcome law unaffected by the readings. The new measurement rule takes the pairing as given. The finite bound on the first useful repetition assumes all prior scores tie and draws are independent given a fixed state.
+* [Exact checks](benchmarks/observation-value/README.md#reproduce) include 87,360 masks, 65,536 signal and reward pairs, 19,683 payoff tables, 1,364 raw patterns and 8,190 contrasts for three observation laws. No network was retrained. All experiments are synthetic.
+* [Fifteen Lean declarations](benchmarks/observation-value/lean/check.sh) cover integer decision comparisons, the three-link count and its aggregate bound, sign identities and two-trial algebra. The general probability, dimension, support and repetition arguments are in prose.
+
 ## Learning paired changes
 
 * [The fit and controls](benchmarks/learn-moves/methods.md) use synthetic, anonymous buttons. Every wiring gets a new fit. The interaction prior, the menu of single and paired changes and greedy search are supplied. The model estimates the pairings, specimen division and direction of the preference. With too little evidence the full model made 14 of the 20 earlier decisions worse.

@@ -2,6 +2,12 @@
 
 [Project overview](README.md) · [Current paper](gs80/evidence.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
 
+## 26 December 2026 · Observation and decision value
+
+[The three-link example](benchmarks/observation-value/README.md) separates observable wiring from the value of knowing it. At 4/7, two readings both reverse with probabilities 6/63 or 7/63 depending on the wiring. All 20 ways to read three of six buttons tie for the optimum. The construction extends to any size from three upwards. For a fixed pairing, switching one link changes the hit rate by exactly the change in that link’s sole-hit rate. The earlier predictor can give the wrong sign.
+
+The [working paper](benchmarks/observation-value/value.pdf) characterises finite decisions that benefit from every informative signal. For repeated independent readings with a fixed state, tied prior scores and d distinct observation laws, either observations never help or the first gain appears by reading d − 1. An [anonymous parity example](benchmarks/observation-value/explore.html) attains the bound for every d from two onwards.
+
 ## 26 December 2026 · Learning paired changes
 
 A [quadratic model fitted to sole-hit feedback](benchmarks/learn-moves/README.md) corrected every uneven decision from the hidden-wiring experiment. Both single and paired changes were available. All 31 edits transferred a reading between specimens, improving the expected hit probability by 0.0087 percentage points on average over the 20 starting policies. Each wiring required another 15.36 million simulated trials. Single changes alone succeeded from all 20 fresh random starts, where gaps and repeats offered useful moves.
