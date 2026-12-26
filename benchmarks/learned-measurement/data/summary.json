@@ -1,0 +1,636 @@
+{
+  "sizes": {
+    "interior-2": {
+      "n": 17,
+      "candidates": 63,
+      "size": 17,
+      "line": 17,
+      "nearest": 0,
+      "s0": 17,
+      "s1": 17,
+      "s2": 17
+    },
+    "larger-2": {
+      "n": 61,
+      "candidates": 127,
+      "size": 61,
+      "line": 61,
+      "nearest": 0,
+      "s0": 61,
+      "s1": 61,
+      "s2": 61
+    },
+    "gap-2": {
+      "n": 8,
+      "candidates": 48,
+      "size": 0,
+      "line": 0,
+      "nearest": 0,
+      "s0": 0,
+      "s1": 5,
+      "s2": 0
+    },
+    "switch-2": {
+      "n": 6,
+      "candidates": 54,
+      "size": 6,
+      "line": 6,
+      "nearest": 0,
+      "s0": 6,
+      "s1": 6,
+      "s2": 6
+    },
+    "switch-3": {
+      "n": 6,
+      "candidates": 54,
+      "size": 0,
+      "line": 0,
+      "nearest": 0,
+      "s0": 0,
+      "s1": 0,
+      "s2": 0
+    }
+  },
+  "original_bump": {
+    "4": {
+      "n": 2400,
+      "size": 2089,
+      "ordinary": 1180,
+      "random": 1311,
+      "oracle": 2089
+    },
+    "20": {
+      "n": 2400,
+      "size": 2400,
+      "ordinary": 1202,
+      "random": 1378,
+      "oracle": 2400
+    }
+  },
+  "panels": {
+    "original-4-4": {
+      "net": {
+        "total": 128,
+        "exact": 3,
+        "direction": 64
+      },
+      "cosine": {
+        "total": 128,
+        "exact": 14,
+        "direction": 72
+      },
+      "signs": {
+        "total": 128,
+        "exact": 4,
+        "direction": 67
+      },
+      "spread": {
+        "total": 128,
+        "exact": 0,
+        "direction": 75
+      },
+      "shuffle": {
+        "total": 128,
+        "exact": 3,
+        "direction": 67
+      },
+      "random": {
+        "total": 128,
+        "exact": 2,
+        "direction": 76
+      },
+      "sizes": {
+        "total": 128,
+        "exact": 128,
+        "direction": 109
+      },
+      "oracle": {
+        "total": 128,
+        "exact": 128,
+        "direction": 109
+      }
+    },
+    "original-4-16": {
+      "net": {
+        "total": 128,
+        "exact": 81,
+        "direction": 99
+      },
+      "cosine": {
+        "total": 128,
+        "exact": 97,
+        "direction": 102
+      },
+      "signs": {
+        "total": 128,
+        "exact": 36,
+        "direction": 82
+      },
+      "spread": {
+        "total": 128,
+        "exact": 4,
+        "direction": 69
+      },
+      "shuffle": {
+        "total": 128,
+        "exact": 1,
+        "direction": 58
+      },
+      "random": {
+        "total": 128,
+        "exact": 2,
+        "direction": 76
+      },
+      "a0": {
+        "total": 128,
+        "exact": 81,
+        "direction": 99
+      },
+      "a1": {
+        "total": 128,
+        "exact": 81,
+        "direction": 100
+      },
+      "a2": {
+        "total": 128,
+        "exact": 82,
+        "direction": 100
+      },
+      "sizes": {
+        "total": 128,
+        "exact": 128,
+        "direction": 109
+      },
+      "oracle": {
+        "total": 128,
+        "exact": 128,
+        "direction": 109
+      }
+    },
+    "original-4-64": {
+      "net": {
+        "total": 128,
+        "exact": 121,
+        "direction": 106
+      },
+      "cosine": {
+        "total": 128,
+        "exact": 125,
+        "direction": 108
+      },
+      "signs": {
+        "total": 128,
+        "exact": 97,
+        "direction": 103
+      },
+      "spread": {
+        "total": 128,
+        "exact": 4,
+        "direction": 60
+      },
+      "shuffle": {
+        "total": 128,
+        "exact": 2,
+        "direction": 65
+      },
+      "random": {
+        "total": 128,
+        "exact": 2,
+        "direction": 76
+      },
+      "sizes": {
+        "total": 128,
+        "exact": 128,
+        "direction": 109
+      },
+      "oracle": {
+        "total": 128,
+        "exact": 128,
+        "direction": 109
+      }
+    },
+    "switch-4-4": {
+      "net": {
+        "total": 1536,
+        "exact": 111,
+        "direction": 819
+      },
+      "cosine": {
+        "total": 1536,
+        "exact": 180,
+        "direction": 860
+      },
+      "signs": {
+        "total": 1536,
+        "exact": 68,
+        "direction": 806
+      },
+      "spread": {
+        "total": 1536,
+        "exact": 22,
+        "direction": 755
+      },
+      "shuffle": {
+        "total": 1536,
+        "exact": 33,
+        "direction": 732
+      },
+      "random": {
+        "total": 1536,
+        "exact": 30,
+        "direction": 764
+      },
+      "sizes": {
+        "total": 1536,
+        "exact": 768,
+        "direction": 1006
+      },
+      "oracle": {
+        "total": 1536,
+        "exact": 1536,
+        "direction": 1277
+      }
+    },
+    "switch-4-16": {
+      "net": {
+        "total": 1536,
+        "exact": 927,
+        "direction": 1146
+      },
+      "cosine": {
+        "total": 1536,
+        "exact": 1024,
+        "direction": 1195
+      },
+      "signs": {
+        "total": 1536,
+        "exact": 448,
+        "direction": 1004
+      },
+      "spread": {
+        "total": 1536,
+        "exact": 27,
+        "direction": 792
+      },
+      "shuffle": {
+        "total": 1536,
+        "exact": 23,
+        "direction": 765
+      },
+      "random": {
+        "total": 1536,
+        "exact": 30,
+        "direction": 764
+      },
+      "a0": {
+        "total": 1536,
+        "exact": 927,
+        "direction": 1146
+      },
+      "a1": {
+        "total": 1536,
+        "exact": 934,
+        "direction": 1146
+      },
+      "a2": {
+        "total": 1536,
+        "exact": 909,
+        "direction": 1146
+      },
+      "sizes": {
+        "total": 1536,
+        "exact": 768,
+        "direction": 1006
+      },
+      "oracle": {
+        "total": 1536,
+        "exact": 1536,
+        "direction": 1277
+      }
+    },
+    "switch-4-64": {
+      "net": {
+        "total": 1536,
+        "exact": 1452,
+        "direction": 1266
+      },
+      "cosine": {
+        "total": 1536,
+        "exact": 1489,
+        "direction": 1269
+      },
+      "signs": {
+        "total": 1536,
+        "exact": 1143,
+        "direction": 1232
+      },
+      "spread": {
+        "total": 1536,
+        "exact": 34,
+        "direction": 779
+      },
+      "shuffle": {
+        "total": 1536,
+        "exact": 26,
+        "direction": 766
+      },
+      "random": {
+        "total": 1536,
+        "exact": 30,
+        "direction": 764
+      },
+      "sizes": {
+        "total": 1536,
+        "exact": 768,
+        "direction": 1006
+      },
+      "oracle": {
+        "total": 1536,
+        "exact": 1536,
+        "direction": 1277
+      }
+    },
+    "original-20-4": {
+      "net": {
+        "total": 128,
+        "exact": 28,
+        "direction": 80
+      },
+      "cosine": {
+        "total": 128,
+        "exact": 78,
+        "direction": 108
+      },
+      "signs": {
+        "total": 128,
+        "exact": 11,
+        "direction": 72
+      },
+      "spread": {
+        "total": 128,
+        "exact": 3,
+        "direction": 69
+      },
+      "shuffle": {
+        "total": 128,
+        "exact": 5,
+        "direction": 74
+      },
+      "random": {
+        "total": 128,
+        "exact": 2,
+        "direction": 65
+      },
+      "sizes": {
+        "total": 128,
+        "exact": 128,
+        "direction": 124
+      },
+      "oracle": {
+        "total": 128,
+        "exact": 128,
+        "direction": 124
+      }
+    },
+    "original-20-16": {
+      "net": {
+        "total": 128,
+        "exact": 128,
+        "direction": 124
+      },
+      "cosine": {
+        "total": 128,
+        "exact": 128,
+        "direction": 124
+      },
+      "signs": {
+        "total": 128,
+        "exact": 107,
+        "direction": 113
+      },
+      "spread": {
+        "total": 128,
+        "exact": 4,
+        "direction": 68
+      },
+      "shuffle": {
+        "total": 128,
+        "exact": 3,
+        "direction": 62
+      },
+      "random": {
+        "total": 128,
+        "exact": 2,
+        "direction": 65
+      },
+      "a0": {
+        "total": 128,
+        "exact": 128,
+        "direction": 124
+      },
+      "a1": {
+        "total": 128,
+        "exact": 128,
+        "direction": 124
+      },
+      "a2": {
+        "total": 128,
+        "exact": 128,
+        "direction": 124
+      },
+      "sizes": {
+        "total": 128,
+        "exact": 128,
+        "direction": 124
+      },
+      "oracle": {
+        "total": 128,
+        "exact": 128,
+        "direction": 124
+      }
+    },
+    "original-20-64": {
+      "net": {
+        "total": 128,
+        "exact": 128,
+        "direction": 124
+      },
+      "cosine": {
+        "total": 128,
+        "exact": 128,
+        "direction": 124
+      },
+      "signs": {
+        "total": 128,
+        "exact": 128,
+        "direction": 124
+      },
+      "spread": {
+        "total": 128,
+        "exact": 1,
+        "direction": 62
+      },
+      "shuffle": {
+        "total": 128,
+        "exact": 3,
+        "direction": 57
+      },
+      "random": {
+        "total": 128,
+        "exact": 2,
+        "direction": 65
+      },
+      "sizes": {
+        "total": 128,
+        "exact": 128,
+        "direction": 124
+      },
+      "oracle": {
+        "total": 128,
+        "exact": 128,
+        "direction": 124
+      }
+    },
+    "switch-20-4": {
+      "net": {
+        "total": 1536,
+        "exact": 505,
+        "direction": 1038
+      },
+      "cosine": {
+        "total": 1536,
+        "exact": 1096,
+        "direction": 1278
+      },
+      "signs": {
+        "total": 1536,
+        "exact": 166,
+        "direction": 850
+      },
+      "spread": {
+        "total": 1536,
+        "exact": 24,
+        "direction": 753
+      },
+      "shuffle": {
+        "total": 1536,
+        "exact": 34,
+        "direction": 724
+      },
+      "random": {
+        "total": 1536,
+        "exact": 25,
+        "direction": 768
+      },
+      "sizes": {
+        "total": 1536,
+        "exact": 768,
+        "direction": 1122
+      },
+      "oracle": {
+        "total": 1536,
+        "exact": 1536,
+        "direction": 1463
+      }
+    },
+    "switch-20-16": {
+      "net": {
+        "total": 1536,
+        "exact": 1532,
+        "direction": 1462
+      },
+      "cosine": {
+        "total": 1536,
+        "exact": 1536,
+        "direction": 1463
+      },
+      "signs": {
+        "total": 1536,
+        "exact": 1258,
+        "direction": 1390
+      },
+      "spread": {
+        "total": 1536,
+        "exact": 37,
+        "direction": 776
+      },
+      "shuffle": {
+        "total": 1536,
+        "exact": 40,
+        "direction": 752
+      },
+      "random": {
+        "total": 1536,
+        "exact": 25,
+        "direction": 768
+      },
+      "a0": {
+        "total": 1536,
+        "exact": 1532,
+        "direction": 1462
+      },
+      "a1": {
+        "total": 1536,
+        "exact": 1536,
+        "direction": 1463
+      },
+      "a2": {
+        "total": 1536,
+        "exact": 1531,
+        "direction": 1462
+      },
+      "sizes": {
+        "total": 1536,
+        "exact": 768,
+        "direction": 1122
+      },
+      "oracle": {
+        "total": 1536,
+        "exact": 1536,
+        "direction": 1463
+      }
+    },
+    "switch-20-64": {
+      "net": {
+        "total": 1536,
+        "exact": 1536,
+        "direction": 1463
+      },
+      "cosine": {
+        "total": 1536,
+        "exact": 1536,
+        "direction": 1463
+      },
+      "signs": {
+        "total": 1536,
+        "exact": 1526,
+        "direction": 1462
+      },
+      "spread": {
+        "total": 1536,
+        "exact": 37,
+        "direction": 771
+      },
+      "shuffle": {
+        "total": 1536,
+        "exact": 29,
+        "direction": 735
+      },
+      "random": {
+        "total": 1536,
+        "exact": 25,
+        "direction": 768
+      },
+      "sizes": {
+        "total": 1536,
+        "exact": 768,
+        "direction": 1122
+      },
+      "oracle": {
+        "total": 1536,
+        "exact": 1536,
+        "direction": 1463
+      }
+    }
+  }
+}

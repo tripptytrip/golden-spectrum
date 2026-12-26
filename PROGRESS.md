@@ -2,6 +2,10 @@
 
 [Project overview](README.md) · [Current paper](gs80/evidence.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
 
+## 26 December 2026 · Learning where to measure
+
+The [frozen size learner](benchmarks/learned-measurement/README.md) chose every withheld one-step setting on the test grids, including 61 extrapolations. A straight line matched it. The selected fit missed all eight two-step choices. The [anonymous learner](benchmarks/learned-measurement/net.py) could adapt to a change from doubling to tripling using past paired observations. With 16 earlier pairs it picked 1,532 of 1,536 lower-noise settings and 927 of 1,536 noisier ones. Correlation reached 1,536 and 1,024 respectively. Both histories included the target on other specimens. [Decisions and scores](benchmarks/learned-measurement/data/summary.json)
+
 ## 23 December 2026 · Detecting a missing explanation
 
 The [new experiment](benchmarks/missing-law/README.md) trained a separate detector on growth questions with two candidate laws. Across 13,800 tests it found 2,204 of 3,000 familiar omissions and 819 of 2,880 unfamiliar exponents with 29 alarms in 6,000 present cases. On the actual stopping paths, widening the search improved 756 of 800 forecasts flagged on unfamiliar exponents. A [fresh comparison](benchmarks/missing-law/data/additional.json) found that a simple explicit third-law test matched the network on familiar cases and a free exponent detected many more novel ones.

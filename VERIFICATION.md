@@ -11,6 +11,11 @@ The twenty-seven folders include source, saved observations, checksums, papers a
 * [Eleven Lean declarations](gs80/lean/Evidence.lean) check the policy after the structural reduction, local arithmetic and logical implications. The reduction, training and data checks remain outside Lean.
 * Quick mode checks the target policy, cell counts, verification witnesses and viewer. Full mode adds all transfer trials and feedback controls. Run `bash gs80/replay.sh --train` to refit the four units. Only the Python standard library is needed.
 
+## Learning where to measure
+
+* The [study](benchmarks/learned-measurement/README.md) compares a policy with sizes alone and a policy with earlier observations but no coordinates. Both use synthetic data and have separate [information budgets](benchmarks/learned-measurement/plan.md).
+* Run `python3 benchmarks/learned-measurement/verify.py` to check the hashes, selected fits, 92 menus and 89,856 records across 3,328 cases. Add `--full` with the [pinned dependency](benchmarks/learned-measurement/requirements.txt) to retrain and reproduce all outcomes. This runs separately from the numbered papers.
+
 ## Missing laws and targeted measurements
 
 * The [study](benchmarks/missing-law/README.md) uses a fixed measurement schedule and Research Loop’s native judge. The [methods](benchmarks/missing-law/methods.md) separate training, calibration, test data and later experiments. Calibration bounds the marginal false-alarm probability for matched new draws. The [exact measurement count](benchmarks/missing-law/doubling.md) assumes an affine doubling rule and noiseless observations.

@@ -22,6 +22,8 @@ The [four trained units](gs80/evidence.pdf#page=6) handled both selection goals.
 
 **[Can a network tell when the right explanation is missing?](benchmarks/missing-law/README.md)** It detected 73% of familiar omissions and 28% of unseen ones on synthetic growth questions. A [worked example and proof](benchmarks/missing-law/doubling.md) show when one carefully chosen reading at 88 can settle a prediction at 176, even when every original measurement leaves the answer open.
 
+**[Can the network learn where to measure?](benchmarks/learned-measurement/README.md)** It chose 88 for 176 without seeing either size in training. A fitted line matched it. When two different rules required different choices from the same menu, a network using anonymous past readings reached 1,532 of 1,536 under lower noise. A correlation check reached all 1,536.
+
 ## GS79 · One group out of 924
 
 **Two trained neurons and a grouping rule found all 32 useful six-way measurements without scoring all 924 possibilities.** Take question 1 and one question from each of five pairs. Every one of those choices reveals the same hidden bit.
