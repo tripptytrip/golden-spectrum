@@ -11,6 +11,12 @@ The twenty-seven folders include source, saved observations, checksums, papers a
 * [Eleven Lean declarations](gs80/lean/Evidence.lean) check the policy after the structural reduction, local arithmetic and logical implications. The reduction, training and data checks remain outside Lean.
 * Quick mode checks the target policy, cell counts, verification witnesses and viewer. Full mode adds all transfer trials and feedback controls. Run `bash gs80/replay.sh --train` to refit the four units. Only the Python standard library is needed.
 
+## Learning the price of a reading
+
+* The [initial plan](benchmarks/learned-influence/plan.md), [rounding diagnostic](benchmarks/learned-influence/stress.md) and [discrete follow-up](benchmarks/learned-influence/discrete.md) separate pilot choices and results. The final architecture supplies a choice of copying or averaging in each role and learns which to use. The reward is observed for one randomly chosen action. The forecaster and layout outcome predictors are distinct.
+* [Full replay](benchmarks/learned-influence/README.md#reproduce) refits 58 price models and the 12 new layout predictors. It checks all 65,536 binary two-button functions, the signed parity family and 32 layout tests. The [rational calculation](benchmarks/learned-influence/bounds.py) checks the fitted functions over the whole unit interval, conditional on a complete and uniform outcome table.
+* [Ten Lean declarations](benchmarks/learned-influence/lean/Influence.lean) cover the ticket identity, gap, parity reduction, reversal example and averaging. The [working paper](benchmarks/learned-influence/influence.pdf) gives the probability argument and the reduction of the trained models to scalar response curves.
+
 ## When to stop reading
 
 * The [first plan](benchmarks/learned-stopping/plan.md) preceded the primary layouts. A [new model and amended price schedule](benchmarks/learned-stopping/interactions.md) followed a five-reading failure. The shared decision layer trained on one two-reading task. The outcome predictor used full labelled practice records on each of the 20 transfer layouts. [Incomplete practice](benchmarks/learned-stopping/gaps.md) was a separate test.

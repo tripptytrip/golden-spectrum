@@ -40,6 +40,8 @@ The [four trained units](gs80/evidence.pdf#page=6) handled both selection goals.
 
 **[Can a network learn a whole sequence and when to stop?](benchmarks/learned-stopping/README.md)** A decision layer trained on a two-reading task took the exact route and answered correctly on all 163,840 withheld cases requiring two to five readings. We supplied a measure of interactions and fitted an outcome predictor per layout. A direct planner matched the result. Adding the button effects estimates how many readings remain. [Try different replies](benchmarks/learned-stopping/explore.html) · [Proof and tests](benchmarks/learned-stopping/sequence.pdf)
 
+**[Can a network discover the measure of influence?](benchmarks/learned-influence/README.md)** Twenty networks learned how to group evidence from priced offers. Changing the reward changed the measure. With two independent guesses, the ten-fit mean recovered the earlier variance effect within 0.00657 for any single four-colour button given the complete binary table. With one guess, a different button can win. [Switch the reward](benchmarks/learned-influence/explore.html) · [Uniform bound and sharp reversal](benchmarks/learned-influence/influence.pdf)
+
 ## GS79 · One group out of 924
 
 **Two trained neurons and a grouping rule found all 32 useful six-way measurements without scoring all 924 possibilities.** Take question 1 and one question from each of five pairs. Every one of those choices reveals the same hidden bit.

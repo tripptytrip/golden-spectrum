@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What is one more answer worth? · Golden Spectrum</title>
+<style>
+:root{--ink:#142f37;--slate:#435e66;--bg:#f6f6ef;--line:#cdd9d4;--teal:#00695e;--mint:#e2f2ed;--gold:#9e4020;--blush:#fbebdf;--accent:var(--teal);--tint:var(--mint)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+body.two{--accent:var(--gold);--tint:var(--blush)}main{max-width:1120px;padding:0 32px 40px;margin:auto}
+header,footer,.split,.modes,.line,.about,.pair{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}header{padding:22px 0 16px;border-bottom:1px solid #89a9a2}.label,header,footer{font-size:11px;letter-spacing:.13em;font-weight:700;text-transform:uppercase;color:var(--teal)}.brand{display:flex;align-items:center;gap:10px}.brand i{width:24px;height:24px;border-radius:50%;border:2px solid var(--teal);box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 5px var(--teal);background:linear-gradient(90deg,transparent 45%,var(--teal) 45% 56%,transparent 56%);transform:rotate(35deg)}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;line-height:1.1;letter-spacing:-.032em;font-weight:400}h1{font-size:clamp(39px,5.4vw,65px);margin:27px 0 10px}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:18px;line-height:1.25}.lede{color:var(--slate);max-width:800px;font-size:18px;margin:0 0 24px}
+.grid,.plot{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{min-width:0;background:white;padding:23px;border:1px solid var(--line);border-radius:18px}.grid .card{display:flex;flex-direction:column;gap:15px}button,select{color:var(--ink);font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:8px;background:white;font-size:14px;font-weight:600;min-height:40px;padding:8px 14px}button:hover,select:hover{background:var(--mint)}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d58436;outline-offset:3px}
+.modes{gap:6px;justify-content:flex-start}.modes button{flex:1}.modes button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+.copy{font-size:15px;color:var(--slate)}.boards{display:grid;grid-template-columns:1fr 1fr;gap:20px}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.tiles button{color:#445d64;background:#eef3f2;aspect-ratio:1.16;padding:0;min-width:0;min-height:28px;font-size:18px;font-weight:500}.tiles button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}.tiles button:hover{border-color:var(--gold);box-shadow:inset 0 0 0 1px #df8e42}
+.boards h3{font-size:14px;margin:0 0 9px;color:var(--slate)}.hint{font-size:13px;color:var(--slate)}.tools{border-top:1px solid var(--line);padding-top:15px;margin-top:auto}.tools button{min-width:60px}
+#offer{display:flex;flex-direction:column;gap:10px}.message{background:var(--tint);color:var(--accent);padding:15px 18px;border-radius:12px}.message h2{font-size:29px;margin-bottom:6px}.message p{font-size:14px;line-height:1.4}
+.scores{display:grid;grid-template-columns:76px minmax(30px,1fr) 58px 50px;gap:8px;align-items:center;font-size:15px;margin:12px 0}.scores small{font-size:12px;color:var(--slate)}.scores b,.scores span,.scores small:not(:first-child){text-align:right}.scores strong{font-size:14px}.scores b{color:var(--accent)}.scores span{color:var(--slate)}.track{height:13px;border-radius:4px;background:#e9eeec;position:relative}.track i{display:block;height:100%;background:var(--accent);border-radius:4px}.track em{height:21px;border-left:2px solid var(--ink);position:absolute;top:-4px}
+.scores:not(.top) .track i{opacity:.5}.scores:not(.top) b{color:var(--slate)}.about{font-size:14px;margin:16px 0 20px;gap:12px;color:var(--slate);justify-content:flex-start}.about p{max-width:980px}
+.plot{grid-template-columns:.94fr 1.06fr;gap:20px;align-items:center}.plot h2{margin:7px 0 12px}input{width:100%;accent-color:var(--accent);margin:10px 0}.slider{margin-top:15px}.slider label{display:block;font-weight:600;font-size:15px}.pair{margin-top:4px;justify-content:normal;gap:8px}.pair div{background:var(--mint);color:var(--teal);padding:10px 14px;border-radius:10px;flex:1;font-size:13px}.pair div+div{background:var(--blush);color:var(--gold)}.pair b{display:block;font-size:22px}.chart svg{width:100%;height:auto;display:block}.chart{min-width:0}.chart .hint{margin:8px 0 0;text-align:center}
+details{margin-top:18px;border-top:1px solid var(--line);padding:16px 2px 0;font-size:15px;color:var(--slate)}summary{font-weight:650;color:var(--teal);cursor:pointer}details p{margin-top:12px;max-width:915px}footer{margin-top:26px;font-size:10px;color:var(--slate)}
+@media(max-width:850px){main{max-width:660px;padding:0 17px 30px}.grid,.plot{grid-template-columns:1fr}.card{padding:19px}.plot{gap:15px}.lede{font-size:16px;margin-bottom:18px}h1{margin-top:22px}.grid .card{gap:12px}.tiles button{aspect-ratio:1.24}.boards{gap:17px}}
+@media(max-width:460px){main{padding:0 11px 25px}header{font-size:10px;letter-spacing:.09em;gap:5px}h1{font-size:36px}.card{padding:14px}.lede,.copy{font-size:15px}.boards{gap:12px}.tiles{gap:3px}.tiles button{font-size:16px;aspect-ratio:1.03}.scores{grid-template-columns:74px minmax(25px,1fr) 50px 45px;gap:5px;font-size:14px}.scores strong{font-size:13px}.message{padding:12px}.message h2{font-size:25px}.tools{gap:6px}button,select{padding:7px 10px;font-size:13px}.modes{gap:4px}.pair div{padding:9px}.pair b{font-size:20px}.about{margin-bottom:14px}footer{gap:6px}}
+</style>
+</head>
+<body><main>
+<header><span class="brand"><i></i>Golden Spectrum</span><span>Active measurement &nbsp; / &nbsp; 26 Dec 2026</span></header>
+<h1>What is one more answer worth?</h1>
+<p class="lede">Keep the evidence fixed and change the reward. The networks switch which button they value most. They learned their prices from transactions involving groups of buttons.</p>
+<div class="grid">
+<section class="card">
+<div class="label">01 &nbsp; / &nbsp; Change the reward</div>
+<div class="modes" role="group" aria-label="Choose a reward"><button id="one" aria-pressed="true">One best guess</button><button id="two" aria-pressed="false">Two tickets</button></div>
+<p class="copy" id="rule"></p>
+<div id="offer" aria-live="polite">
+<div class="message"><h2 id="winner"></h2><p id="why"></p></div>
+<div id="chart"></div>
+</div>
+<p class="hint">The bar is the mean bid of ten networks. The marker shows the exact value. Each reward uses 1 for the price of resolving a 50–50 guess.</p>
+</section>
+<section class="card">
+<div class="label">02 &nbsp; / &nbsp; Change the evidence</div>
+<h3>Three buttons, four replies each</h3>
+<p class="copy">A chooses the row. B chooses the column. C chooses the grid. Each cell is the correct sign. Tap a cell to flip it.</p>
+<div class="boards">
+<div><h3>C gives 0 or 1</h3><div class="tiles" id="left"></div></div>
+<div><h3>C gives 2 or 3</h3><div class="tiles" id="right"></div></div>
+</div>
+<p class="hint" id="count"></p>
+<div class="tools split"><select id="preset" aria-label="Start from a different rule"><option value="witness">Largest reversal</option><option value="same">Two tied buttons</option><option value="only">A alone matters</option><option value="flat">Constant answer</option><option value="edit" disabled>Edited grid</option></select><button id="reset">Reset</button></div>
+</section>
+</div>
+<div class="about"><p><strong>What counts as influence here?</strong> Imagine having all the other replies. How much would the missing one help? The buyer has to set its price before seeing any of the colours. The highest price need not identify the best first move in a different task.</p></div>
+<section class="card plot">
+<div>
+<div class="label">03 &nbsp; / &nbsp; Inspect the learned rule</div>
+<h2>Where the prices diverge</h2>
+<p class="copy">Fix the other buttons. Imagine a hidden button with 12 equally likely replies. Change how many give a positive answer. At three positives, the two games differ by a quarter of the scale.</p>
+<div class="slider"><label for="n"><span id="frac">3 of 12</span> replies are positive</label><input id="n" type="range" min="0" max="12" step="1" value="3"></div>
+<div class="pair"><div>One guess<b id="h"></b><span id="htrue"></span></div><div>Two tickets<b id="v"></b><span id="vtrue"></span></div></div>
+</div>
+<div class="chart"><svg id="curves" viewBox="0 0 430 265" role="img" aria-label="Bids learned for one guess and two tickets, as the positive fraction increases from zero to one"></svg>
+<p class="hint">Each point is a learned response. The coloured cards show its exact comparison.</p></div>
+</section>
+<details><summary>Why the original example switches winners</summary>
+<p>For A, each vertical group is either split evenly between the two signs or has a constant sign. Both rewards give A the same relative price of 0.625. For B, every horizontal group has a three-to-one split. Its price rises from 0.50 to 0.75 when the reward changes.</p>
+<p>This makes A win by ⅛ in the first game and B by ⅛ in the second. No two buttons with four colours can produce a strict reversal by themselves. With three buttons the smaller of the two opposite winning margins reaches its upper bound.</p></details>
+<details><summary>What the networks received</summary>
+<p>Each saw complete synthetic tables on three or four buttons, an offer of two or three readings, the price, and the realised payoff for one random decision. No target bid or influence score was supplied. The two learned gates could copy a colour or average over it. All twenty fits learned to average the offered colours and keep the other colours separate.</p>
+<p>The two-ticket price recovers the earlier variance measure. The ten-network average has an absolute error below 0.00657 on a single four-colour offer and below 0.02623 for any finite bundle, assuming a complete table and independent uniform replies. The raw values may stray a little outside 0 to 1. A large table can be expensive to obtain. This viewer computes the learned bids and exact comparison separately.</p></details>
+<footer><span>Local calculation &nbsp; / &nbsp; 20 saved fits</span><span>Synthetic experiment &nbsp; · &nbsp; Working note for review</span></footer>
+</main>
+<script>
+'use strict';
+const data=@@MODEL@@;
+const $=s=>document.getElementById(s),avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const names=['A','B','C'],roles=['row','column','grid'];
+let mode='one',boards=[];
+function value(mode,params,p){
+ const [g,v,s]=params;
+ const u=p*(v.length-1),k=Math.min(v.length-2,Math.floor(u)),a=u-k;
+ return (mode==='one'?2:4)*((1-a)*(v[k][1]-v[k][0])+a*(v[k+1][1]-v[k+1][0]))/(s[0]-s[1]);
+}
+const single=(m,p)=>avg(data.models[m].map(v=>value(m,v,p)));
+const reference=(m,p)=>m==='one'?2*Math.min(p,1-p):4*p*(1-p);
+const fmt=x=>x.toFixed(3).replace('-','−');
+function score(grid,m){
+ const entries=[];
+ for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(let c=0;c<4;c++)entries.push({q:[a,b,c],y:grid[c>>1][a][b]});
+ function groups(mask){
+   const sums=new Map();
+   for(const {q,y} of entries){
+     const key=q.map((q,i)=>mask[i]?q:'*').join('');
+     if(!sums.has(key))sums.set(key,[]);
+     sums.get(key).push(y);
+   }
+   return Array.from(sums.values(),avg);
+ }
+ return names.map((_,j)=>{
+   const flags=names.map((_,i)=>Number(i===j));
+   const actual=avg(groups(flags.map(f=>1-f)).map(p=>reference(m,p)));
+   const fit=avg(data.models[m].map(params=>{
+     const copy=flags.map(f=>params[0][f]);
+     return avg(groups(copy).map(p=>value(m,params,p)));
+   }));
+   return {fit,actual};
+ });
+}
+function render(){
+ document.body.classList.toggle('two',mode==='two');
+ for(const m of ['one','two'])$(m).setAttribute('aria-pressed',String(m===mode));
+ $('rule').textContent=mode==='one'?'Without the purchase, a forecaster gives its best single guess. Win a point if it is right.':'Without the purchase, a forecaster draws two independent guesses from its forecast. Win a point if either is right.';
+ const rows=score(boards,mode),max=Math.max(...rows.map(r=>r.actual)),leaders=names.filter((_,j)=>rows[j].actual===max);
+ const pred=Math.max(...rows.map(r=>r.fit)),picked=names.filter((_,j)=>Math.abs(rows[j].fit-pred)<1e-9);
+ $('winner').textContent=leaders.length===1?'Button '+leaders[0]+' wins':max===0?'No button helps':leaders.join(' and ')+' tie';
+ const ordered=rows.map(r=>r.actual).sort((a,b)=>b-a);
+ $('why').textContent=max===0?'The outcome is already certain. Small bids here are prediction errors.':(leaders.length===1?'Exact winning margin '+fmt(max-ordered[1])+'. ':'Exact top price '+fmt(max)+'. ')+'The fitted model favours '+picked.join(' and ')+'.';
+ $('chart').innerHTML='<div class="scores"><small>Button</small><small></small><small>Learned</small><small>Exact</small></div>'+rows.map((r,i)=>'<div class="scores '+(r.actual===max?'top':'')+'"><strong>'+names[i]+' · '+roles[i]+'</strong><div class="track"><i style="width:'+Math.max(0,Math.min(100,r.fit*100))+'%"></i><em style="left:'+r.actual*100+'%"></em></div><b>'+fmt(r.fit)+'</b><span>'+fmt(r.actual)+'</span></div>').join('');
+ $('count').textContent=(boards.flat(2).reduce((x,y)=>x+y,0)*2)+' positive answers out of 64 equally likely cases.';
+ for(const btn of document.querySelectorAll('.tiles button')){
+   const [i,a,b]=btn.dataset.cell.split(',').map(Number),y=boards[i][a][b];
+   btn.setAttribute('aria-pressed',String(!!y));btn.textContent=y?'+':'−';
+ }
+}
+function reset(key){
+ boards=data.witness.map((grid,i)=>grid.map((row,a)=>row.map((y,b)=>{
+  if(key==='same')return (a+b)%2;
+  if(key==='only')return a%2;
+  if(key==='flat')return 1;
+  return y;
+ })));
+ $('preset').value=key;render();
+}
+function plot(){
+ const n=Number($('n').value),p=n/12;
+ $('frac').textContent=n+' of 12';
+ $('h').textContent=fmt(single('one',p));$('v').textContent=fmt(single('two',p));
+ $('htrue').textContent='Exact '+fmt(reference('one',p));$('vtrue').textContent='Exact '+fmt(reference('two',p));
+ const X=x=>42+367*x,Y=y=>227-201*y;
+ let s='';
+ for(let i=0;i<5;i++){
+    const r=i/4,t=r.toFixed(2).replace(/0+$/,'').replace(/[.]$/,'');
+    s+='<path d="M42 '+Y(r)+' H409" stroke="#d5deda"/><text x="33" y="'+(5+Y(r))+'" text-anchor="end">'+t+'</text><text x="'+X(r)+'" y="251" text-anchor="middle">'+t+'</text>';
+ }
+ s+='<path stroke="#48626b" stroke-width="1.4" stroke-dasharray="4 4" d="M'+X(p)+' 16 V227"/>';
+ for(const m of ['two','one']){
+    let pts=[],dots='';
+    for(let j=0;j<=12;j++){
+       const x=X(j/12),y=Y(single(m,j/12));pts.push(x+','+y);
+       dots+='<circle cx="'+x+'" cy="'+y+'" r="'+(n===j?6:3.2)+'" fill="currentColor" stroke="white"/>';
+    }
+    s+='<g color="'+(m==='one'?'#00695e':'#9e4020')+'"><polyline points="'+pts.join(' ')+'" stroke="currentColor" fill="none" stroke-width="3"/>'+dots+'</g>';
+ }
+ $('curves').innerHTML='<g font-size="14" fill="#435e66">'+s+'</g>';
+}
+for(let i=0;i<2;i++)for(let a=0;a<4;a++)for(let b=0;b<4;b++){
+ const btn=document.createElement('button');btn.dataset.cell=[i,a,b].join(',');
+ btn.setAttribute('aria-label','Grid '+(i+1)+', row '+(a+1)+', column '+(b+1)+', positive');
+ btn.onclick=()=>{boards[i][a][b]^=1;$('preset').value='edit';render()};
+ $(i?'right':'left').append(btn);
+}
+for(const m of ['one','two'])$(m).onclick=()=>{mode=m;render()};
+$('n').oninput=plot;$('reset').onclick=()=>{mode='one';$('n').value=3;reset('witness');plot()};
+$('preset').onchange=()=>reset($('preset').value);
+reset('witness');plot();
+</script>
+</body></html>

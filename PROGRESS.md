@@ -2,6 +2,12 @@
 
 [Project overview](README.md) · [Current paper](gs80/evidence.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
 
+## 26 December 2026 · Learning the price of a reading
+
+[The scoring networks](benchmarks/learned-influence/README.md) trained on offers of two or three readings with no single-button price labels. The two-ticket average recovered the variance effect to within 0.00657 for a single four-colour purchase, and 0.02623 for any finite bundle. The [proof](benchmarks/learned-influence/influence.pdf#page=8) assumes a complete binary table with independent uniform colours. A separate predictor fitted to 8,192 labelled cases per layout supplied the tables for 98,304 new sequence tests. All 20 final fits matched every route, stop and answer.
+
+The one-guess reward gives a different price. The two rewards agree on the earlier hidden routes and never strictly reverse the ranking of two four-colour buttons on their own. Three suffice for a reversal of ⅛ in each direction, the largest possible smaller margin. [Change the reward on the same evidence](benchmarks/learned-influence/explore.html). An earlier version with continuous mixing [failed at scale](benchmarks/learned-influence/influence.pdf#page=6).
+
 ## 26 December 2026 · When to stop reading
 
 [The first sequence learner](benchmarks/learned-stopping/README.md) made only 25 wrong guesses in 98,304 cases but missed every five-reading route in a harder test. A new product model with a supplied measure of interactions and a decision layer trained on one two-reading task subsequently matched all 163,840 withheld paths and labels on 20 new synthetic layouts. Each layout needed a predictor fitted to 8,192 complete practice cases. Direct planning matched the result. [Removing practice readings](benchmarks/learned-stopping/sequence.pdf#page=9) exposed large losses.

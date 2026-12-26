@@ -1,0 +1,325 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[top=25mm,bottom=24mm,left=23mm,right=23mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{162F38}
+\definecolor{teal}{HTML}{006860}
+\definecolor{shade}{HTML}{E8F3F0}
+\definecolor{rust}{HTML}{984321}
+\definecolor{slate}{HTML}{425866}
+\definecolor{sky}{HTML}{214D90}
+\hypersetup{colorlinks,urlcolor=sky,linkcolor=sky,pdftitle={Learning the price of a reading},pdfauthor={Golden Spectrum research project}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.16}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}GOLDEN SPECTRUM\quad\textcolor{slate}{/}\quad ACTIVE MEASUREMENT}
+\fancyhead[R]{\sffamily\small\color{slate}26 December 2026}
+\fancyfoot[L]{\sffamily\small\color{slate}Working note for independent review}
+\fancyfoot[R]{\sffamily\small\color{teal}\bfseries \thepage\ \textcolor{slate}{/}\ 10}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\titleline}[1]{\par{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#1\par}\vspace{1pt}}
+\newcommand{\sub}[1]{\par\addvspace{6pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\key}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-20pt}{\color{ink}#1}}\endgroup\par}
+\newcommand{\smallnote}[1]{\par{\small\sffamily\color{slate}#1\par}}
+\newcommand{\sheet}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\titleline{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\plus}[1]{[#1]_+}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\one}{\textcolor{teal}{\textbf{one guess}}}
+\newcommand{\two}{\textcolor{rust}{\textbf{two tickets}}}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{Results}{summary}
+{\fontsize{28}{31}\selectfont\bfseries Learning the price of a reading\par}
+{\large\sffamily\color{teal}Can a network discover a measure of influence from the reward?\par}
+
+In our previous experiment we told a network how to measure the effect of a button if read last. Here the learner saw tables of past outcomes and what one choice earned at a random price. It practised buying two or three readings together. We tested its bids for individual buttons.
+
+\key{\textbf{The reward determines the measure.} With two independent chances to guess, the average of ten fitted networks recovered the earlier variance effect to within 0.00657 on a scale of zero to one. With one best guess, the same architecture learned a different measure. These bounds concern complete, uniform, four-colour tables.}
+
+\sub{Two prices learned from the same kind of evidence}
+The horizontal axis gives the fraction of replies with a positive answer when all the other colours have been fixed. The vertical axis is the price, in units of the value of resolving an even guess. Each series is the mean of ten trained responses.
+\begin{center}
+\input{chart.tex}\\[2pt]
+{\sffamily\small\one\qquad\two}
+\end{center}
+At an even split the bids are nearly the same. At a three-to-one split the second reward gives the button about half as much again in relative value. The difference can reverse the preferred button. Three four-colour buttons suffice, and two cannot do it.
+
+\sub{What the guarantee covers}
+For any finite number of independent uniform buttons, with any finite numbers of colours, we bound the error of the two-ticket average by 0.02623. The argument uses the complete table of binary outcomes. It does not bound the cost or error of learning that table. On 12 fresh routing layouts we fitted the tables separately from 8,192 labelled cases each and checked every remaining case.
+
+\smallnote{Golden Spectrum research project \enspace / \enspace 26 December 2026. Synthetic data. AI-assisted working note for independent review. The final architecture was designed after an earlier model failed.}
+
+\sheet{An offer made before the colours arrive}{offer}
+\sub{What the buyer sees}
+A practice game supplies the binary outcome for every possible combination of three or four buttons. The colours are independent and uniform. Each button has four colours. A mask names the bundle for sale. The network also receives a price drawn uniformly between zero and one. The actual colours of the coming case are still hidden.
+
+If the buyer takes the offer, it will see all the colours, look up the answer and earn one point less the price. If it passes, it will receive the colours outside the offer and use a forecaster to guess. A win earns one and a loss earns zero. The buyer must commit \emph{before} seeing any colour. During training, a fair coin chooses which action to take and we record only its realised payoff.
+
+\sub{What the forecaster does}
+The forecaster sees the binary outcomes consistent with the colours it receives. It has two learned weights, one for each sign, and averages the corresponding weights. It clips the answer to $[0,1]$ to produce a probability $q$. It practises separately on random groups of 16 or 64 signs, using one new labelled draw per trial. A random guess and its win bit reveal that draw. There are $2{,}048$ updates of $2{,}048$ draws per fit.
+
+The buyer faces two possible reward systems in separate training runs.
+\begin{itemize}
+\item With \one, the forecaster guesses positive if $q\ge1/2$ and negative otherwise.
+\item With \two, the forecaster draws two signs independently, each positive with probability $q$. If either is right the buyer wins. The buyer cannot choose two opposite signs to guarantee success.
+\end{itemize}
+The buyer receives the outcome grid, offer flags, price, chosen action and terminal payoff. Only the environment groups the forecaster's records. The buyer has to learn which entries to combine. No influence, ranking, preferred action, path or number of useful observations enters its training targets.
+
+\sub{Where the practice tables come from}
+Choose the probability of a button being active uniformly on $[0,1]$. Independently include buttons at that probability. Then draw a second uniform probability for the positive sign. Assign random signs with that bias to all settings of the active buttons, repeating the answers over inactive buttons. This supplies both simple and complicated laws. The table distribution is independent of which buttons are offered.
+
+The cycle of (available, offered) sizes is $(3,2),(3,2),(4,2),(4,3)$. Axis sharing makes the order immaterial. A single fit sees $12{,}000$ updates of 128 games, or 1,536,000 offers. A table contains either 64 or 256 entries, including repeated labels.
+
+\sheet{What a perfectly informed buyer would pay}{value}
+Fix the values of all colours outside the offer. Write $p$ for the fraction of remaining combinations whose answer is positive. The calculation here evaluates the trained models. The training code samples actions, outcomes and tickets.
+
+\sub{One guess}
+If the forecaster knows $p$, a single best guess fails with probability $\min(p,1-p)$. A purchase guarantees success. The price where the two expected payoffs agree is the expected failure probability, averaged over outside colours. Divide by $1/2$, the price for an even guess, to get the dimensionless score
+\[
+             H=\E\,h(p),\qquad h(p)=2\min(p,1-p).
+\]
+
+\sub{Two independent tickets}
+Conditional on the true sign, both guesses have to fail. With probability forecast $q$ the loss probability is
+\[
+  p(1-q)^2+(1-p)q^2=p(1-p)+(q-p)^2 .
+\]
+The best forecast is $q=p$. The price of resolving a fair sign is now $1/4$. Hence the normalised price with the ideal forecaster is
+\[
+              V=\E\,v(p),\qquad v(p)=4p(1-p).
+\]
+If $Y$ is the answer coded as $\pm1$ and $B$ is the offered bundle, then
+\[
+        V=\E\!\left[\V(Y\mid X_{-B})\right].
+\]
+This is the total variance effect used in the previous experiment, without dividing by the unconditional variance. The two independent tickets implement a binary quadratic score in expectation.
+
+\sub{What the network is learning}
+We fit the two action values by predicting the observed payoff of a randomly chosen action under squared loss. Its population minimiser is the conditional mean. The price where the two fitted values agree is the bid. Comparing normalised bids across games removes their different baseline values of a perfect answer. Actual prices remain different.
+
+In the final 20 runs the forecaster weights differed from $(0,1)$ by less than $0.00235$ in either coordinate. Thus the probability error is at most that much at every $p$. On the practice grids this preserves the best modal decision, including either choice at a tie. In the two-ticket game the induced excess normalised loss is at most $4(0.00235)^2<0.000023$.
+
+\key{When $p$ is $0$, $1/2$ or $1$, both measures agree. Those are the only possibilities along the routes in the earlier sign experiment, even for an irrelevant button. Testing there alone cannot identify the curve.}
+
+\sheet{Learning which records to combine}{soft}
+\sub{The first model}
+For a query colour $c$ and a record colour $d$, the network assigns a weight
+\[
+         K_r(c,d)=r\ind\{c=d\}+(1-r)/4 .
+\]
+The two mixing weights $r$ start at $1/2$. One is shared across offered axes and the other across unoffered axes. No value is fixed in advance. Multiplying the weights across axes gives a distribution over records. The attention output at each query is the weighted average of the binary outcomes.
+
+For each of the two actions a piecewise linear function with 13 learned heights maps that output to a score. Average over all query settings and add a learned slope times the offer price. Train the mixing weights, the two functions and both price slopes jointly with Adam. The normalised price is the difference of intercepts divided by the difference of price slopes, rescaled as on page 3. In all reported runs the purchase payoff falls faster with price. We retain small negative or above-one predictions.
+
+A second version learns a separate four-by-four table of colour scores for each flag and applies a row softmax. It can favour individual colour names. Both models share parameters across buttons.
+
+\sub{Every possible two-button test}
+There are $2^{16}=65{,}536$ binary tables on two four-colour buttons. Both single-button offers were absent as offer sizes from training. We count a strict ranking as correct only if the higher-valued button receives a strictly higher bid. Mean absolute error uses both prices, even when the two buttons tie.
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Reward & Model & Mean error & Worst error & Correct strict rankings\\
+\midrule
+One guess & Shared & 0.02873 & 0.16449 & 36,188 / 36,188\\
+ & Free colour scores & 0.07554 & 0.40282 & 34,668 / 36,188\\
+Two tickets & Shared & 0.00795 & 0.01950 & 46,268 / 46,268\\
+ & Free colour scores & 0.06744 & 0.40227 & 41,896 / 46,268\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each line averages the bids of five independent initialisations. The first shared two-ticket fit alone had mean error $0.01636$. All five got every strict ranking right. One of five shared one-guess fits had a worst error of $0.82383$.
+
+\sub{Why we score the numbers}
+A two-ticket control shuffled the grids against the paid outcomes during training. Its two-fit average still got all strict comparisons right. Almost constant predictions retained tiny differences. The mean absolute error was $0.35833$. A ranking could credit the architecture for a signal that training had failed to calibrate.
+
+\sheet{The smallest strict reversal}{reversal}
+\sub{Two buttons cannot reverse the preference}
+When we offer a single four-colour button, hold the other colours fixed and count the positive replies $k\in\{0,1,2,3,4\}$. Set $u(k)=\min(k,4-k)$. Then
+\[
+  u(k)\equiv k\pmod 2,\qquad k(4-k)=2u(k)+(k\bmod 2).
+\]
+With two buttons, there are four such groups per offer. Write $U$ for the sum of $u(k)$ and $O$ for the number of odd groups. The two prices are $U/8$ and $(2U+O)/16$. The two $U$ values have the same parity because each counts the same total number of positive cells modulo two. A strict advantage in $U$ is at least two. The change in $O$ cannot exceed four. The second price can tie, but cannot reverse, a strict first-price advantage.
+
+Exactly 384 tables have only a strict one-guess preference. Another 10,464 have only a strict two-ticket preference. The other tables agree in ranking, including joint ties.
+
+\sub{Three buttons attain the largest balanced reversal}
+Let A select the row and B the column. Button C chooses the left table on its first two colours and the right table on its other two. A one denotes a positive outcome.
+\[
+ C=0,1:\quad
+ \begin{pmatrix}1&1&1&0\\0&0&1&0\\0&1&0&0\\1&0&0&0\end{pmatrix}
+ \qquad
+ C=2,3:\quad
+ \begin{pmatrix}0&0&1&0\\0&0&1&0\\1&0&0&0\\1&0&0&0\end{pmatrix}
+\]
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Normalised price & A & B & C\\
+\midrule
+One guess, exact & \textbf{0.625} & 0.500 & 0.250\\
+Two tickets, exact & 0.625 & \textbf{0.750} & 0.250\\
+One guess, final ten-fit mean & \textbf{0.625} & 0.493 & 0.250\\
+Two tickets, final ten-fit mean & 0.621 & \textbf{0.754} & 0.250\\
+\bottomrule
+\end{tabular}
+\end{center}
+A has only constant or balanced groups. Every group for B has a three-to-one split. The example was constructed after the two-button enumeration. Every shared fit in the original and final tests chose the correct winner on this example.
+
+\key{For every $p$, $v(p)-h(p)=h(p)(1-h(p))$ lies in $[0,1/4]$. Therefore $(H_A-H_B)+(V_B-V_A)\le1/4$. The smaller of two opposite winning margins cannot exceed $1/8$. The example attains $1/8$ in each direction. This bound holds at any size.}
+
+\sheet{Small leaks accumulate}{leak}
+\sub{A useful bound for the first five two-ticket fits}
+Write $a$ for the mixing weight on unoffered buttons and $b$ for the offered one. Let $w$ be the linear interpolation of the normalised difference between the two learned action curves, including the price slope divisor. Its Lipschitz constant $L$ is the largest absolute slope. If $a=1$, a group with positive fraction $p$ contributes
+\[
+       (1-p)w((1-b)p)+p\,w(b+(1-b)p).
+\]
+For a four-colour button we can check the five possible values of $p$. Replacing $a$ by one in all five models gives worst error $\epsilon_0<0.01950$ for their average.
+
+For $d$ buttons the actual deviation from the ideal price is at most
+\[
+   \epsilon_0+\frac{1}{5}\sum_{\ell=1}^5
+       L_\ell (1-a_\ell^{\,d-1})/2 .
+\]
+To see this, the kernel keeps the other colours or randomly redraws each independently. The probability of any attempted redraw is $1-a^{d-1}$. Conditional on a nonempty set of redrawn colours and on those left unchanged, two independent settings of that set give different binary answers with probability $2p'(1-p')\le 1/2$. Use the same offered-colour draw for both. Averaging absolute differences bounds the change in the attention output, then use the Lipschitz constant. At seven buttons the bound is below 0.061.
+
+\sub{A counterexample at scale}
+Take the product of $d$ independent balanced signs, each encoded by a four-colour button. Add one irrelevant button. For
+$F(z)=(w((1+z)/2)+w((1-z)/2))/2$,
+a relevant button scores $F(ba^{d-1})$ and the spare scores $F(a^d)$. Each mixed sign retains exactly its original sign times its mixing weight in conditional expectation. This lets us check large dimensions without enumerating the grid.
+\begin{center}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+Relevant & Mean relevant & Mean spare & Higher\\
+\midrule
+634 & 0.539421 & 0.539310 & Relevant\\
+635 & 0.538406 & 0.538570 & Spare\\
+\bottomrule
+\end{tabular}
+\end{center}
+This is the first strict reversal in this family for this average. The integer check rounds powers down after each multiplication on a $10^{-15}$ grid. After $d$ factors the error is at most $d\,10^{-15}$ by contraction. The bound for the price difference is below $6\,10^{-12}$ through this crossing.
+
+Rounding both weights to hundredths made all five unoffered weights exactly one. On ten new runs this worked in only six, or nine at tenths. We needed a more reliable way of preserving the context.
+
+\sheet{Learning two discrete choices}{discrete}
+\sub{An explicit restriction after the counterexample}
+In the final model each of two gates can copy the query colour exactly or average all the colours on that axis. The two gates control the offered and unoffered roles. Each starts equally likely to copy or average. Either can learn either setting. This supplies the possible operations and the distinction between roles. It leaves which operation to use and the shape of the value curve to training.
+
+Train a logit for each independent gate. For every example, average the squared error of the observed action value over the four possible gate settings, weighted by their current probabilities. The four settings share a pair of piecewise linear functions and two price slopes. Adam updates all parameters. At test time use each gate's more probable setting.
+
+\key{All 20 runs copied colours outside the offer and averaged over colours inside it. The same grouping emerged under both rewards. The learned function of the grouped replies changed.}
+
+\sub{What is a button worth?}
+Here the other colours are fixed. Each row gives the number of positive replies among four possibilities. The learned columns average ten fresh fits per reward.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Positive & One, exact & One, learned & Two, exact & Two, learned\\
+\midrule
+0 & 0 & 0.00042 & 0 & 0.00154\\
+1 & 0.50 & 0.49278 & 0.75 & 0.75499\\
+2 & 1 & 0.99940 & 1 & 0.99343\\
+3 & 0.50 & 0.49807 & 0.75 & 0.74898\\
+4 & 0 & $-0.00135$ & 0 & 0.00197\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Exhaustive comparison}
+On the two-button test every final fit got all strict rankings right for its own reward. The one-guess mean had absolute error 0.00257 averaged across offers. The two-ticket mean had absolute error 0.00215. Against the \emph{other} target the respective errors were 0.12757 and 0.12431.
+
+On the 122,880 individual offers where the exact scores differ, the two-ticket mean was within 0.00199 on average of the variance effect and 0.13230 of the other target. The result is specific to the numerical measure the training reward favours.
+
+\smallnote{All trials count. A single two-ticket fit had worst error as high as 0.07855 on four-colour offers. The uniform bounds for the averages use the mean of the ten fitted prices, with no refitting of scale or offset.}
+
+\sheet{A bound for any number of colours}{uniform}
+\sub{The finite calculation behind the guarantee}
+Consider any complete binary table indexed by a finite product of uniform colour sets. Let the bundle for sale contain any subset of buttons. Fix any observations already obtained and restrict the table accordingly. Let $p_z$ be the fraction of positive entries as we vary the offered colours at fixed outside setting $z$.
+
+For each of the final twenty fits the learned gate decisions copy the outside setting and average the entire offer. Every query sharing outside setting $z$ therefore presents the same number $p_z$ to the learned piecewise linear readout. Averaging query positions is exactly averaging over $z$. The value curves have the form $u_0(p)+s_0 c$ and $u_1(p)+s_1 c$ at price $c$. We verified $s_0>s_1$. For the appropriate normalisation $K=2$ or $4$, the forecast price is
+\[
+    \widehat B=\E_z\,w(p_z),\qquad
+    w(p)=K\frac{u_1(p)-u_0(p)}{s_0-s_1}.
+\]
+Averaging networks gives this same identity with the average of their functions $w$. If the target is $\E_z\,f(p_z)$, then
+\[
+   \bigl|\widehat B-\E_z\, f(p_z)\bigr|
+      \le \sup_{p\in[0,1]}|w(p)-f(p)|.
+\]
+
+\sub{Where to look for the largest error}
+The knots are $0,1/12,\ldots,1$. For one guess, $h$ is linear on each interval, so the endpoints suffice. For two tickets the difference $w-v$ on an interval has the form $4p^2+(m-4)p+c'$ where $m$ is the slope of $w$. Check the endpoints and $(4-m)/8$ if interior. We performed these comparisons using exact rational representations of the saved floating-point weights.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Ten-fit mean & Single four-colour & Any finite bundle & Worst fraction\\
+\midrule
+One guess & 0.00722 & 0.01224 & $1/12$\\
+Two tickets & 0.00657 & 0.02623 & $5/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Bounds are rounded upwards. Each unrestricted maximum is attained by a single finite button with the stated positive fraction. Neither fraction is available in a practice bundle of 16 or 64 settings.
+
+\key{This is a guarantee for the fitted rules on the table supplied to them. It assumes independent uniform colours and exact arithmetic on saved coefficients. It gives no guarantee for unobserved entries of an inaccurate table, or for the success of future training.}
+
+\sheet{Returning to the hidden sequences}{routes}
+\sub{What changed from the previous experiment}
+The earlier task had seven unmarked buttons. A colour secretly determines a sign and a branch. The hidden answer is the product of the signs encountered on a path of two to five readings. Charging $0.05$ per reading makes unnecessary queries costly. Before, a supplied conditional variance told the decision layer how important each button was. Here we substitute each fitted bid, keeping the three original decision coefficients.
+
+On each layout a separate model learns the sign from 8,192 complete practice records and terminal feedback. We use the predicted sign at every grid position. The mean of those signs on the restricted table scores the guesses. The learner only receives the actual colours it requests on a live test case. The score network can consult predictions for all possible continuations. No route labels are supplied.
+
+The 20 earlier layouts use the saved predictors. On twelve previously unused layouts we fitted each predictor with the original three restarts, selecting by practice loss. All 32 fitted tables recovered every one of the 16,384 signs. This is unusually favourable. We checked the result after fitting.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Withheld cases & Count & One guess, exact & Two tickets, exact\\
+\midrule
+Earlier 20 layouts & 163,840 & 163,840 & 163,840\\
+New 12 layouts & 98,304 & 98,304 & 98,304\\
+\bottomrule
+\end{tabular}
+\end{center}
+Exact means all required readings in order, correct stopping and correct final sign. Each individual final fit and each ten-fit mean attained these counts. On the new layouts the two-ticket average estimated the expected number of readings remaining to within 0.01237 at all 2,940 true prefixes.
+
+\sub{Why this task cannot tell the two measures apart}
+For any fixed setting of the other colours, an unread button is either skipped or reached. If reached, its sign can flip independently of its own branch with no revisit. The four possible targets are paired opposites. Thus $p$ is zero, one-half or one. Both $H$ and $V$ equal the chance of a remaining visit. The sum over unread buttons is the expected length still required.
+
+The next button has effect one, all later buttons at most $5/8$. The final mean error bounds of page 8 preserve this strict gap. At completion the correct guess scores about $6.74$, while even the largest unused reading score is below $1.58$. Before completion both guesses score zero and the next reading scores above $7.74$. These statements assume an accurate sign table.
+
+\smallnote{Every initial shared fit also solved the sequences, even the one-guess fit whose largest button error was 1.067. The earlier direct planner already achieved exact performance in this family. These results test what is learned. They establish no performance advantage over direct calculation.}
+
+\sheet{What was supplied and what remains open}{scope}
+\sub{What we can infer}
+The final architecture can learn which coordinates should remain fixed while valuing a bundle, and the response to the remaining variation. The price game gives the meaning of the bid. Two different rewards on the same evidence produced different calibrated measures. The seven-button routing test alone could never have separated them.
+
+There are real priors here. We define the action of buying access to missing readings before the other replies arrive. The model knows the offer mask. We supply a complete table or estimates for every entry, independent uniform colours, shared axes, attention, a piecewise linear layer and affine dependence on price. The final architecture restricts each attention gate to two alternatives. The training signal is an action payoff. No numerical influence or chosen price is a training label.
+
+The method as implemented uses exponentially many entries. Uniform accuracy of a function on a complete table does not make the table inexpensive to obtain. A full table also permits a direct, exact calculation. For practical use we would need a reason to prefer learning with partial, costly or noisy observations.
+
+\sub{Research context}
+The questions belong to active feature acquisition, including \href{https://proceedings.mlr.press/v235/valancius24a.html}{Valancius, Lennon and Oliva (2024)}. The two-ticket loss is a random implementation of quadratic forecast loss. See \href{https://www.stat.berkeley.edu/~aldous/Research/Vera_van_der_Eng.pdf#page=9}{van der Eng, section 3} on binary scoring rules. For the variance interpretation see \href{https://arxiv.org/abs/1205.1774}{Owen on upper Sobol' indices}. The one-guess score is twice the error of the best binary decision after seeing the other variables. The two scores are also rescalings of binary classification error and Gini impurity.
+
+We make no claim of priority. The finite contrast, the learned coefficients and their certified behaviour are the specific results presented for review.
+
+\sub{Reproduction and checks}
+The repository includes the staged plans, 58 price models and 12 new outcome predictors. The original data, layouts and decision coefficients are in the companion study \emph{When to stop reading}. A full replay refits all models. Separate checks include 120 numerical derivatives, 336 dense attention comparisons, the 65,536 integer cases, and 131,072 complete decisions reconstructed from blank histories.
+
+Ten Lean declarations check the ticket identity, comparison inequalities, parity reduction, three-button witness and finite averaging. The interpretation, model training and continuous error calculation use the paper and executable rational checks.
+
+\key{\textbf{Next test.} Restrict each practice case to a small paid subset of buttons. Can a learner tell which missing observations would change its own estimate of influence?}
+\end{document}

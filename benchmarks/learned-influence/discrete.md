@@ -1,0 +1,7 @@
+# A second transfer experiment with discrete attention
+
+The two-decimal follow-up left four of ten new fits mixing contexts. For this next experiment impose the same discrete choice in both roles. Each gate either copies a colour or averages over its four values. Learn the preference in each role using expected squared error on the one observed action payoff. Both logits start at zero. Average training loss over four possible gate settings under the product of the two learned probabilities. They share one pair of piecewise linear readouts and two price slopes. At deployment take the more likely setting in each role. No route, one-button offers or influence targets in training.
+
+Use seeds 401–410 in both games, the same 1,536,000 training offers per fit and the same forecaster. The independent practice stream for each seed has the same law as above. Use Adam with initial learning rates 0.01 for values, 0.02 for gate logits and the linear decay of the main test. Evaluate all seeds. No pilots of this discrete model. Assess the learned bits, the unmodified scores across the exhaustive two-button test and the resulting uniform errors when the learned gates permit a reduction to five counts. Test the same routed layouts as a reuse of prior data. Keep any failures.
+
+This change targets a defect we found in the first model. It supplies a stronger constraint on the network. Keep it separate from the first transfer and the rounding diagnostic.
