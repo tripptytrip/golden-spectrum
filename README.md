@@ -44,6 +44,8 @@ The [four trained units](gs80/evidence.pdf#page=6) handled both selection goals.
 
 **[Which velocity should we measure in a three-body system?](benchmarks/three-body/README.md)** Near the equal-mass figure eight, a frozen selector used 64 examples to choose a reading. At a quarter orbit it achieved 82.50% on withheld settings, compared with 79.35% for the strongest fixed reading and 82.49% for direct counts. At half an orbit the probability forecast improved while yes-or-no accuracy dipped. [Data](benchmarks/three-body/data/results.json) · [Second solver](benchmarks/three-body/check_orbits.py)
 
+**[Which way, or how far?](benchmarks/three-body-directions/README.md)** Asking about the size of a projected starting error beat every centred direction in 27 of 2,304 Sitnikov comparisons. In a selected case the best direction removed 1.07% of forecast error and a velocity magnitude question removed 75.40%. On the equal-mass figure eight a direction won all 216 comparisons. [Why the distinction matters](benchmarks/three-body-directions/mathematics.md) · [Two measurements of one ring](benchmarks/three-body-directions/example.svg)
+
 ## GS79 · One group out of 924
 
 **Two trained neurons and a grouping rule found all 32 useful six-way measurements without scoring all 924 possibilities.** Take question 1 and one question from each of five pairs. Every one of those choices reveals the same hidden bit.
