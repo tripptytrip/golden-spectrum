@@ -52,6 +52,8 @@ The [four trained units](gs80/evidence.pdf#page=6) handled both selection goals.
 
 **[When gravity changes the order we see](benchmarks/physics-of-order/README.md)** A calculation along one central trajectory predicted whether the original order survived in all 1,536 new views and 3,836 of 3,840 earlier ones. Four complete reconstructions under harder conditions shared no original question. A check on two opposite starts caught six invalid proposals on a separate sample. [Why the arc can grow](benchmarks/physics-of-order/mathematics.md) · [Sampling diagram](benchmarks/physics-of-order/sampling.svg) · [Try the predictor](benchmarks/physics-of-order/reproduce.md)
 
+**[What the ring remembers](benchmarks/curvature-resolution/README.md)** Repeated extensions of one end of a growing arc explain the 210 irregular orders. A calculation from the centre trajectory predicted the surviving widths in 195. In a separate trial, eight tagged starts and occasional extra checks located 538 cross-layer matches among 2,576 complete views. Another 4,336 views were incomplete. [Why the spacing matters](benchmarks/curvature-resolution/mathematics.md) · [Offline interactive replay](benchmarks/curvature-resolution/explore.html)
+
 ## GS79 · One group out of 924
 
 **Two trained neurons and a grouping rule found all 32 useful six-way measurements without scoring all 924 possibilities.** Take question 1 and one question from each of five pairs. Every one of those choices reveals the same hidden bit.

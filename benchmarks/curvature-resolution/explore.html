@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the ring remembers · Golden Spectrum</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4ed;color:#162e32;font:17px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:34px 24px}
+h1,h2,p{margin:0 0 14px}
+h1,h2{line-height:1.1;letter-spacing:-.035em}
+h1{font:600 clamp(37px,6.1vw,63px)/1.07 Georgia,serif}
+h2{font-size:24px}
+p{max-width:76ch}
+small,.quiet{color:#415e60;font-size:14px}
+.kicker{color:#00645c;font-size:13px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+.panel{background:#fff;border:1px solid #c7d7d1;border-radius:18px;margin:24px auto;padding:22px}
+.controls, .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row{justify-content:space-between}
+button,select{font:inherit;font-weight:600;font-size:15px;border:1px solid #9cb4ae;color:#173536;padding:8px 12px;border-radius:8px;background:white;max-width:100%}
+button{cursor:pointer}
+select{width:100%}
+button:hover,button[aria-pressed=true]{color:white;background:#006b61;border-color:#006b61}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d57810;outline-offset:2px}
+#slider{width:100%;accent-color:#a33d1d;margin:14px 0}
+.top{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.big{font-weight:750;font-size:34px;color:#006b61;font-variant-numeric:tabular-nums;line-height:1.2}
+summary{cursor:pointer}
+#cards{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+#cards button{border:1px solid #d3dcd9;color:#4a5b5e;background:#f3f6f5;line-height:1.5}
+#cards button.yes{background:#d8f2e6;color:#004c47}
+#cards button.picked{box-shadow:0 0 0 2px #143338}
+#cards span{display:block;text-transform:uppercase;font-size:10px;letter-spacing:.1em}
+#plot{width:100%;display:block}
+#explain,#caption{min-height:2.9em;margin-top:10px}
+#caps{padding:12px 0 18px;margin-bottom:17px;border-bottom:1px solid #d8e0dc}
+#mark{color:#a33d1d;font-weight:700}
+svg text{font-family:system-ui,sans-serif;fill:#42575c}
+#demo{background:#e5eee9;border-radius:10px;padding:14px}
+a{color:#00645c}
+@media(max-width:695px){
+main{padding:22px 12px}.top{grid-template-columns:1fr;gap:16px}.panel{padding:15px}
+#cards{grid-template-columns:repeat(2,1fr)}body{font-size:16px}button{padding:7px 10px}
+}
+</style>
+<main>
+<p class="kicker">Golden Spectrum &nbsp; / &nbsp; Three-body experiment</p>
+<h1>What the ring remembers</h1>
+<p>Gravity bends a ring of 512 possible starts. The observer reads them back in an unexpected order. Each new start extends the same arc, usually at the opposite end from the last one. See what survives when an end is chosen twice.</p>
+<section class="panel">
+<div class="top">
+<div>
+<label for="case"><strong>Replay a simulated order</strong></label>
+<select id="case"></select>
+<small>Each entry names a centre, a starting radius and a duration in binary periods.</small>
+</div>
+<div id="demo">
+<div class="row"><label for="slider"><b>Try one repeat</b></label><output for="slider" id="mark">171</output></div>
+<input type="range" id="slider" min="2" max="510" step="1" value="171">
+<div class="controls"><button data-k="171">171</button><button data-k="172">172</button><button data-k="256">256</button><button data-k="0">None</button></div>
+</div>
+</div>
+<div id="caps" class="row"><div><div id="mode" class="kicker"></div><b id="count"></b></div><div class="big" id="shared" aria-live="polite"></div></div>
+<h2>Which questions survive?</h2>
+<p class="quiet">A width is the length of a run of equal answers. Each tile shows a possible move from the observed width to the original width. Choose a move to inspect its midpoint test.</p>
+<div id="cards"></div>
+<p id="explain"></p>
+<svg id="plot" viewBox="0 0 820 220" role="img" aria-label="Midpoint of each growing arc, measured in label spacings"></svg>
+<p id="caption" class="quiet"></p>
+</section>
+<section>
+<h2>Why the grid matters</h2>
+<p>The same question can survive on a coarse grid and vanish on a fine one. When an arc grows, its midpoint is constrained to whole or half steps. Several arc sizes must round to the same midpoint for a question to move between layers.</p>
+<p>Across 53 matched physical settings, eight rotations and six possible moves, the fraction that survived fell from <b>49.6%</b> at 128 starts to <b>31.4%</b> at 256 and <b>25.7%</b> at 512. These settings had the required growth on all 24 grids. This is a selected sample.</p>
+<details><summary>How to read this replay</summary>
+<p>The menu contains the 240 complete but wrong orders in the original 512-state test. The 210 irregular cases and 30 perfect ones are interleaved in simulation order. The slider builds a mathematical example with exactly one repeat. It does not simulate a new orbit.</p>
+<p>Step 1 adds the second state. A repeat at j means steps j−1 and j use the same end. The last label has no choice. The tiles include the single same-layer survivor and the special alternating question. The total counts identical groups at any depth out of 511, allowing the two sides to swap.</p>
+</details>
+<p><a href="https://github.com/tripptytrip/golden-spectrum/tree/main/benchmarks/curvature-resolution">Read the study and proof on GitHub</a></p>
+</section>
+</main>
+<script>
+const samples=/*rows*/[[1,"0.002",8,1,[-171]],[1,"0.02",4,1,[-139,-236,-335,-440]],[1,"0.02",8,-1,[-162,-251,-320,-411]],[2,"0.002",4,-1,[137]],[2,"0.002",8,1,[144]],[2,"0.02",4,-1,[65,122,165,206,245,282,327,380,463]],[2,"0.02",8,1,[76,129,172,209,246,285,330,383,506]],[3,"1e-05",8,-1,[]],[3,"0.002",4,1,[-195]],[4,"0.002",8,-1,[-270]],[4,"0.02",4,1,[-107,-238,-329,-406]],[5,"0.002",4,1,[310]],[5,"0.02",2,1,[38,121,172,217,256,299,356,439]],[6,"0.002",8,1,[256]],[6,"0.02",8,1,[70,167,242,317,434]],[7,"1e-05",4,1,[]],[8,"0.002",8,1,[]],[9,"0.002",8,1,[256]],[9,"0.02",8,1,[-39,-142,-207,-272,-341,-450]],[10,"0.002",8,1,[188,309]],[10,"0.02",8,1,[54,87,112,133,152,171,188,203,218,235,250,265,280,297,312,329,348,367,390,417,454]],[11,"0.002",4,1,[]],[11,"0.002",8,-1,[-166,256]],[11,"0.02",8,-1,[-258]],[12,"0.02",8,1,[18,63,90,109,126,141,156,169,180,193,204,215,226,237,248,257,268,279,288,299,310,323,334,347,360,373,388,405,424,447,488]],[13,"0.02",4,1,[96,183,248,291,348,425]],[13,"0.02",8,-1,[137,206,261,316,381]],[14,"0.02",4,-1,[69,118,155,186,217,246,267,300,337,380,445]],[14,"0.02",8,-1,[55,108,145,176,207,236,265,296,329,366,417]],[15,"0.02",8,-1,[-36,-87,-118,-145,-168,-189,-208,-229,-248,-273,-292,-313,-336,-361,-390,-425]],[16,"0.002",4,1,[256,495]],[16,"0.02",4,-1,[31,126,191,256,321,430]],[16,"0.02",8,1,[96,163,222,283,360]],[18,"0.002",8,1,[-451]],[18,"0.02",8,-1,[-76,-131,-172,-207,-240,-273,-306,-343,-386,-451]],[19,"0.02",8,1,[102,169,218,259,306,353,410]],[21,"0.002",8,1,[]],[21,"0.02",4,-1,[-92,-173,-236,256,-290,-367]],[21,"0.02",8,1,[-147,-224,-299,-402]],[22,"0.02",4,-1,[83,130,167,202,235,256,267,300,337,378,437]],[22,"0.02",8,1,[76,123,158,191,220,249,276,307,342,381,436]],[23,"0.002",8,-1,[-128,256,-320]],[23,"0.02",2,1,[-73,-128,-165,-194,-221,-242,256,-278,-305,-334,-367,-410]],[23,"0.02",4,1,[-75,-128,-167,-198,-225,-252,256,-260,-289,-316,-347,-382,-427]],[23,"0.02",8,1,[-71,-126,-165,-198,-227,-254,-283,-312,-341,-372,-409,-466]],[24,"0.02",4,1,[10,97,140,175,204,233,256,277,304,333,364,401,452]],[24,"0.02",8,-1,[73,124,161,194,223,250,275,302,329,358,393,436]],[25,"0.02",4,-1,[47,102,139,170,199,228,255,270,301,334,371,418]],[25,"0.02",8,-1,[81,126,161,190,219,246,271,298,327,362,401,462]],[26,"0.002",8,1,[256]],[26,"0.02",8,-1,[53,104,137,166,191,214,237,258,281,302,325,350,377,410,455]],[27,"0.002",4,-1,[-240,256,-348]],[27,"0.002",8,1,[-167]],[27,"0.02",8,-1,[-102,-165,-210,-251,-292,-331,-376,-437]],[28,"0.002",8,-1,[219,256,429]],[28,"0.02",8,-1,[75,116,147,174,197,220,241,262,283,306,329,354,381,414,463]],[29,"0.002",8,1,[256]],[29,"0.02",4,1,[138,227,286,351,432]],[29,"0.02",8,1,[64,179,248,311,382]],[31,"0.002",4,1,[256]],[31,"0.002",8,1,[]],[31,"0.02",4,1,[-129,-276]],[32,"0.02",8,-1,[-90,-151,-196,-233,-274,-309,-344,-383,-434]],[33,"0.002",8,1,[368]],[33,"0.02",4,1,[106,171,224,263,316,379]],[33,"0.02",8,-1,[117,176,225,270,317,372,491]],[34,"0.02",8,1,[-81,-140,-185,-226,-265,-302,-345,-396]],[35,"0.02",4,-1,[147,248,349]],[35,"0.02",8,-1,[61,198,293,416]],[36,"0.02",4,-1,[-116,-179,-228,-275,-318,-369,-444]],[36,"0.02",8,-1,[-72,-149,-206,-255,-296,-341,-406]],[37,"0.002",8,-1,[-152,256,-314]],[37,"0.02",4,-1,[-74,-133,-172,-205,-232,256,-278,-303,-330,-359,-392,-433]],[38,"0.002",8,-1,[269]],[38,"0.02",4,1,[62,143,202,255,290,341,398,489]],[38,"0.02",8,1,[102,169,222,267,316,367,434]],[39,"0.02",8,1,[-15,-62,-87,-108,-125,-140,-153,-166,-179,-192,-203,-216,-227,-238,-251,-264,-275,-288,-301,-314,-327,-342,-357,-374,-393,-414,-443,-500]],[40,"0.002",4,1,[134]],[40,"0.002",8,-1,[131]],[40,"0.02",4,1,[78,133,174,211,246,279,314,353,400,473]],[40,"0.02",8,-1,[81,136,177,212,245,280,315,352,397,472]],[41,"0.02",8,1,[-95,-180,-241,-302,-365,-456]],[42,"0.002",8,1,[]],[42,"0.02",4,1,[108,193,262,343,496]],[42,"0.02",8,1,[148,225,298,385]],[43,"0.02",8,-1,[41,128,177,214,247,272,301,328,357,388,421,470]],[44,"0.002",4,-1,[]],[44,"0.002",8,1,[]],[44,"0.02",8,-1,[221,356]],[46,"0.02",8,1,[80,121,152,181,204,229,252,271,294,317,340,367,398,435]],[47,"0.002",8,-1,[]],[47,"0.02",4,-1,[-134,-245,-316,-377]],[48,"0.02",8,-1,[29,76,105,126,145,162,179,192,207,218,231,244,255,260,271,282,291,302,313,322,333,342,353,364,375,386,397,410,425,442,461,496]],[49,"0.002",8,-1,[]],[49,"0.02",4,-1,[153,256,333]],[49,"0.02",8,1,[174,289,380]],[50,"0.02",4,1,[-183,-452]],[50,"0.02",8,-1,[-90,-269]],[51,"0.002",8,1,[256]],[51,"0.02",4,-1,[43,130,183,228,259,300,343,394,489]],[51,"0.02",8,1,[56,133,184,227,266,307,350,403]],[52,"0.002",8,-1,[]],[52,"0.02",4,-1,[-62,-187,-302,-435]],[52,"0.02",8,-1,[-120,-225,-330]],[55,"0.02",8,-1,[-32,-109,-154,-191,-226,-265,-298,-335,-378,-439]],[56,"0.002",4,1,[]],[56,"0.002",8,-1,[-234,256,-382,498]],[56,"0.02",4,1,[-107,-208,-301,-448]],[56,"0.02",8,-1,[-20,-173,-264,-379]],[57,"0.002",4,1,[256]],[57,"0.002",8,1,[136,465]],[57,"0.02",2,1,[28,99,146,185,220,255,268,301,332,365,402,447]],[57,"0.02",4,-1,[37,110,155,192,225,256,285,316,347,382,423,494]],[57,"0.02",8,1,[88,141,180,215,246,277,306,337,370,409,470]],[59,"0.002",8,-1,[-232,256,-346]],[59,"0.02",4,-1,[-88,-159,-214,-283,-350,-459]],[59,"0.02",8,1,[-43,-140,-203,-262,-325,-418]],[60,"0.02",8,1,[-69,-98,-121,-140,-157,-172,-187,-200,-211,-224,-235,-246,256,-264,-275,-286,-297,-306,-317,-328,-339,-352,-363,-376,-389,-404,-419,-438,-465]],[61,"0.002",8,1,[]],[61,"0.02",4,-1,[335]],[61,"0.02",8,1,[]],[62,"0.002",8,1,[256]],[62,"0.02",8,1,[-83,-152,-203,-252,-307,-364,-457]],[63,"0.02",8,-1,[-68,-105,-134,-157,-178,-199,-218,-235,-252,-273,-290,-309,-328,-349,-370,-397,-426,-477]],[64,"0.002",8,-1,[-146,256,-316]],[64,"0.02",4,1,[-75,-126,-163,-196,-223,-250,256,-264,-291,-318,-347,-378,-415,-476]],[64,"0.02",8,1,[-79,-130,-167,-200,-229,-258,-283,-310,-337,-366,-401,-448]],[65,"0.02",8,1,[46,97,130,159,184,207,232,255,278,303,328,359,394,443]],[66,"0.002",8,1,[322]],[66,"0.02",8,1,[96,195,282,391]],[68,"0.002",8,1,[256,-296]],[68,"0.02",8,1,[-71,-120,-157,-190,-219,-250,-283,-316,-355,-404]],[70,"0.002",8,-1,[-148,256,-332]],[70,"0.02",4,-1,[-92,-133,-166,-193,-218,-243,-274,-295,-318,-343,-368,-399,-438]],[70,"0.02",8,-1,[-82,-123,-156,-183,-210,-233,-258,-281,-304,-329,-354,-383,-416,-471]],[71,"0.002",8,1,[-387]],[71,"0.02",4,-1,[-76,-127,-164,-197,-226,-273,-304,-337,-376,-429]],[71,"0.02",8,-1,[-82,-133,-170,-205,-236,-269,-300,-337,-378,-437]],[72,"0.002",8,1,[256]],[72,"0.02",8,1,[80,143,188,227,262,295,330,367,410,491]],[73,"0.002",8,-1,[211,256,469]],[73,"0.02",8,1,[56,93,120,143,164,183,200,217,234,249,264,279,296,311,328,345,362,381,402,429,466]],[74,"0.002",4,1,[]],[74,"0.002",8,-1,[461]],[74,"0.02",4,-1,[75,158,223,288,367]],[74,"0.02",8,1,[56,149,212,275,348,479]],[75,"0.002",8,-1,[105,256]],[75,"0.02",8,-1,[55,116,159,196,231,264,301,342,393,500]],[76,"0.002",8,-1,[-250,256]],[76,"0.02",4,-1,[-62,-167,-240,256,-272,-349]],[76,"0.02",8,-1,[-110,-199,-278,-371]],[77,"0.02",4,-1,[41,106,149,184,219,254,283,322,367,426]],[77,"0.02",8,1,[90,137,176,209,242,275,310,349,400,501]],[78,"0.02",4,-1,[85,170,233,280,347,446]],[78,"0.02",8,1,[108,181,236,287,342,427]],[79,"0.02",4,1,[-133,-208,256,-260,-325,-436]],[79,"0.02",8,1,[-115,-198,-281,-380]],[80,"0.02",8,1,[-69,-114,-147,-174,-197,-220,-241,-268,-287,-306,-327,-348,-371,-398,-429,-488]],[82,"0.002",8,1,[-227]],[83,"0.002",8,-1,[353]],[83,"0.02",4,1,[128,201,256,307,378]],[83,"0.02",8,1,[52,153,216,275,338,417]],[85,"0.02",8,-1,[59,100,131,156,177,196,215,232,249,256,263,278,291,306,319,332,347,360,375,390,405,424,443,470]],[86,"0.002",8,-1,[]],[86,"0.02",2,-1,[-170,-295,-384]],[86,"0.02",4,1,[-169,-248,-319,-400]],[86,"0.02",8,-1,[-162,-229,-274,-313,-356,-421]],[87,"0.002",8,-1,[]],[87,"0.02",4,1,[218,315]],[88,"0.002",8,-1,[]],[88,"0.02",4,-1,[123,192,253,314,395]],[88,"0.02",8,1,[92,173,236,295,366]],[89,"0.002",8,1,[]],[89,"0.02",4,1,[-73,-136,-179,-214,-247,-280,-313,-346,-385,-436]],[89,"0.02",8,-1,[-74,-133,-176,-211,-246,-277,-310,-343,-382,-435]],[90,"0.02",4,1,[-91,-212,256,-350]],[90,"0.02",8,1,[-191,-292,-375]],[92,"0.002",8,1,[80,261]],[92,"0.02",8,-1,[67,116,151,182,211,238,265,292,321,352,389,438]],[93,"0.002",8,-1,[249,352]],[93,"0.02",8,-1,[45,92,123,148,171,192,213,232,251,270,291,310,333,356,383,414,461]],[94,"0.002",8,1,[256]],[94,"0.02",4,-1,[35,124,181,238,269,344,457]],[94,"0.02",8,-1,[65,142,199,252,303,372]],[95,"0.02",8,-1,[79,176,257,354]],[96,"0.02",8,-1,[-70,-119,-156,-187,-218,-247,-280,-311,-346,-387,-454]],[97,"0.002",8,1,[]],[97,"0.02",4,-1,[-166,-293,-438]],[97,"0.02",8,-1,[-172,-281]],[99,"0.02",8,-1,[53,112,151,184,213,240,265,290,317,346,377,416,483]],[100,"0.002",8,-1,[]],[100,"0.02",4,-1,[-68]],[100,"0.02",8,-1,[-310]],[101,"0.002",4,1,[256]],[101,"0.002",8,-1,[-246,256,-306]],[101,"0.02",2,-1,[-144,-187,-224,256,-276,-303,-338,-379,-448]],[101,"0.02",4,-1,[-54,-127,-174,-213,-250,256,-258,-295,-338,-391]],[101,"0.02",8,-1,[-72,-135,-180,-221,-260,-301,-348,-413]],[102,"0.002",8,1,[256]],[102,"0.02",8,1,[158]],[103,"0.002",8,1,[]],[103,"0.02",8,1,[122,235,332,463]],[104,"0.02",4,1,[94,141,180,215,248,271,308,349,400]],[105,"0.002",8,1,[206]],[105,"0.02",8,1,[96,181,250,315,394]],[106,"0.02",4,1,[178,315]],[106,"0.02",8,1,[120,267]],[109,"0.002",2,1,[256]],[109,"0.002",4,-1,[-256]],[110,"0.02",4,-1,[95,168,223,256,285,328,373,434]],[110,"0.02",8,-1,[115,178,227,270,313,360,415]],[112,"0.02",2,1,[-67,-198,-303,-364,-457]],[113,"0.02",4,1,[-39,-70,-91,-108,-123,-136,-149,-162,-173,-184,-195,-206,-217,-228,-239,-250,256,-266,-275,-286,-297,-308,-321,-334,-347,-362,-379,-396,-419,-448]],[113,"0.02",8,1,[-39,-68,-89,-106,-123,-136,-149,-162,-173,-186,-197,-208,-219,-232,-243,-254,-267,-280,-291,-304,-319,-332,-347,-364,-383,-404,-431,-476]],[115,"0.002",8,1,[]],[115,"0.02",8,1,[-333,-416]],[116,"0.02",4,-1,[-182,-297,-394]],[116,"0.02",8,-1,[-148,-259,-346]],[117,"0.002",8,1,[]],[117,"0.02",4,1,[-63,-110,-143,-174,-201,-230,-273,-304,-339,-382,-449]],[117,"0.02",8,1,[-59,-110,-147,-178,-209,-240,-271,-304,-343,-394]],[118,"0.002",4,1,[256]],[118,"0.002",8,1,[]],[118,"0.02",4,-1,[105,232,413]],[119,"0.002",8,-1,[]],[120,"0.002",8,-1,[]],[120,"0.02",4,1,[-27,-108,-153,-188,-221,-252,256,-264,-293,-326,-361,-402,-471]],[120,"0.02",8,1,[-81,-134,-173,-208,-239,-272,-303,-338,-377,-426]],[121,"0.02",8,-1,[67,110,143,170,195,218,239,256,271,294,317,340,365,396,431]],[122,"0.02",8,1,[-11,-108,-151,-186,-215,-242,-275,-300,-325,-350,-379,-410,-453]],[123,"0.002",8,-1,[-328]],[123,"0.02",8,-1,[-84,-147,-192,-229,-264,-297,-330,-363,-402,-461]],[125,"0.002",8,1,[-361]],[125,"0.02",4,-1,[-100,-159,-204,-241,-278,-313,-350,-391,-454]],[125,"0.02",8,1,[-73,-140,-189,-228,-265,-300,-335,-376,-427]],[126,"0.002",8,1,[]],[126,"0.02",2,-1,[-104,-177,-236,256,-342]],[127,"0.002",8,-1,[]],[127,"0.02",4,1,[-49,-116,-157,-194,-227,-266,-301,-342,-393]],[127,"0.02",8,1,[-77,-132,-173,-210,-245,-280,-319,-364,-423]]]/*end*/;
+const $=id=>document.getElementById(id);
+const menu=$('case'),slider=$('slider');
+const widths=[128,64,32,16,8,4,2,1];
+let chosen=128,marks=[],first=1;
+menu.add(new Option('Choose a recorded order',''));
+samples.forEach(([c,r,t,s,d],i)=>menu.add(new Option((i+1)+' · Centre '+c+' · '+r+' · '+t+' periods',i)));
+function render(){
+ const d=new Set(marks.map(Math.abs));
+ const mid=[null,0];let dir=first;
+ for(let j=1;j<=510;j++){
+  if(j>1&&!d.has(j))dir=-dir;
+  mid.push(mid[j]+dir/2);
+ }
+ const width=Math.max(316,Math.round($('plot').getBoundingClientRect().width));
+ $('plot').setAttribute('viewBox','0 0 '+width+' 220');
+ const X=k=>48+k*(width-80)/512;
+ const lo=Math.min(...mid.slice(1)),hi=Math.max(...mid.slice(1));
+ const Y=v=>162-(v-lo)*118/(hi-lo);
+ const keep=h=>{for(let k=3*h;k<512;k+=2*h)if(mid[k]!==mid[h])return false;return true};
+ let last=0;
+ for(const v of [...widths.slice(0,-1),256]){
+  if(d.size===256/v-1&&[...d].every(j=>j%(2*v)===0))last=v;
+ }
+ const rows=[['256 → 256',true,0],...widths.map(h=>[(2*h)+' → '+h,keep(h),h]),['1 → '+(last||'—'),!!last,-1]];
+ $('shared').textContent=rows.filter(t=>t[1]).length+' of 511';
+ $('count').textContent=d.size+' same-side repeat'+(d.size===1?'':'s');
+ $('cards').replaceChildren();
+ rows.forEach(([label,ok,h])=>{
+  const b=document.createElement('button');b.className=(ok?'yes ':'')+(chosen===h?'picked':'');
+  b.setAttribute('aria-label',label+(ok?' survives':' lost'));
+  b.innerHTML=label+'<span>'+(ok?'Survives':'Lost')+'</span>';
+  b.onclick=()=>{chosen=h;render();$('cards').children[rows.findIndex(q=>q[2]===h)].focus({preventScroll:true})};
+  $('cards').appendChild(b);
+ });
+ let pts=[];
+ if(chosen>0)for(let k=chosen;k<512;k+=chosen*2)pts.push(k);
+ else if(chosen===0)pts=[256];
+ const vals=new Set(pts.map(k=>mid[k]));
+ $('explain').textContent=chosen===0?'The first 256 points form one continuous half of the starting circle. This question always survives in the recorded orders.':
+   chosen===-1?(last?'The alternating answers become equal runs of '+last+' on the original circle.':'The repeats do not occur at every multiple of twice a possible original width. The alternating question has no match.') :
+   (vals.size===1?'All '+pts.length+' tested arcs have the same midpoint. The question survives.':pts.length+' tested arcs use '+vals.size+' different midpoints. The question is lost.');
+ let svg='<rect x="0" y="0" width="100%" height="220" rx="12" fill="#f2f6f4"/>';
+ const label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" font-size="14" text-anchor="middle">'+t+'</text>';
+ for(const k of [1,128,256,384,511]){
+     svg+='<path d="M'+X(k)+' 26 V179" stroke="#d2dfdc"/>'+label(X(k),203,k);
+ }
+ for(const v of [lo,hi])svg+=label(21,Y(v)+5,v);
+ for(const j of d)svg+='<path d="M'+X(j)+' 22 V179" stroke="#b6421c" stroke-width="2.5"/>';
+ for(const start of [1,2]){
+   let pairs=[];
+   for(let k=start;k<=511;k+=2)pairs.push(X(k)+','+Y(mid[k]));
+   svg+='<polyline points="'+pairs.join(' ')+'" stroke="'+(start===1?'#8398a1':'#33566a')+'" fill="none" stroke-width="2.2"/>';
+ }
+ for(const k of pts)svg+='<circle fill="#00695d" cx="'+X(k)+'" cy="'+Y(mid[k])+'" r="'+(pts.length>64?3:6)+'"/>';
+ $('plot').innerHTML=svg;
+ $('caption').textContent='Horizontal position gives arc size. Height gives midpoint shift from the first label. The two lines follow odd and even arc sizes separately. Orange lines mark repeats and green dots identify the tested sizes.'+(chosen===-1?' The alternating test uses the spacing of repeats alone.':'');
+}
+function sample(i){
+ menu.value=i;[, , ,first,marks]=samples[i];$('mode').textContent='Recorded order '+(+i+1);
+ if(marks.length===1)slider.value=Math.abs(marks[0]);
+ $('mark').textContent=slider.value;render();
+}
+function demo(j){
+ menu.value='';marks=j?[j]:[];first=1;
+ if(j)slider.value=j;
+ $('mark').textContent=j||'None';$('mode').textContent='Mathematical example';render()
+}
+menu.onchange=()=>menu.value===''?demo(+slider.value):sample(+menu.value);
+slider.oninput=()=>demo(+slider.value);
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>demo(+b.dataset.k));
+window.addEventListener('resize',render);sample(0);
+</script>
+</html>
