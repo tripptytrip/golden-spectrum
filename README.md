@@ -50,6 +50,8 @@ The [four trained units](gs80/evidence.pdf#page=6) handled both selection goals.
 
 **[Why exactly one question stays in its layer](benchmarks/one-survivor/README.md)** The same growth of an arc explains all 473 wrong complete orders. One question stays at its original depth. Counting matches at any depth gives a sharp bound of ten under this growth condition, attained in 139 views. [Proof](benchmarks/one-survivor/proof.md) · [Sixteen-state example](benchmarks/one-survivor/layers.svg)
 
+**[When gravity changes the order we see](benchmarks/physics-of-order/README.md)** A calculation along one central trajectory predicted whether the original order survived in all 1,536 new views and 3,836 of 3,840 earlier ones. Four complete reconstructions under harder conditions shared no original question. A check on two opposite starts caught six invalid proposals on a separate sample. [Why the arc can grow](benchmarks/physics-of-order/mathematics.md) · [Sampling diagram](benchmarks/physics-of-order/sampling.svg) · [Try the predictor](benchmarks/physics-of-order/reproduce.md)
+
 ## GS79 · One group out of 924
 
 **Two trained neurons and a grouping rule found all 32 useful six-way measurements without scoring all 924 possibilities.** Take question 1 and one question from each of five pairs. Every one of those choices reveals the same hidden bit.
