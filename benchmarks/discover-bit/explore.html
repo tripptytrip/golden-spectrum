@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which relationship matters? · Golden Spectrum</title>
+<style>
+:root{--ink:#172d38;--soft:#4a6167;--teal:#006456;--paper:#f4f3eb;--gold:#ffcf7e;--mist:#ddf0eb;--rule:#ced8d3;--red:#973b28}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+header,.verdict{background:var(--ink);color:#fff}header{padding:36px 0 45px}
+header>div,main,footer{width:100%;max-width:1020px;margin:auto;padding:0 30px}
+p{max-width:730px;margin:0 0 15px}header p{color:#d6e5e1;margin:0}
+h1,h2,h3{margin:0 0 14px}h1,h2{font:normal clamp(36px,5.4vw,64px)/1.07 Georgia,serif;letter-spacing:-.035em}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:17px}
+section{margin:40px 0}.eyebrow{font-weight:750;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;color:var(--teal)}
+header .eyebrow,.verdict .eyebrow{color:var(--gold)}
+article,.verdict{border-radius:17px;padding:22px}
+article{background:#fffefa;border:1px solid var(--rule)}
+.keys,.line{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.line{justify-content:space-between}
+button{background:#f3f5f0;border:1px solid #afc2b8;border-radius:10px;color:var(--ink);font:600 14px/1.2 system-ui,sans-serif;padding:10px 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--teal)}button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+button:focus-visible,input:focus-visible{outline:3px solid #df7c35;outline-offset:4px}
+input{margin:4px 0 12px;display:block;width:100%;height:24px;accent-color:var(--teal)}
+.split,.controls{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin:15px 0}
+.controls{grid-template-columns:repeat(3,1fr);margin:0}
+input,label,output,.tip,small{font-size:14px}.tip,small{color:var(--soft)}
+label{font-weight:600}
+#board{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:16px}
+.cell{min-width:0;padding:9px 6px;background:#f0f2ee;border-radius:9px;text-align:center;color:var(--soft)}
+.cell strong{font:normal 15px/1.3 ui-monospace,monospace;display:block}
+.cell span{font:600 12px system-ui,sans-serif;display:block;margin:0 0 5px}
+.a{background:var(--mist);color:var(--teal)}.b{background:#fae8c8;color:#77440c}
+.eq{padding:14px;border-radius:12px;margin-bottom:10px;font-weight:600}.eq output{display:block;margin-top:6px;font-size:20px}
+output,.number{font-variant-numeric:tabular-nums;font-family:ui-monospace,monospace}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:14px}
+.verdict .tip{color:#d6e5e1}.verdict h2{color:#fff;margin:6px 0 8px}
+.verdict p{margin:0}
+.rule{border-top:1px solid var(--rule);padding-top:14px;margin-top:14px}
+#toggle{margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.stat b{font:normal 32px Georgia,serif;display:block;color:var(--teal)}
+.conflicts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:16px 0}
+.phase{text-align:center;border:1px solid var(--rule);border-radius:13px;padding:15px 5px}
+.phase button{min-width:68px;margin:8px auto 0;display:block;font-size:20px}
+button[data-message="0"]{color:#06584b;background:var(--mist)}
+button[data-message="1"]{color:#75420c;background:#fae8c8}
+button[data-message="2"]{color:#343568;background:#e7e6ff}
+.phase h3{margin:0}.phase small{display:block}
+#clash{border-radius:9px;background:#fbebe5;color:var(--red);padding:13px}
+#clash.ok{background:var(--mist);color:var(--teal)}
+footer{padding-bottom:40px}a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:780px){
+header>div,main,footer{padding-left:16px;padding-right:16px}
+header{padding:25px 0 33px}section{margin:30px 0}
+.split,.verdict,.controls{grid-template-columns:1fr;gap:12px}
+.controls{gap:0}.cell strong{font-size:clamp(11px,3.3vw,15px)}
+.cell span{font-size:11px}.cell{padding:9px 1px}#board{gap:4px}
+article,.verdict{padding:15px}.stats{grid-template-columns:1fr;gap:12px}
+.stat b{font-size:26px;display:inline-block;min-width:105px}
+.conflicts{gap:6px}.phase h3{font-size:15px}.phase small{font-size:12px}
+.keys button{padding:9px 11px}.conflicts button{min-width:55px}
+}
+</style>
+</head>
+<body>
+<header><div>
+<div class="eyebrow">Golden Spectrum &nbsp; · &nbsp; Physics &nbsp; / &nbsp; 26 Dec 2026</div>
+<h1>Which relationship matters?</h1>
+<p>A network received 16 unnamed readings from two orbiting pairs. Only one pair influences a small third body. The network had to find one bit that would reveal which side of its reference height the small body started on.</p>
+</div></header>
+<main>
+<section>
+<div class="eyebrow">01 &nbsp; The learnt instrument</div>
+<h2>Same target reading, opposite starts</h2>
+<p>Choose a history. In each, the measured target excess is zero at time 0.0095. Even the final target height and velocity can be identical. Change the camera or the unrelated orbit and watch the two sums.</p>
+<div class="keys" id="histories" role="group" aria-label="History">
+<button id="plus" aria-pressed="true">History A</button>
+<button id="minus" aria-pressed="false">History B</button>
+<button id="reset">Reset camera</button>
+</div>
+<div class="split">
+<article>
+<div class="line"><h3 style="margin:0">16 anonymous readings</h3><button id="reveal" aria-pressed="false">Reveal names</button></div>
+<div id="board" aria-label="Sensor values"></div>
+<div class="tip rule">Green and gold feed the two sums. Grey readings belong to the unrelated pair. Each channel has a fixed sign convention.</div>
+</article>
+<article>
+<h3>Two linear combinations</h3>
+<div class="eq a">x₃ + x₁₀ − x₁₅ − x₁₆<output id="first"></output></div>
+<div class="eq b">x₄ − x₇ + x₁₁ + x₁₄<output id="second"></output></div>
+<div class="rule"><small>Square each sum, add, then subtract 2</small>
+<div class="number" id="score" style="font-size:25px"></div></div>
+<div class="tip">The original compact sensor sends 1 for a score of zero or more and 0 otherwise.</div>
+</article>
+</div>
+<article class="controls">
+<div><div class="line"><label for="theta">Camera rotation</label><output id="angle"></output></div><input id="theta" type="range" min="0" max="360" value="0"></div>
+<div><div class="line"><label for="frame">Shift and drift</label><output id="offset"></output></div><input id="frame" type="range" min="-50" max="50" value="0"></div>
+<div><div class="line"><label for="other">Unrelated pair</label><output id="angle2"></output></div><input id="other" type="range" min="0" max="360" value="0"></div>
+</article>
+<div class="verdict" style="margin-top:15px" aria-live="polite">
+<div><div class="eyebrow" id="message"></div><h2 id="answer"></h2><p class="tip" id="reason"></p></div>
+<div><p class="tip" id="explain"></p><button id="toggle" aria-pressed="false">Hide the bit</button></div>
+</div>
+<p class="tip">Each history has eccentricity 0.0214. Their phases are reflected about π. The demo shows clean binary channels. The proof for the compact rule allows errors up to 0.00001 in each channel. Values on the board are rounded for display.</p>
+</section>
+<section>
+<div class="eyebrow">02 &nbsp; What changed?</div>
+<h2>The same information in different coordinates</h2>
+<p>In the physical frame the two sums give the components of relative position plus relative velocity, in the experiment's units. Taking the squared length removes the camera angle. Common changes in position or velocity cancel in the differences.</p>
+<article>
+<h3>Wrong decisions in 196,608 challenges at 0.0095</h3>
+<div class="stats">
+<div class="stat"><b>5,326</b><small>No extra message</small></div>
+<div class="stat"><b>5,340</b><small>One square neuron</small></div>
+<div class="stat"><b>0</b><small>Two compact sums</small></div>
+</div>
+<p class="tip">Quadratic regression also passed. With 16 random initialisations, the small network never found the compact rule directly. A wider network did so in all 16 trials after compression. Those runs stopped at their iteration limit.</p>
+</article>
+</section>
+<section>
+<div class="eyebrow">03 &nbsp; The later deadline</div>
+<h2>Can two messages cover three phases?</h2>
+<p>At time 0.00953, any two of these phases allow the same early target reading with opposite answers. Click each message to try separating them. This comparison uses just the target scalar and a message chosen from the binary before the target is read.</p>
+<article>
+<div class="keys"><button id="two" aria-pressed="true">Two messages</button><button id="three" aria-pressed="false">Three messages</button></div>
+<div class="conflicts">
+<div class="phase"><h3>Phase A</h3><small>1.215 rad</small><button aria-label="Change message for phase A"></button></div>
+<div class="phase"><h3>Phase B</h3><small>0.0047 rad</small><button aria-label="Change message for phase B"></button></div>
+<div class="phase"><h3>Phase C</h3><small>−1.2 rad</small><button aria-label="Change message for phase C"></button></div>
+</div>
+<div id="clash" aria-live="polite"></div>
+<p class="tip rule">The three example phases establish the lower bound. A separate calculation covers every allowed orbit with three messages, using two cuts on the same network score. The final target state is excluded from this later test.</p>
+</article>
+</section>
+</main>
+<footer><div class="rule">
+<h3>Research status</h3>
+<p class="tip">A simulated restricted three-body experiment with an unknown phase, eccentricity up to 0.0214 and a bounded 0.1% force disturbance. The guarantees assume the stated instruments, coordinate system, observation times and error budgets. Computer-assisted proofs await independent review.</p>
+<a href="https://github.com/tripptytrip/golden-spectrum/tree/main/benchmarks/discover-bit">Study, training data generator and proofs ↗</a>
+</div></footer>
+<script>
+const el=id=>document.getElementById(id), val=id=>Number(el(id).value);
+const signed=x=>(x<0?"−":"+")+Math.abs(x).toFixed(5);
+const wiring=[-9,11,-8,5,14,-15,-1,-10,13,6,-7,-12,16,-3,4,-2];
+const names=["P₁x","P₁y","P₂x","P₂y","V₁x","V₁y","V₂x","V₂y"];
+let side=1,hidden=false,reveal=false;
+function vectors(e,p,t,k){
+ const C=Math.cos(t),S=Math.sin(t),r=1-e*Math.cos(p);
+ const vx=e*Math.sin(p)/r,vy=Math.sqrt(1-e*e)/r;
+ const a=r*C/2,b=r*S/2,c=(vx*C-vy*S)/2,d=(vx*S+vy*C)/2;
+ return [k+a,-k+b,k-a,-k-b,k+c,k/2+d,k-c,k/2-d];
+}
+function update(){
+ let phi=Math.PI-side*1.937;
+ let raw=[...vectors(.0214,phi,val("theta")*Math.PI/180,val("frame")/100),...vectors(0,0,val("other")*Math.PI/180,0)];
+ let x=wiring.map(i=>raw[Math.abs(i)-1]*Math.sign(i));
+ el("angle").textContent=val("theta")+"°";el("angle2").textContent=val("other")+"°";
+ el("offset").textContent=(val("frame")/100).toFixed(2);
+ el("board").replaceChildren();
+ x.forEach((v,index)=>{
+  const i=index+1,j=wiring[index],cell=document.createElement("div");
+  cell.className="cell "+([3,10,15,16].includes(i)?"a":[4,7,11,14].includes(i)?"b":"");
+  const tag=document.createElement("span"),num=document.createElement("strong");
+  tag.textContent=reveal?(j<0?"−":"+")+(Math.abs(j)>8?"other":names[Math.abs(j)-1]):"x"+i;
+  num.textContent=(Math.abs(v)<.00005?0:v).toFixed(4);
+  cell.append(tag,num);el("board").append(cell);
+ });
+ let a=x[2]+x[9]-x[14]-x[15],b=x[3]-x[6]+x[10]+x[13],score=a*a+b*b-2;
+ el("first").textContent=signed(a);el("second").textContent=signed(b);el("score").textContent=signed(score);
+ el("plus").setAttribute("aria-pressed",side===1);el("minus").setAttribute("aria-pressed",side===-1);
+ el("reveal").setAttribute("aria-pressed",reveal);el("reveal").textContent=reveal?"Hide names":"Reveal names";
+ el("message").textContent=hidden?"Bit withheld":"Message   "+Number(score>=0);
+ el("answer").textContent=hidden?"Both answers fit":score>=0?"Started above":"Started below";
+ el("reason").textContent=hidden?"The target record cannot separate the two histories.":score>=0?"Zero is greater than the threshold −0.0137423.":"Zero is less than the threshold +0.0151686.";
+ el("explain").textContent=hidden?"Restoring one bit selects a threshold for this same target reading.":"The network was trained on starting-side decisions. It received no label for whether the binary was expanding or contracting.";
+ el("toggle").textContent=hidden?"Restore the bit":"Hide the bit";el("toggle").setAttribute("aria-pressed",hidden);
+}
+el("toggle").onclick=()=>{hidden=!hidden;update()};
+el("plus").onclick=()=>{side=1;update()};el("minus").onclick=()=>{side=-1;update()};
+el("reveal").onclick=()=>{reveal=!reveal;update()};
+for(let id of ["theta","frame","other"])el(id).oninput=update;
+el("reset").onclick=()=>{for(let id of ["theta","frame","other"])el(id).value=0;update()};
+let count=2,state=[0,1,0];
+const labels=["A","B","C"],buttons=[...document.querySelectorAll(".phase button")];
+function table(){
+ el("two").setAttribute("aria-pressed",count===2);el("three").setAttribute("aria-pressed",count===3);
+ buttons.forEach((b,j)=>{b.textContent=state[j];b.dataset.message=state[j];b.setAttribute("aria-label","Phase "+labels[j]+", message "+state[j]+". Change message")});
+ let duplicates=[];
+ for(let j=0;j<3;j++)for(let k=j+1;k<3;k++)if(state[j]===state[k])duplicates.push(labels[j]+" and "+labels[k]);
+ el("clash").className=duplicates.length?"":"ok";
+ el("clash").textContent=duplicates.length?"Still ambiguous. "+duplicates[0]+" share a message, so opposite answers can look identical.":"All three phases have distinct messages. This is the minimum for these three cases.";
+}
+buttons.forEach((b,j)=>b.onclick=()=>{state[j]=(state[j]+1)%count;table()});
+el("two").onclick=()=>{count=2;state=[0,1,0];table()};
+el("three").onclick=()=>{count=3;state=[0,1,2];table()};
+update();table();
+</script>
+</body>
+</html>
