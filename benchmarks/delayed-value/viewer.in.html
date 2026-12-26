@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The value of a first reading · Golden Spectrum</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#133642;--light:#50666e;--teal:#006b5c;--pale:#e2f3ed;--slate:#265984;--line:#cbdad5;--gold:#ffdd93;--serif:Georgia,'Times New Roman',serif}
+body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#f5f6f1;color:var(--ink);font-variant-numeric:tabular-nums}
+header{background:#103740;color:white;padding:26px 0 30px}
+main,.wrap{width:min(940px,94%);margin:auto}main{display:grid;gap:18px;padding:18px 0 32px}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(2.05rem,5vw,3.3rem)/1.12 var(--serif);margin:.22em 0}
+h2{font-size:clamp(1.58rem,4vw,2rem)}h3{font-size:1rem}p{max-width:80ch}
+header p{color:#d9eeeb;max-width:66ch}
+.top,.inline,.choice,.caption,.action,.outcome{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top,.tag{font-size:.74rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.top{color:#a1e9d4;flex-wrap:wrap;gap:4px 12px}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}
+.choice{justify-content:flex-start;flex-wrap:wrap;margin:14px 0}
+button,select{border:1px solid #abbdba;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-weight:650;cursor:pointer;padding:.5em .85em;min-height:42px}
+button[aria-pressed="true"]{background:var(--teal);color:white;border-color:var(--teal)}
+button:hover,select:hover{border-color:var(--teal)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ca7a12;outline-offset:3px}
+b{font-weight:680}
+.story{display:grid;grid-template-columns:1fr 1.55fr;gap:18px;margin:18px 0}
+.left{background:#edf3f1;border-radius:11px;padding:16px;display:flex;flex-direction:column;justify-content:center}
+.left .choice{flex-wrap:nowrap;gap:8px}
+.left button{font:normal 1.5rem var(--serif);padding:.3em;flex:1}
+.left p{color:var(--light);font-size:.9rem}
+.big{font:normal 2.25rem var(--serif);color:var(--teal);margin:.1em 0}
+.action{justify-content:start;gap:5px;margin:8px 0}
+.outcome,.caption{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;font-size:.93rem;margin:5px 0}
+.outcome span,.caption b{text-align:left;padding:5px 0}
+.outcome span{display:flex;align-items:center;gap:9px}
+.swatch{display:inline-block;width:14px;height:14px;border:1px solid #0002;border-radius:50%;flex-shrink:0}
+.outcome strong{padding:7px 3px;background:#f2f4f3;border-radius:5px;font-weight:560}
+.outcome strong.pick{background:var(--pale);color:#005849;font-weight:760}
+.mini,summary,footer{font-size:.9rem;color:var(--light)}
+.verdict{background:var(--pale);padding:14px 17px;border-radius:10px;margin-top:12px}
+.verdict p{margin-top:3px;font-size:.94rem}
+.stats,.knobs,.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.stats>div{border-left:3px solid #a8cac0;padding-left:11px;display:flex;flex-direction:column;justify-content:space-between;font-size:.9rem;font-weight:640}
+.stats b{font:normal clamp(1.6rem,4vw,2rem)/1.25 var(--serif);color:var(--teal)}
+.knobs,.cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.knobs label{font-size:.9rem;font-weight:650}
+.knobs select,.knobs input{display:block;width:100%;margin-top:5px}
+input{accent-color:var(--teal);cursor:pointer}
+summary{color:var(--teal);font-weight:650;cursor:pointer}
+details{margin-top:16px}details p{font-size:.92rem;margin-top:7px}
+#budget{margin:14px 0}
+.rail{height:12px;background:#e5ebe9;border-radius:3px;overflow:hidden}
+.rail i{background:var(--teal);display:block;height:100%}
+.line{display:grid;grid-template-columns:13em 1fr 5em;gap:16px;align-items:center;padding:8px 0;font-size:.93rem}
+.line b{text-align:right}.line.blue i{background:var(--slate)}
+.separator{border-top:1px solid var(--line);margin:18px 0}
+table{border-collapse:collapse;width:100%;margin:16px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 4px;text-align:right}
+th{font-size:.85rem;color:var(--light)}th:first-child,td:first-child{text-align:left}
+td:last-child{font-weight:670;color:var(--teal)}
+#ratio{color:var(--gold);font:bold 2.4rem var(--serif)}
+.banner{background:var(--ink);padding:15px 18px;color:white;border-radius:10px;margin:12px 0;line-height:1.35}
+footer{text-align:center}
+@media(max-width:650px){
+ body{font-size:15px}.story,.cols{grid-template-columns:1fr;gap:12px}section{padding:16px}
+ .knobs{gap:10px}.knobs label{display:flex;flex-direction:column;justify-content:space-between}
+ .line{grid-template-columns:9em 1fr 4.8em;gap:8px}
+ .stats{gap:8px}.stats>div{font-size:.82rem;padding-left:7px}
+ .choice{gap:6px}.choice button{font-size:.93rem}.left button{font-size:1.25rem}
+ .stats b{font-size:1.4rem}th,td{font-size:.85rem}
+ .banner{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:395px){
+ section{padding:12px}.knobs{grid-template-columns:1fr}
+ .top,.tag{font-size:.67rem}.stats b{font-size:1.2rem}
+ .line{font-size:.84rem}.caption,.outcome{gap:5px;font-size:.84rem}
+ .choice button{padding:.45em .65em}table{line-height:1.4}th,td{padding:8px 2px;font-size:.79rem}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top"><span>Golden Spectrum &nbsp; / &nbsp; Active measurement</span><span>26 Dec 2026</span></div>
+<h1>The value of a first reading</h1>
+<p>Two presses to guess a hidden sign. Every button alone leaves you at 50%. The first answer can still tell you where to look next.</p>
+</div></header>
+<main>
+<noscript>JavaScript is needed to run this example. The routing button leads to a perfect guess in the first task.</noscript>
+<section>
+<div class="tag">01 &nbsp; Choose a first button</div>
+<h2>Which question opens up the next one?</h2>
+<p>Try B, then compare A or C. Each colour is equally likely. The table shows your final chance of guessing correctly after the indicated second press.</p>
+<div class="choice" role="group" aria-label="Mechanism">
+<button data-law="route" aria-pressed="true">Routing</button>
+<button data-law="equal" aria-pressed="false">All pairs tie</button>
+</div>
+<div class="story">
+<div class="left"><h3>Start with</h3>
+<div class="choice" role="group" aria-label="First button">
+<button data-first="0">A</button><button data-first="1">B</button><button data-first="2">C</button>
+</div>
+<p id="advice"></p>
+<div class="separator"></div><p>If you guess after one press</p><div class="big">50%</div>
+</div>
+<div><div id="matrix"></div>
+<p class="mini">Green marks the trained follow-up. Both cells are green for a tie.</p></div>
+</div>
+<div class="stats">
+<div>Best pair fixed in advance<b id="fixed"></b></div>
+<div>Your start with learned follow-up<b id="chosen"></b></div>
+<div>Both choices by network<b id="fitted"></b></div>
+</div>
+<div class="verdict" aria-live="polite"><h3 id="take"></h3><p id="explanation"></p></div>
+<details><summary>How are these decisions calculated?</summary>
+<p>All three buttons independently report a random colour. Amber and green stand for a positive sign, blue and red for a negative one. In the routing task B sends amber and blue to A, green and red to C. Multiply B’s sign by the selected button’s sign to get the label.</p>
+<p>In the second task each pair matters in just four of its sixteen colour combinations. B still directs you to A or C. A and C each connect to both neighbours on amber and blue only. An active pair contributes half its sign product to the conditional mean of the label. At most two pairs contribute at once.</p>
+<p>The page runs the 40 fitted numbers from seed 201 on these exact probability tables. This illustration uses fixed colour names. Training shuffled each button’s colours. The network chooses the readings. The final guess is a supplied majority vote.</p>
+</details>
+</section>
+<section>
+<div class="tag">02 &nbsp; Transfer within the routing task</div>
+<h2>What did five networks learn?</h2>
+<p>Training used three to five buttons. Choose a test size and the number of labelled examples available to estimate each pair’s answers.</p>
+<div class="knobs">
+<label>Number of buttons<select id="n"><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>12</option><option selected>16</option></select></label>
+<label>Mean examples per cell<select id="depth"><option>1</option><option selected>8</option><option>32</option></select></label>
+</div>
+<p id="budget" class="mini"></p>
+<div id="bars"></div>
+<p class="mini">Bars run from 0% to 100% final accuracy. Each test uses 128 fresh layouts. The best fixed pair assumes the exact law.</p>
+<div class="verdict" aria-live="polite"><h3 id="root"></h3><p id="sampling"></p></div>
+</section>
+<section>
+<div class="tag">03 &nbsp; The harder transfer test</div>
+<h2>When averaging hides the best option</h2>
+<p>Every fixed pair ties. The original networks struggled at six buttons. We kept the fitted weights and tried two changes on 256 new layouts using 3,072,000 calibration examples per layout.</p>
+<table><thead><tr><th>Policy</th><th>Best first button</th><th>Final accuracy</th></tr></thead><tbody id="follow"></tbody></table>
+<p class="mini">The first change uses the strongest follow-up for each answer. The second also removes eight learned offsets that flatten weak signals. These adjustments came after the original test. Even optimal final decisions succeed only 50.909% of the time here.</p>
+</section>
+<section>
+<div class="tag">04 &nbsp; A bound for any budget</div>
+<h2>How much can adapting help?</h2>
+<p>Imagine the answers exist before you choose any buttons. Vary how many you may read. The number below bounds the improvement over a blind guess compared with committing to a fixed set.</p>
+<div class="knobs">
+<label><span class="inline">Available buttons <output id="nOut" for="N"></output></span><input id="N" type="range" min="2" max="20" value="5"></label>
+<label><span class="inline">Reading budget <output id="hOut" for="H"></output></span><input id="H" type="range" min="1" max="5" value="3"></label>
+</div>
+<div class="banner inline"><strong id="ratio"></strong><span id="why"></span></div>
+<p id="construction"></p>
+<details><summary>Why is this the ceiling?</summary>
+<p>Any deterministic policy has the same first button on every object. List all sets of the allowed size containing that button. For each set, replay the policy as long as it asks for buttons in the set. If it asks for an unavailable one, take the usual blind decision.</p>
+<p>On each object only one replay completes the policy. Its gain is exactly the gain of the adaptive strategy. Every other replay adds zero. Each replay is bounded by the best fixed plan, giving the multiplier. This is a mathematical result for any budget. The networks only trained on two presses.</p>
+</details>
+</section>
+<footer>Golden Spectrum &nbsp; · &nbsp; Synthetic experiments &nbsp; · &nbsp; Offline working demonstration</footer>
+</main>
+<script>
+const evidence=__EVIDENCE__;
+const $=id=>document.getElementById(id);
+const pct=(x,d=2)=>Number((100*x).toFixed(d))+'%';
+const sum=a=>a.reduce((s,v)=>s+v,0);
+const dot=(a,b)=>sum(a.map((x,i)=>x*b[i]));
+const ids=[0,1,2],ans=[0,1,2,3],labels=['Amber','Blue','Green','Red'],colours=['#e8b453','#5382c0','#549e75','#cb6374'];
+let start=1,law='route';
+function cell(i,a,j,b){
+ const active=(x,c,y)=>x===1?(c<2?0:2)===y:law==='route'?y===1:c<2;
+ if(!active(i,a,j)||!active(j,b,i))return 0;
+ return ((a+b)%2?-1:1)*(law==='route'?1:.5);
+}
+function candidate(i){
+ const [w,d,u,t,v]=evidence.weights;
+ const row=ans.map(a=>{
+   const next=ids.filter(j=>j!==i).map(j=>{
+     const z=ans.map(b=>cell(i,a,j,b));
+     const h=w.map((s,k)=>sum(z.map(x=>Math.max(0,s*x+d[k])))/4);
+     return {j,accuracy:.5+sum(z.map(Math.abs))/8,alpha:Math.exp(dot(h,t)),score:dot(h,v),value:dot(h,u)};
+   });
+   const best=Math.max(...next.map(o=>o.score));
+   const tied=next.filter(o=>best-o.score<1e-11);
+   return {next,tied,mean:sum(tied.map(o=>o.accuracy))/tied.length,
+       first:sum(next.map(o=>o.alpha*o.value))/sum(next.map(o=>o.alpha))};
+ });
+ return {i,row,first:sum(row.map(v=>v.first))/4,accuracy:sum(row.map(v=>v.mean))/4};
+}
+function nameOf(j){return 'ABC'[j]}
+function draw(){
+ for(const b of document.querySelectorAll('[data-law]'))b.setAttribute('aria-pressed',law===b.dataset.law);
+ for(const b of document.querySelectorAll('[data-first]'))b.setAttribute('aria-pressed',start===+b.dataset.first);
+ const all=ids.map(candidate),winner=all.reduce((a,b)=>a.first>b.first?a:b),current=all[start];
+ $('advice').textContent='The network starts with '+nameOf(winner.i)+'. Try a different first button to compare.';
+ const js=current.row[0].next.map(o=>o.j);
+ $('matrix').innerHTML='<div class="caption"><b>First reply</b>'+js.map(j=>'<b style="text-align:center">Then '+nameOf(j)+'</b>').join('')+'</div>'+
+   current.row.map((v,a)=>'<div class="outcome"><span><i class="swatch" style="background:'+colours[a]+'"></i>'+labels[a]+'</span>'+
+   v.next.map(o=>'<strong class="'+(v.tied.includes(o)?'pick':'')+'">'+pct(o.accuracy)+'</strong>').join('')+'</div>').join('');
+ const fixed=Math.max(...all.flatMap(c=>[0,1].map(k=>sum(c.row.map(v=>v.next[k].accuracy))/4)));
+ $('fixed').textContent=pct(fixed);$('chosen').textContent=pct(current.accuracy);$('fitted').textContent=pct(winner.accuracy);
+ $('take').textContent=start===1?'B keeps a useful option open for every colour.':'Starting with '+nameOf(start)+' loses the advantage of adapting.';
+ $('explanation').textContent=law==='route'?(start===1?'Amber or blue points to A. Green or red points to C. You can always finish the decision on the next press.':'The best next press is B every time. Half the time B points to the button you missed, leaving a fair guess.'):
+   (start===1?'Each pair is worth 56.25% if chosen in advance. B keeps the useful colours of its partners separate, so you can reach 62.5%.':'Your two possible partners both help on amber and blue. Neither helps on green or red. Starting with B spreads those opportunities over all four colours.');
+}
+function transfer(){
+ const n=+$('n').value,L=+$('depth').value;
+ const [count,route,trained,before,calc]=evidence.scores[n+'/'+L];
+ $('budget').textContent=count.toLocaleString('en-GB')+' labelled examples per layout. '+(n>5?'This size was unseen in training.':'Training used this size with different layouts.');
+ const items=[['Best fixed pair',.5+.5/(n-1)],['Before training',before],['After training',trained],['Direct calculation',calc]];
+ $('bars').innerHTML=items.map(([text,v],i)=>'<div class="line '+(i===2?'':'blue')+'"><span>'+text+'</span><div class="rail"><i style="width:'+100*v+'%"></i></div><b>'+pct(v,3)+'</b></div>').join('');
+ $('root').textContent='Best first button chosen '+pct(route)+' of the time.';
+ $('sampling').textContent=L===1?'With a sparse sample many colour pairs never appear. The direct rule does better here.':'The direct rule compares each possible follow-up using the same sample. Its final performance matches the network here.';
+}
+function bound(){
+ const n=+$('N').value;
+ $('H').max=n;
+ const h=+$('H').value;
+ $('nOut').textContent=n;$('hOut').textContent=h;
+ let m=1;
+ for(let k=1;k<h;k++)m=m*(n-k)/k;
+ $('ratio').textContent=m.toLocaleString('en-GB')+'×';
+ $('why').textContent=m===1?'There is only one possible set once you fix the starting button.':
+   'After the first button there are '+m.toLocaleString('en-GB')+' ways to choose '+(h-1)+' of the remaining '+(n-1)+' buttons.';
+ $('construction').textContent='In the deterministic example, the adaptive plan reaches 100% and the best fixed plan reaches '+pct(.5+.5/m,5)+'. The multiplier compares gains above 50%. The same multiplier can occur when all fixed plans of this size tie, with smaller gains.';
+}
+for(const b of document.querySelectorAll('[data-law]'))b.onclick=()=>{law=b.dataset.law;draw()};
+for(const b of document.querySelectorAll('[data-first]'))b.onclick=()=>{start=+b.dataset.first;draw()};
+$('follow').innerHTML=evidence.comparison.map(([a,b],i)=>'<tr><td>'+['Original','Strongest follow-up','Both changes','Direct rule'][i]+'</td><td>'+pct(a)+'</td><td>'+pct(b,3)+'</td></tr>').join('');
+$('n').onchange=transfer;$('depth').onchange=transfer;
+$('N').oninput=bound;$('H').oninput=bound;
+draw();transfer();bound();
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+[
+ {
+  "n": 3,
+  "h": 2,
+  "law": "route",
+  "words": 64,
+  "ratio": 2,
+  "fixed_gain": "1/4",
+  "adaptive_gain": "1/2",
+  "sets": 3
+ },
+ {
+  "n": 3,
+  "h": 2,
+  "law": "equal",
+  "words": 64,
+  "ratio": 2,
+  "fixed_gain": "1/16",
+  "adaptive_gain": "1/8",
+  "sets": 3
+ },
+ {
+  "n": 3,
+  "h": 2,
+  "law": "partial",
+  "words": 64,
+  "ratio": 2,
+  "fixed_gain": "1/16",
+  "adaptive_gain": "1/8",
+  "sets": 3
+ },
+ {
+  "n": 4,
+  "h": 2,
+  "law": "route",
+  "words": 1296,
+  "ratio": 3,
+  "fixed_gain": "1/6",
+  "adaptive_gain": "1/2",
+  "sets": 6
+ },
+ {
+  "n": 4,
+  "h": 2,
+  "law": "equal",
+  "words": 1296,
+  "ratio": 3,
+  "fixed_gain": "1/72",
+  "adaptive_gain": "1/24",
+  "sets": 6
+ },
+ {
+  "n": 4,
+  "h": 2,
+  "law": "partial",
+  "words": 1296,
+  "ratio": 3,
+  "fixed_gain": "1/72",
+  "adaptive_gain": "1/24",
+  "sets": 6
+ },
+ {
+  "n": 5,
+  "h": 2,
+  "law": "route",
+  "words": 32768,
+  "ratio": 4,
+  "fixed_gain": "1/8",
+  "adaptive_gain": "1/2",
+  "sets": 10
+ },
+ {
+  "n": 5,
+  "h": 2,
+  "law": "equal",
+  "words": 32768,
+  "ratio": 4,
+  "fixed_gain": "1/224",
+  "adaptive_gain": "1/56",
+  "sets": 10
+ },
+ {
+  "n": 5,
+  "h": 2,
+  "law": "partial",
+  "words": 32768,
+  "ratio": 4,
+  "fixed_gain": "1/224",
+  "adaptive_gain": "1/56",
+  "sets": 10
+ },
+ {
+  "n": 6,
+  "h": 2,
+  "law": "route",
+  "words": 1000000,
+  "ratio": 5,
+  "fixed_gain": "1/10",
+  "adaptive_gain": "1/2",
+  "sets": 15
+ },
+ {
+  "n": 6,
+  "h": 2,
+  "law": "equal",
+  "words": 1000000,
+  "ratio": 5,
+  "fixed_gain": "1/550",
+  "adaptive_gain": "1/110",
+  "sets": 15
+ },
+ {
+  "n": 6,
+  "h": 2,
+  "law": "partial",
+  "words": 1000000,
+  "ratio": 5,
+  "fixed_gain": "1/550",
+  "adaptive_gain": "1/110",
+  "sets": 15
+ },
+ {
+  "n": 4,
+  "h": 3,
+  "law": "route",
+  "words": 1296,
+  "ratio": 3,
+  "fixed_gain": "1/6",
+  "adaptive_gain": "1/2",
+  "sets": 4
+ },
+ {
+  "n": 4,
+  "h": 3,
+  "law": "equal",
+  "words": 1296,
+  "ratio": 3,
+  "fixed_gain": "1/108",
+  "adaptive_gain": "1/36",
+  "sets": 4
+ },
+ {
+  "n": 5,
+  "h": 3,
+  "law": "route",
+  "words": 248832,
+  "ratio": 6,
+  "fixed_gain": "1/12",
+  "adaptive_gain": "1/2",
+  "sets": 10
+ },
+ {
+  "n": 5,
+  "h": 3,
+  "law": "equal",
+  "words": 248832,
+  "ratio": 6,
+  "fixed_gain": "1/2160",
+  "adaptive_gain": "1/360",
+  "sets": 10
+ },
+ {
+  "n": 5,
+  "h": 4,
+  "law": "route",
+  "words": 32768,
+  "ratio": 4,
+  "fixed_gain": "1/8",
+  "adaptive_gain": "1/2",
+  "sets": 5
+ },
+ {
+  "n": 5,
+  "h": 4,
+  "law": "equal",
+  "words": 32768,
+  "ratio": 4,
+  "fixed_gain": "1/1024",
+  "adaptive_gain": "1/256",
+  "sets": 5
+ },
+ {
+  "n": 5,
+  "h": 5,
+  "law": "route",
+  "words": 32,
+  "ratio": 1,
+  "fixed_gain": "1/2",
+  "adaptive_gain": "1/2",
+  "sets": 1
+ },
+ {
+  "n": 5,
+  "h": 5,
+  "law": "equal",
+  "words": 32,
+  "ratio": 1,
+  "fixed_gain": "1/2",
+  "adaptive_gain": "1/2",
+  "sets": 1
+ }
+]

@@ -1,0 +1,6382 @@
+[
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.75,
+   "random_pair": 0.6666666666666666,
+   "uniform_first_oracle_second": 0.8333333333333333
+  },
+  "depth": 0,
+  "family": "route",
+  "labels_per_layout": 0,
+  "layouts": 1,
+  "n": 3,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "empirical": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.8,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial204": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial205": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 76000
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.75,
+   "random_pair": 0.6666666666666666,
+   "uniform_first_oracle_second": 0.8333333333333333
+  },
+  "depth": 1,
+  "family": "route",
+  "labels_per_layout": 48,
+  "layouts": 128,
+  "n": 3,
+  "paired_fit_minus_empirical": {
+   "mean": -0.007495117187499999,
+   "se": 0.0037069747879977205
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.6686279296875001,
+    "root": 0.43906250000000024,
+    "se": 0.00796196849692255
+   },
+   "collapse201": {
+    "accuracy": 0.66986083984375,
+    "root": 0.43359375,
+    "se": 0.008921875463653223
+   },
+   "collapse202": {
+    "accuracy": 0.66900634765625,
+    "root": 0.42578125,
+    "se": 0.008547748317057282
+   },
+   "collapse203": {
+    "accuracy": 0.67401123046875,
+    "root": 0.46484375,
+    "se": 0.009331403008188058
+   },
+   "collapse204": {
+    "accuracy": 0.66522216796875,
+    "root": 0.45703125,
+    "se": 0.009217390657418934
+   },
+   "collapse205": {
+    "accuracy": 0.6650390625,
+    "root": 0.4140625,
+    "se": 0.008965013452785815
+   },
+   "empirical": {
+    "accuracy": 0.6844482421875001,
+    "root": 0.48828125,
+    "se": 0.009219259746939554
+   },
+   "fit": {
+    "accuracy": 0.676953125,
+    "root": 0.44765625,
+    "se": 0.009035315403641562
+   },
+   "fit201": {
+    "accuracy": 0.6788330078125,
+    "root": 0.43359375,
+    "se": 0.00937616711457932
+   },
+   "fit202": {
+    "accuracy": 0.6832275390625,
+    "root": 0.4921875,
+    "se": 0.009728205319276208
+   },
+   "fit203": {
+    "accuracy": 0.6771240234375,
+    "root": 0.4453125,
+    "se": 0.009548328865459423
+   },
+   "fit204": {
+    "accuracy": 0.6728515625,
+    "root": 0.4375,
+    "se": 0.009711262939083488
+   },
+   "fit205": {
+    "accuracy": 0.6727294921875,
+    "root": 0.4296875,
+    "se": 0.009704391862097246
+   },
+   "initial": {
+    "accuracy": 0.6272705078124997,
+    "root": 0.4234375,
+    "se": 0.004549191244748755
+   },
+   "initial201": {
+    "accuracy": 0.6470947265625,
+    "root": 0.38671875,
+    "se": 0.008316308218179694
+   },
+   "initial202": {
+    "accuracy": 0.6358642578125,
+    "root": 0.46875,
+    "se": 0.00718054643034171
+   },
+   "initial203": {
+    "accuracy": 0.68017578125,
+    "root": 0.484375,
+    "se": 0.009395574785605806
+   },
+   "initial204": {
+    "accuracy": 0.6016845703125,
+    "root": 0.3515625,
+    "se": 0.006073327086354309
+   },
+   "initial205": {
+    "accuracy": 0.571533203125,
+    "root": 0.42578125,
+    "se": 0.004994897641960377
+   },
+   "zero_bias": {
+    "accuracy": 0.675439453125,
+    "root": 0.4429687499999999,
+    "se": 0.00900666248591532
+   },
+   "zero_bias201": {
+    "accuracy": 0.6795654296875,
+    "root": 0.45703125,
+    "se": 0.009574589546732334
+   },
+   "zero_bias202": {
+    "accuracy": 0.6856689453125,
+    "root": 0.4765625,
+    "se": 0.009681634840057698
+   },
+   "zero_bias203": {
+    "accuracy": 0.6759033203125,
+    "root": 0.4375,
+    "se": 0.009615676569015469
+   },
+   "zero_bias204": {
+    "accuracy": 0.672607421875,
+    "root": 0.4296875,
+    "se": 0.009711432086329894
+   },
+   "zero_bias205": {
+    "accuracy": 0.6634521484375,
+    "root": 0.4140625,
+    "se": 0.009244040937156275
+   }
+  },
+  "seed": 76001
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.75,
+   "random_pair": 0.6666666666666666,
+   "uniform_first_oracle_second": 0.8333333333333333
+  },
+  "depth": 8,
+  "family": "route",
+  "labels_per_layout": 384,
+  "layouts": 128,
+  "n": 3,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.8582031250000003,
+    "root": 0.43593750000000003,
+    "se": 0.008730994611237124
+   },
+   "collapse201": {
+    "accuracy": 0.837890625,
+    "root": 0.359375,
+    "se": 0.010816379329884275
+   },
+   "collapse202": {
+    "accuracy": 0.8408203125,
+    "root": 0.3671875,
+    "se": 0.010781262815773223
+   },
+   "collapse203": {
+    "accuracy": 0.890625,
+    "root": 0.5625,
+    "se": 0.011004959288293975
+   },
+   "collapse204": {
+    "accuracy": 0.8828125,
+    "root": 0.53125,
+    "se": 0.011070271192771026
+   },
+   "collapse205": {
+    "accuracy": 0.8388671875,
+    "root": 0.359375,
+    "se": 0.010730996989767922
+   },
+   "empirical": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.7543945312499998,
+    "root": 0.6984374999999996,
+    "se": 0.002683466417439537
+   },
+   "initial201": {
+    "accuracy": 0.82470703125,
+    "root": 0.3828125,
+    "se": 0.012421679497351927
+   },
+   "initial202": {
+    "accuracy": 0.91015625,
+    "root": 1.0,
+    "se": 0.009397273000711514
+   },
+   "initial203": {
+    "accuracy": 0.9970703125,
+    "root": 1.0,
+    "se": 0.0016780844644127702
+   },
+   "initial204": {
+    "accuracy": 0.52587890625,
+    "root": 0.4375,
+    "se": 0.003570549452279152
+   },
+   "initial205": {
+    "accuracy": 0.51416015625,
+    "root": 0.671875,
+    "se": 0.003116903554888578
+   },
+   "zero_bias": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 76008
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.75,
+   "random_pair": 0.6666666666666666,
+   "uniform_first_oracle_second": 0.8333333333333333
+  },
+  "depth": 32,
+  "family": "route",
+  "labels_per_layout": 1536,
+  "layouts": 128,
+  "n": 3,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.880859375,
+    "root": 0.5234374999999998,
+    "se": 0.008449586592230496
+   },
+   "collapse201": {
+    "accuracy": 0.861328125,
+    "root": 0.4453125,
+    "se": 0.01102541081920127
+   },
+   "collapse202": {
+    "accuracy": 0.83984375,
+    "root": 0.359375,
+    "se": 0.010644224372292085
+   },
+   "collapse203": {
+    "accuracy": 0.90625,
+    "root": 0.625,
+    "se": 0.010739740572241729
+   },
+   "collapse204": {
+    "accuracy": 0.904296875,
+    "root": 0.6171875,
+    "se": 0.010783003947680985
+   },
+   "collapse205": {
+    "accuracy": 0.892578125,
+    "root": 0.5703125,
+    "se": 0.010981734843328185
+   },
+   "empirical": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.7775390624999992,
+    "root": 0.8406249999999993,
+    "se": 0.0021806318598149763
+   },
+   "initial201": {
+    "accuracy": 0.890625,
+    "root": 0.5625,
+    "se": 0.011004959288293975
+   },
+   "initial202": {
+    "accuracy": 0.9970703125,
+    "root": 1.0,
+    "se": 0.0016780844644127702
+   },
+   "initial203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial204": {
+    "accuracy": 0.5,
+    "root": 0.953125,
+    "se": 0.0
+   },
+   "initial205": {
+    "accuracy": 0.5,
+    "root": 0.6875,
+    "se": 0.0
+   },
+   "zero_bias": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 76032
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.6666666666666666,
+   "random_pair": 0.5833333333333334,
+   "uniform_first_oracle_second": 0.75
+  },
+  "depth": 0,
+  "family": "route",
+  "labels_per_layout": 0,
+  "layouts": 1,
+  "n": 4,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "empirical": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.8,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial204": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial205": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 86000
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.6666666666666666,
+   "random_pair": 0.5833333333333334,
+   "uniform_first_oracle_second": 0.75
+  },
+  "depth": 1,
+  "family": "route",
+  "labels_per_layout": 216,
+  "layouts": 128,
+  "n": 4,
+  "paired_fit_minus_empirical": {
+   "mean": -0.006693070023148159,
+   "se": 0.004132042045329936
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.6098054108796295,
+    "root": 0.3890625,
+    "se": 0.0072663245639699925
+   },
+   "collapse201": {
+    "accuracy": 0.6038773148148147,
+    "root": 0.3671875,
+    "se": 0.007833777918905004
+   },
+   "collapse202": {
+    "accuracy": 0.6139322916666666,
+    "root": 0.4140625,
+    "se": 0.008633758612319176
+   },
+   "collapse203": {
+    "accuracy": 0.6165364583333333,
+    "root": 0.40625,
+    "se": 0.008666510913822891
+   },
+   "collapse204": {
+    "accuracy": 0.6109483506944442,
+    "root": 0.390625,
+    "se": 0.00853701617012141
+   },
+   "collapse205": {
+    "accuracy": 0.6037326388888887,
+    "root": 0.3671875,
+    "se": 0.008471534063877953
+   },
+   "empirical": {
+    "accuracy": 0.6235622829861113,
+    "root": 0.451171875,
+    "se": 0.009162013894037396
+   },
+   "fit": {
+    "accuracy": 0.6168692129629628,
+    "root": 0.42812500000000003,
+    "se": 0.008383588558301432
+   },
+   "fit201": {
+    "accuracy": 0.6170789930555554,
+    "root": 0.4453125,
+    "se": 0.00911848317517632
+   },
+   "fit202": {
+    "accuracy": 0.626519097222222,
+    "root": 0.46875,
+    "se": 0.00932285057486988
+   },
+   "fit203": {
+    "accuracy": 0.6223415798611108,
+    "root": 0.453125,
+    "se": 0.009344204550466131
+   },
+   "fit204": {
+    "accuracy": 0.6133897569444442,
+    "root": 0.40625,
+    "se": 0.009114700302011098
+   },
+   "fit205": {
+    "accuracy": 0.6050166377314812,
+    "root": 0.3671875,
+    "se": 0.00878206567984752
+   },
+   "initial": {
+    "accuracy": 0.5650788483796296,
+    "root": 0.3484375000000001,
+    "se": 0.0029469793499951355
+   },
+   "initial201": {
+    "accuracy": 0.572970920138889,
+    "root": 0.3125,
+    "se": 0.006196974300412888
+   },
+   "initial202": {
+    "accuracy": 0.5726815682870369,
+    "root": 0.3671875,
+    "se": 0.005108349738904758
+   },
+   "initial203": {
+    "accuracy": 0.6102792245370369,
+    "root": 0.421875,
+    "se": 0.007988967399877474
+   },
+   "initial204": {
+    "accuracy": 0.5358253761574073,
+    "root": 0.25,
+    "se": 0.0029992358337927348
+   },
+   "initial205": {
+    "accuracy": 0.5336371527777779,
+    "root": 0.390625,
+    "se": 0.002317936556416084
+   },
+   "zero_bias": {
+    "accuracy": 0.6121636284722222,
+    "root": 0.4078124999999999,
+    "se": 0.008217986827591266
+   },
+   "zero_bias201": {
+    "accuracy": 0.6109483506944441,
+    "root": 0.40625,
+    "se": 0.00901467147053508
+   },
+   "zero_bias202": {
+    "accuracy": 0.6223415798611108,
+    "root": 0.453125,
+    "se": 0.009169221018153956
+   },
+   "zero_bias203": {
+    "accuracy": 0.619194878472222,
+    "root": 0.4453125,
+    "se": 0.009177518104581938
+   },
+   "zero_bias204": {
+    "accuracy": 0.6133897569444442,
+    "root": 0.40625,
+    "se": 0.009114700302011098
+   },
+   "zero_bias205": {
+    "accuracy": 0.5949435763888886,
+    "root": 0.328125,
+    "se": 0.008203736834656241
+   }
+  },
+  "seed": 86001
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.6666666666666666,
+   "random_pair": 0.5833333333333334,
+   "uniform_first_oracle_second": 0.75
+  },
+  "depth": 8,
+  "family": "route",
+  "labels_per_layout": 1728,
+  "layouts": 128,
+  "n": 4,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.9686631944444445,
+    "root": 0.9062499999999998,
+    "se": 0.006573865147453712
+   },
+   "collapse201": {
+    "accuracy": 0.9503038194444446,
+    "root": 0.8515625,
+    "se": 0.010564406621750956
+   },
+   "collapse202": {
+    "accuracy": 0.9531250000000001,
+    "root": 0.859375,
+    "se": 0.0102825187541348
+   },
+   "collapse203": {
+    "accuracy": 0.9869791666666667,
+    "root": 0.9609375,
+    "se": 0.005730657763488487
+   },
+   "collapse204": {
+    "accuracy": 0.9817708333333335,
+    "root": 0.9453125,
+    "se": 0.006725252898401883
+   },
+   "collapse205": {
+    "accuracy": 0.9711371527777779,
+    "root": 0.9140625,
+    "se": 0.008355417522490973
+   },
+   "empirical": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.7217013888888884,
+    "root": 0.6609375,
+    "se": 0.0031071397731857455
+   },
+   "initial201": {
+    "accuracy": 0.7406684027777781,
+    "root": 0.34375,
+    "se": 0.016231507131462295
+   },
+   "initial202": {
+    "accuracy": 0.8606770833333333,
+    "root": 1.0,
+    "se": 0.006276557680047954
+   },
+   "initial203": {
+    "accuracy": 0.9973958333333335,
+    "root": 1.0,
+    "se": 0.0012866124870448623
+   },
+   "initial204": {
+    "accuracy": 0.5052083333333335,
+    "root": 0.3671875,
+    "se": 0.0011001723962841632
+   },
+   "initial205": {
+    "accuracy": 0.5045572916666667,
+    "root": 0.59375,
+    "se": 0.0009634209675492138
+   },
+   "zero_bias": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 86008
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.6666666666666666,
+   "random_pair": 0.5833333333333334,
+   "uniform_first_oracle_second": 0.75
+  },
+  "depth": 32,
+  "family": "route",
+  "labels_per_layout": 6912,
+  "layouts": 128,
+  "n": 4,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.9989583333333334,
+    "root": 0.996875,
+    "se": 0.0007336639525529337
+   },
+   "collapse201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse202": {
+    "accuracy": 0.9947916666666666,
+    "root": 0.984375,
+    "se": 0.0036683197627646554
+   },
+   "collapse203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "empirical": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.7601128472222218,
+    "root": 0.835937499999999,
+    "se": 0.002954922421411547
+   },
+   "initial201": {
+    "accuracy": 0.8051215277777787,
+    "root": 0.421875,
+    "se": 0.014786015171426308
+   },
+   "initial202": {
+    "accuracy": 0.9954427083333334,
+    "root": 1.0,
+    "se": 0.0016813132246004693
+   },
+   "initial203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial204": {
+    "accuracy": 0.5,
+    "root": 0.9921875,
+    "se": 0.0
+   },
+   "initial205": {
+    "accuracy": 0.5,
+    "root": 0.765625,
+    "se": 0.0
+   },
+   "zero_bias": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 86032
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.625,
+   "random_pair": 0.55,
+   "uniform_first_oracle_second": 0.7
+  },
+  "depth": 0,
+  "family": "route",
+  "labels_per_layout": 0,
+  "layouts": 1,
+  "n": 5,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "empirical": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.8,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial204": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial205": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 96000
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.625,
+   "random_pair": 0.55,
+   "uniform_first_oracle_second": 0.7
+  },
+  "depth": 1,
+  "family": "route",
+  "labels_per_layout": 640,
+  "layouts": 128,
+  "n": 5,
+  "paired_fit_minus_empirical": {
+   "mean": -0.0054412841796875,
+   "se": 0.00471869820073244
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.6056783040364586,
+    "root": 0.5124999999999998,
+    "se": 0.007121410085487605
+   },
+   "collapse201": {
+    "accuracy": 0.600311279296875,
+    "root": 0.4921875,
+    "se": 0.008018824966890693
+   },
+   "collapse202": {
+    "accuracy": 0.6067911783854166,
+    "root": 0.5234375,
+    "se": 0.0077762377532459934
+   },
+   "collapse203": {
+    "accuracy": 0.6129150390625,
+    "root": 0.546875,
+    "se": 0.0080104515103804
+   },
+   "collapse204": {
+    "accuracy": 0.612579345703125,
+    "root": 0.546875,
+    "se": 0.008210782698801912
+   },
+   "collapse205": {
+    "accuracy": 0.595794677734375,
+    "root": 0.453125,
+    "se": 0.007768397144080287
+   },
+   "empirical": {
+    "accuracy": 0.628117879231771,
+    "root": 0.5859375,
+    "se": 0.008709154342167028
+   },
+   "fit": {
+    "accuracy": 0.6226765950520835,
+    "root": 0.5468749999999999,
+    "se": 0.008135134007215088
+   },
+   "fit201": {
+    "accuracy": 0.627960205078125,
+    "root": 0.6015625,
+    "se": 0.008860937063356169
+   },
+   "fit202": {
+    "accuracy": 0.633514404296875,
+    "root": 0.625,
+    "se": 0.008849137663530356
+   },
+   "fit203": {
+    "accuracy": 0.6262003580729167,
+    "root": 0.5546875,
+    "se": 0.008926068200337006
+   },
+   "fit204": {
+    "accuracy": 0.616302490234375,
+    "root": 0.484375,
+    "se": 0.008955235150640567
+   },
+   "fit205": {
+    "accuracy": 0.609405517578125,
+    "root": 0.46875,
+    "se": 0.008839214998293292
+   },
+   "initial": {
+    "accuracy": 0.5434590657552086,
+    "root": 0.3156249999999999,
+    "se": 0.002335241647141164
+   },
+   "initial201": {
+    "accuracy": 0.5481160481770833,
+    "root": 0.21875,
+    "se": 0.004996862290018513
+   },
+   "initial202": {
+    "accuracy": 0.5490315755208333,
+    "root": 0.40625,
+    "se": 0.004577350846712175
+   },
+   "initial203": {
+    "accuracy": 0.58673095703125,
+    "root": 0.453125,
+    "se": 0.007358927571535173
+   },
+   "initial204": {
+    "accuracy": 0.517303466796875,
+    "root": 0.171875,
+    "se": 0.0014525568759463062
+   },
+   "initial205": {
+    "accuracy": 0.51611328125,
+    "root": 0.328125,
+    "se": 0.00162548818738053
+   },
+   "zero_bias": {
+    "accuracy": 0.6160786946614583,
+    "root": 0.5171874999999998,
+    "se": 0.007749368160389905
+   },
+   "zero_bias201": {
+    "accuracy": 0.625518798828125,
+    "root": 0.578125,
+    "se": 0.008966832058494205
+   },
+   "zero_bias202": {
+    "accuracy": 0.629669189453125,
+    "root": 0.625,
+    "se": 0.008539461551770752
+   },
+   "zero_bias203": {
+    "accuracy": 0.6204935709635417,
+    "root": 0.53125,
+    "se": 0.008823726124729817
+   },
+   "zero_bias204": {
+    "accuracy": 0.616302490234375,
+    "root": 0.484375,
+    "se": 0.008955235150640567
+   },
+   "zero_bias205": {
+    "accuracy": 0.588409423828125,
+    "root": 0.3671875,
+    "se": 0.008073969763757205
+   }
+  },
+  "seed": 96001
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.625,
+   "random_pair": 0.55,
+   "uniform_first_oracle_second": 0.7
+  },
+  "depth": 8,
+  "family": "route",
+  "labels_per_layout": 5120,
+  "layouts": 128,
+  "n": 5,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.9992919921875,
+    "root": 0.9984375,
+    "se": 0.0005912599102986272
+   },
+   "collapse201": {
+    "accuracy": 0.9998779296875,
+    "root": 1.0,
+    "se": 8.597624443979668e-05
+   },
+   "collapse202": {
+    "accuracy": 0.9998779296875,
+    "root": 1.0,
+    "se": 8.597624443979668e-05
+   },
+   "collapse203": {
+    "accuracy": 0.9998779296875,
+    "root": 1.0,
+    "se": 8.597624443979668e-05
+   },
+   "collapse204": {
+    "accuracy": 0.9998779296875,
+    "root": 1.0,
+    "se": 8.597624443979668e-05
+   },
+   "collapse205": {
+    "accuracy": 0.9969482421875,
+    "root": 0.9921875,
+    "se": 0.0029299878544671158
+   },
+   "empirical": {
+    "accuracy": 0.9998779296875,
+    "root": 1.0,
+    "se": 8.597624443979668e-05
+   },
+   "fit": {
+    "accuracy": 0.9998779296875,
+    "root": 1.0,
+    "se": 8.597624443979668e-05
+   },
+   "fit201": {
+    "accuracy": 0.9998779296875,
+    "root": 1.0,
+    "se": 8.597624443979668e-05
+   },
+   "fit202": {
+    "accuracy": 0.9998779296875,
+    "root": 1.0,
+    "se": 8.597624443979668e-05
+   },
+   "fit203": {
+    "accuracy": 0.9998779296875,
+    "root": 1.0,
+    "se": 8.597624443979668e-05
+   },
+   "fit204": {
+    "accuracy": 0.9998779296875,
+    "root": 1.0,
+    "se": 8.597624443979668e-05
+   },
+   "fit205": {
+    "accuracy": 0.9998779296875,
+    "root": 1.0,
+    "se": 8.597624443979668e-05
+   },
+   "initial": {
+    "accuracy": 0.7102416992187498,
+    "root": 0.6484374999999999,
+    "se": 0.0034508123309176003
+   },
+   "initial201": {
+    "accuracy": 0.69366455078125,
+    "root": 0.3046875,
+    "se": 0.017881096156094713
+   },
+   "initial202": {
+    "accuracy": 0.8538818359375,
+    "root": 1.0,
+    "se": 0.007388329450439005
+   },
+   "initial203": {
+    "accuracy": 0.9984130859375,
+    "root": 1.0,
+    "se": 0.0008417647026123996
+   },
+   "initial204": {
+    "accuracy": 0.503173828125,
+    "root": 0.359375,
+    "se": 0.0006092933432175703
+   },
+   "initial205": {
+    "accuracy": 0.5020751953125,
+    "root": 0.578125,
+    "se": 0.0004705373973505583
+   },
+   "zero_bias": {
+    "accuracy": 0.9998779296875,
+    "root": 1.0,
+    "se": 8.597624443979668e-05
+   },
+   "zero_bias201": {
+    "accuracy": 0.9998779296875,
+    "root": 1.0,
+    "se": 8.597624443979668e-05
+   },
+   "zero_bias202": {
+    "accuracy": 0.9998779296875,
+    "root": 1.0,
+    "se": 8.597624443979668e-05
+   },
+   "zero_bias203": {
+    "accuracy": 0.9998779296875,
+    "root": 1.0,
+    "se": 8.597624443979668e-05
+   },
+   "zero_bias204": {
+    "accuracy": 0.9998779296875,
+    "root": 1.0,
+    "se": 8.597624443979668e-05
+   },
+   "zero_bias205": {
+    "accuracy": 0.9998779296875,
+    "root": 1.0,
+    "se": 8.597624443979668e-05
+   }
+  },
+  "seed": 96008
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.625,
+   "random_pair": 0.55,
+   "uniform_first_oracle_second": 0.7
+  },
+  "depth": 32,
+  "family": "route",
+  "labels_per_layout": 20480,
+  "layouts": 128,
+  "n": 5,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "empirical": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.7532714843749985,
+    "root": 0.8515624999999989,
+    "se": 0.003371324172240593
+   },
+   "initial201": {
+    "accuracy": 0.769287109375,
+    "root": 0.40625,
+    "se": 0.016956667787194506
+   },
+   "initial202": {
+    "accuracy": 0.9970703125,
+    "root": 1.0,
+    "se": 0.0011722594103760928
+   },
+   "initial203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial204": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial205": {
+    "accuracy": 0.5,
+    "root": 0.8515625,
+    "se": 0.0
+   },
+   "zero_bias": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 96032
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.6,
+   "random_pair": 0.5333333333333333,
+   "uniform_first_oracle_second": 0.6666666666666666
+  },
+  "depth": 0,
+  "family": "route",
+  "labels_per_layout": 0,
+  "layouts": 1,
+  "n": 6,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "empirical": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.8,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial204": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial205": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 106000
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.6,
+   "random_pair": 0.5333333333333333,
+   "uniform_first_oracle_second": 0.6666666666666666
+  },
+  "depth": 1,
+  "family": "route",
+  "labels_per_layout": 1500,
+  "layouts": 128,
+  "n": 6,
+  "paired_fit_minus_empirical": {
+   "mean": -0.00466145833333333,
+   "se": 0.0041314232652065455
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.5848880208333335,
+    "root": 0.4234375,
+    "se": 0.006925710020010505
+   },
+   "collapse201": {
+    "accuracy": 0.5816080729166668,
+    "root": 0.3984375,
+    "se": 0.00784510466508282
+   },
+   "collapse202": {
+    "accuracy": 0.58951171875,
+    "root": 0.46875,
+    "se": 0.007815012322117577
+   },
+   "collapse203": {
+    "accuracy": 0.5939062500000002,
+    "root": 0.46875,
+    "se": 0.008240479605068816
+   },
+   "collapse204": {
+    "accuracy": 0.5886328125000002,
+    "root": 0.4375,
+    "se": 0.008010284751365053
+   },
+   "collapse205": {
+    "accuracy": 0.5707812500000001,
+    "root": 0.34375,
+    "se": 0.00724778668614999
+   },
+   "empirical": {
+    "accuracy": 0.6051106770833335,
+    "root": 0.50390625,
+    "se": 0.008413890341566055
+   },
+   "fit": {
+    "accuracy": 0.6004492187500001,
+    "root": 0.465625,
+    "se": 0.007715661321052026
+   },
+   "fit201": {
+    "accuracy": 0.6085351562500004,
+    "root": 0.5234375,
+    "se": 0.008321533158710618
+   },
+   "fit202": {
+    "accuracy": 0.6070703125000002,
+    "root": 0.5,
+    "se": 0.008639812992905614
+   },
+   "fit203": {
+    "accuracy": 0.6009179687500001,
+    "root": 0.46875,
+    "se": 0.00847405100265874
+   },
+   "fit204": {
+    "accuracy": 0.5950585937500003,
+    "root": 0.4296875,
+    "se": 0.008421374977110214
+   },
+   "fit205": {
+    "accuracy": 0.5906640625000003,
+    "root": 0.40625,
+    "se": 0.008106974078448174
+   },
+   "initial": {
+    "accuracy": 0.5313580729166666,
+    "root": 0.2609374999999998,
+    "se": 0.0018332588510167563
+   },
+   "initial201": {
+    "accuracy": 0.5263411458333336,
+    "root": 0.1171875,
+    "se": 0.0031584662842859
+   },
+   "initial202": {
+    "accuracy": 0.5345703125000001,
+    "root": 0.4296875,
+    "se": 0.0030737817187219334
+   },
+   "initial203": {
+    "accuracy": 0.5768164062500003,
+    "root": 0.4921875,
+    "se": 0.006414165028549252
+   },
+   "initial204": {
+    "accuracy": 0.5087109375000004,
+    "root": 0.0546875,
+    "se": 0.0007789011812586319
+   },
+   "initial205": {
+    "accuracy": 0.5103515625000004,
+    "root": 0.2109375,
+    "se": 0.0010016343585643635
+   },
+   "zero_bias": {
+    "accuracy": 0.5952421875,
+    "root": 0.4484374999999998,
+    "se": 0.007338821294582506
+   },
+   "zero_bias201": {
+    "accuracy": 0.6074804687500004,
+    "root": 0.515625,
+    "se": 0.008352291759220571
+   },
+   "zero_bias202": {
+    "accuracy": 0.6082031250000003,
+    "root": 0.5234375,
+    "se": 0.008390614919200972
+   },
+   "zero_bias203": {
+    "accuracy": 0.5980078125000002,
+    "root": 0.4609375,
+    "se": 0.00822766748931213
+   },
+   "zero_bias204": {
+    "accuracy": 0.5936328125000002,
+    "root": 0.4140625,
+    "se": 0.008430883751039512
+   },
+   "zero_bias205": {
+    "accuracy": 0.5688867187500001,
+    "root": 0.328125,
+    "se": 0.0068890117925734275
+   }
+  },
+  "seed": 106001
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.6,
+   "random_pair": 0.5333333333333333,
+   "uniform_first_oracle_second": 0.6666666666666666
+  },
+  "depth": 8,
+  "family": "route",
+  "labels_per_layout": 12000,
+  "layouts": 128,
+  "n": 6,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "empirical": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.7061406250000001,
+    "root": 0.7078124999999992,
+    "se": 0.0037546679342036118
+   },
+   "initial201": {
+    "accuracy": 0.6878125,
+    "root": 0.3203125,
+    "se": 0.018911683957497497
+   },
+   "initial202": {
+    "accuracy": 0.8398437500000001,
+    "root": 1.0,
+    "se": 0.005583546262515391
+   },
+   "initial203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial204": {
+    "accuracy": 0.5018749999999998,
+    "root": 0.3828125,
+    "se": 0.00039606206266229964
+   },
+   "initial205": {
+    "accuracy": 0.501171875,
+    "root": 0.8359375,
+    "se": 0.0003781217462604853
+   },
+   "zero_bias": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 106008
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.6,
+   "random_pair": 0.5333333333333333,
+   "uniform_first_oracle_second": 0.6666666666666666
+  },
+  "depth": 32,
+  "family": "route",
+  "labels_per_layout": 48000,
+  "layouts": 128,
+  "n": 6,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "empirical": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.7509374999999995,
+    "root": 0.8671874999999989,
+    "se": 0.0036496371233164793
+   },
+   "initial201": {
+    "accuracy": 0.755078125,
+    "root": 0.4140625,
+    "se": 0.01828524940058541
+   },
+   "initial202": {
+    "accuracy": 0.999609375,
+    "root": 1.0,
+    "se": 0.0003906249999999994
+   },
+   "initial203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial204": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial205": {
+    "accuracy": 0.5,
+    "root": 0.921875,
+    "se": 0.0
+   },
+   "zero_bias": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 106032
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.5714285714285714,
+   "random_pair": 0.5178571428571429,
+   "uniform_first_oracle_second": 0.625
+  },
+  "depth": 0,
+  "family": "route",
+  "labels_per_layout": 0,
+  "layouts": 1,
+  "n": 8,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "empirical": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.8,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial204": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial205": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 126000
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.5714285714285714,
+   "random_pair": 0.5178571428571429,
+   "uniform_first_oracle_second": 0.625
+  },
+  "depth": 1,
+  "family": "route",
+  "labels_per_layout": 5488,
+  "layouts": 128,
+  "n": 8,
+  "paired_fit_minus_empirical": {
+   "mean": -0.01251461522108845,
+   "se": 0.005467056328050123
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.5764548788265305,
+    "root": 0.4546875,
+    "se": 0.006660606010318289
+   },
+   "collapse201": {
+    "accuracy": 0.5783541932397953,
+    "root": 0.4609375,
+    "se": 0.007270132344723734
+   },
+   "collapse202": {
+    "accuracy": 0.580606265943877,
+    "root": 0.4921875,
+    "se": 0.007072990471338283
+   },
+   "collapse203": {
+    "accuracy": 0.5780851403061218,
+    "root": 0.453125,
+    "se": 0.0072693373610233395
+   },
+   "collapse204": {
+    "accuracy": 0.5746771364795911,
+    "root": 0.4375,
+    "se": 0.007188052033360785
+   },
+   "collapse205": {
+    "accuracy": 0.5705516581632648,
+    "root": 0.4296875,
+    "se": 0.006899388023032278
+   },
+   "empirical": {
+    "accuracy": 0.5972344015731285,
+    "root": 0.5546875,
+    "se": 0.007517071244368792
+   },
+   "fit": {
+    "accuracy": 0.5847197863520408,
+    "root": 0.5015625000000001,
+    "se": 0.00625455284986661
+   },
+   "fit201": {
+    "accuracy": 0.5960485756802714,
+    "root": 0.5703125,
+    "se": 0.007376948742072597
+   },
+   "fit202": {
+    "accuracy": 0.6005493994472784,
+    "root": 0.6015625,
+    "se": 0.007209215677659432
+   },
+   "fit203": {
+    "accuracy": 0.5844095450680266,
+    "root": 0.4921875,
+    "se": 0.007374504051884659
+   },
+   "fit204": {
+    "accuracy": 0.5735278486394548,
+    "root": 0.4375,
+    "se": 0.007020756458165333
+   },
+   "fit205": {
+    "accuracy": 0.5690635629251694,
+    "root": 0.40625,
+    "se": 0.006893420308309818
+   },
+   "initial": {
+    "accuracy": 0.5218039168792514,
+    "root": 0.26718749999999986,
+    "se": 0.0014754642402774799
+   },
+   "initial201": {
+    "accuracy": 0.5150071747448975,
+    "root": 0.1171875,
+    "se": 0.0020622715433243157
+   },
+   "initial202": {
+    "accuracy": 0.5239257812499996,
+    "root": 0.390625,
+    "se": 0.002586774844123966
+   },
+   "initial203": {
+    "accuracy": 0.5581752232142854,
+    "root": 0.453125,
+    "se": 0.0054569150650908595
+   },
+   "initial204": {
+    "accuracy": 0.5055205676020403,
+    "root": 0.09375,
+    "se": 0.0006427742096598971
+   },
+   "initial205": {
+    "accuracy": 0.5063908375850336,
+    "root": 0.28125,
+    "se": 0.0006499646986690943
+   },
+   "zero_bias": {
+    "accuracy": 0.579705436862245,
+    "root": 0.48281250000000003,
+    "se": 0.005775631418247213
+   },
+   "zero_bias201": {
+    "accuracy": 0.5948627497874143,
+    "root": 0.5625,
+    "se": 0.007367569905556855
+   },
+   "zero_bias202": {
+    "accuracy": 0.5972709396258497,
+    "root": 0.59375,
+    "se": 0.007046912076222216
+   },
+   "zero_bias203": {
+    "accuracy": 0.5819183142006795,
+    "root": 0.4921875,
+    "se": 0.007137800949724326
+   },
+   "zero_bias204": {
+    "accuracy": 0.5733484800170059,
+    "root": 0.4375,
+    "se": 0.00700137640666538
+   },
+   "zero_bias205": {
+    "accuracy": 0.5511267006802713,
+    "root": 0.328125,
+    "se": 0.00574839919559399
+   }
+  },
+  "seed": 126001
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.5714285714285714,
+   "random_pair": 0.5178571428571429,
+   "uniform_first_oracle_second": 0.625
+  },
+  "depth": 8,
+  "family": "route",
+  "labels_per_layout": 43904,
+  "layouts": 128,
+  "n": 8,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.9998405612244898,
+    "root": 1.0,
+    "se": 5.479459475633478e-05
+   },
+   "collapse201": {
+    "accuracy": 0.9998405612244898,
+    "root": 1.0,
+    "se": 5.479459475633478e-05
+   },
+   "collapse202": {
+    "accuracy": 0.9998405612244898,
+    "root": 1.0,
+    "se": 5.479459475633478e-05
+   },
+   "collapse203": {
+    "accuracy": 0.9998405612244898,
+    "root": 1.0,
+    "se": 5.479459475633478e-05
+   },
+   "collapse204": {
+    "accuracy": 0.9998405612244898,
+    "root": 1.0,
+    "se": 5.479459475633478e-05
+   },
+   "collapse205": {
+    "accuracy": 0.9998405612244898,
+    "root": 1.0,
+    "se": 5.479459475633478e-05
+   },
+   "empirical": {
+    "accuracy": 0.9998405612244898,
+    "root": 1.0,
+    "se": 5.479459475633478e-05
+   },
+   "fit": {
+    "accuracy": 0.9998405612244898,
+    "root": 1.0,
+    "se": 5.479459475633478e-05
+   },
+   "fit201": {
+    "accuracy": 0.9998405612244898,
+    "root": 1.0,
+    "se": 5.479459475633478e-05
+   },
+   "fit202": {
+    "accuracy": 0.9998405612244898,
+    "root": 1.0,
+    "se": 5.479459475633478e-05
+   },
+   "fit203": {
+    "accuracy": 0.9998405612244898,
+    "root": 1.0,
+    "se": 5.479459475633478e-05
+   },
+   "fit204": {
+    "accuracy": 0.9998405612244898,
+    "root": 1.0,
+    "se": 5.479459475633478e-05
+   },
+   "fit205": {
+    "accuracy": 0.9998405612244898,
+    "root": 1.0,
+    "se": 5.479459475633478e-05
+   },
+   "initial": {
+    "accuracy": 0.6962452168367346,
+    "root": 0.6609374999999994,
+    "se": 0.003220126169644979
+   },
+   "initial201": {
+    "accuracy": 0.6160315688775502,
+    "root": 0.203125,
+    "se": 0.017204315714452936
+   },
+   "initial202": {
+    "accuracy": 0.8640385841836737,
+    "root": 1.0,
+    "se": 0.005265785026384499
+   },
+   "initial203": {
+    "accuracy": 0.9998405612244898,
+    "root": 1.0,
+    "se": 5.479459475633478e-05
+   },
+   "initial204": {
+    "accuracy": 0.5009964923469385,
+    "root": 0.2890625,
+    "se": 0.00021960604456180776
+   },
+   "initial205": {
+    "accuracy": 0.5003188775510203,
+    "root": 0.8125,
+    "se": 0.00012333856350248137
+   },
+   "zero_bias": {
+    "accuracy": 0.9998405612244898,
+    "root": 1.0,
+    "se": 5.479459475633478e-05
+   },
+   "zero_bias201": {
+    "accuracy": 0.9998405612244898,
+    "root": 1.0,
+    "se": 5.479459475633478e-05
+   },
+   "zero_bias202": {
+    "accuracy": 0.9998405612244898,
+    "root": 1.0,
+    "se": 5.479459475633478e-05
+   },
+   "zero_bias203": {
+    "accuracy": 0.9998405612244898,
+    "root": 1.0,
+    "se": 5.479459475633478e-05
+   },
+   "zero_bias204": {
+    "accuracy": 0.9998405612244898,
+    "root": 1.0,
+    "se": 5.479459475633478e-05
+   },
+   "zero_bias205": {
+    "accuracy": 0.9998405612244898,
+    "root": 1.0,
+    "se": 5.479459475633478e-05
+   }
+  },
+  "seed": 126008
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.5714285714285714,
+   "random_pair": 0.5178571428571429,
+   "uniform_first_oracle_second": 0.625
+  },
+  "depth": 32,
+  "family": "route",
+  "labels_per_layout": 175616,
+  "layouts": 128,
+  "n": 8,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "empirical": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.7486846301020403,
+    "root": 0.8843749999999988,
+    "se": 0.004008031341268334
+   },
+   "initial201": {
+    "accuracy": 0.7437021683673471,
+    "root": 0.4375,
+    "se": 0.020066295071824693
+   },
+   "initial202": {
+    "accuracy": 0.9997209821428571,
+    "root": 1.0,
+    "se": 0.0002790178571428569
+   },
+   "initial203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial204": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial205": {
+    "accuracy": 0.5,
+    "root": 0.984375,
+    "se": 0.0
+   },
+   "zero_bias": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 126032
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.5454545454545454,
+   "random_pair": 0.5075757575757576,
+   "uniform_first_oracle_second": 0.5833333333333334
+  },
+  "depth": 0,
+  "family": "route",
+  "labels_per_layout": 0,
+  "layouts": 1,
+  "n": 12,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "empirical": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.8,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial204": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial205": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 166000
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.5454545454545454,
+   "random_pair": 0.5075757575757576,
+   "uniform_first_oracle_second": 0.5833333333333334
+  },
+  "depth": 1,
+  "family": "route",
+  "labels_per_layout": 31944,
+  "layouts": 128,
+  "n": 12,
+  "paired_fit_minus_empirical": {
+   "mean": -0.017721515581955925,
+   "se": 0.004698103101005024
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.5765261815599171,
+    "root": 0.5015624999999999,
+    "se": 0.006053254986574686
+   },
+   "collapse201": {
+    "accuracy": 0.5805327780647382,
+    "root": 0.515625,
+    "se": 0.007043654151114431
+   },
+   "collapse202": {
+    "accuracy": 0.5800175942665291,
+    "root": 0.53125,
+    "se": 0.006806912496774893
+   },
+   "collapse203": {
+    "accuracy": 0.5768215715392562,
+    "root": 0.5078125,
+    "se": 0.006780303253643819
+   },
+   "collapse204": {
+    "accuracy": 0.57875720988292,
+    "root": 0.5078125,
+    "se": 0.006968964240041381
+   },
+   "collapse205": {
+    "accuracy": 0.566501754046143,
+    "root": 0.4453125,
+    "se": 0.006627678216344953
+   },
+   "empirical": {
+    "accuracy": 0.6194580750688704,
+    "root": 0.7421875,
+    "se": 0.006730999968635083
+   },
+   "fit": {
+    "accuracy": 0.6017365594869144,
+    "root": 0.646875,
+    "se": 0.005738037627753946
+   },
+   "fit201": {
+    "accuracy": 0.624179472279614,
+    "root": 0.7734375,
+    "se": 0.006564379136938775
+   },
+   "fit202": {
+    "accuracy": 0.6229944150309915,
+    "root": 0.7890625,
+    "se": 0.0062557166119671095
+   },
+   "fit203": {
+    "accuracy": 0.5968895273760326,
+    "root": 0.6171875,
+    "se": 0.007062468014349115
+   },
+   "fit204": {
+    "accuracy": 0.5787060950413222,
+    "root": 0.4921875,
+    "se": 0.007161822861326819
+   },
+   "fit205": {
+    "accuracy": 0.5859132877066113,
+    "root": 0.5625,
+    "se": 0.006994441440389961
+   },
+   "initial": {
+    "accuracy": 0.5124779399104685,
+    "root": 0.27031249999999973,
+    "se": 0.0009549695986193345
+   },
+   "initial201": {
+    "accuracy": 0.508672036415289,
+    "root": 0.1015625,
+    "se": 0.0015389657328589445
+   },
+   "initial202": {
+    "accuracy": 0.5114618306646,
+    "root": 0.4375,
+    "se": 0.0012414880160933838
+   },
+   "initial203": {
+    "accuracy": 0.5387894391356745,
+    "root": 0.4609375,
+    "se": 0.0038783795314276995
+   },
+   "initial204": {
+    "accuracy": 0.5016827543904955,
+    "root": 0.1015625,
+    "se": 0.00017781624210454002
+   },
+   "initial205": {
+    "accuracy": 0.5017836389462808,
+    "root": 0.25,
+    "se": 0.00021143113052387663
+   },
+   "zero_bias": {
+    "accuracy": 0.5885481232782367,
+    "root": 0.5796874999999998,
+    "se": 0.005466994366251191
+   },
+   "zero_bias201": {
+    "accuracy": 0.6181748235192835,
+    "root": 0.734375,
+    "se": 0.006774914239244227
+   },
+   "zero_bias202": {
+    "accuracy": 0.6118123708677683,
+    "root": 0.7578125,
+    "se": 0.006178290570557073
+   },
+   "zero_bias203": {
+    "accuracy": 0.5864863119834708,
+    "root": 0.5703125,
+    "se": 0.006916541432305473
+   },
+   "zero_bias204": {
+    "accuracy": 0.576075025826446,
+    "root": 0.4765625,
+    "se": 0.007125608330686514
+   },
+   "zero_bias205": {
+    "accuracy": 0.5501920841942144,
+    "root": 0.359375,
+    "se": 0.005881657502736641
+   }
+  },
+  "seed": 166001
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.5454545454545454,
+   "random_pair": 0.5075757575757576,
+   "uniform_first_oracle_second": 0.5833333333333334
+  },
+  "depth": 8,
+  "family": "route",
+  "labels_per_layout": 255552,
+  "layouts": 128,
+  "n": 12,
+  "paired_fit_minus_empirical": {
+   "mean": -1.734723475976807e-18,
+   "se": 1.2217959186926447e-18
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.9997982308884292,
+    "root": 1.0,
+    "se": 4.140768976705927e-05
+   },
+   "collapse201": {
+    "accuracy": 0.9997982308884292,
+    "root": 1.0,
+    "se": 4.1407689767058654e-05
+   },
+   "collapse202": {
+    "accuracy": 0.9997982308884292,
+    "root": 1.0,
+    "se": 4.1407689767058654e-05
+   },
+   "collapse203": {
+    "accuracy": 0.9997982308884292,
+    "root": 1.0,
+    "se": 4.1407689767058654e-05
+   },
+   "collapse204": {
+    "accuracy": 0.9997982308884292,
+    "root": 1.0,
+    "se": 4.1407689767058654e-05
+   },
+   "collapse205": {
+    "accuracy": 0.9997982308884292,
+    "root": 1.0,
+    "se": 4.1407689767058654e-05
+   },
+   "empirical": {
+    "accuracy": 0.9997982308884292,
+    "root": 1.0,
+    "se": 4.1407689767058654e-05
+   },
+   "fit": {
+    "accuracy": 0.9997982308884292,
+    "root": 1.0,
+    "se": 4.140768976705927e-05
+   },
+   "fit201": {
+    "accuracy": 0.9997982308884292,
+    "root": 1.0,
+    "se": 4.1407689767058654e-05
+   },
+   "fit202": {
+    "accuracy": 0.9997982308884292,
+    "root": 1.0,
+    "se": 4.1407689767058654e-05
+   },
+   "fit203": {
+    "accuracy": 0.9997982308884292,
+    "root": 1.0,
+    "se": 4.1407689767058654e-05
+   },
+   "fit204": {
+    "accuracy": 0.9997982308884292,
+    "root": 1.0,
+    "se": 4.1407689767058654e-05
+   },
+   "fit205": {
+    "accuracy": 0.9997982308884292,
+    "root": 1.0,
+    "se": 4.1407689767058654e-05
+   },
+   "initial": {
+    "accuracy": 0.6989556430785121,
+    "root": 0.6765624999999993,
+    "se": 0.0034065158488183556
+   },
+   "initial201": {
+    "accuracy": 0.599649728822314,
+    "root": 0.1875,
+    "se": 0.017060195090896815
+   },
+   "initial202": {
+    "accuracy": 0.8947330191115702,
+    "root": 1.0,
+    "se": 0.0036785751593966247
+   },
+   "initial203": {
+    "accuracy": 0.9997982308884292,
+    "root": 1.0,
+    "se": 4.1407689767058654e-05
+   },
+   "initial204": {
+    "accuracy": 0.5004842458677683,
+    "root": 0.359375,
+    "se": 9.304628407829796e-05
+   },
+   "initial205": {
+    "accuracy": 0.5001129907024793,
+    "root": 0.8359375,
+    "se": 5.7561098249978215e-05
+   },
+   "zero_bias": {
+    "accuracy": 0.9997982308884292,
+    "root": 1.0,
+    "se": 4.140768976705927e-05
+   },
+   "zero_bias201": {
+    "accuracy": 0.9997982308884292,
+    "root": 1.0,
+    "se": 4.1407689767058654e-05
+   },
+   "zero_bias202": {
+    "accuracy": 0.9997982308884292,
+    "root": 1.0,
+    "se": 4.1407689767058654e-05
+   },
+   "zero_bias203": {
+    "accuracy": 0.9997982308884292,
+    "root": 1.0,
+    "se": 4.1407689767058654e-05
+   },
+   "zero_bias204": {
+    "accuracy": 0.9997982308884292,
+    "root": 1.0,
+    "se": 4.1407689767058654e-05
+   },
+   "zero_bias205": {
+    "accuracy": 0.9997982308884292,
+    "root": 1.0,
+    "se": 4.1407689767058654e-05
+   }
+  },
+  "seed": 166008
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.5454545454545454,
+   "random_pair": 0.5075757575757576,
+   "uniform_first_oracle_second": 0.5833333333333334
+  },
+  "depth": 32,
+  "family": "route",
+  "labels_per_layout": 1022208,
+  "layouts": 128,
+  "n": 12,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "empirical": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.7398243801652884,
+    "root": 0.8749999999999988,
+    "se": 0.004136705397506121
+   },
+   "initial201": {
+    "accuracy": 0.6991219008264462,
+    "root": 0.375,
+    "se": 0.0206835269875306
+   },
+   "initial202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial204": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial205": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 166032
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.5333333333333333,
+   "random_pair": 0.5041666666666667,
+   "uniform_first_oracle_second": 0.5625
+  },
+  "depth": 0,
+  "family": "route",
+  "labels_per_layout": 0,
+  "layouts": 1,
+  "n": 16,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "empirical": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.8,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial204": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial205": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 206000
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.5333333333333333,
+   "random_pair": 0.5041666666666667,
+   "uniform_first_oracle_second": 0.5625
+  },
+  "depth": 1,
+  "family": "route",
+  "labels_per_layout": 108000,
+  "layouts": 128,
+  "n": 16,
+  "paired_fit_minus_empirical": {
+   "mean": -0.011493055555555567,
+   "se": 0.003329534691582036
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.5908870081018518,
+    "root": 0.603125,
+    "se": 0.006172924868008572
+   },
+   "collapse201": {
+    "accuracy": 0.5946665219907407,
+    "root": 0.59375,
+    "se": 0.007220385376964972
+   },
+   "collapse202": {
+    "accuracy": 0.5916521990740738,
+    "root": 0.6171875,
+    "se": 0.006726731155455477
+   },
+   "collapse203": {
+    "accuracy": 0.5986443865740738,
+    "root": 0.65625,
+    "se": 0.00666891733391201
+   },
+   "collapse204": {
+    "accuracy": 0.5885619212962959,
+    "root": 0.5859375,
+    "se": 0.006876795216715384
+   },
+   "collapse205": {
+    "accuracy": 0.580910011574074,
+    "root": 0.5625,
+    "se": 0.006567924846686018
+   },
+   "empirical": {
+    "accuracy": 0.6341529224537035,
+    "root": 0.8515625,
+    "se": 0.0055646631567205515
+   },
+   "fit": {
+    "accuracy": 0.622659866898148,
+    "root": 0.8218749999999997,
+    "se": 0.004646905752823152
+   },
+   "fit201": {
+    "accuracy": 0.6439677372685185,
+    "root": 0.9140625,
+    "se": 0.0047087306978852396
+   },
+   "fit202": {
+    "accuracy": 0.6333644386574074,
+    "root": 0.9140625,
+    "se": 0.004503518762069554
+   },
+   "fit203": {
+    "accuracy": 0.6209620949074072,
+    "root": 0.8125,
+    "se": 0.005656500125072798
+   },
+   "fit204": {
+    "accuracy": 0.602634548611111,
+    "root": 0.6875,
+    "se": 0.006461397358091548
+   },
+   "fit205": {
+    "accuracy": 0.6123705150462965,
+    "root": 0.78125,
+    "se": 0.0057489367454097145
+   },
+   "initial": {
+    "accuracy": 0.5120490451388887,
+    "root": 0.3015624999999999,
+    "se": 0.0008405521804483788
+   },
+   "initial201": {
+    "accuracy": 0.5049218749999994,
+    "root": 0.09375,
+    "se": 0.0010141962220826832
+   },
+   "initial202": {
+    "accuracy": 0.5099978298611109,
+    "root": 0.5078125,
+    "se": 0.0011295432282807086
+   },
+   "initial203": {
+    "accuracy": 0.543049045138889,
+    "root": 0.5859375,
+    "se": 0.0034999148111033774
+   },
+   "initial204": {
+    "accuracy": 0.5012586805555552,
+    "root": 0.078125,
+    "se": 0.00010002604112391801
+   },
+   "initial205": {
+    "accuracy": 0.5010177951388888,
+    "root": 0.2421875,
+    "se": 0.00011148629378019713
+   },
+   "zero_bias": {
+    "accuracy": 0.6125125868055555,
+    "root": 0.7828124999999997,
+    "se": 0.00459267359741371
+   },
+   "zero_bias201": {
+    "accuracy": 0.6408383969907405,
+    "root": 0.90625,
+    "se": 0.004813507680613108
+   },
+   "zero_bias202": {
+    "accuracy": 0.6239742476851854,
+    "root": 0.8984375,
+    "se": 0.004542713650222882
+   },
+   "zero_bias203": {
+    "accuracy": 0.6154282407407405,
+    "root": 0.796875,
+    "se": 0.00568787712533205
+   },
+   "zero_bias204": {
+    "accuracy": 0.601245659722222,
+    "root": 0.6796875,
+    "se": 0.006480388415531019
+   },
+   "zero_bias205": {
+    "accuracy": 0.5810763888888887,
+    "root": 0.6328125,
+    "se": 0.005819822466095243
+   }
+  },
+  "seed": 206001
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.5333333333333333,
+   "random_pair": 0.5041666666666667,
+   "uniform_first_oracle_second": 0.5625
+  },
+  "depth": 8,
+  "family": "route",
+  "labels_per_layout": 864000,
+  "layouts": 128,
+  "n": 16,
+  "paired_fit_minus_empirical": {
+   "mean": 3.903127820947816e-17,
+   "se": 6.584522306343718e-18
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.999791666666667,
+    "root": 1.0,
+    "se": 3.0188481500089836e-05
+   },
+   "collapse201": {
+    "accuracy": 0.999791666666667,
+    "root": 1.0,
+    "se": 3.0188481500092184e-05
+   },
+   "collapse202": {
+    "accuracy": 0.999791666666667,
+    "root": 1.0,
+    "se": 3.0188481500092184e-05
+   },
+   "collapse203": {
+    "accuracy": 0.999791666666667,
+    "root": 1.0,
+    "se": 3.0188481500092184e-05
+   },
+   "collapse204": {
+    "accuracy": 0.999791666666667,
+    "root": 1.0,
+    "se": 3.0188481500092184e-05
+   },
+   "collapse205": {
+    "accuracy": 0.999791666666667,
+    "root": 1.0,
+    "se": 3.0188481500092184e-05
+   },
+   "empirical": {
+    "accuracy": 0.999791666666667,
+    "root": 1.0,
+    "se": 3.018848150009374e-05
+   },
+   "fit": {
+    "accuracy": 0.999791666666667,
+    "root": 1.0,
+    "se": 3.0188481500089836e-05
+   },
+   "fit201": {
+    "accuracy": 0.999791666666667,
+    "root": 1.0,
+    "se": 3.0188481500092184e-05
+   },
+   "fit202": {
+    "accuracy": 0.999791666666667,
+    "root": 1.0,
+    "se": 3.0188481500092184e-05
+   },
+   "fit203": {
+    "accuracy": 0.999791666666667,
+    "root": 1.0,
+    "se": 3.0188481500092184e-05
+   },
+   "fit204": {
+    "accuracy": 0.999791666666667,
+    "root": 1.0,
+    "se": 3.0188481500092184e-05
+   },
+   "fit205": {
+    "accuracy": 0.999791666666667,
+    "root": 1.0,
+    "se": 3.0188481500092184e-05
+   },
+   "initial": {
+    "accuracy": 0.7065989583333331,
+    "root": 0.698437499999999,
+    "se": 0.003322031784119041
+   },
+   "initial201": {
+    "accuracy": 0.5965798611111105,
+    "root": 0.1875,
+    "se": 0.017188530271599143
+   },
+   "initial202": {
+    "accuracy": 0.9361631944444454,
+    "root": 1.0,
+    "se": 0.0028158847048288787
+   },
+   "initial203": {
+    "accuracy": 0.999791666666667,
+    "root": 1.0,
+    "se": 3.0188481500092184e-05
+   },
+   "initial204": {
+    "accuracy": 0.5004166666666663,
+    "root": 0.3671875,
+    "se": 6.162197982056289e-05
+   },
+   "initial205": {
+    "accuracy": 0.5000434027777778,
+    "root": 0.9375,
+    "se": 2.2732894578231972e-05
+   },
+   "zero_bias": {
+    "accuracy": 0.999791666666667,
+    "root": 1.0,
+    "se": 3.0188481500089836e-05
+   },
+   "zero_bias201": {
+    "accuracy": 0.999791666666667,
+    "root": 1.0,
+    "se": 3.0188481500092184e-05
+   },
+   "zero_bias202": {
+    "accuracy": 0.999791666666667,
+    "root": 1.0,
+    "se": 3.0188481500092184e-05
+   },
+   "zero_bias203": {
+    "accuracy": 0.999791666666667,
+    "root": 1.0,
+    "se": 3.0188481500092184e-05
+   },
+   "zero_bias204": {
+    "accuracy": 0.999791666666667,
+    "root": 1.0,
+    "se": 3.0188481500092184e-05
+   },
+   "zero_bias205": {
+    "accuracy": 0.999791666666667,
+    "root": 1.0,
+    "se": 3.0188481500092184e-05
+   }
+  },
+  "seed": 206008
+ },
+ {
+  "bounds": {
+   "adaptive": 1.0,
+   "fixed": 0.5333333333333333,
+   "random_pair": 0.5041666666666667,
+   "uniform_first_oracle_second": 0.5625
+  },
+  "depth": 32,
+  "family": "route",
+  "labels_per_layout": 3456000,
+  "layouts": 128,
+  "n": 16,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "collapse205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "empirical": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.7524878472222213,
+    "root": 0.903124999999999,
+    "se": 0.004350017415787465
+   },
+   "initial201": {
+    "accuracy": 0.7624392361111111,
+    "root": 0.515625,
+    "se": 0.021750087078937334
+   },
+   "initial202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial204": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial205": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 1.0,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 206032
+ },
+ {
+  "bounds": {
+   "adaptive": 0.625,
+   "fixed": 0.5625,
+   "random_pair": 0.5625,
+   "uniform_first_oracle_second": 0.5833333333333334
+  },
+  "depth": 0,
+  "family": "equal",
+  "labels_per_layout": 0,
+  "layouts": 1,
+  "n": 3,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.5833333333333334,
+    "root": 0.3333333333333333,
+    "se": 0.0
+   },
+   "collapse201": {
+    "accuracy": 0.5833333333333334,
+    "root": 0.3333333333333333,
+    "se": 0.0
+   },
+   "collapse202": {
+    "accuracy": 0.5833333333333334,
+    "root": 0.3333333333333333,
+    "se": 0.0
+   },
+   "collapse203": {
+    "accuracy": 0.5833333333333334,
+    "root": 0.3333333333333333,
+    "se": 0.0
+   },
+   "collapse204": {
+    "accuracy": 0.5833333333333334,
+    "root": 0.3333333333333333,
+    "se": 0.0
+   },
+   "collapse205": {
+    "accuracy": 0.5833333333333334,
+    "root": 0.3333333333333333,
+    "se": 0.0
+   },
+   "empirical": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.5625,
+    "root": 0.4,
+    "se": 0.0
+   },
+   "initial201": {
+    "accuracy": 0.5625,
+    "root": 0.0,
+    "se": 0.0
+   },
+   "initial202": {
+    "accuracy": 0.5625,
+    "root": 0.0,
+    "se": 0.0
+   },
+   "initial203": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial204": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial205": {
+    "accuracy": 0.5625,
+    "root": 0.0,
+    "se": 0.0
+   },
+   "zero_bias": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 1076000
+ },
+ {
+  "bounds": {
+   "adaptive": 0.625,
+   "fixed": 0.5625,
+   "random_pair": 0.5625,
+   "uniform_first_oracle_second": 0.5833333333333334
+  },
+  "depth": 8,
+  "family": "equal",
+  "labels_per_layout": 384,
+  "layouts": 128,
+  "n": 3,
+  "paired_fit_minus_empirical": {
+   "mean": -0.0017578125000000016,
+   "se": 0.0011421498662165031
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.5666992187499998,
+    "root": 0.33125000000000004,
+    "se": 0.0017242348493793304
+   },
+   "collapse201": {
+    "accuracy": 0.5670166015625,
+    "root": 0.3125,
+    "se": 0.002007369452085937
+   },
+   "collapse202": {
+    "accuracy": 0.5662841796875,
+    "root": 0.3203125,
+    "se": 0.0020340790389853985
+   },
+   "collapse203": {
+    "accuracy": 0.56591796875,
+    "root": 0.328125,
+    "se": 0.0020575076580143232
+   },
+   "collapse204": {
+    "accuracy": 0.5673828125,
+    "root": 0.3828125,
+    "se": 0.0021279275578090567
+   },
+   "collapse205": {
+    "accuracy": 0.56689453125,
+    "root": 0.3125,
+    "se": 0.002086500828698997
+   },
+   "empirical": {
+    "accuracy": 0.5753173828125,
+    "root": 0.4453125,
+    "se": 0.002222406265713365
+   },
+   "fit": {
+    "accuracy": 0.5735595703125002,
+    "root": 0.45625000000000004,
+    "se": 0.002080291244127646
+   },
+   "fit201": {
+    "accuracy": 0.575439453125,
+    "root": 0.4609375,
+    "se": 0.002158475892527973
+   },
+   "fit202": {
+    "accuracy": 0.573486328125,
+    "root": 0.4453125,
+    "se": 0.002215135055918338
+   },
+   "fit203": {
+    "accuracy": 0.57275390625,
+    "root": 0.453125,
+    "se": 0.002215664675783866
+   },
+   "fit204": {
+    "accuracy": 0.57275390625,
+    "root": 0.4609375,
+    "se": 0.002269243452400922
+   },
+   "fit205": {
+    "accuracy": 0.5733642578125,
+    "root": 0.4609375,
+    "se": 0.0022367204129845933
+   },
+   "initial": {
+    "accuracy": 0.5563720703124998,
+    "root": 0.3,
+    "se": 0.0012765929449204314
+   },
+   "initial201": {
+    "accuracy": 0.5625,
+    "root": 0.296875,
+    "se": 0.001960799391056745
+   },
+   "initial202": {
+    "accuracy": 0.5577392578125,
+    "root": 0.2890625,
+    "se": 0.0017974248278009395
+   },
+   "initial203": {
+    "accuracy": 0.5626220703125,
+    "root": 0.3125,
+    "se": 0.0020760997587579723
+   },
+   "initial204": {
+    "accuracy": 0.548828125,
+    "root": 0.328125,
+    "se": 0.0021155403482756093
+   },
+   "initial205": {
+    "accuracy": 0.5501708984375,
+    "root": 0.2734375,
+    "se": 0.0020111068122652133
+   },
+   "zero_bias": {
+    "accuracy": 0.5727539062499999,
+    "root": 0.4546875,
+    "se": 0.0021468116107570758
+   },
+   "zero_bias201": {
+    "accuracy": 0.5743408203125,
+    "root": 0.4453125,
+    "se": 0.0022446797382132
+   },
+   "zero_bias202": {
+    "accuracy": 0.573974609375,
+    "root": 0.453125,
+    "se": 0.0022496139382055746
+   },
+   "zero_bias203": {
+    "accuracy": 0.57275390625,
+    "root": 0.46875,
+    "se": 0.0022955639376062847
+   },
+   "zero_bias204": {
+    "accuracy": 0.572509765625,
+    "root": 0.4609375,
+    "se": 0.0023170330124945805
+   },
+   "zero_bias205": {
+    "accuracy": 0.5701904296875,
+    "root": 0.4453125,
+    "se": 0.0022126706582799973
+   }
+  },
+  "seed": 1076008
+ },
+ {
+  "bounds": {
+   "adaptive": 0.625,
+   "fixed": 0.5625,
+   "random_pair": 0.5625,
+   "uniform_first_oracle_second": 0.5833333333333334
+  },
+  "depth": 128,
+  "family": "equal",
+  "labels_per_layout": 6144,
+  "layouts": 128,
+  "n": 3,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.58310546875,
+    "root": 0.3296875000000001,
+    "se": 0.0020685729336984257
+   },
+   "collapse201": {
+    "accuracy": 0.58544921875,
+    "root": 0.3671875,
+    "se": 0.0026733734191293716
+   },
+   "collapse202": {
+    "accuracy": 0.578125,
+    "root": 0.25,
+    "se": 0.0024014789980244997
+   },
+   "collapse203": {
+    "accuracy": 0.583984375,
+    "root": 0.34375,
+    "se": 0.0026341115855918877
+   },
+   "collapse204": {
+    "accuracy": 0.5859375,
+    "root": 0.375,
+    "se": 0.0026849351430604323
+   },
+   "collapse205": {
+    "accuracy": 0.58203125,
+    "root": 0.3125,
+    "se": 0.0025706296885336997
+   },
+   "empirical": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.5685546875000003,
+    "root": 0.3687500000000001,
+    "se": 0.0008876204998703595
+   },
+   "initial201": {
+    "accuracy": 0.588134765625,
+    "root": 0.4140625,
+    "se": 0.002716821684616875
+   },
+   "initial202": {
+    "accuracy": 0.5712890625,
+    "root": 0.2109375,
+    "se": 0.0018321116843376564
+   },
+   "initial203": {
+    "accuracy": 0.598388671875,
+    "root": 0.578125,
+    "se": 0.002731294044067056
+   },
+   "initial204": {
+    "accuracy": 0.53857421875,
+    "root": 0.3828125,
+    "se": 0.0026957509869202463
+   },
+   "initial205": {
+    "accuracy": 0.54638671875,
+    "root": 0.2578125,
+    "se": 0.002425978567852631
+   },
+   "zero_bias": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 1076128
+ },
+ {
+  "bounds": {
+   "adaptive": 0.625,
+   "fixed": 0.5625,
+   "random_pair": 0.5625,
+   "uniform_first_oracle_second": 0.5833333333333334
+  },
+  "depth": 2048,
+  "family": "equal",
+  "labels_per_layout": 98304,
+  "layouts": 128,
+  "n": 3,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.5835937499999999,
+    "root": 0.33749999999999997,
+    "se": 0.0021513016654590993
+   },
+   "collapse201": {
+    "accuracy": 0.58349609375,
+    "root": 0.3359375,
+    "se": 0.0026194606444541555
+   },
+   "collapse202": {
+    "accuracy": 0.5869140625,
+    "root": 0.390625,
+    "se": 0.0027058298951022556
+   },
+   "collapse203": {
+    "accuracy": 0.5830078125,
+    "root": 0.328125,
+    "se": 0.0026040064644785375
+   },
+   "collapse204": {
+    "accuracy": 0.58154296875,
+    "root": 0.3046875,
+    "se": 0.002552674817694938
+   },
+   "collapse205": {
+    "accuracy": 0.5830078125,
+    "root": 0.328125,
+    "se": 0.0026040064644785375
+   },
+   "empirical": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.5753906250000007,
+    "root": 0.36562500000000014,
+    "se": 0.0008426590990195457
+   },
+   "initial201": {
+    "accuracy": 0.57861328125,
+    "root": 0.2578125,
+    "se": 0.002425978567852631
+   },
+   "initial202": {
+    "accuracy": 0.5791015625,
+    "root": 0.265625,
+    "se": 0.0024494668852864518
+   },
+   "initial203": {
+    "accuracy": 0.619140625,
+    "root": 0.90625,
+    "se": 0.0016165450231542709
+   },
+   "initial204": {
+    "accuracy": 0.53955078125,
+    "root": 0.3671875,
+    "se": 0.0026733734191293716
+   },
+   "initial205": {
+    "accuracy": 0.560546875,
+    "root": 0.03125,
+    "se": 0.0009649593652836486
+   },
+   "zero_bias": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 0.625,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 1078048
+ },
+ {
+  "bounds": {
+   "adaptive": 0.5416666666666666,
+   "fixed": 0.5138888888888888,
+   "random_pair": 0.5138888888888888,
+   "uniform_first_oracle_second": 0.5208333333333334
+  },
+  "depth": 0,
+  "family": "equal",
+  "labels_per_layout": 0,
+  "layouts": 1,
+  "n": 4,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.5208333333333334,
+    "root": 0.25,
+    "se": 0.0
+   },
+   "collapse201": {
+    "accuracy": 0.5208333333333334,
+    "root": 0.25,
+    "se": 0.0
+   },
+   "collapse202": {
+    "accuracy": 0.5208333333333334,
+    "root": 0.25,
+    "se": 0.0
+   },
+   "collapse203": {
+    "accuracy": 0.5208333333333334,
+    "root": 0.25,
+    "se": 0.0
+   },
+   "collapse204": {
+    "accuracy": 0.5208333333333334,
+    "root": 0.25,
+    "se": 0.0
+   },
+   "collapse205": {
+    "accuracy": 0.5208333333333334,
+    "root": 0.25,
+    "se": 0.0
+   },
+   "empirical": {
+    "accuracy": 0.5416666666666666,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 0.5416666666666666,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 0.5416666666666666,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 0.5416666666666666,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 0.5416666666666666,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 0.5416666666666666,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 0.5416666666666666,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.5166666666666666,
+    "root": 0.4,
+    "se": 0.0
+   },
+   "initial201": {
+    "accuracy": 0.5138888888888888,
+    "root": 0.0,
+    "se": 0.0
+   },
+   "initial202": {
+    "accuracy": 0.5138888888888888,
+    "root": 0.0,
+    "se": 0.0
+   },
+   "initial203": {
+    "accuracy": 0.5416666666666666,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial204": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial205": {
+    "accuracy": 0.5138888888888888,
+    "root": 0.0,
+    "se": 0.0
+   },
+   "zero_bias": {
+    "accuracy": 0.5416666666666666,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 0.5416666666666666,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 0.5416666666666666,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 0.5416666666666666,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 0.5416666666666666,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 0.5416666666666666,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 1086000
+ },
+ {
+  "bounds": {
+   "adaptive": 0.5416666666666666,
+   "fixed": 0.5138888888888888,
+   "random_pair": 0.5138888888888888,
+   "uniform_first_oracle_second": 0.5208333333333334
+  },
+  "depth": 8,
+  "family": "equal",
+  "labels_per_layout": 1728,
+  "layouts": 128,
+  "n": 4,
+  "paired_fit_minus_empirical": {
+   "mean": 1.627604166667268e-05,
+   "se": 0.00028494594617843426
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.5086371527777775,
+    "root": 0.2546874999999999,
+    "se": 0.000468967026935957
+   },
+   "collapse201": {
+    "accuracy": 0.5086263020833324,
+    "root": 0.25,
+    "se": 0.0005487151726823623
+   },
+   "collapse202": {
+    "accuracy": 0.508517795138888,
+    "root": 0.25,
+    "se": 0.0005236443295018473
+   },
+   "collapse203": {
+    "accuracy": 0.5081108940972213,
+    "root": 0.2109375,
+    "se": 0.000492128626387192
+   },
+   "collapse204": {
+    "accuracy": 0.5087619357638881,
+    "root": 0.28125,
+    "se": 0.00052237584026165
+   },
+   "collapse205": {
+    "accuracy": 0.5091688368055547,
+    "root": 0.28125,
+    "se": 0.000542940403607632
+   },
+   "empirical": {
+    "accuracy": 0.5086534288194436,
+    "root": 0.2578125,
+    "se": 0.0005294708789923707
+   },
+   "fit": {
+    "accuracy": 0.5086697048611107,
+    "root": 0.28124999999999994,
+    "se": 0.0004647881725376995
+   },
+   "fit201": {
+    "accuracy": 0.5089246961805547,
+    "root": 0.3046875,
+    "se": 0.0004942433476933753
+   },
+   "fit202": {
+    "accuracy": 0.5089518229166657,
+    "root": 0.2421875,
+    "se": 0.0005147161441241779
+   },
+   "fit203": {
+    "accuracy": 0.5086263020833325,
+    "root": 0.296875,
+    "se": 0.000562068875145777
+   },
+   "fit204": {
+    "accuracy": 0.5084635416666659,
+    "root": 0.2734375,
+    "se": 0.0005388483410514223
+   },
+   "fit205": {
+    "accuracy": 0.5083821614583324,
+    "root": 0.2890625,
+    "se": 0.0005174723638519322
+   },
+   "initial": {
+    "accuracy": 0.506884765625,
+    "root": 0.25468749999999984,
+    "se": 0.00033354118177014025
+   },
+   "initial201": {
+    "accuracy": 0.5083821614583327,
+    "root": 0.265625,
+    "se": 0.0005521416000810104
+   },
+   "initial202": {
+    "accuracy": 0.506537543402777,
+    "root": 0.25,
+    "se": 0.0005233067354265462
+   },
+   "initial203": {
+    "accuracy": 0.5077039930555548,
+    "root": 0.28125,
+    "se": 0.0005223370169601486
+   },
+   "initial204": {
+    "accuracy": 0.5056966145833327,
+    "root": 0.234375,
+    "se": 0.0005346816193438248
+   },
+   "initial205": {
+    "accuracy": 0.5061035156249992,
+    "root": 0.2421875,
+    "se": 0.0005091191149062585
+   },
+   "zero_bias": {
+    "accuracy": 0.5086697048611107,
+    "root": 0.2781249999999999,
+    "se": 0.00046299755982860663
+   },
+   "zero_bias201": {
+    "accuracy": 0.5089789496527769,
+    "root": 0.3046875,
+    "se": 0.0005058766486109667
+   },
+   "zero_bias202": {
+    "accuracy": 0.5091688368055547,
+    "root": 0.2734375,
+    "se": 0.0005537605489832783
+   },
+   "zero_bias203": {
+    "accuracy": 0.5084906684027769,
+    "root": 0.265625,
+    "se": 0.000552519254782944
+   },
+   "zero_bias204": {
+    "accuracy": 0.5082736545138881,
+    "root": 0.265625,
+    "se": 0.000542102017064247
+   },
+   "zero_bias205": {
+    "accuracy": 0.5084364149305547,
+    "root": 0.28125,
+    "se": 0.0005359966583841611
+   }
+  },
+  "seed": 1086008
+ },
+ {
+  "bounds": {
+   "adaptive": 0.5416666666666666,
+   "fixed": 0.5138888888888888,
+   "random_pair": 0.5138888888888888,
+   "uniform_first_oracle_second": 0.5208333333333334
+  },
+  "depth": 128,
+  "family": "equal",
+  "labels_per_layout": 27648,
+  "layouts": 128,
+  "n": 4,
+  "paired_fit_minus_empirical": {
+   "mean": -0.007226562500000016,
+   "se": 0.0008033576964368564
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.5197916666666659,
+    "root": 0.24218750000000003,
+    "se": 0.0007463322370002564
+   },
+   "collapse201": {
+    "accuracy": 0.5199652777777767,
+    "root": 0.25,
+    "se": 0.0009589843272441295
+   },
+   "collapse202": {
+    "accuracy": 0.5189887152777765,
+    "root": 0.2109375,
+    "se": 0.0008965825180543207
+   },
+   "collapse203": {
+    "accuracy": 0.5208875868055544,
+    "root": 0.2734375,
+    "se": 0.0010291057827869032
+   },
+   "collapse204": {
+    "accuracy": 0.5198025173611098,
+    "root": 0.234375,
+    "se": 0.000965427608597023
+   },
+   "collapse205": {
+    "accuracy": 0.5193142361111098,
+    "root": 0.2421875,
+    "se": 0.0008814094099907603
+   },
+   "empirical": {
+    "accuracy": 0.5363226996527772,
+    "root": 0.9140625,
+    "se": 0.0007316620271702163
+   },
+   "fit": {
+    "accuracy": 0.5290961371527775,
+    "root": 0.6328125,
+    "se": 0.0008768907274866317
+   },
+   "fit201": {
+    "accuracy": 0.5308430989583325,
+    "root": 0.6953125,
+    "se": 0.0010537720973048008
+   },
+   "fit202": {
+    "accuracy": 0.5284016927083324,
+    "root": 0.609375,
+    "se": 0.0010855365858979324
+   },
+   "fit203": {
+    "accuracy": 0.5307345920138878,
+    "root": 0.6640625,
+    "se": 0.0011029260171771156
+   },
+   "fit204": {
+    "accuracy": 0.5300292968749991,
+    "root": 0.65625,
+    "se": 0.0010931321209425044
+   },
+   "fit205": {
+    "accuracy": 0.5254720052083325,
+    "root": 0.5390625,
+    "se": 0.0010148039789510898
+   },
+   "initial": {
+    "accuracy": 0.5146375868055549,
+    "root": 0.22187499999999988,
+    "se": 0.00021327145087511005
+   },
+   "initial201": {
+    "accuracy": 0.5174153645833323,
+    "root": 0.21875,
+    "se": 0.00067149269948188
+   },
+   "initial202": {
+    "accuracy": 0.5154622395833321,
+    "root": 0.2265625,
+    "se": 0.0004303543955446665
+   },
+   "initial203": {
+    "accuracy": 0.5173068576388876,
+    "root": 0.234375,
+    "se": 0.0006581054245685081
+   },
+   "initial204": {
+    "accuracy": 0.5110948350694432,
+    "root": 0.2265625,
+    "se": 0.0004702125048801977
+   },
+   "initial205": {
+    "accuracy": 0.5119086371527767,
+    "root": 0.203125,
+    "se": 0.0003845275917881911
+   },
+   "zero_bias": {
+    "accuracy": 0.530094401041666,
+    "root": 0.6687500000000003,
+    "se": 0.0009464127738949528
+   },
+   "zero_bias201": {
+    "accuracy": 0.5315483940972214,
+    "root": 0.7109375,
+    "se": 0.0010596719731410433
+   },
+   "zero_bias202": {
+    "accuracy": 0.5311686197916659,
+    "root": 0.71875,
+    "se": 0.001043050452602614
+   },
+   "zero_bias203": {
+    "accuracy": 0.5299207899305546,
+    "root": 0.6640625,
+    "se": 0.001081215194943905
+   },
+   "zero_bias204": {
+    "accuracy": 0.5301378038194436,
+    "root": 0.6640625,
+    "se": 0.0010886067082179185
+   },
+   "zero_bias205": {
+    "accuracy": 0.5276963975694435,
+    "root": 0.5859375,
+    "se": 0.0010991370215075705
+   }
+  },
+  "seed": 1086128
+ },
+ {
+  "bounds": {
+   "adaptive": 0.5416666666666666,
+   "fixed": 0.5138888888888888,
+   "random_pair": 0.5138888888888888,
+   "uniform_first_oracle_second": 0.5208333333333334
+  },
+  "depth": 2048,
+  "family": "equal",
+  "labels_per_layout": 442368,
+  "layouts": 128,
+  "n": 4,
+  "paired_fit_minus_empirical": {
+   "mean": -0.0003038194444444451,
+   "se": 0.00014197941850641009
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.5208767361111104,
+    "root": 0.2515624999999999,
+    "se": 0.0007751792636200428
+   },
+   "collapse201": {
+    "accuracy": 0.5203993055555542,
+    "root": 0.234375,
+    "se": 0.0010441414445235015
+   },
+   "collapse202": {
+    "accuracy": 0.5212673611111098,
+    "root": 0.265625,
+    "se": 0.0010886519490162026
+   },
+   "collapse203": {
+    "accuracy": 0.5214843749999987,
+    "root": 0.2734375,
+    "se": 0.0010986545674681308
+   },
+   "collapse204": {
+    "accuracy": 0.5210503472222209,
+    "root": 0.2578125,
+    "se": 0.0010782126968233935
+   },
+   "collapse205": {
+    "accuracy": 0.5201822916666653,
+    "root": 0.2265625,
+    "se": 0.0010318160173843312
+   },
+   "empirical": {
+    "accuracy": 0.5416666666666662,
+    "root": 1.0,
+    "se": 3.940654511219116e-17
+   },
+   "fit": {
+    "accuracy": 0.5413628472222217,
+    "root": 0.9890625,
+    "se": 0.00014197941850641006
+   },
+   "fit201": {
+    "accuracy": 0.5416666666666662,
+    "root": 1.0,
+    "se": 3.940654511219116e-17
+   },
+   "fit202": {
+    "accuracy": 0.5412326388888884,
+    "root": 0.984375,
+    "se": 0.00030569331356372143
+   },
+   "fit203": {
+    "accuracy": 0.5416666666666662,
+    "root": 1.0,
+    "se": 3.940654511219116e-17
+   },
+   "fit204": {
+    "accuracy": 0.5416666666666662,
+    "root": 1.0,
+    "se": 3.940654511219116e-17
+   },
+   "fit205": {
+    "accuracy": 0.5405815972222217,
+    "root": 0.9609375,
+    "se": 0.000477554813624041
+   },
+   "initial": {
+    "accuracy": 0.5163085937499997,
+    "root": 0.24999999999999978,
+    "se": 0.00031917497418491983
+   },
+   "initial201": {
+    "accuracy": 0.5190972222222208,
+    "root": 0.1875,
+    "se": 0.0009620728515919127
+   },
+   "initial202": {
+    "accuracy": 0.5202365451388876,
+    "root": 0.2578125,
+    "se": 0.0009804824321736115
+   },
+   "initial203": {
+    "accuracy": 0.5217013888888876,
+    "root": 0.28125,
+    "se": 0.0011082323750714951
+   },
+   "initial204": {
+    "accuracy": 0.5087890624999991,
+    "root": 0.3671875,
+    "se": 0.0005940829820287475
+   },
+   "initial205": {
+    "accuracy": 0.5117187499999988,
+    "root": 0.15625,
+    "se": 0.00044748919051007015
+   },
+   "zero_bias": {
+    "accuracy": 0.5416666666666662,
+    "root": 1.0,
+    "se": 3.940654511219116e-17
+   },
+   "zero_bias201": {
+    "accuracy": 0.5416666666666662,
+    "root": 1.0,
+    "se": 3.940654511219116e-17
+   },
+   "zero_bias202": {
+    "accuracy": 0.5416666666666662,
+    "root": 1.0,
+    "se": 3.940654511219116e-17
+   },
+   "zero_bias203": {
+    "accuracy": 0.5416666666666662,
+    "root": 1.0,
+    "se": 3.940654511219116e-17
+   },
+   "zero_bias204": {
+    "accuracy": 0.5416666666666662,
+    "root": 1.0,
+    "se": 3.940654511219116e-17
+   },
+   "zero_bias205": {
+    "accuracy": 0.5416666666666662,
+    "root": 1.0,
+    "se": 3.940654511219116e-17
+   }
+  },
+  "seed": 1088048
+ },
+ {
+  "bounds": {
+   "adaptive": 0.5178571428571429,
+   "fixed": 0.5044642857142857,
+   "random_pair": 0.5044642857142857,
+   "uniform_first_oracle_second": 0.5071428571428571
+  },
+  "depth": 0,
+  "family": "equal",
+  "labels_per_layout": 0,
+  "layouts": 1,
+  "n": 5,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.5071428571428571,
+    "root": 0.2,
+    "se": 0.0
+   },
+   "collapse201": {
+    "accuracy": 0.5071428571428571,
+    "root": 0.2,
+    "se": 0.0
+   },
+   "collapse202": {
+    "accuracy": 0.5071428571428571,
+    "root": 0.2,
+    "se": 0.0
+   },
+   "collapse203": {
+    "accuracy": 0.5071428571428571,
+    "root": 0.2,
+    "se": 0.0
+   },
+   "collapse204": {
+    "accuracy": 0.5071428571428571,
+    "root": 0.2,
+    "se": 0.0
+   },
+   "collapse205": {
+    "accuracy": 0.5071428571428571,
+    "root": 0.2,
+    "se": 0.0
+   },
+   "empirical": {
+    "accuracy": 0.5178571428571429,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 0.5178571428571429,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 0.5178571428571429,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 0.5178571428571429,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 0.5178571428571429,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 0.5178571428571429,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 0.5178571428571429,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.50625,
+    "root": 0.4,
+    "se": 0.0
+   },
+   "initial201": {
+    "accuracy": 0.5044642857142857,
+    "root": 0.0,
+    "se": 0.0
+   },
+   "initial202": {
+    "accuracy": 0.5044642857142857,
+    "root": 0.0,
+    "se": 0.0
+   },
+   "initial203": {
+    "accuracy": 0.5178571428571429,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial204": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial205": {
+    "accuracy": 0.5044642857142857,
+    "root": 0.0,
+    "se": 0.0
+   },
+   "zero_bias": {
+    "accuracy": 0.5178571428571429,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 0.5178571428571429,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 0.5178571428571429,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 0.5178571428571429,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 0.5178571428571429,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 0.5178571428571429,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 1096000
+ },
+ {
+  "bounds": {
+   "adaptive": 0.509090909090909,
+   "fixed": 0.5018181818181818,
+   "random_pair": 0.5018181818181818,
+   "uniform_first_oracle_second": 0.503030303030303
+  },
+  "depth": 0,
+  "family": "equal",
+  "labels_per_layout": 0,
+  "layouts": 1,
+  "n": 6,
+  "paired_fit_minus_empirical": {
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.503030303030303,
+    "root": 0.16666666666666666,
+    "se": 0.0
+   },
+   "collapse201": {
+    "accuracy": 0.503030303030303,
+    "root": 0.16666666666666666,
+    "se": 0.0
+   },
+   "collapse202": {
+    "accuracy": 0.503030303030303,
+    "root": 0.16666666666666666,
+    "se": 0.0
+   },
+   "collapse203": {
+    "accuracy": 0.503030303030303,
+    "root": 0.16666666666666666,
+    "se": 0.0
+   },
+   "collapse204": {
+    "accuracy": 0.503030303030303,
+    "root": 0.16666666666666666,
+    "se": 0.0
+   },
+   "collapse205": {
+    "accuracy": 0.503030303030303,
+    "root": 0.16666666666666666,
+    "se": 0.0
+   },
+   "empirical": {
+    "accuracy": 0.509090909090909,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 0.509090909090909,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 0.509090909090909,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 0.509090909090909,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 0.509090909090909,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 0.509090909090909,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 0.509090909090909,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.5032727272727273,
+    "root": 0.2,
+    "se": 0.0
+   },
+   "initial201": {
+    "accuracy": 0.5018181818181818,
+    "root": 0.0,
+    "se": 0.0
+   },
+   "initial202": {
+    "accuracy": 0.5018181818181818,
+    "root": 0.0,
+    "se": 0.0
+   },
+   "initial203": {
+    "accuracy": 0.509090909090909,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial204": {
+    "accuracy": 0.5018181818181818,
+    "root": 0.0,
+    "se": 0.0
+   },
+   "initial205": {
+    "accuracy": 0.5018181818181818,
+    "root": 0.0,
+    "se": 0.0
+   },
+   "zero_bias": {
+    "accuracy": 0.509090909090909,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 0.509090909090909,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 0.509090909090909,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 0.509090909090909,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 0.509090909090909,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 0.509090909090909,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 1106000
+ },
+ {
+  "bounds": {
+   "adaptive": 0.509090909090909,
+   "fixed": 0.5018181818181818,
+   "random_pair": 0.5018181818181818,
+   "uniform_first_oracle_second": 0.503030303030303
+  },
+  "depth": 8,
+  "family": "equal",
+  "labels_per_layout": 12000,
+  "layouts": 128,
+  "n": 6,
+  "paired_fit_minus_empirical": {
+   "mean": -2.130681818163487e-06,
+   "se": 5.99568390907795e-05
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.5005042613636362,
+    "root": 0.1828125,
+    "se": 6.727247467226773e-05
+   },
+   "collapse201": {
+    "accuracy": 0.5005646306818179,
+    "root": 0.1875,
+    "se": 7.541594940084979e-05
+   },
+   "collapse202": {
+    "accuracy": 0.5004829545454542,
+    "root": 0.1796875,
+    "se": 8.047158733485699e-05
+   },
+   "collapse203": {
+    "accuracy": 0.500582386363636,
+    "root": 0.203125,
+    "se": 8.128678380053593e-05
+   },
+   "collapse204": {
+    "accuracy": 0.5005078124999998,
+    "root": 0.1953125,
+    "se": 8.186071818258556e-05
+   },
+   "collapse205": {
+    "accuracy": 0.5003835227272725,
+    "root": 0.1484375,
+    "se": 7.752533490243142e-05
+   },
+   "empirical": {
+    "accuracy": 0.5005007102272724,
+    "root": 0.1640625,
+    "se": 8.032770656205915e-05
+   },
+   "fit": {
+    "accuracy": 0.5004985795454545,
+    "root": 0.16874999999999998,
+    "se": 6.98829217614197e-05
+   },
+   "fit201": {
+    "accuracy": 0.5005255681818179,
+    "root": 0.1796875,
+    "se": 8.026402040634484e-05
+   },
+   "fit202": {
+    "accuracy": 0.5004829545454542,
+    "root": 0.203125,
+    "se": 8.265320681300212e-05
+   },
+   "fit203": {
+    "accuracy": 0.5005255681818178,
+    "root": 0.1484375,
+    "se": 8.680645936349322e-05
+   },
+   "fit204": {
+    "accuracy": 0.5005575284090906,
+    "root": 0.1640625,
+    "se": 8.287815472099134e-05
+   },
+   "fit205": {
+    "accuracy": 0.5004012784090908,
+    "root": 0.1484375,
+    "se": 8.445894032856811e-05
+   },
+   "initial": {
+    "accuracy": 0.5003806818181818,
+    "root": 0.17656249999999987,
+    "se": 4.40775454070489e-05
+   },
+   "initial201": {
+    "accuracy": 0.5004829545454542,
+    "root": 0.125,
+    "se": 7.608773647717646e-05
+   },
+   "initial202": {
+    "accuracy": 0.5003409090909089,
+    "root": 0.203125,
+    "se": 6.764282302265907e-05
+   },
+   "initial203": {
+    "accuracy": 0.5004012784090907,
+    "root": 0.2578125,
+    "se": 7.247242605054422e-05
+   },
+   "initial204": {
+    "accuracy": 0.5003551136363634,
+    "root": 0.1484375,
+    "se": 7.391652957232413e-05
+   },
+   "initial205": {
+    "accuracy": 0.5003231534090907,
+    "root": 0.1484375,
+    "se": 7.04323789349046e-05
+   },
+   "zero_bias": {
+    "accuracy": 0.5005149147727272,
+    "root": 0.16562499999999997,
+    "se": 7.041410550953403e-05
+   },
+   "zero_bias201": {
+    "accuracy": 0.500486505681818,
+    "root": 0.15625,
+    "se": 8.069769473221788e-05
+   },
+   "zero_bias202": {
+    "accuracy": 0.5005042613636361,
+    "root": 0.1875,
+    "se": 8.618885706449115e-05
+   },
+   "zero_bias203": {
+    "accuracy": 0.500514914772727,
+    "root": 0.1484375,
+    "se": 8.4119665997873e-05
+   },
+   "zero_bias204": {
+    "accuracy": 0.5005433238636361,
+    "root": 0.171875,
+    "se": 8.2854189375382e-05
+   },
+   "zero_bias205": {
+    "accuracy": 0.5005255681818179,
+    "root": 0.1640625,
+    "se": 7.485627470205623e-05
+   }
+  },
+  "seed": 1106008
+ },
+ {
+  "bounds": {
+   "adaptive": 0.509090909090909,
+   "fixed": 0.5018181818181818,
+   "random_pair": 0.5018181818181818,
+   "uniform_first_oracle_second": 0.503030303030303
+  },
+  "depth": 128,
+  "family": "equal",
+  "labels_per_layout": 192000,
+  "layouts": 128,
+  "n": 6,
+  "paired_fit_minus_empirical": {
+   "mean": -0.00014275568181816621,
+   "se": 6.881774833099453e-05
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.5015660511363634,
+    "root": 0.11562499999999999,
+    "se": 4.144364184737311e-05
+   },
+   "collapse201": {
+    "accuracy": 0.5016086647727263,
+    "root": 0.1171875,
+    "se": 5.5894046795632985e-05
+   },
+   "collapse202": {
+    "accuracy": 0.5015021306818173,
+    "root": 0.109375,
+    "se": 7.672129475757042e-05
+   },
+   "collapse203": {
+    "accuracy": 0.5016157670454535,
+    "root": 0.09375,
+    "se": 5.307282355736421e-05
+   },
+   "collapse204": {
+    "accuracy": 0.5016335227272717,
+    "root": 0.1484375,
+    "se": 5.369870286120964e-05
+   },
+   "collapse205": {
+    "accuracy": 0.5014701704545446,
+    "root": 0.109375,
+    "se": 6.885043625155526e-05
+   },
+   "empirical": {
+    "accuracy": 0.5017507102272718,
+    "root": 0.2109375,
+    "se": 8.224312823127944e-05
+   },
+   "fit": {
+    "accuracy": 0.5016079545454544,
+    "root": 0.13906249999999998,
+    "se": 4.868142852308362e-05
+   },
+   "fit201": {
+    "accuracy": 0.5016441761363627,
+    "root": 0.140625,
+    "se": 6.709970555227363e-05
+   },
+   "fit202": {
+    "accuracy": 0.5015944602272719,
+    "root": 0.1328125,
+    "se": 8.451535363705593e-05
+   },
+   "fit203": {
+    "accuracy": 0.5016441761363627,
+    "root": 0.1328125,
+    "se": 6.498271653828424e-05
+   },
+   "fit204": {
+    "accuracy": 0.5016441761363626,
+    "root": 0.1640625,
+    "se": 5.706841233306648e-05
+   },
+   "fit205": {
+    "accuracy": 0.5015127840909082,
+    "root": 0.125,
+    "se": 6.96989872667838e-05
+   },
+   "initial": {
+    "accuracy": 0.5012386363636367,
+    "root": 0.17812499999999992,
+    "se": 3.431387359362883e-05
+   },
+   "initial201": {
+    "accuracy": 0.5014417613636356,
+    "root": 0.1640625,
+    "se": 7.445993252741035e-05
+   },
+   "initial202": {
+    "accuracy": 0.501271306818181,
+    "root": 0.1328125,
+    "se": 6.864244587071448e-05
+   },
+   "initial203": {
+    "accuracy": 0.5014062499999989,
+    "root": 0.1875,
+    "se": 5.736084359945327e-05
+   },
+   "initial204": {
+    "accuracy": 0.5009872159090902,
+    "root": 0.234375,
+    "se": 6.785095076784054e-05
+   },
+   "initial205": {
+    "accuracy": 0.501086647727272,
+    "root": 0.171875,
+    "se": 6.674137099936391e-05
+   },
+   "zero_bias": {
+    "accuracy": 0.5016249999999995,
+    "root": 0.171875,
+    "se": 4.9234393559869566e-05
+   },
+   "zero_bias201": {
+    "accuracy": 0.5016122159090899,
+    "root": 0.1796875,
+    "se": 5.7675038429772655e-05
+   },
+   "zero_bias202": {
+    "accuracy": 0.5016548295454535,
+    "root": 0.1640625,
+    "se": 5.917069127272822e-05
+   },
+   "zero_bias203": {
+    "accuracy": 0.5016583806818171,
+    "root": 0.171875,
+    "se": 5.443971360903134e-05
+   },
+   "zero_bias204": {
+    "accuracy": 0.501640624999999,
+    "root": 0.1796875,
+    "se": 5.4822312603151824e-05
+   },
+   "zero_bias205": {
+    "accuracy": 0.5015589488636353,
+    "root": 0.1640625,
+    "se": 5.829409007465779e-05
+   }
+  },
+  "seed": 1106128
+ },
+ {
+  "bounds": {
+   "adaptive": 0.509090909090909,
+   "fixed": 0.5018181818181818,
+   "random_pair": 0.5018181818181818,
+   "uniform_first_oracle_second": 0.503030303030303
+  },
+  "depth": 2048,
+  "family": "equal",
+  "labels_per_layout": 3072000,
+  "layouts": 128,
+  "n": 6,
+  "paired_fit_minus_empirical": {
+   "mean": -0.005747159090909039,
+   "se": 0.0001450949941472012
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.5024971590909084,
+    "root": 0.15312499999999996,
+    "se": 0.00011202298446791486
+   },
+   "collapse201": {
+    "accuracy": 0.5026633522727264,
+    "root": 0.15625,
+    "se": 0.000176155439701181
+   },
+   "collapse202": {
+    "accuracy": 0.50215909090909,
+    "root": 0.1484375,
+    "se": 8.315146854322751e-05
+   },
+   "collapse203": {
+    "accuracy": 0.5028977272727262,
+    "root": 0.15625,
+    "se": 0.00022360816191171006
+   },
+   "collapse204": {
+    "accuracy": 0.5028977272727262,
+    "root": 0.15625,
+    "se": 0.00022338068661181872
+   },
+   "collapse205": {
+    "accuracy": 0.5018678977272716,
+    "root": 0.1484375,
+    "se": 5.072820260073948e-05
+   },
+   "empirical": {
+    "accuracy": 0.5087286931818177,
+    "root": 1.0,
+    "se": 4.871519435138432e-05
+   },
+   "fit": {
+    "accuracy": 0.5029815340909085,
+    "root": 0.22500000000000003,
+    "se": 0.00013669638243877271
+   },
+   "fit201": {
+    "accuracy": 0.5030823863636356,
+    "root": 0.2265625,
+    "se": 0.00020964046713263333
+   },
+   "fit202": {
+    "accuracy": 0.5021732954545445,
+    "root": 0.15625,
+    "se": 8.390278088770965e-05
+   },
+   "fit203": {
+    "accuracy": 0.5039133522727263,
+    "root": 0.3046875,
+    "se": 0.00028244127238342677
+   },
+   "fit204": {
+    "accuracy": 0.5038707386363627,
+    "root": 0.296875,
+    "se": 0.0002816639522424995
+   },
+   "fit205": {
+    "accuracy": 0.5018678977272716,
+    "root": 0.140625,
+    "se": 5.072820260073948e-05
+   },
+   "initial": {
+    "accuracy": 0.5021377840909083,
+    "root": 0.18593749999999992,
+    "se": 6.306065941937943e-05
+   },
+   "initial201": {
+    "accuracy": 0.5030184659090899,
+    "root": 0.1953125,
+    "se": 0.0002197515324359833
+   },
+   "initial202": {
+    "accuracy": 0.5020525568181808,
+    "root": 0.15625,
+    "se": 6.554034853948803e-05
+   },
+   "initial203": {
+    "accuracy": 0.5025426136363628,
+    "root": 0.1953125,
+    "se": 0.00014201749008912594
+   },
+   "initial204": {
+    "accuracy": 0.5014701704545446,
+    "root": 0.1953125,
+    "se": 6.306972850967075e-05
+   },
+   "initial205": {
+    "accuracy": 0.5016051136363626,
+    "root": 0.1875,
+    "se": 5.09040645447283e-05
+   },
+   "zero_bias": {
+    "accuracy": 0.5037642045454538,
+    "root": 0.28750000000000003,
+    "se": 0.0002475917008919891
+   },
+   "zero_bias201": {
+    "accuracy": 0.5039630681818171,
+    "root": 0.3125,
+    "se": 0.0002835507346628429
+   },
+   "zero_bias202": {
+    "accuracy": 0.5038068181818172,
+    "root": 0.296875,
+    "se": 0.0002731426537290208
+   },
+   "zero_bias203": {
+    "accuracy": 0.5037073863636353,
+    "root": 0.28125,
+    "se": 0.0002693678381699493
+   },
+   "zero_bias204": {
+    "accuracy": 0.5037997159090899,
+    "root": 0.2890625,
+    "se": 0.00027714919038607374
+   },
+   "zero_bias205": {
+    "accuracy": 0.5035440340909081,
+    "root": 0.2578125,
+    "se": 0.00026155999357218326
+   }
+  },
+  "seed": 1108048
+ },
+ {
+  "bounds": {
+   "adaptive": 0.5032467532467533,
+   "fixed": 0.5004638218923934,
+   "random_pair": 0.5004638218923934,
+   "uniform_first_oracle_second": 0.5008116883116883
+  },
+  "depth": 0,
+  "family": "equal",
+  "labels_per_layout": 0,
+  "layouts": 1,
+  "n": 8,
+  "paired_fit_minus_empirical": {
+   "mean": -0.001113172541743923,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.5006725417439704,
+    "root": 0.125,
+    "se": 0.0
+   },
+   "collapse201": {
+    "accuracy": 0.5008116883116883,
+    "root": 0.125,
+    "se": 0.0
+   },
+   "collapse202": {
+    "accuracy": 0.5004638218923934,
+    "root": 0.125,
+    "se": 0.0
+   },
+   "collapse203": {
+    "accuracy": 0.5008116883116883,
+    "root": 0.125,
+    "se": 0.0
+   },
+   "collapse204": {
+    "accuracy": 0.5008116883116883,
+    "root": 0.125,
+    "se": 0.0
+   },
+   "collapse205": {
+    "accuracy": 0.5004638218923934,
+    "root": 0.125,
+    "se": 0.0
+   },
+   "empirical": {
+    "accuracy": 0.5032467532467533,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 0.5021335807050094,
+    "root": 0.65,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 0.5032467532467533,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 0.5004638218923934,
+    "root": 0.125,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 0.5032467532467533,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 0.5032467532467533,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 0.5004638218923934,
+    "root": 0.125,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.500834879406308,
+    "root": 0.6,
+    "se": 0.0
+   },
+   "initial201": {
+    "accuracy": 0.5004638218923934,
+    "root": 0.0,
+    "se": 0.0
+   },
+   "initial202": {
+    "accuracy": 0.5004638218923934,
+    "root": 0.0,
+    "se": 0.0
+   },
+   "initial203": {
+    "accuracy": 0.5032467532467533,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial204": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial205": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias": {
+    "accuracy": 0.5032467532467533,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 0.5032467532467533,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 0.5032467532467533,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 0.5032467532467533,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 0.5032467532467533,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 0.5032467532467533,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 1126000
+ },
+ {
+  "bounds": {
+   "adaptive": 0.5008116883116883,
+   "fixed": 0.5000737898465171,
+   "random_pair": 0.5000737898465171,
+   "uniform_first_oracle_second": 0.5001352813852814
+  },
+  "depth": 0,
+  "family": "equal",
+  "labels_per_layout": 0,
+  "layouts": 1,
+  "n": 12,
+  "paired_fit_minus_empirical": {
+   "mean": -0.0002951593860686108,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.5001106847697757,
+    "root": 0.08333333333333333,
+    "se": 0.0
+   },
+   "collapse201": {
+    "accuracy": 0.5001352813852814,
+    "root": 0.08333333333333333,
+    "se": 0.0
+   },
+   "collapse202": {
+    "accuracy": 0.5000737898465171,
+    "root": 0.08333333333333333,
+    "se": 0.0
+   },
+   "collapse203": {
+    "accuracy": 0.5001352813852814,
+    "root": 0.08333333333333333,
+    "se": 0.0
+   },
+   "collapse204": {
+    "accuracy": 0.5001352813852814,
+    "root": 0.08333333333333333,
+    "se": 0.0
+   },
+   "collapse205": {
+    "accuracy": 0.5000737898465171,
+    "root": 0.08333333333333333,
+    "se": 0.0
+   },
+   "empirical": {
+    "accuracy": 0.5008116883116883,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 0.5005165289256197,
+    "root": 0.6333333333333333,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 0.5008116883116883,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 0.5000737898465171,
+    "root": 0.08333333333333333,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 0.5008116883116883,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 0.5008116883116883,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 0.5000737898465171,
+    "root": 0.08333333333333333,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.5003541912632821,
+    "root": 0.6166666666666667,
+    "se": 0.0
+   },
+   "initial201": {
+    "accuracy": 0.5008116883116883,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial202": {
+    "accuracy": 0.5000737898465171,
+    "root": 0.0,
+    "se": 0.0
+   },
+   "initial203": {
+    "accuracy": 0.5008116883116883,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial204": {
+    "accuracy": 0.5000737898465171,
+    "root": 0.08333333333333333,
+    "se": 0.0
+   },
+   "initial205": {
+    "accuracy": 0.5,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias": {
+    "accuracy": 0.5008116883116883,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 0.5008116883116883,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 0.5008116883116883,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 0.5008116883116883,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 0.5008116883116883,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 0.5008116883116883,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 1166000
+ },
+ {
+  "bounds": {
+   "adaptive": 0.5003144654088051,
+   "fixed": 0.500020964360587,
+   "random_pair": 0.500020964360587,
+   "uniform_first_oracle_second": 0.5000393081761006
+  },
+  "depth": 0,
+  "family": "equal",
+  "labels_per_layout": 0,
+  "layouts": 1,
+  "n": 16,
+  "paired_fit_minus_empirical": {
+   "mean": -0.0001761006289308087,
+   "se": 0.0
+  },
+  "policies": {
+   "collapse": {
+    "accuracy": 0.5000283018867925,
+    "root": 0.0625,
+    "se": 0.0
+   },
+   "collapse201": {
+    "accuracy": 0.500020964360587,
+    "root": 0.0625,
+    "se": 0.0
+   },
+   "collapse202": {
+    "accuracy": 0.500020964360587,
+    "root": 0.0625,
+    "se": 0.0
+   },
+   "collapse203": {
+    "accuracy": 0.5000393081761006,
+    "root": 0.0625,
+    "se": 0.0
+   },
+   "collapse204": {
+    "accuracy": 0.5000393081761006,
+    "root": 0.0625,
+    "se": 0.0
+   },
+   "collapse205": {
+    "accuracy": 0.500020964360587,
+    "root": 0.0625,
+    "se": 0.0
+   },
+   "empirical": {
+    "accuracy": 0.5003144654088051,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit": {
+    "accuracy": 0.5001383647798743,
+    "root": 0.4375,
+    "se": 0.0
+   },
+   "fit201": {
+    "accuracy": 0.500020964360587,
+    "root": 0.0625,
+    "se": 0.0
+   },
+   "fit202": {
+    "accuracy": 0.500020964360587,
+    "root": 0.0625,
+    "se": 0.0
+   },
+   "fit203": {
+    "accuracy": 0.5003144654088051,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit204": {
+    "accuracy": 0.5003144654088051,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "fit205": {
+    "accuracy": 0.500020964360587,
+    "root": 0.0625,
+    "se": 0.0
+   },
+   "initial": {
+    "accuracy": 0.5000794025157232,
+    "root": 0.25,
+    "se": 0.0
+   },
+   "initial201": {
+    "accuracy": 0.5003144654088051,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "initial202": {
+    "accuracy": 0.500020964360587,
+    "root": 0.0625,
+    "se": 0.0
+   },
+   "initial203": {
+    "accuracy": 0.500020964360587,
+    "root": 0.0625,
+    "se": 0.0
+   },
+   "initial204": {
+    "accuracy": 0.500020964360587,
+    "root": 0.0625,
+    "se": 0.0
+   },
+   "initial205": {
+    "accuracy": 0.5000196540880503,
+    "root": 0.0625,
+    "se": 0.0
+   },
+   "zero_bias": {
+    "accuracy": 0.5003144654088051,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias201": {
+    "accuracy": 0.5003144654088051,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias202": {
+    "accuracy": 0.5003144654088051,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias203": {
+    "accuracy": 0.5003144654088051,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias204": {
+    "accuracy": 0.5003144654088051,
+    "root": 1.0,
+    "se": 0.0
+   },
+   "zero_bias205": {
+    "accuracy": 0.5003144654088051,
+    "root": 1.0,
+    "se": 0.0
+   }
+  },
+  "seed": 1206000
+ }
+]

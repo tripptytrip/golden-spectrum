@@ -1,0 +1,324 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[top=25mm,bottom=24mm,left=23mm,right=23mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{162F38}
+\definecolor{teal}{HTML}{006860}
+\definecolor{shade}{HTML}{E8F3F0}
+\definecolor{rust}{HTML}{984321}
+\definecolor{slate}{HTML}{425866}
+\definecolor{sky}{HTML}{214D90}
+\hypersetup{colorlinks,urlcolor=sky,linkcolor=sky,pdftitle={The value of a first reading},pdfauthor={Golden Spectrum research project}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.16}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}GOLDEN SPECTRUM\quad\textcolor{slate}{/}\quad ACTIVE MEASUREMENT}
+\fancyhead[R]{\sffamily\small\color{slate}26 December 2026}
+\fancyfoot[L]{\sffamily\small\color{slate}Working note for independent review}
+\fancyfoot[R]{\sffamily\small\color{teal}\bfseries \thepage\ \textcolor{slate}{/}\ 10}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\titleline}[1]{\par{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#1\par}\vspace{1pt}}
+\newcommand{\sub}[1]{\par\addvspace{6pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\key}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-20pt}{\color{ink}#1}}\endgroup\par}
+\newcommand{\smallnote}[1]{\par{\small\sffamily\color{slate}#1\par}}
+\newcommand{\sheet}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\titleline{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\plus}[1]{[#1]_+}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{Summary}{summary}
+{\fontsize{30}{33}\selectfont\bfseries The value of a first reading\par}
+\smallnote{Can a network learn to make a measurement that only pays off later?}
+\vspace{6pt}
+
+Imagine a machine with 16 buttons. You may press two before guessing a hidden binary label. Every single button leaves the odds exactly even. The best two buttons chosen together give you just \(53\frac{1}{3}\%\) accuracy. Yet by letting the first answer guide the second choice, you can be right every time.
+
+\key{\textbf{Five small policies learned to do this.} We trained them on 3 to 5 buttons. On 128 new 16-button layouts, each found the right first button every time at the main calibration budget. Their mean expected final accuracy was 99.979\%. A direct empirical rule matched it.}
+
+\sub{How much did we supply?}
+We supplied labelled examples for each pair of buttons, a network that could consider different follow-ups for each possible first answer, a two-reading budget and a final majority vote. The weights learned from whether the final guess was right. The networks received no preferred order, routing diagram or intermediate reward. A fresh layout still required its own calibration data.
+
+\sub{What a harder test revealed}
+We constructed a second family where all fixed pairs have equal value. With exact probabilities the networks all succeeded through six buttons. With finite data they could fail badly. On six buttons, even with 3,072,000 labelled examples per layout, the networks chose the right first button just 22.5\% of the time. A direct calculation chose it on all 128 layouts.
+
+Two changes made after seeing the results improved first-choice accuracy from 25.5\% to 99.6\% on a fresh comparison. Final accuracy moved from 50.31\% to 50.85\%. In this family even a perfect choice can only reach 50.91\%.
+
+\sub{An exact bound beyond the network}
+With \(n\) possible readings and a budget of \(h\) different readings, adapting can multiply the gain over the best blind decision by at most
+\(\binom{n-1}{h-1}\)
+when outcomes are fixed before choosing. This bound can be attained even if all fixed sets of size \(h\) tie and every smaller set is useless. We trained networks only for \(h=2\).
+
+\vfill
+\smallnote{Pages 2--4 give the experiment and first transfer results. Pages 5--7 isolate what the network learned and where it fails. Pages 8--9 prove the bound. Page 10 describes the checks and relevant literature.}
+
+\sheet{A reading that changes the next question}{routing}
+A hidden label \(Y\) is equally likely to be \(+1\) or \(-1\). A correct guess earns one point. Before guessing we may read two different buttons on the same object. Unread answers exist before the decision. Each new object is independent, and the layout stays fixed during calibration and testing.
+
+\sub{A three-button example}
+The buttons are A, B and C. Each has four equiprobable answers. The three answers are mutually independent before looking at the label. Internally, every answer carries a fair sign and a group number. Each button has its own shuffled colour names. The special button B uses its group to direct us to A or C. The label is the product of B's sign and the sign on the directed button.
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+B returns & Next button & Correct guess & Chance of success\\ \midrule
+Amber & A & Sign on A & 100\%\\
+Blue & A & Opposite of sign on A & 100\%\\
+Green & C & Sign on C & 100\%\\
+Red & C & Opposite of sign on C & 100\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+The colours here illustrate the mechanism. The learner sees integer codes and examples. Each answer on A and C also carries an unused group number. The number and frequencies of the colours therefore give no clue which button to try first.
+
+B alone leaves the directed sign unknown. A or C alone leaves B's sign unknown. Thus a policy that stops unless a reading immediately improves the guess will never begin. If we decide in advance to read B and A, we can answer perfectly half the time and must guess the other half. We get \(3/4\) correct. Reading A and C together leaves us at \(1/2\).
+
+\key{\textbf{Order matters.} Even if we may choose the second button after seeing A, the best continuation is B for every A answer. Starting with B lets us select the correct partner every time.}
+
+\sub{Scaling the task}
+Set \(q=n-1\). Each button returns one of \(2q\) colours encoding a uniform group from 1 to \(q\) and an independent fair sign. One uniformly chosen button routes its \(q\) groups bijectively to the other buttons. The label is the product of its sign with the directed sign. The best fixed pair includes the routing button and succeeds with probability
+\[
+            \frac12+\frac{1}{2q}.
+\]
+Starting with a random button and then taking the best possible continuation gives \(1/2+1/n\). The first choice is therefore a substantive decision, even though every single reading has zero value on its own.
+
+\sheet{What the network knew}{training}
+Calibration uses new labelled objects independent of the scored object. For each unordered pair, collect \(L(2q)^2\) observations of that pair and the true label. Each answer cell therefore has \(L\) observations \emph{on average}. The counts fluctuate. For buttons \(i,j\) and colours \(a,b\), put
+\[
+ z_{iajb}=\text{sample mean of }Y\text{ in that cell},\qquad
+ z_{iajb}=0\quad\text{if the cell is empty}.
+\]
+Both orders use the same observations, with rows and columns exchanged. The guess after two readings is the sign of \(z\), with a fair coin at zero. These labels are indispensable in these examples. Without them every possible layout gives the same joint distribution of button answers.
+
+\sub{Forty parameters shared by every layout}
+Let \(r=2q\). The following equations define the policy. Each of \(w,d,u,t,v\) is an eight-dimensional vector, and positive part is taken coordinate by coordinate.
+\[
+ H_{iaj}=\frac1r\sum_b\plus{w z_{iajb}+d},\qquad
+ \alpha_{iaj}=\frac{\exp(t\cdot H_{iaj})}{\sum_{k\ne i}\exp(t\cdot H_{iak})},\quad j\ne i .
+\]
+For each possible first answer \(a\), attention \(\alpha\) distributes weight over possible second buttons. The first and second scores are
+\[
+ F_i=\frac1r\sum_a\sum_{j\ne i}\alpha_{iaj}(u\cdot H_{iaj}),
+ \qquad S_{iaj}=v\cdot H_{iaj}.
+\]
+The learner ranks first buttons before seeing the object. Only after receiving \(a\) does it use \(S_{iaj}\) to rank the second buttons. At evaluation the largest score wins. We average ties, treating numerical differences up to \(10^{-11}\) as ties.
+
+\sub{Training from one terminal reward}
+The training sizes cycle through 3, 4 and 5 with \(L=8\). For each layout sample a first action from softmax of \(F\), observe its answer, sample a second action from softmax of \(S\), then make the supplied guess. Credit is \(+1\) for a correct guess and \(-1\) otherwise. Multiply this by the gradient of the sum of the two log selection probabilities. Adam takes an ascent step on each batch of 64 layouts with learning rate 0.025.
+
+Each of five seeds received 600 updates, 38,400 fresh layouts and 92,569,600 labelled calibration examples, plus one scored object per layout. Simulating counts directly with multinomial and binomial draws avoids storing each example. None of the five final fits was discarded.
+
+\key{The order of the two decisions is built into the architecture. The network learns how to rate the different continuations. The training reward contains no labels for either choice.}
+
+\sheet{What transferred without retraining?}{transfer}
+The first experiment keeps the routing mechanism but changes the mapping and answer names. The four larger sizes were absent from training. Each row below uses 128 new layouts. The same layouts and calibration samples were given to every fit and control. The results average over all possible test replies, then layouts and the five fits. No simulated final guesses are needed for evaluation.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Buttons & Labels per layout & Best fixed & Before training & Trained & Direct\\ \midrule
+3  &384         &75.000 &75.439 &100.000 &100.000\\
+4  &1,728       &66.667 &72.170 &100.000 &100.000\\
+5  &5,120       &62.500 &71.024 &99.988 &99.988\\ \midrule
+6  &12,000      &60.000 &70.614 &100.000 &100.000\\
+8  &43,904      &57.143 &69.625 &99.984 &99.984\\
+12 &255,552     &54.545 &69.896 &99.980 &99.980\\
+16 &864,000     &53.333 &70.660 &99.979 &99.979\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallnote{Expected final accuracy in percent with \(L=8\). Best fixed assumes exact knowledge of the law. Before training uses the same architecture at the five random initialisations. Direct uses the rule below.}
+
+\sub{Why a simple rule matches the trained policy}
+For an exact conditional mean \(z\), the best guess succeeds with probability \((1+|z|)/2\). Since replies are independent and uniform, we can apply this calculation directly to the sample means. Rate each follow-up after \(a\) by \(B_{iaj}=r^{-1}\sum_b|z_{iajb}|\). Rate each first button by \(r^{-1}\sum_a\max_{j\ne i}B_{iaj}\). Choose the largest score at each step. It is an exact planner with population means and a noisy estimate with sampled data.
+
+\key{\textbf{What was learned?} Each trained fit chose the routing button on all 512 held-out layouts across the four larger sizes at \(L=8\). The supplied guess can still fail when a calibration cell is empty. The direct method matched the expected scores to numerical precision.}
+
+\sub{What happens with less evidence?}
+At 16 buttons, decreasing \(L\) from eight to one reduces calibration to 108,000 examples. Trained first-choice accuracy drops to 82.19\% and final accuracy to 62.27\%. The direct calculation reaches 85.16\% and 63.42\%. At \(L=32\), both are perfect on the test layouts. The number of examples per layout grows as \(2Ln(n-1)^3\). The high scores do not establish economical learning.
+
+The routing button has more useful partners than its neighbours. Even the policy that averages over possible first answers before considering follow-ups can often find it. We need a different experiment to separate partner count from conditional choice.
+
+\sheet{An experiment where all fixed pairs tie}{equal}
+Keep \(n=q+1\) independent uniform buttons, each with a group \(G_i\) from 1 to \(q\) and a sign \(S_i\). The routing button assigns every neighbour to a distinct group. Every other button assigns all its neighbours to one group. Let \(g_{ij}\) be the group that \(i\) assigns to \(j\). A pair \(i,j\) contributes when each button is in the group it assigns to the other.
+\[
+ U_{ij}=S_i\ind\{G_i=g_{ij}\},\qquad
+ \E[Y\mid X]=\rho\sum_{i<j}U_{ij}U_{ji},\qquad
+ \rho=\frac{1}{1+\binom q2}.
+\]
+Here \(X\) is the full vector of button answers. Use probability \((1+\E[Y\mid X])/2\) for a positive label. At most one term involving the routing button can contribute. The other buttons have at most \(\binom q2\) pairs between them, so this specifies a valid probability.
+
+\sub{What a decision-maker can see}
+A missing sign has mean zero, even when all groups are known. Every individual button leaves the label fair. Given two answers, only the term for that pair survives in the conditional mean. Each pair's table of means has four nonzero cells, two \(+\rho\) and two \(-\rho\). All pair tables agree up to separate permutations of row and column names for each pair.
+
+Every fixed pair activates with probability \(1/q^2\), so its gain above guessing is \(\rho/(2q^2)\). If the routing button is read first, its answer always points to one potentially useful partner. The partner activates with probability \(1/q\). At any other first button, all partners are potentially useful on the same fraction \(1/q\) of answers. Choosing one can then recover only the fixed-pair gain.
+
+\key{\textbf{The difference lies in how the useful answers overlap.} The best adaptive gain is \(\rho/(2q)\), exactly \(q\) times the gain of any fixed pair. All first readings alone remain worthless. Knowing only the value of each pair cannot identify the right starting button.}
+
+\sub{A concrete three-button comparison}
+Here \(q=2,\rho=1/2\). Each row lists the best possible accuracy conditional on the first group. The sign is already available when continuing.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+First button & Group 1 & Group 2 & Mean\\ \midrule
+Routing & 62.5\% via A & 62.5\% via C & \textbf{62.5\%}\\
+Other, active on group 1 & 62.5\% via either & 50\% via either & 56.25\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+Averaging over first answers before comparing partners makes the fitted first scores identical on population tables. In that control a uniform tie break succeeds in finding the routing button with probability \(1/n\).
+
+\sheet{Why there is an exact transfer limit}{thresholds}
+Examine the fitted networks on exact pair means. For the shared activation \(H(z)=\plus{wz+d}\) before averaging, define
+\[
+ D(\rho)=\frac{H(\rho)+H(-\rho)}{2}-H(0)
+       =\frac12\plus{\rho|w|-|d|}.
+\]
+The equality holds coordinate by coordinate. For example if \(|d|\ge\rho|w|\), the entire interval is in a single linear part, so the two changes cancel. Write \(C=u\cdot D\), \(A=t\cdot D\), \(B=v\cdot D\). For all five fits these three quantities are strictly positive above \(\tau=\min_{k:w_k\ne0}|d_k/w_k|\). They vanish at or below it.
+
+\sub{How three signs determine both decisions}
+Drop the common contributions from \(H(0)\). In the equal-pair experiment an available partner contributes \(D/q\) to its mean embedding. When \(B>0\) the second score prefers a useful partner whenever one exists. At the routing button there is one such partner for every answer. Its first score above the common baseline is
+\[
+                 \frac Cq\frac{e^{A/q}}{e^{A/q}+q-1}.
+\]
+At any other button the score is \(C/q^2\), since all partners contribute together on \(1/q\) of the answers. For \(A,C>0\) the first score is strictly larger at the routing button. When all three contrasts vanish the choices tie and the gain drops to the fixed-pair value.
+
+In the original routing task \(\rho=1\). Starting at the routing button gives one partner with full contrast \(D\) at each answer, so the score is \(Ce^A/(e^A+q-1)>C/q\). Starting elsewhere gives at most \(C/q\). Thus all five fits are optimal on population routing tables for every \(n\ge3\).
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Seed & 201 & 202 & 203 & 204 & 205\\ \midrule
+Cutoff \(\tau\), approximate & .01526 & .05976 & .000086 & .00516 & .08350\\
+Largest \(n\) solved, equal pairs & 12 & 7 & 154 & 21 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Certificate.} Each output is piecewise linear in \(\rho\). Sort the units by threshold. Each successive slope is half the cumulative sum of \(|w_k|\) times the relevant output weight. All nonempty prefix sums are positive for all three outputs. We checked this in Lean using integer rescalings of the stored weights. Comparing \(1/(1+\binom{n-1}{2})\) with the first threshold gives the last successful size.
+
+\key{Setting the eight offsets \(d\) to zero makes the final slope apply everywhere above zero. This exploratory edit removes the population cutoff for these families in exact arithmetic. Finite calibration and numerical resolution remain separate problems.}
+
+\sheet{When more evidence is still insufficient}{follow}
+The frozen networks never trained on the equal-pair mechanism. At six buttons their exact-table choice is optimal. At finite calibration the first scores can be so close that noise dominates. Even with zero offsets, the gap in the first scores on page 6 is
+\[
+        \frac{C(q-1)(e^{A/q}-1)}{q^2(e^{A/q}+q-1)}.
+\]
+As the signal shrinks at fixed \(q\), both \(C\) and \(A\) are proportional to \(\rho\) with zero offsets. Their product makes this gap quadratic in the signal. The direct rule takes the best partner for each answer and retains a gap proportional to \(\rho\).
+
+\sub{Main comparison on equal pairs}
+\begin{center}
+\begin{tabular}{@{}rrr rrr@{}}
+\toprule
+Buttons & \(L\) & Labels per layout & First correct & Final correct & Direct final\\ \midrule
+3 &128 &6,144 &100\% &62.500\% &62.500\%\\
+4 &128 &27,648 &63.28\% &52.910\% &53.632\%\\
+6 &128 &192,000 &13.91\% &50.161\% &50.175\%\\
+6 &2,048 &3,072,000 &22.50\% &50.298\% &50.873\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Exploratory repairs on fresh data}
+We retained all five fits. We tried selecting the most strongly attended partner in the first-stage calculation, and zeroing the eight offsets. Each column pair below uses 256 fresh layouts at six buttons and \(L=2048\). The variant assigns four neighbours to a shared group and the fifth to a second group at each non-routing button. It preserves all fixed-pair values.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Equal pairs}&\multicolumn{2}{c}{Variant}\\
+Policy & First & Final & First & Final\\ \midrule
+Original &25.55\% &50.313\% &19.53\% &50.363\%\\
+Strongest partner &66.80\% &50.569\% &61.17\% &50.568\%\\
+Zero offsets &35.39\% &50.418\% &22.81\% &50.467\%\\
+Both changes &99.61\% &50.849\% &95.86\% &50.839\%\\
+Direct &100\% &50.870\% &98.83\% &50.869\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+The strongest-partner change alone raised final accuracy by 0.256 percentage points in the main family, with a paired standard error of 0.009 points across layouts. At \(L=128\) both changes together chose the right first button only 18.9\% of the time.
+
+\key{A further symmetry explains the direct rule. With zero offsets, averaging the activations at \(z\) and \(-z\) gives \(|w|\,|z|/2\). The three projections are positive multiples of the same absolute mean. Selecting the strongest partner now implements the direct calculation exactly, up to numerical ties.}
+
+\sheet{A ceiling on the value of adapting}{bound}
+Consider any finite decision problem with \(n\) accessible readings and a budget \(1\le h\le n\). The joint law of the hidden state and all the readings is fixed in advance. Reading one cannot change another. Each may be used once. The multiplier concerns gross decision gains before subtracting any cost of reading. After observing the readings choose a final action. We compare gains in expected payoff above the best action without any readings.
+
+Write \(V(S)\) for the gain with a fixed set \(S\), \(F_h=\max_{|S|=h}V(S)\), and \(A_h\) for the greatest gain with adaptive choice. A procedure can ignore answers, so one using fewer readings can be padded to length \(h\). We can use deterministic optimal policies by taking a maximising action at each finite decision point.
+
+\key{\textbf{Theorem.} If the first reading of an optimal adaptive policy is \(i\), then
+\[
+        F_h\le A_h\le \sum_{S\ni i,\ |S|=h} V(S)
+                    \le \binom{n-1}{h-1} F_h .
+\]
+No independence, parity assumption, or initial tie between actions is required.}
+
+\sub{Proof by replaying an adaptive policy}
+A fixed plan is an allowed adaptive plan, giving the first inequality. Fix an optimal adaptive policy, and let \(a_0\) be the best blind decision. For each possible terminal set \(S\), build an observer with access only to that fixed set.
+
+This observer replays the adaptive policy, feeding it answers from \(S\) in the order requested. If the policy asks for a reading outside \(S\), the observer stops and uses \(a_0\). Otherwise it carries out the terminal decision. Because there are \(h\) distinct readings, this observer finishes precisely on outcomes where the adaptive policy itself ends with \(S\).
+
+Compare each observer's payoff with that of \(a_0\) on the same hidden state. On every outcome, one observer reproduces the adaptive difference, and all the other differences are zero. Summing expectations recovers \(A_h\). Each observer is a legal strategy with fixed set \(S\), so each contribution is at most \(V(S)\). Each set contains the same first button \(i\), leaving just \(\binom{n-1}{h-1}\) possible sets. This proves the upper bounds. \(\square\)
+
+\sub{Consequences}
+If every fixed set of size \(h\) has zero value, no adaptive strategy with that budget can help. With positive value, attaining the last bound forces every set containing \(i\) to have full fixed-set value, and every restricted observer to attain it. This explains why equality is informative about the arrangement of opportunities.
+
+The multiplier compares \emph{gains}. For 16 buttons and two readings it is 15. Improving from \(53\frac13\%\) to \(100\%\) multiplies the gain above \(50\%\) by 15.
+
+\sheet{Attaining the bound at every budget}{sharp}
+Let \(M=\binom{n-1}{h-1}\). Each button reports an independent fair sign \(S_i\) and an independent uniform group \(G_i\) among \(M\) possibilities. The routing button is labelled 1 for the proof. Its groups index all sets \(T\) of size \(h\) that contain it. Write \(T_*\) for the set selected by its observed group.
+
+\sub{A deterministic target}
+First take \(Y=\prod_{i\in T_*}S_i\). With fewer than \(h\) readings a missing fair sign leaves the target fair even if we reveal all the groups. A fixed \(h\)-set gives exact knowledge only when it equals \(T_*\). The best fixed gain is \(1/(2M)\). Reading button 1 first and completing \(T_*\) earns the full \(1/2\). This is the routing example on page 2 for \(h=2\).
+
+\sub{A stronger example where every fixed set ties}
+For sets \(T\) of size \(h\), assign the routing button its corresponding distinct group whenever \(1\in T\). Every other member of \(T\) is assigned group 1. Write \(g(i,T)\) for the assigned group. Use the binary target law
+\[
+ \E[Y\mid X]=\rho\sum_{|T|=h}
+       \prod_{i\in T} S_i\ind\{G_i=g(i,T)\},\qquad
+ \rho=\left(1+\binom{n-1}{h}\right)^{-1}.
+\]
+At most one term involving button 1 can contribute, so this mean is in \([-1,1]\). Every term with an unobserved member averages to zero. Thus all sets of size less than \(h\) have zero value. For any fixed \(h\)-set, only its own term survives. The term is active with probability \(M^{-h}\), giving \(F_h=\rho/(2M^h)\).
+
+Read button 1 and complete \(T_*\). The routing condition is already met. The remaining \(h-1\) groups match with probability \(M^{-(h-1)}\). Selection depends only on the observed group, so no missing sign is revealed by the choice. The gain is \(\rho/(2M^{h-1})=MF_h\), attaining the upper bound. \(\square\)
+
+\key{\textbf{Five buttons, three readings.} All ten triples have gain \(1/2160\). Each single and pair has zero gain. An adaptive triple reaches \(1/360\), a factor of six. The underlying experiment has twelve answers per button. We verified it on all \(12^5=248{,}832\) complete outcomes.}
+
+\sub{Would we pay for the first reading?}
+If \(M>1\), any per-reading price strictly between \(F_h/h\) and \(A_h/h\) makes every nonempty fixed plan under this budget lose to stopping, yet the adaptive plan beats stopping. For example, on the deterministic 16-button task a price of 0.05 per reading makes the best fixed pair worth 0.4333 net, stopping worth 0.5 and the perfect adaptive plan worth 0.9. This pricing comparison excludes calibration.
+
+\sheet{Evidence, context and limits}{checks}
+\sub{What the checks establish}
+\begin{center}
+\begin{tabular}{@{}p{.26\linewidth}p{.675\linewidth}@{}}
+\toprule
+Record & Scope\\ \midrule
+Training replay & Five seeds, 38,400 layouts each. Numerical differentiation at 120 parameter coordinates checks the gradient of the sampled log probabilities.\\
+Frozen tests & 14 population cases and 30 finite conditions, each finite condition on 128 new layouts. The six additional conditions use 256 layouts each.\\
+Independent counts & 3,668,240 complete button outcomes across 20 small tasks. Sum out all unobserved answers, then optimise each step by backward induction.\\
+Lean 4 & Eleven declarations check the finite partition and sum bound, tightness, two algebraic comparisons and five sets of rescaled slope and cutoff inequalities.\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each calibrated policy, the true conditional probability of a correct final guess given a cell is \((1+\operatorname{sign}(z)\mu)/2\), where \(z\) is the empirical mean and \(\mu\) the true conditional mean. Use \(\operatorname{sign}(0)=0\). We integrate over both replies and tie breaks. The standard errors in the records are across layouts after averaging over the five fixed fits. They do not measure uncertainty over other training procedures or new families.
+
+The counting argument, the simulation of the restricted observer, the probability model and the link from the arithmetic certificates to the network are proved in prose. Lean checks a reduction of the bound given the set count and individual contribution bounds. It does not verify the training loop. The real-arithmetic population conclusions need numerical margins in an actual implementation.
+
+\sub{Scope}
+All examples are synthetic. Pair calibration uses independent objects drawn from the test layout. The routing test is transfer within a mechanism. The equal-pair test changes the mechanism. The two repairs were devised after inspecting training or transfer results. The larger-budget construction is a theorem and an enumeration, with no trained policy for budgets above two. A direct empirical planner is competitive or better. No claim of practical savings or priority is made.
+
+\sub{Context and reproducibility}
+{\small
+This is a form of active feature acquisition. For reinforcement learning in sequential acquisition see Shim, Hwang and Yang, \href{https://proceedings.neurips.cc/paper/2018/hash/e5841df2166dd424a57127423d276bbe-Abstract.html}{Joint Active Feature Acquisition and Classification with Variable-Size Set Encoding} (2018). For planning around jointly informative features see Valancius, Lennon and Oliva, \href{https://proceedings.mlr.press/v235/valancius24a.html}{Acquisition Conditioned Oracle for Nongreedy Active Feature Acquisition} (2024). These are context for the question. We did not benchmark their implementations.
+
+\href{https://github.com/tripptytrip/golden-spectrum/tree/1d26ba87b057d42b739122f821dbe22e8f1db80d/benchmarks/observation-value}{Earlier results on observation and decision value}\quad$\cdot$\quad\href{https://github.com/tripptytrip/golden-spectrum/tree/main/benchmarks/delayed-value}{Plan, weights, results, replay and checks}\par}
+\end{document}

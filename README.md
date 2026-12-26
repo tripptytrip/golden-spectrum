@@ -36,6 +36,8 @@ The [four trained units](gs80/evidence.pdf#page=6) handled both selection goals.
 
 **[When does a visible relationship matter?](benchmarks/observation-value/README.md)** Three links break the coincidence in the pair model. At a mixture of 4/7 we can tell which readings belong together, yet perfect knowledge of that division improves the score by zero. We also prove when every informative signal helps and how long a useful signal can go unrewarded. [Proofs](benchmarks/observation-value/value.pdf) · [Try both experiments](benchmarks/observation-value/explore.html)
 
+**[Can a network learn the value of a first reading?](benchmarks/delayed-value/README.md)** Every button alone leaves the decision at 50%. With 16 buttons the best fixed pair reaches 53.33%. Five policies trained on 3–5 buttons reached 99.979% using labelled calibration on new layouts. A direct calculation matched them and beat them on a harder task. [Interactive example](benchmarks/delayed-value/explore.html) · [Paper and sharp bound for any reading budget](benchmarks/delayed-value/delayed.pdf)
+
 ## GS79 · One group out of 924
 
 **Two trained neurons and a grouping rule found all 32 useful six-way measurements without scoring all 924 possibilities.** Take question 1 and one question from each of five pairs. Every one of those choices reveals the same hidden bit.

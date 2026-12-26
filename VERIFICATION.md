@@ -11,6 +11,12 @@ The twenty-seven folders include source, saved observations, checksums, papers a
 * [Eleven Lean declarations](gs80/lean/Evidence.lean) check the policy after the structural reduction, local arithmetic and logical implications. The reduction, training and data checks remain outside Lean.
 * Quick mode checks the target policy, cell counts, verification witnesses and viewer. Full mode adds all transfer trials and feedback controls. Run `bash gs80/replay.sh --train` to refit the four units. Only the Python standard library is needed.
 
+## The value of a first reading
+
+* The [local test plan](benchmarks/delayed-value/plan.md) preceded the five fits. The network received a two-step architecture, labelled calibration tables and a final vote. Policy updates used terminal success. The [additional comparison](benchmarks/delayed-value/follow-up.md) followed inspection of the primary results. All tasks are synthetic.
+* [Full replay](benchmarks/delayed-value/README.md#reproduce) refits the five initialisations and repeats 44 main conditions and six follow-up conditions. The [separate enumeration](benchmarks/delayed-value/audit.py) sums over 3,668,240 complete outcomes and checks small adaptive choices by backward induction.
+* [Eleven Lean declarations](benchmarks/delayed-value/lean/check.sh) cover a finite reduction of the gain bound, numerical identities and inequalities, and the sign and cutoff checks for the five saved policies. The [paper](benchmarks/delayed-value/delayed.pdf) gives the probability model, replay reduction, combinatorial count and policy interpretation in prose.
+
 ## Observation and decision value
 
 * [The proofs](benchmarks/observation-value/value.pdf) separate full-law identifiability, the value of a specified signal and the value of perfect information. The panel score assumes a fixed outcome law unaffected by the readings. The new measurement rule takes the pairing as given. The finite bound on the first useful repetition assumes all prior scores tie and draws are independent given a fixed state.

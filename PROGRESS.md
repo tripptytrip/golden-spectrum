@@ -2,6 +2,12 @@
 
 [Project overview](README.md) · [Current paper](gs80/evidence.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
 
+## 26 December 2026 · The value of a first reading
+
+[Five small networks](benchmarks/delayed-value/README.md) learned which reading to take when every single observation is worthless by itself. All five found the routing button on all 512 larger layouts at the main budget. At 16 buttons the test used 864,000 labelled calibration examples per layout. A direct rule using the same data matched the expected 99.979% final accuracy.
+
+[When every fixed pair ties](benchmarks/delayed-value/delayed.pdf#page=5), the networks were much less reliable. On a fresh six-button follow-up, two exploratory changes raised first-choice accuracy from 25.5% to 99.6%. The direct rule still did better. The [bound for any budget](benchmarks/delayed-value/delayed.pdf#page=8) shows that with n available readings and h selections, the greatest possible multiplier of decision gain over a fixed set is choose(n − 1, h − 1). Gains exclude measurement costs. Training covered two selections only.
+
 ## 26 December 2026 · Observation and decision value
 
 [The three-link example](benchmarks/observation-value/README.md) separates observable wiring from the value of knowing it. At 4/7, two readings both reverse with probabilities 6/63 or 7/63 depending on the wiring. All 20 ways to read three of six buttons tie for the optimum. The construction extends to any size from three upwards. For a fixed pairing, switching one link changes the hit rate by exactly the change in that link’s sole-hit rate. The earlier predictor can give the wrong sign.
