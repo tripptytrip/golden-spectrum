@@ -1,0 +1,5 @@
+panel,minimum,episodes,raw_errors,raw_exact,integer_errors,integer_exact
+training,1,6387,0,5509,0,6387
+training,2,7949,163,7785,0,7949
+validation,1,958,0,830,0,958
+validation,2,1090,28,1062,0,1090

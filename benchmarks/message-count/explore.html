@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5ef">
+<title>When does one bit stop being enough? · Golden Spectrum</title>
+<style>
+:root{--ink:#122f31;--paper:#f6f5ef;--card:#fffefa;--green:#006858;--sea:#b8ded0;--line:#d5ddd5;--rust:#a1391c;--sub:#496164;--blue:#1e577f;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 system-ui,sans-serif}main{max-width:1030px;margin:auto;padding:22px 25px 36px}header,.spread,.tools,.legend,.jumps,.metrics,.pills{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.spread{justify-content:space-between}header{border-bottom:1px solid #b6c6bd;padding-bottom:13px}
+.eyebrow,.tag{font:700 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.13em;color:var(--green)}
+.tag{background:#e2efe5;padding:5px 9px;border-radius:4px;letter-spacing:.07em}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.035em}
+h1{text-wrap:balance;font-size:clamp(38px,5.5vw,61px);margin:27px 0 10px;max-width:950px}h2{font-size:clamp(25px,3.5vw,32px);margin:4px 0 8px}
+h3{font-size:16px}p{max-width:81ch}.lead{font-size:17px;color:var(--sub);max-width:790px}
+article{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:22px;padding:22px 24px}
+button,select,input{font:inherit;color:inherit;cursor:pointer}button,select{background:var(--card);border:1px solid #b8ccc4;border-radius:7px;font-weight:600;font-size:14px;padding:7px 11px}
+button:hover,select:hover{background:#dfefe8}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}button:disabled{opacity:.38;cursor:default}
+:focus-visible{outline:3px solid #cb6a2a;outline-offset:2px}
+.mono,time,output,select{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tools{gap:6px}.tools button,.tools select{height:40px}.tools button{font-size:18px;line-height:1}
+.legend,.note,small,footer{font-size:13px;color:var(--sub)}
+.legend{margin-top:10px;column-gap:20px}.key{display:inline-block;width:11px;height:11px;vertical-align:0;margin-right:5px;border-radius:2px;background:var(--green)}
+.key.ideal{border-radius:50%;background:var(--card);border:2px solid var(--rust)}.key.fail{background:repeating-linear-gradient(45deg,#8d3519 0 2px,#ffe7df 2px 4px)}
+.chart{height:182px;display:flex;gap:10px;margin:12px 0 5px;position:relative;padding:6px 0}
+#plot{display:grid;grid-template-columns:repeat(28,1fr);gap:1px;flex:1;position:relative}
+#plot button{padding:0;position:relative;background:transparent;border:0;border-radius:3px;min-width:0;display:block;z-index:1}
+#plot button:hover{background:#deede7}#plot button[aria-pressed=true]{background:#e2efe8;outline:2px solid #42776a;outline-offset:1px}
+.bar,.cross{width:68%;bottom:0;position:absolute;left:16%;background:#69a598;border-radius:3px 3px 0 0;min-height:2px}
+.cross{height:100%;background:repeating-linear-gradient(45deg,#b27a69 0 2px,#f8ece7 2px 6px)}
+#plot button[aria-pressed=true] .bar{background:var(--green)}
+.marker{width:10px;height:10px;background:white;position:absolute;left:50%;border:2px solid var(--rust);border-radius:50%;transform:translate(-50%,50%)}
+#axis{width:22px;font:12px var(--mono);position:relative}
+#axis span{position:absolute;right:0;transform:translateY(50%)}
+.rule{position:absolute;width:100%;height:1px;background:#e1e7e0;left:0}
+.ends{margin-left:30px;font:12px var(--mono);color:var(--sub);display:flex;justify-content:space-between}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#edf3ef;border-radius:9px;margin:16px 0 12px;padding:12px 0}
+.metric{padding:2px 17px;border-left:1px solid #c1d5ca}.metric:first-child{border-left:0}.metric b{display:block;font-size:27px;line-height:1.3;font-weight:650;font-variant-numeric:tabular-nums}.metric span{font-size:13px;color:var(--sub)}
+#story{font-size:16px;max-width:100%}.jumps{margin-top:16px;gap:7px}.jumps button,.pills button{font-size:13px}
+#strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(27px,1fr));gap:5px;margin:18px 0 16px}#strip button{padding:5px 0;font:600 14px var(--mono);height:38px}
+#strip button.past{color:var(--green);background:#def0e7}
+.explain{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;margin:12px 0}
+#decision{padding:16px;border-radius:10px;background:var(--ink);color:#f5fbf6}
+#decision p{color:#e2ede8;font-size:14px;margin-top:6px}
+#decision strong{display:block;font-size:20px;line-height:1.3}
+#evidence{align-self:center}.line{display:flex;justify-content:space-between;gap:8px;font-size:14px;border-bottom:1px solid #e1e7df;padding:7px 0}.line:last-child{border:0}.line output{color:var(--green);font-weight:600}.line output.clash{color:var(--rust)}
+#sample{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:16px 0 10px}.well{height:82px;border:1px solid var(--line);border-radius:5px;display:flex;align-items:end;background:#edf3ef;overflow:hidden}.well i{width:100%;background:var(--blue)}
+.trial{text-align:center;font:13px/2 var(--mono)}.trial strong{display:block;color:var(--blue);font-size:14px}.pills{margin-top:14px;gap:6px}
+footer{margin:20px 0 0;padding-top:14px;border-top:1px solid #c3d3ca}footer p{margin:8px 0;max-width:none}
+a{color:var(--green)}details{margin-top:12px}summary{font-size:14px;font-weight:600;cursor:pointer}details p{font-size:14px;margin:9px 0}
+@media(max-width:690px){main{padding:15px 12px 25px}article{padding:17px 15px;margin-top:16px}.explain{grid-template-columns:1fr;gap:10px}.tag{font-size:10px}.eyebrow{font-size:10px}h1{margin-top:19px}h2{margin-bottom:3px}.lead{font-size:15px}.metrics{grid-template-columns:1fr 1fr;padding:6px 0}.metric{padding:6px 12px}.metric b{font-size:23px}.metric:nth-child(3){border-left:0}.metric span{font-size:12px}.chart{height:143px;gap:6px}.marker{width:7px;height:7px}.legend{gap:6px 12px;font-size:12px}.jumps button,.pills button{font-size:12px;padding:6px 8px}#sample{grid-template-columns:repeat(3,1fr);gap:6px}.well{height:57px}#strip{grid-template-columns:repeat(auto-fit,minmax(31px,1fr))}#story{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="eyebrow">Golden Spectrum &nbsp; / &nbsp; Three-body lab</span><span class="tag">Simulation · 27 Dec 2026</span></header>
+<h1>When does one bit stop being enough?</h1>
+<p class="lead">A sensor watches two orbiting bodies. It sends one message before we read the third body. How many different messages must it be able to send to tell whether that body started above or below its centre?</p>
+<article>
+<div class="spread">
+<div><div class="eyebrow">01 &nbsp; / &nbsp; Move the observation later</div><h2>The minimum message count</h2></div>
+<div class="tools"><button id="prev" aria-label="Earlier time">←</button><select id="time" aria-label="Observation time"></select><button id="next" aria-label="Later time">→</button></div>
+</div>
+<div class="legend"><span><i class="key"></i>Noisy orbital score</span><span><i class="key ideal"></i>Exact orbit</span><span><i class="key fail"></i>Impossible for either</span></div>
+<div class="chart"><div id="axis"></div><div id="plot" role="group" aria-label="Choose one of 28 checked times"></div></div>
+<div class="ends"><span>0.00938</span><span>0.00968</span></div>
+<p class="note" style="margin-top:8px">Each column is one tested time. Time steps vary. The vertical scale doubles at each tick.</p>
+<div aria-live="polite">
+<div class="metrics">
+<div class="metric"><span>Network choice</span><b id="pick"></b></div><div class="metric"><span>Noisy minimum</span><b id="noisy"></b></div>
+<div class="metric"><span>Exact minimum</span><b id="exact"></b></div><div class="metric"><span>Bits for noisy score</span><b id="bits"></b></div>
+</div>
+<p id="story"></p></div>
+<div class="jumps"><button data-jump="7">One bit</button><button data-jump="9">Noise adds a message</button><button data-jump="12">Three even if exact</button><button data-jump="25">23 messages</button><button data-jump="26">No solution</button></div>
+</article>
+
+<article>
+<div class="eyebrow">02 &nbsp; / &nbsp; Replay the learned rule</div>
+<h2>Can the next report share a threshold?</h2>
+<p>For each orbital score, we supply two readings from opposite starts. A single threshold works while the highest reading from below stays lower than the lowest reading from above. Select a score to see the gate's decision.</p>
+<div id="strip" aria-label="Conflicting reports in score order"></div>
+<div class="explain"><div id="evidence">
+<div class="line">Orbital score <output id="score"></output></div>
+<div class="line">Highest from below <output id="neg"></output></div>
+<div class="line">Lowest from above <output id="pos"></output></div>
+<div class="line">Gap if combined <output id="gap"></output></div>
+</div><div id="decision" aria-live="polite"><strong id="action"></strong><p id="because"></p></div></div>
+<p class="note">These are deliberately conflicting examples found by the physics checks. Each button represents two labelled readings at one score. Here every pair of scores needs a split. Ordinary calibration includes many reports that can share a message.</p>
+<details><summary>What did the network learn?</summary><p>The gate saw six class statistics and a constant. Training charged one per message and nine for a sequence with any wrong answer. All 16,384 training and validation sequences needed only one or two messages. The rounded gate kept two coefficients. This replay applies those weights to the selected readings in order. Counting groups and resetting the statistics were built into the controller.</p><p>The raw gate matched 16 of 28 full sweep outcomes. The rounded version matched all 28. After the count, a separate calibration fit the thresholds. Physical checks supplied the guarantees.</p></details>
+</article>
+<article>
+<div class="eyebrow">03 &nbsp; / &nbsp; Change the evidence</div>
+<h2>How often did it spot the third message?</h2>
+<p>Choose a time. The bars show how many calibration samples led the gate to choose three. The labels underneath give the number of orbits in each sample.</p>
+<div class="pills" id="series"></div>
+<div id="sample"></div>
+<p id="reading"></p>
+<p class="note" style="margin-top:9px">Each sample contains equal numbers of uniform and maximum eccentricities. Samples overlap across sizes. The largest size was tested just once at each time.</p>
+</article>
+<footer><b>Scope of the result</b><p>One fixed target projection with bounded noise, clock error and force uncertainty. Each of 256 starting labels is possible. No final state or adaptive questions. The orbital period is 2π. Exact orbit removes the uncertainty in the binary information only. A single possible message needs zero transmitted bits.</p>
+<p>The exact orbital score achieved the same count as unlimited exact orbital knowledge at all tested times. The noisy minimum applies to the learned score with bounded channel errors. Other sensors could behave differently. Computer-assisted working proofs await independent review.</p><p><a href="https://github.com/tripptytrip/golden-spectrum/tree/main/benchmarks/message-count">Study, proofs and data on GitHub ↗</a></p></footer>
+</main>
+<script type="application/json" id="data">{"times":[{"time":".00938","raw":"1","frozen":"1","noisy":"1","exact":"1","bits":"0","calibration":"first","verified_margin":"6.767264145536354e-05","readings":[[0.0013939093153484535,-0.029380425086388884,0.030111600720324816]]},{"time":".00939","raw":"2","frozen":"1","noisy":"1","exact":"1","bits":"0","calibration":"first","verified_margin":"1.381088021323207e-05","readings":[[0.0013939093153484535,-0.02835687518560015,0.029091165338359815]]},{"time":".0094","raw":"2","frozen":"2","noisy":"2","exact":"2","bits":"1","calibration":"first","verified_margin":"0.0014682575902024337","readings":[[-0.03966492255132223,0.00021365462416997327,0.07109966969289327],[0.04024528026054891,-0.07127327614709716,0.00015929958019839097]]},{"time":".00945","raw":"2","frozen":"2","noisy":"2","exact":"2","bits":"1","calibration":"first","verified_margin":"4.1914042669345934e-05","readings":[[-0.039687110252648025,0.005827238431238779,0.06666217883156245],[0.04026689145979152,-0.06684091861693986,-0.005447806440664976]]},{"time":".0095","raw":"2","frozen":"2","noisy":"2","exact":"2","bits":"1","calibration":"first","verified_margin":"7.806586819858432e-06","readings":[[-0.03970922242122796,0.011462950319477638,0.06221560126096126],[0.04028707077576913,-0.06239733642494344,-0.011076964010979934]]},{"time":".00952","raw":"3","frozen":"2","noisy":"2","exact":"2","bits":"1","calibration":"first","verified_margin":"1.0705616712269514e-05","readings":[[-0.039718675931119746,0.0137234385712868,0.0604353192156899],[0.040295120496293885,-0.060617377226956426,-0.013334808951675353]]},{"time":".009526","raw":"3","frozen":"2","noisy":"2","exact":"2","bits":"1","calibration":"first","verified_margin":"6.767712256358285e-07","readings":[[-0.03972182401558756,0.014402276795230762,0.05990139697908209],[0.04029780094145839,-0.060083554931979866,-0.014012851795446285]]},{"time":".009527","raw":"3","frozen":"2","noisy":"2","exact":"2","bits":"1","calibration":"first","verified_margin":"1.4469873557554931e-07","readings":[[-0.03972182401558756,0.014515447577565704,0.0598116593610995],[0.04029780094145839,-0.05999382799617753,-0.014125889886903137]]},{"time":".0095275","raw":"3","frozen":"2","noisy":"2","exact":"2","bits":"1","calibration":"first","verified_margin":"2.5089405188973994e-08","readings":[[-0.03972182401558756,0.014572036283719558,0.0597667890859615],[0.04029780094145839,-0.059948963057933013,-0.014182412234641839]]},{"time":".009528","raw":"3","frozen":"3","noisy":"3","exact":"2","bits":"2","calibration":"first","verified_margin":"2.944825876386036e-05","readings":[[-0.039479034387937345,0.014628048319318965,0.05916424289369737],[0.0015946333017305475,-0.014204135952249564,0.01459324303975884],[0.04013682492027876,-0.059373788042442865,-0.014238936812103142]]},{"time":".0095285","raw":"3","frozen":"3","noisy":"3","exact":"2","bits":"2","calibration":"first","verified_margin":"2.5681857309037445e-07","readings":[[-0.03948167008359971,0.014684672807628196,0.05912247673590948],[0.0015946333017305475,-0.014152492109007098,0.014541700818491543],[0.04013714364414511,-0.05932938394323484,-0.014295463591788043]]},{"time":".009529","raw":"3","frozen":"3","noisy":"3","exact":"3","bits":"2","calibration":"first","verified_margin":"3.6685138988834023e-06","readings":[[-0.03956414443091182,0.014739820619402627,0.05941122081064032],[0.0015949441190803116,-0.014257054819805437,0.014644847126849936],[0.04029914063993116,-0.05981659564837832,-0.014351992561438015]]},{"time":".00953","raw":"3","frozen":"3","noisy":"3","exact":"3","bits":"2","calibration":"first","verified_margin":"0.00021250078071825736","readings":[[-0.03956736718632672,0.014853085807198768,0.05932591043768315],[0.0015949441190803116,-0.014153808061708462,0.01454180327863236],[0.04029914063993116,-0.05972685753911827,-0.014465057188690594]]},{"time":".00954","raw":"3","frozen":"3","noisy":"3","exact":"3","bits":"2","calibration":"first","verified_margin":"5.240354923715791e-05","readings":[[-0.03960271606630265,0.015986226625771732,0.05847714244310287],[0.0015949441190803116,-0.013120978254457738,0.01351100676265371],[0.04030315763879153,-0.05883597821419184,-0.015596189627255674]]},{"time":".00955","raw":"3","frozen":"3","noisy":"3","exact":"3","bits":"2","calibration":"first","verified_margin":"4.137676506616259e-05","readings":[[-0.039650619164801344,0.01712028927035128,0.05764603357186404],[0.0015949441190803116,-0.01208748984785274,0.012479559285729969],[0.040307171492605216,-0.05794473956801044,-0.01672820653459156]]},{"time":".00956","raw":"3","frozen":"3","noisy":"3","exact":"3","bits":"2","calibration":"first","verified_margin":"1.536480206662714e-05","readings":[[-0.03973597129945436,0.018255061488426122,0.05686821530235853],[0.0015949441190803116,-0.01105334283428766,0.011447460858366287],[0.04031118220110256,-0.05705314191718025,-0.01786110817891301]]},{"time":".00957","raw":"4","frozen":"3","noisy":"3","exact":"3","bits":"2","calibration":"first","verified_margin":"5.6642660685119334e-06","readings":[[-0.03974068011524148,0.019390186818855987,0.055976096156183264],[0.0015949441190803116,-0.010018537203174638,0.010414711489632189],[0.04031518976401419,-0.056161185578307626,-0.01899489482733019]]},{"time":".00958","raw":"4","frozen":"4","noisy":"4","exact":"4","bits":"2","calibration":"first","verified_margin":"3.163551968840411e-05","readings":[[-0.03974538545752036,0.020526200511119724,0.055083619257586036],[-0.008623000820468628,0.0006635328212526159,0.0197055646892505],[0.011581263245407435,-0.01930834152492983,-0.0001585525911877994],[0.04031919418107092,-0.055268870866784,-0.020129566747726313]]},{"time":".00959","raw":"4","frozen":"4","noisy":"4","exact":"4","bits":"2","calibration":"first","verified_margin":"1.2100996271921546e-05","readings":[[-0.03956092013928282,0.02166022019809405,0.05392126304066547],[-0.008623000820468628,0.0017302564095774131,0.018703498143056108],[0.011585184079696942,-0.018308440518136126,-0.001226546114588667],[0.040323195452003746,-0.05437619809921562,-0.02126512420776347]]},{"time":".0096","raw":"5","frozen":"5","noisy":"5","exact":"4","bits":"3","calibration":"first","verified_margin":"3.1531473044192047e-06","readings":[[-0.0395951689256926,0.022800894174049985,0.052845337895939926],[-0.013584343041463075,0.007271182743989302,0.02274994982286549],[0.0015283636179355628,-0.006684467865444299,0.007220003921117435],[0.01631875518570071,-0.022349680281842255,-0.006735458147996087],[0.040488694705489714,-0.05348314847515928,-0.022401567474772205]]},{"time":".00961","raw":"6","frozen":"5","noisy":"5","exact":"5","bits":"3","calibration":"first","verified_margin":"4.489331984480083e-06","readings":[[-0.03962671089698747,0.023938151236626654,0.052213471021778535],[-0.013657273461867793,0.008280848417968278,0.022009364950121513],[0.0015211020817229217,-0.0057989003594575705,0.006350639383143342],[0.016379857372588093,-0.021609432879694024,-0.007727660598854658],[0.040331188554422984,-0.052589779660934866,-0.023538896815972626]]},{"time":".00962","raw":"7","frozen":"6","noisy":"6","exact":"6","bits":"3","calibration":"first","verified_margin":"1.9773695551596286e-06","readings":[[-0.03963947274909464,0.02507789156416787,0.05133059280560587],[-0.01664186832888831,0.011853726102360601,0.024234438540337966],[-0.004104370011007214,0.0007362813391281198,0.011009371204585727],[0.00704388372361973,-0.010431520198091793,-0.00010902777054200286],[0.019184012298820198,-0.023831308896969328,-0.011274946599656194],[0.040335180385372524,-0.05169603462233069,-0.02467711249902635]]},{"time":".00963","raw":"9","frozen":"7","noisy":"7","exact":"7","bits":"3","calibration":"first","verified_margin":"1.6467586930159255e-06","readings":[[-0.03956897798791071,0.026216381732351607,0.0503278941968382],[-0.018607092892596606,0.014529477237215926,0.025400537248651878],[-0.007689318808316339,0.005150731816473408,0.013710787990207585],[0.0014677662718956994,-0.0036679532426360795,0.004331832123786239],[0.010514512534652246,-0.013120391012815313,-0.004483783635956945],[0.021019115433749753,-0.02499919266809414,-0.01393821578983917],[0.04033916906912444,-0.050801932792009064,-0.025816214791153036]]},{"time":".00964","raw":"12","frozen":"9","noisy":"9","exact":"9","bits":"4","calibration":"first","verified_margin":"3.383342428331226e-07","readings":[[-0.03971237513380488,0.027360664481280522,0.04963251216888237],[-0.021016606308722777,0.01750346975633285,0.027091546584356474],[-0.011966825973599738,0.010066690890338487,0.01723198699290207],[-0.004899989850399793,0.0036079753463297837,0.009794212025373616],[0.0014267356749696322,-0.002586770743573774,0.003336135807760099],[0.007704035739585109,-0.009087963854245429,-0.0028566783371527793],[0.014601230344371666,-0.016626450354055078,-0.00935787783143835],[0.023247586030593806,-0.02668689943633712,-0.01689555408461965],[0.04034315460541086,-0.04990747448624522,-0.026956203960013997]]},{"time":".00965","raw":"20","frozen":"13","noisy":"13","exact":"12","bits":"4","calibration":"first","verified_margin":"2.9874103816562707e-07","readings":[[-0.039535294617194704,0.028502631543084744,0.04824820569877253],[-0.023206374735007543,0.020358971449763452,0.028402987068352703],[-0.015849479098460677,0.014607388736214255,0.02025933015562892],[-0.010506807139988215,0.009994075617122178,0.014507498512727535],[-0.006132054287892495,0.00598391564590775,0.009894420891810363],[-0.002258593260792971,0.0022744816959016645,0.005884268077271604],[0.0013901214625586897,-0.001348429693019293,0.002174397392024685],[0.005025136214156635,-0.005075900144023038,-0.0014484597269575905],[0.00885063282326027,-0.009124212139741517,-0.005176039246612918],[0.013130619436443457,-0.013803617554203118,-0.009224425242466056],[0.018292471501739405,-0.019663928791762042,-0.01390413809105151],[0.02527431356322104,-0.027996518284512162,-0.019764086917196305],[0.040185373961058764,-0.04846122909361461,-0.028097080278019215]]},{"time":".00966","raw":"refuse","frozen":"23","noisy":"23","exact":"20","bits":"5","calibration":"dense","verified_margin":"9.158468993475544e-09","readings":[[-0.03941167664705574,0.029642662488243265,0.047168412382523894],[-0.025079017372441077,0.022805113469226063,0.029570417188981346],[-0.01899344256599493,0.018260157191859167,0.022732480725821402],[-0.014850985806788999,0.014860884898999699,0.01818751821039738],[-0.011703818591966996,0.01213707282416926,0.014788233728450506],[-0.009151897250295558,0.00984721746545042,0.012064367589869451],[-0.006984498844633218,0.007847728780942892,0.009774948165157449],[-0.0050744421052441365,0.006047559512211559,0.007774940536253272],[-0.0033417183312393507,0.004382562122334066,0.005974939541224744],[-0.0017262667091994465,0.002805177770210082,0.004310181834542126],[-0.0001833792919743581,0.001275787716214033,0.002732681107451007],[0.001323830509406177,-0.00023943174426438452,0.0012028885572454295],[0.002829541732050905,-0.0017727935530470473,-0.00031192761518725187],[0.004366670968740254,-0.0033591613334875703,-0.001845865093658805],[0.005971101633531513,-0.00503744649833715,-0.0034317551103772714],[0.007687488522947584,-0.006858099630989767,-0.005110181831248756],[0.009571602491493938,-0.008885656362545014,-0.006930605412565793],[0.011701483846295591,-0.011214663522463142,-0.008958211842391345],[0.014195884622761267,-0.013993100091153565,-0.01128769132986046],[0.01724945743870066,-0.01747026065936297,-0.014065339540435456],[0.02122961595661433,-0.022132693749171983,-0.017543197244465514],[0.026986250326015784,-0.029166061645950314,-0.02220579772757031],[0.040512136880060695,-0.04811694105248582,-0.02923884400642429]]},{"time":".00967","raw":"refuse","frozen":"refuse","noisy":"refuse","exact":"refuse","bits":"","calibration":"none","verified_margin":"","readings":[[0.0011804985725502204,0.0007872842418930326,0.00047173133562755654]]},{"time":".00968","raw":"refuse","frozen":"refuse","noisy":"refuse","exact":"refuse","bits":"","calibration":"none","verified_margin":"","readings":[[0.0011804985725502204,0.0018306445017902129,-0.0005668723754942429]]}],"weights":[0,-1,1,0,0,0,0],"counts":{".009527":{"64":[0,32],"256":[0,32],"1024":[0,32],"4096":[0,16],"16384":[0,4],"65536":[0,1]},".009528":{"64":[0,32],"256":[0,32],"1024":[0,32],"4096":[1,16],"16384":[2,4],"65536":[1,1]},".009529":{"64":[0,32],"256":[0,32],"1024":[7,32],"4096":[13,16],"16384":[4,4],"65536":[1,1]},".00953":{"64":[0,32],"256":[3,32],"1024":[18,32],"4096":[15,16],"16384":[4,4],"65536":[1,1]}}}</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const {times,weights,counts}=JSON.parse(el("data").textContent);
+let index=9;
+const pct=x=>100*(1+Math.log2(Number(x)))/6;
+const nameOf=m=>m==="refuse"?"no solution":m;
+const fmt=x=>(x<0?"−":"+")+Math.abs(x).toFixed(8);
+const active=(el,flag)=>el.setAttribute("aria-pressed",String(flag));
+for(const k of [1,2,4,8,16,32]){
+  const tag=document.createElement("span");tag.style.bottom=pct(k)+"%";tag.textContent=k;el("axis").append(tag);
+  let grid=document.createElement("span");grid.className="rule";grid.style.bottom=pct(k)+"%";el("plot").append(grid);
+}
+const bars=times.map((t,i)=>{
+ const option=new Option("0"+t.time,i);el("time").add(option);
+ const b=document.createElement("button");
+ b.title="0"+t.time+" · noisy "+nameOf(t.noisy)+" · exact "+nameOf(t.exact);b.setAttribute("aria-label",b.title);
+ b.onclick=()=>show(i);el("plot").append(b);
+ if(t.noisy==="refuse")b.innerHTML='<span class="cross"></span>';
+ else b.innerHTML='<span class="bar" style="height:'+pct(t.noisy)+'%"></span><span class="marker" style="bottom:'+pct(t.exact)+'%"></span>';
+ return b;
+});
+function replay(n){
+ const rows=times[index].readings;
+ let pool=[],actions=[],k=1;
+ for(const r of rows){
+   const candidate=[...pool,r];
+   const a=candidate.map(s=>s[1]),b=candidate.map(s=>s[2]);
+   const mean=v=>v.reduce((s,x)=>s+x,0)/v.length;
+   const stats=[Math.min(...a),Math.min(...b),Math.max(...a),Math.max(...b),mean(a),mean(b)];
+   const fire=stats.reduce((s,x,j)=>s+x*weights[j]/0.1,weights[6])>=0;
+   let split=fire&&pool.length>0;
+   if(split)k++;
+   actions.push({high:stats[2],low:stats[1],k,split,refuse:r[2]<=r[1]});
+   pool=fire?[r]:candidate;
+ }
+ const step=actions[n];const gap=step.low-step.high;
+ el("score").textContent=fmt(rows[n][0]);el("neg").textContent=fmt(step.high);el("pos").textContent=fmt(step.low);
+ el("gap").textContent=fmt(gap);el("gap").className=gap<=0?"clash":"";
+ el("action").textContent=step.refuse?"No usable message":step.split?"Open message "+step.k:"Start with one message";
+ el("because").textContent=step.refuse?"These opposite starts can give identical readings under the very same binary. No detail about its orbit can separate them.":step.split?"The two classes overlap if these scores share a threshold. Reset the class statistics and keep the new report.":"This score alone has a gap. A threshold anywhere inside it separates the two example readings.";
+ Array.from(el("strip").children).forEach((b,j)=>{active(b,n===j);b.classList.toggle("past",j<n)});
+}
+function show(i){
+ index=i;const t=times[i];const size=t.noisy;
+ el("time").value=i;el("prev").disabled=i===0;el("next").disabled=i===times.length-1;
+ bars.forEach((b,j)=>active(b,j===i));
+ el("pick").textContent=t.frozen==="refuse"?"Decline":t.frozen;
+ el("noisy").textContent=size==="refuse"?"None":size;
+ el("exact").textContent=size==="refuse"?"None":t.exact;
+ el("bits").textContent=t.bits||"—";
+ el("story").textContent="At 0"+t.time+", "+(size==="refuse"?"even complete knowledge of the binary fails. Two opposite starts can produce the same target reading.":i===25?"the count was right but the first thresholds failed on one targeted orbit. Denser calibration fixed the thresholds. The clean score needs only 20.":size!==t.exact?"the orbital sensor's uncertainty costs "+(size-t.exact===1?"one extra message.":(size-t.exact)+" extra messages.")+" The same score measured exactly attains the lower count.":size==="1"?"the target alone suffices. The receiver can use a single fixed threshold.":size==="2"?"two thresholds are enough. A single bit tells the receiver which one to use.":"even a perfect view of the binary requires "+size+" possible messages. The noisy score reaches this limit.");
+ el("strip").replaceChildren();
+ t.readings.forEach((r,j)=>{const b=document.createElement("button");b.textContent=j+1;b.title="Score "+fmt(r[0]);b.setAttribute("aria-label","Report "+(j+1)+", "+b.title);b.onclick=()=>replay(j);el("strip").append(b)});
+ replay(t.readings.length-1);
+ if(counts[t.time])sample(t.time);
+}
+function sample(t){
+ Array.from(el("series").children).forEach(b=>active(b,b.dataset.time===t));
+ el("sample").replaceChildren();
+ for(const [n,[a,b]] of Object.entries(counts[t])){
+   const block=document.createElement("div");block.className="trial";
+   block.innerHTML='<strong>'+a+' / '+b+'</strong><div class="well"><i style="height:'+(100*a/b)+'%"></i></div>'+Number(n).toLocaleString("en-US");
+   el("sample").append(block);
+ }
+ el("reading").textContent=t===".009527"?"All samples chose two, the correct count at this time.":"Three are necessary. With 64 orbits, all 32 samples missed the conflict. With 4,096 orbits, "+counts[t][4096][0]+" of 16 samples found it.";
+}
+for(const t of Object.keys(counts)){
+ let b=document.createElement("button");b.dataset.time=t;b.textContent="0"+t;b.onclick=()=>{show(times.findIndex(x=>x.time===t))};el("series").append(b);
+}
+document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>show(+b.dataset.jump));
+el("time").onchange=e=>show(+e.target.value);el("prev").onclick=()=>show(index-1);el("next").onclick=()=>show(index+1);
+show(index);
+</script>
+</body>
+</html>
