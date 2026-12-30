@@ -1,0 +1,387 @@
+Checking gs16/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.GS16.min_units' depends on axioms: [propext, Quot.sound]
+'Golden.GS16.full_row' depends on axioms: [propext, Quot.sound]
+'Golden.GS16.common_cell' depends on axioms: [propext, Quot.sound]
+'Golden.GS16.six_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.GS16.six' depends on axioms: [propext, Quot.sound]
+'Golden.GS16.seven_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.GS16.seven_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.GS16.seven_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.GS16.seven_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.GS16.seven_neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.GS16.seven' depends on axioms: [propext, Quot.sound]
+'Golden.GS16.eight_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.GS16.eight' depends on axioms: [propext, Quot.sound]
+'Golden.GS16.nine_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.GS16.nine_block' depends on axioms: [propext, Quot.sound]
+'Golden.GS16.nine_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.GS16.nine_sum' depends on axioms: [propext, Quot.sound]
+'Golden.GS16.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.GS16.ten_or_more' depends on axioms: [propext, Quot.sound]
+Dependency audit passed for all 19 theorems.
+Checking gs57/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Spectrum.dot_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Spectrum.unit_cancel' depends on axioms: [propext, Quot.sound]
+'Golden.Spectrum.exact_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Spectrum.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Spectrum.common_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Spectrum.shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 6 declarations passed the dependency audit.
+Checking gs58/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Neighbours.hit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Neighbours.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Neighbours.add_neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Neighbours.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Neighbours.five_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 5 declarations passed the dependency audit.
+Checking gs59/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Reference.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Reference.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Reference.zero_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Reference.unit_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Reference.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 5 declarations passed the dependency audit.
+Checking gs60/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Completion.majority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Completion.multiplier' depends on axioms: [propext, Quot.sound]
+'Golden.Completion.carries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Completion.dotBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Completion.lastFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 5 declarations passed the dependency audit.
+Checking gs61/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Separation.exactTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.envelopeSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.normBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 6 declarations passed the dependency audit.
+Checking gs62/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Orientation.multiplier' depends on axioms: [propext, Quot.sound]
+'Golden.Orientation.majority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Orientation.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Orientation.rowBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Orientation.weightBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 5 declarations passed the dependency audit.
+Checking gs63/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Seven.threeCorners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Seven.edge' depends on axioms: [propext, Quot.sound]
+'Golden.Seven.boxTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Seven.integerTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Seven.relax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Seven.fold' depends on axioms: [propext, Quot.sound]
+'Golden.Seven.diagonalPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 7 declarations passed the dependency audit.
+Checking gs64/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Missing.reflect' depends on axioms: [propext, Quot.sound]
+'Golden.Missing.coefficientSum' depends on axioms: [propext, Quot.sound]
+'Golden.Missing.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Missing.coefficientScore' depends on axioms: [propext, Quot.sound]
+'Golden.Missing.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Missing.compensation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Missing.nextCoefficient' depends on axioms: [propext, Quot.sound]
+'Golden.Missing.flip' depends on axioms: [propext, Quot.sound]
+'Golden.Missing.prefixSum' depends on axioms: [propext]
+'Golden.Missing.pathValue' depends on axioms: [propext]
+'Golden.Missing.alternateTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 11 declarations passed the dependency audit.
+Checking gs65/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Doubling.term' depends on axioms: [propext, Quot.sound]
+'Golden.Doubling.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Doubling.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Doubling.stepGap' depends on axioms: [propext, Quot.sound]
+'Golden.Doubling.skipThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Doubling.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Doubling.outerPair' depends on axioms: [propext]
+'Golden.Doubling.flip' depends on axioms: [propext]
+'Golden.Doubling.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 9 declarations passed the dependency audit.
+Checking gs66/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Gap.mono' depends on axioms: [propext, Quot.sound]
+'Golden.Gap.size' depends on axioms: [propext, Quot.sound]
+'Golden.Gap.truncate' depends on axioms: [propext, Quot.sound]
+'Golden.Gap.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Gap.paired' depends on axioms: [propext, Quot.sound]
+'Golden.Gap.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Gap.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Gap.binaryEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Gap.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Gap.onlyThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Gap.nearestColumn' depends on axioms: [propext]
+'Golden.Gap.pathStep' depends on axioms: [propext, Quot.sound]
+All 12 declarations passed the dependency audit.
+Checking gs67/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Visible.sum_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Visible.factor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Visible.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Visible.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Visible.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Visible.hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Visible.controller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Visible.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 8 declarations passed the dependency audit.
+Checking gs68/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Agreement.reach' depends on axioms: [propext]
+'Golden.Agreement.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Agreement.first_change' depends on axioms: [propext, Quot.sound]
+'Golden.Agreement.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Agreement.largest' depends on axioms: [propext, Quot.sound]
+'Golden.Agreement.attain' depends on axioms: [propext, Quot.sound]
+'Golden.Agreement.four' depends on axioms: [propext, Quot.sound]
+'Golden.Agreement.carry' depends on axioms: [propext]
+'Golden.Agreement.next' depends on axioms: [propext]
+'Golden.Agreement.triple' depends on axioms: [propext, Quot.sound]
+All 10 declarations passed the dependency audit.
+Checking gs69/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Balanced.exact_four' depends on axioms: [propext, Quot.sound]
+'Golden.Balanced.monotone_step' depends on axioms: [propext, Quot.sound]
+'Golden.Balanced.unique_lift' depends on axioms: [propext, Quot.sound]
+'Golden.Balanced.first_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Balanced.diff_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Balanced.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Balanced.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Balanced.disjoint_update' depends on axioms: [propext, Quot.sound]
+'Golden.Balanced.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 9 declarations passed the dependency audit.
+Checking gs70/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Clock.erased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Clock.signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Clock.pair_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Clock.four_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Clock.position_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Clock.reversal' depends on axioms: [propext, Quot.sound]
+'Golden.Clock.multiply_gap' depends on axioms: [propext]
+'Golden.Clock.bend' depends on axioms: [propext]
+'Golden.Clock.flat' depends on axioms: [propext]
+'Golden.Clock.equal_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 10 declarations passed the dependency audit.
+Checking gs71/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Universality.tribonacci_cube' depends on axioms: [propext, Quot.sound]
+'Golden.Universality.change_basis' depends on axioms: [propext, Quot.sound]
+'Golden.Universality.cubic_index' depends on axioms: [propext, Quot.sound]
+'Golden.Universality.index_scale' depends on axioms: [propext, Quot.sound]
+'Golden.Universality.displacement' depends on axioms: [propext, Quot.sound]
+'Golden.Universality.three_steps' depends on axioms: [propext]
+'Golden.Universality.odd_steps' depends on axioms: [propext]
+'Golden.Universality.read_back' depends on axioms: [propext, Quot.sound]
+'Golden.Universality.one_tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Universality.carry_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Universality.carry_mod' depends on axioms: [propext, Quot.sound]
+'Golden.Universality.carry_lift' depends on axioms: [propext, Quot.sound]
+All 12 declarations passed the dependency audit.
+Checking gs72/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Native.rankDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Native.nativeRankDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Native.squareAtHit' depends on axioms: [propext, Quot.sound]
+All 3 declarations passed the dependency audit.
+Checking gs73/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Staircase.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Staircase.dimension_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 2 declarations passed the dependency audit.
+Checking gs74/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Incidence.ratio_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Incidence.triangle' depends on axioms: [propext, Quot.sound]
+'Golden.Incidence.addition' depends on axioms: [propext, Quot.sound]
+'Golden.Incidence.same_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 4 declarations passed the dependency audit.
+Checking gs75/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Minimum.profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Minimum.two_secants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Minimum.changed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Minimum.fixed_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Minimum.depth' depends on axioms: [propext, Quot.sound]
+All 5 declarations passed the dependency audit.
+Checking gs78/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Transfer.attainable' depends on axioms: [propext, Quot.sound]
+'Golden.Transfer.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Transfer.margin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Transfer.pool_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Transfer.accept_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Transfer.ready_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Transfer.first_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 7 declarations passed the dependency audit.
+Checking gs79/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Selection.fires' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Selection.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Selection.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Selection.found' depends on axioms: [propext, Quot.sound]
+'Golden.Selection.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Selection.oneBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Selection.noSelector' does not depend on any axioms
+'Golden.Selection.square' depends on axioms: [propext, Quot.sound]
+'Golden.Selection.residualBound' depends on axioms: [propext, Quot.sound]
+'Golden.Selection.noThree' depends on axioms: [propext]
+All 10 declarations passed the dependency audit.
+Checking gs80/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Golden.Evidence.gate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Evidence.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Evidence.query_iff' does not depend on any axioms
+'Golden.Evidence.kept_iff' does not depend on any axioms
+'Golden.Evidence.kept_safe' depends on axioms: [propext]
+'Golden.Evidence.one_bit' does not depend on any axioms
+'Golden.Evidence.no_fixed' does not depend on any axioms
+'Golden.Evidence.two_bits' depends on axioms: [propext]
+'Golden.Evidence.no_one_bit_code' depends on axioms: [propext]
+'Golden.Evidence.needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Evidence.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 11 declarations passed the dependency audit.
+Checking benchmarks/blind-measurements/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Blind.Risk.uniform_bounds' does not depend on any axioms
+'Blind.Risk.adaptive_bounds' does not depend on any axioms
+'Blind.Risk.all_coefficients' does not depend on any axioms
+'Blind.Risk.odd_safe' does not depend on any axioms
+'Blind.Risk.odd_counterexample' does not depend on any axioms
+'Blind.Model.all_scores' depends on axioms: [propext]
+'Blind.Model.winners' does not depend on any axioms
+'Blind.Model.selected_set' depends on axioms: [propext, Quot.sound]
+'Blind.Model.forced_cover' does not depend on any axioms
+Checked dependencies for all 9 declarations.
+Checking benchmarks/compose-measurements/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Compose.good' depends on axioms: [propext, Quot.sound]
+'Compose.sufficient' depends on axioms: [propext, Quot.sound]
+'Compose.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compose.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compose.learned' depends on axioms: [propext, Quot.sound]
+'Compose.any_length' depends on axioms: [propext, Quot.sound]
+'Compose.signedChain' depends on axioms: [propext, Quot.sound]
+'Compose.tested' depends on axioms: [propext, Quot.sound]
+'Compose.Graph.propagation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compose.small_law' depends on axioms: [propext, Quot.sound]
+'Compose.small_rival' depends on axioms: [propext, Quot.sound]
+'Compose.width_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked dependencies for all 12 declarations.
+Checking benchmarks/delayed-value/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Delayed.partition' depends on axioms: [propext, Quot.sound]
+'Delayed.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delayed.adaptive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delayed.relu_contrast' depends on axioms: [propext, Quot.sound]
+'Delayed.attention' depends on axioms: [propext, Quot.sound]
+'Delayed.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.fit201' does not depend on any axioms
+'Weights.fit202' does not depend on any axioms
+'Weights.fit203' does not depend on any axioms
+'Weights.fit204' does not depend on any axioms
+'Weights.fit205' does not depend on any axioms
+Checked dependencies for all 11 declarations.
+Checking benchmarks/joint-measurements/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Joint.pair_lower' depends on axioms: [propext, Quot.sound]
+'Joint.width_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.single_lower' depends on axioms: [propext, Quot.sound]
+'Joint.fitted_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.clique_cost' depends on axioms: [propext, Quot.sound]
+'Joint.optimum31' depends on axioms: [propext, Quot.sound]
+'Joint.star472' depends on axioms: [propext, Quot.sound]
+'Joint.clique45' depends on axioms: [propext, Quot.sound]
+'Joint.Trial.projection50' does not depend on any axioms
+'Joint.Trial.projection51' does not depend on any axioms
+'Joint.Trial.projection60' does not depend on any axioms
+'Joint.Trial.equal50' does not depend on any axioms
+'Joint.Trial.equal51' does not depend on any axioms
+'Joint.Trial.equal60' does not depend on any axioms
+'Joint.Trial.separate50' does not depend on any axioms
+'Joint.Trial.separate51' does not depend on any axioms
+'Joint.Trial.separate60' does not depend on any axioms
+Checked dependencies for all 18 declarations.
+Checking benchmarks/learn-moves/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Signal.neutral' does not depend on any axioms
+'Signal.neutralOther' does not depend on any axioms
+'Signal.table' depends on axioms: [propext]
+'Signal.pivot' does not depend on any axioms
+'Moves.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moves.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moves.concentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moves.localShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moves.ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moves.sameChanges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked dependencies for all 10 declarations.
+Checking benchmarks/learn-panels/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Panels.exactOptimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Panels.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Panels.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Panels.gapCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Panels.slopeCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Panels.marginPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Panels.directionPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Panels.equalCounts' depends on axioms: [propext, Quot.sound]
+'Panels.allSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Panels.singleMargins' does not depend on any axioms
+'Panels.allDirections' does not depend on any axioms
+'Panels.allReaderSigns' does not depend on any axioms
+'Panels.keepsGroup' does not depend on any axioms
+Checked dependencies for all 13 declarations.
+Checking benchmarks/learned-influence/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Influence.ticketLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Influence.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Influence.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Influence.reversalBound' depends on axioms: [propext, Quot.sound]
+'Influence.fourColours' depends on axioms: [propext, Quot.sound]
+'Influence.parity' depends on axioms: [propext, Quot.sound]
+'Influence.noReverse' depends on axioms: [propext, Quot.sound]
+'Influence.reversalWitness' depends on axioms: [propext]
+'Influence.keepOrder' depends on axioms: [propext, Quot.sound]
+'Influence.sumBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked dependencies for all 10 declarations.
+Checking benchmarks/learned-stopping/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Sequence.irrelevant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sequence.visited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sequence.influence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sequence.length_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sequence.advantage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sequence.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sequence.rms_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sequence.next_wins' depends on axioms: [propext, Quot.sound]
+'Sequence.stop_wins' depends on axioms: [propext, Quot.sound]
+'Sequence.rank' depends on axioms: [propext, Quot.sound]
+'Sequence.indistinguishable' depends on axioms: [propext, Quot.sound]
+Checked dependencies for all 11 declarations.
+Checking benchmarks/observation-value/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Value.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Value.tied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Value.edge_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Value.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.normalized' does not depend on any axioms
+'Three.all_six_marginals' depends on axioms: [propext]
+'Three.visible' depends on axioms: [propext]
+'Three.sixty_four' depends on axioms: [propext]
+'Three.optimal' depends on axioms: [propext, Quot.sound]
+'Three.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.injective' depends on axioms: [propext, Quot.sound]
+'Split.flat' depends on axioms: [propext, Quot.sound]
+'Split.pivotal' does not depend on any axioms
+'Split.sub' depends on axioms: [propext, Quot.sound]
+'Split.recover' depends on axioms: [propext, Quot.sound]
+Checked dependencies for all 15 declarations.
+Lean audits passed in 32 directories. Skipped 0 mathlib directories.

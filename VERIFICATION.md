@@ -4,6 +4,8 @@
 
 The twenty-seven GS54–80 folders include source, saved observations, checksums, papers and offline demonstrations. The finite checks require no prime distribution theorem. [GS56, page 17](gs56/local.pdf#page=17) gives the local reduction. GS57 addresses the arithmetic existence question raised on [page 10 of GS55](gs55/four.pdf#page=10).
 
+[The Lean proof guide](LEAN.md) links the formal statements, explains which steps they cover and gives commands for replaying the axiom checks.
+
 ## Prime tests and reflection pairs
 
 The four studies dated 21 December 2026 use the [GS14 catalogue](gs14/catalog.csv). The input saved with [GS54](gs54/inputs/catalog.csv) is identical. Keeping the two copies lets each study run offline. The [GS11 paper](gs14/inputs/densities.pdf) supplies the earlier distribution assumptions and the [GS13 paper](gs14/inputs/jumps.pdf) explains the motivating density ratio. The finite examples can be checked without those estimates.

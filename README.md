@@ -4,6 +4,8 @@
 
 [**Download the repair experiment**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.26.0/repair.html) · [GS14–17 and full archive](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.26.0) · [GS54–80](#studies-in-v0250) · [Checks and limitations](VERIFICATION.md)
 
+**[Read and check the Lean proofs](LEAN.md)** · Start with why a triple needs at least six tests that can tell its members apart. The guide pairs each formal result with its assumptions and the part of the argument left to the paper or experiment.
+
 ## GS80 · When should a network ask?
 
 **One extra bit can settle a choice while leaving the full answer unknown.** A policy trained on smaller systems learned which triple to inspect, whether to ask again and when to stop. It found all ten optimal first questions among 220 candidate triples in the GS79 boundary case.
