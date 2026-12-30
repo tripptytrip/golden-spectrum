@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eleven prime tests · Golden Spectrum 14</title>
+<style>
+:root{--paper:#f7f6f0;--ink:#122e31;--teal:#006b63;--rust:#a2411d;--line:#c7d3cd;--soft:#e0efe8;--mute:#496568;color:var(--ink);background:var(--paper);font:16px/1.47 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:1152px;margin:auto;padding:30px clamp(14px,3vw,40px) 42px}h1,h2,p{margin:0}header,footer,.bar,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer,.bar{justify-content:space-between}header{border-bottom:2px solid var(--ink);padding-bottom:13px}
+.kicker,small,.tag{font-size:.76rem;font-weight:720;letter-spacing:.09em;text-transform:uppercase}.kicker{color:var(--teal)}.tag{color:var(--rust)}small{color:var(--mute)}
+h1{font:normal clamp(2.15rem,5vw,3.35rem)/1.1 Georgia,serif;letter-spacing:-.045em;margin:24px 0 12px}h2{font-size:1.05rem;letter-spacing:-.02em}p{max-width:76ch}.sub{color:var(--mute);font-size:.94rem}
+.panel{border:1px solid var(--line);background:white;border-radius:14px;padding:clamp(12px,2vw,22px);margin:21px 0 16px}button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:7px;background:#fff;padding:8px 11px;max-width:100%}button,select{font-size:.89rem;font-weight:580;cursor:pointer}button:hover,select:hover{border-color:var(--teal)}:focus-visible{outline:3px solid #e38643;outline-offset:2px}button[aria-pressed=true],button.primary{background:var(--teal);color:white;border-color:var(--teal)}.actions{gap:6px}.actions button{flex-grow:1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 12px}.grid>div{min-width:0}label{display:block;font-size:.84rem;font-weight:650;color:var(--mute)}input{display:block;font:1rem/1.55 ui-monospace,monospace;width:100%;margin:5px 0;background:#fafbf8;min-width:0}
+textarea{font: .93rem/1.45 ui-monospace,monospace;color:var(--ink);width:100%;border:1px solid var(--line);border-radius:7px;background:#fafbf8;padding:9px;margin-top:6px;resize:vertical;overflow-wrap:anywhere}
+#manual{margin:16px 0}#answer{letter-spacing:.25em}#tests{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;margin:10px 0}#tests button{padding:11px 0;min-width:0;line-height:1.2;font-variant-numeric:tabular-nums}#tests button b{display:block;font:600 1.45rem/1.4 ui-monospace,monospace}#tests button.on{background:var(--soft);border-color:#9ec3b3;color:var(--teal)}#tests button:nth-child(n+10){border-bottom:3px solid var(--rust)}#tests button span{display:block;font-size:.72rem;font-weight:500}
+#bitrow{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}output{font:600 1.05rem ui-monospace,monospace;letter-spacing:.12em;color:var(--teal)}
+.result{color:#f9fcf5;background:var(--ink);padding:clamp(16px,2.2vw,26px);border-radius:14px}.result small{color:#9dd9c7}.result h2{font:normal 1.75rem Georgia,serif}#status{font-size:.88rem;color:#bfe6d6}.result .grid{margin:16px 0;gap:16px}.result code{display:block;overflow-wrap:anywhere;font-size:.92rem;padding-top:5px}#note{font-size:.92rem;color:#e5f3ee}.result.bad{background:#753a21}.bad #status{color:white}
+details{border-top:1px solid var(--line);margin-top:22px;padding:14px 0}summary{cursor:pointer;font-weight:650}details p{margin:11px 0;font-size:.95rem;overflow-wrap:anywhere}footer{font-size:.82rem;color:var(--mute);padding-top:6px}#method{font-size:.87rem}
+[hidden]{display:none!important}
+@media(max-width:835px){#tests{grid-template-columns:repeat(6,minmax(0,1fr))}.grid{grid-template-columns:1fr}.actions{gap:5px}.bar>select{width:100%}main{padding-top:16px}.actions button{font-size:.83rem;padding:8px}.result code{font-size:.86rem}}
+@media(max-width:480px){#tests{grid-template-columns:repeat(4,minmax(0,1fr))}#tests button{font-size:.83rem}.result h2{font-size:1.45rem}.grid{gap:8px}.panel{padding:10px}#tests button b{font-size:1.2rem}}
+</style>
+<main>
+<header><span class="kicker">Golden Spectrum &nbsp; / &nbsp; 14</span><small>Recurrence laboratory</small></header>
+<h1>Eleven primes, 1,536 pairs</h1>
+<p>Identify a reflection pair by asking which primes divide at least one term of its sequence. Try the sample, shift along the sequence or switch to its reflection. The answers stay the same.</p>
+<section class="panel">
+<div class="bar"><div class="actions"><button id="termsTab" aria-pressed="true">Two terms</button><button id="answersTab" aria-pressed="false">Eleven answers</button></div>
+<select id="mode" aria-label="Choice of tests"><option value="0">Fixed primes · 2,795 terms</option><option value="1">Adaptive · 845 terms</option></select></div>
+<div id="auto">
+<div class="grid"><label>First of two consecutive terms<textarea id="x" rows="3" spellcheck="false"></textarea></label><label>Next term<textarea id="y" rows="3" spellcheck="false"></textarea></label></div>
+<div class="bar"><div class="actions"><button id="run" class="primary">Identify pair</button><button id="shift">Advance 17 steps</button><button id="reflect">Show reflection</button><button id="next">Another pair</button></div><button id="reset">Reset example</button></div>
+</div>
+<div id="manual" hidden><label>One answer per prime, in the order below<input id="answer" type="text" autocomplete="off" maxlength="24" spellcheck="false"></label><p class="sub">Enter the binary digits or select a prime below to change a bit. Adaptive mode stops at ten when test 10 is positive. Answers alone assume the sequence is in this catalogue.</p></div>
+<div id="bitrow"><div class="bar"><h2>Prime occurrence</h2><output id="signature"></output></div><div id="tests"></div><p id="method" class="sub"></p></div>
+</section>
+<section id="result" class="result" aria-live="polite"><div class="bar"><h2 id="pair"></h2><span id="status"></span></div>
+<div id="coords" class="grid"><div><small>Start A · (t, w)</small><code id="startA"></code></div><div><small>Start B · (t, w)</small><code id="startB"></code></div></div>
+<p id="note"></p></section>
+<details><summary>What these tests establish</summary>
+<p>The example uses b = 11 × 19 × 29 × 31 × 41 × 59 × 61 × 71 × 79 × 89. Its labels are b³ and 4b³. The recurrence is uₙ₊₂ = 18uₙ₊₁ − uₙ. Each start (t, w) gives u₀ = t² + 5tw + 5w². Apply (t, w) ↦ (2t + 5w, t + 2w) once to obtain the inputs to the same formula for u₁.</p>
+<p>Each tile shows a test prime, its answer and the number of consecutive terms sufficient to settle that answer. The program uses only residues to evaluate each prime. The first nine answers identify a sign pattern. The remaining answers select one of three unit choices. In adaptive mode a hit at 109 settles the tenth question and ends the test. Otherwise the first nine answers determine the final prime.</p>
+<p>The catalogue contains two reflected starts per pair. Divisor occurrence is the same for both. In two-term mode the program separately checks the full input numbers against the two candidate recurrences and reports the matching start and index. Use positive forward terms with at most 4,000 digits each.</p>
+<p>The search through a billion counts primes that single out one pair across both labels. An exclusive prime can divide a later term even if it misses the two shown here. The eleven tests use shared primes and do not require an exclusive hit.</p>
+</details>
+<footer><span>GS14 · Ten distinct prime factors</span><span>All calculations run locally.</span></footer>
+</main>
+<script>
+'use strict';
+const data=/*DATA*/;
+const el=id=>document.getElementById(id), rows=data.rows, tests=data.tests;
+const map=[new Map(),new Map()], last=new Map();
+rows.forEach((r,i)=>{map[0].set(r[0],i);map[1].set(r[1],i);last.set(r[0].slice(0,9),+r[2])});
+const mode=()=>+el('mode').value;
+let manual=false,index=1001,side=0,phase=0;
+function primesFor(bits,m){
+  if(!m)return tests.slice(0,11);
+  const p=last.get(bits.slice(0,9));
+  return [...tests.slice(0,9),tests[11],tests.find(t=>t[0]===p)];
+}
+function test(x,y,[p,d]){
+  let a=Number(x%BigInt(p)), b=Number(y%BigInt(p));
+  for(let i=0;i<d;i++){
+    if(!a)return '1';
+    const c=(18*b-a)%p;a=b;b=c;
+  }
+  return '0';
+}
+function code(a,b,m){
+  const prefix=tests.slice(0,9).map(t=>test(a,b,t)).join('');
+  const list=primesFor(prefix,m);
+  const tenth=test(a,b,list[9]);
+  return prefix+tenth+(m&&tenth==='1'?'0':test(a,b,list[10]));
+}
+function seed(i,k){
+  const r=rows[i],t=BigInt(r[3+2*k]),w=BigInt(r[4+2*k]);
+  const U=(x,y)=>x*x+5n*x*y+5n*y*y;
+  return [U(t,w),U(2n*t+5n*w,t+2n*w)];
+}
+function certify(i,x,y){
+  for(let k=0;k<2;k++){
+    let [a,b]=seed(i,k),n=0;
+    while(a<x){[a,b]=[b,18n*b-a];n++}
+    if(a===x&&b===y)return [k,n];
+  }
+  return null;
+}
+function error(msg){
+  index=-1;el('result').classList.add('bad');el('pair').textContent='No verified match';
+  el('coords').hidden=true;el('status').textContent='';el('note').textContent=msg;
+  el('shift').disabled=el('reflect').disabled=true;
+}
+function paint(bits){
+  const early=mode()&&bits.endsWith('10');
+  el('signature').textContent=early?bits.slice(0,10):bits;el('tests').replaceChildren();
+  if(!bits){el('method').textContent='';return}
+  primesFor(bits,mode()).slice(0,early?10:11).forEach(([p,d],j)=>{
+    const tile=document.createElement('button');
+    tile.className=bits[j]==='1'?'on':'';
+    tile.setAttribute('aria-label','Prime '+p+', answer '+bits[j]+', '+d+' terms. Toggle answer');
+    tile.innerHTML=p+'<b>'+bits[j]+'</b><span>'+d+' terms</span>';
+    tile.onclick=()=>{setManual(true);el('answer').value=bits.slice(0,j)+(bits[j]==='0'?'1':'0')+bits.slice(j+1);identify()};
+    el('tests').append(tile);
+  });
+  el('method').textContent='1 means at least one term is divisible by this prime. 0 rules it out for the entire sequence.'+(early?' A hit at 109 makes the last test unnecessary.':mode()?' Changing the first nine answers may change the final prime.':'');
+}
+function identify(){
+  let bits,x,y;
+  if(manual){
+    bits=el('answer').value.replace(/\s/g,'');
+    if(mode()&&/^[01]{9}1$/.test(bits))bits+='0';
+    if(!/^[01]{11}$/.test(bits)){paint('');error('Enter eleven bits, or ten in adaptive mode if bit ten is 1.');return}
+  }else{
+    let s=[el('x').value.trim(),el('y').value.trim()];
+    if(!s.every(v=>/^[0-9]{1,4000}$/.test(v)&&BigInt(v)>0n)){paint('');error('Enter two positive decimal integers of at most 4,000 digits each.');return}
+    [x,y]=s.map(BigInt);bits=code(x,y,mode());
+  }
+  if(manual&&mode()&&bits.endsWith('10'))el('answer').value=bits.slice(0,10);
+  paint(bits);
+  const i=map[mode()].get(bits);
+  if(i===undefined){error('No pair in this catalogue can answer yes to both final questions.');return}
+  if(!manual){
+    const proof=certify(i,x,y);
+    if(!proof){error('The eleven answers have a candidate, but the two terms do not occur consecutively in either forward sequence.');return}
+    [side,phase]=proof;
+  }
+  index=i;
+  const r=rows[i],hits=+r[7];
+  el('result').classList.remove('bad');el('coords').hidden=false;
+  el('pair').textContent='Pair '+(i+1).toLocaleString('en-US')+'  ·  '+(i%3===0?'b³':'4b³');
+  el('status').textContent=manual?'Catalogue match from answers':'Verified · start '+(side?'B':'A')+' · index '+phase;
+  el('startA').textContent='('+r[3]+', '+r[4]+')';
+  el('startB').textContent='('+r[5]+', '+r[6]+')';
+  el('note').textContent='The scan through 1,000,000,000 found '+(hits||'no')+' exclusive prime'+(hits===1?'':'s')+' for this pair.';
+  el('reflect').disabled=false;el('shift').disabled=!manual&&y.toString().length>3976;
+}
+function setManual(v){
+  manual=v;el('auto').hidden=v;el('manual').hidden=!v;
+  el('termsTab').setAttribute('aria-pressed',String(!v));el('answersTab').setAttribute('aria-pressed',String(v));
+}
+function loadPair(i,k=0,step=0){
+  let [a,b]=seed(i,k);
+  for(let j=0;j<step;j++)[a,b]=[b,18n*b-a];
+  el('x').value=a.toString();el('y').value=b.toString();setManual(false);identify();
+}
+el('run').onclick=identify;el('answer').oninput=identify;
+el('shift').onclick=()=>{identify();if(index>=0)loadPair(index,side,phase+17)};
+el('reflect').onclick=()=>{identify();if(index>=0)loadPair(index,1-side,phase)};
+el('next').onclick=()=>loadPair((Math.max(index,0)+641)%1536);
+el('reset').onclick=()=>{el('mode').value='0';loadPair(1001)};
+el('answersTab').onclick=()=>{el('answer').value=el('signature').textContent;setManual(true);identify()};
+el('termsTab').onclick=()=>{if(manual&&index>=0)loadPair(index);else{setManual(false);identify()}};
+el('mode').onchange=()=>{if(manual){if(index<0){el('answer').value=''}else el('answer').value=rows[index][mode()]}identify()};
+for(let id of ['x','y'])el(id).oninput=()=>{paint('');error('Choose Identify pair after editing the two terms.')};
+loadPair(1001);
+</script>
+</html>

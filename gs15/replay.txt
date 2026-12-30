@@ -1,0 +1,8 @@
+Independent recurrence checks, distances and corruption tables reproduced.
+Standalone page reproduced.
+3072 shifted starts matched.
+Demo, entry, rejection, wrong-match warning and six viewport checks passed.
+Nested 16 and 18 tests 176489 440329 21929 157769 40361 128201 27409 123209 162889 260089 53609 1649611 4282939 514711 1622359 3491011 372121 5439619
+Two new primes 367049 18954451
+Six new primes 33641 11801 692089 18954451 582319 195319
+Recovery checks passed 4208640

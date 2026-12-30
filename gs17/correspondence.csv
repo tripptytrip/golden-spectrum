@@ -1,0 +1,13 @@
+GS16_family,letter,atlas_block,atlas_a,atlas_b,atlas_c,GS16_a,GS16_b,GS16_c
+Rows,A,9,0,1,2,1,2,3
+Rows,B,10,3,4,5,4,5,6
+Rows,C,11,6,7,8,7,8,9
+Columns,A,0,0,3,6,1,4,7
+Columns,B,1,1,4,7,2,5,8
+Columns,C,2,2,5,8,3,6,9
+Diagonal 1,A,3,0,4,8,1,5,9
+Diagonal 1,B,4,1,5,6,2,6,7
+Diagonal 1,C,5,2,3,7,3,4,8
+Diagonal 2,A,6,0,5,7,1,6,8
+Diagonal 2,B,7,1,3,8,2,4,9
+Diagonal 2,C,8,2,4,6,3,5,7

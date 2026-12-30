@@ -1,0 +1,437 @@
+{
+  "blocks": {
+    "0": [
+      0,
+      3,
+      6
+    ],
+    "1": [
+      1,
+      4,
+      7
+    ],
+    "2": [
+      2,
+      5,
+      8
+    ],
+    "3": [
+      0,
+      4,
+      8
+    ],
+    "4": [
+      1,
+      5,
+      6
+    ],
+    "5": [
+      2,
+      3,
+      7
+    ],
+    "6": [
+      0,
+      5,
+      7
+    ],
+    "7": [
+      1,
+      3,
+      8
+    ],
+    "8": [
+      2,
+      4,
+      6
+    ],
+    "9": [
+      0,
+      1,
+      2
+    ],
+    "10": [
+      3,
+      4,
+      5
+    ],
+    "11": [
+      6,
+      7,
+      8
+    ]
+  },
+  "graphs": {
+    "16-cell": {
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "shape": "4d-0002",
+      "symmetry": 384,
+      "vertices": 8
+    },
+    "cube": {
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "shape": "3d-0003",
+      "symmetry": 48,
+      "vertices": 8
+    },
+    "octahedron": {
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "shape": "3d-0002",
+      "symmetry": 48,
+      "vertices": 6
+    },
+    "tetrahedron": {
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "shape": "3d-0001",
+      "symmetry": 24,
+      "vertices": 4
+    }
+  },
+  "plane": {
+    "b": 12,
+    "base_points": 4,
+    "blocks_meet_in": [
+      0,
+      1
+    ],
+    "geometry": "AG(2,3)",
+    "is_2_design": true,
+    "k": 3,
+    "kind": "affine plane",
+    "lambda": 1,
+    "q": 3,
+    "r": 4,
+    "searches": 51,
+    "symmetries": 432,
+    "symmetries_by_formula": 432,
+    "v": 9
+  },
+  "q_check": {
+    "geometry": "AG(2,3)",
+    "lines_gaussian": 12,
+    "lines_stop5": 12,
+    "points_gaussian": 9,
+    "points_stop5": 9,
+    "symmetries_from_q_factorial": 432,
+    "symmetries_stop5": 432
+  },
+  "quasigroups": {
+    "all_latin": true,
+    "points": 9,
+    "steiner_quasigroups": 840
+  },
+  "relations": [
+    {
+      "a": "2d-0002",
+      "a_name": "regular 4-gon",
+      "b": "3d-0002",
+      "complete": true,
+      "corners": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "count": 3,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "kind": "inside",
+      "source": "computed here: inner-product search from one corner"
+    },
+    {
+      "a": "3d-0001",
+      "a_name": "tetrahedron",
+      "b": "3d-0003",
+      "complete": true,
+      "corners": [
+        0,
+        3,
+        5,
+        6
+      ],
+      "count": 2,
+      "edges": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "kind": "inside",
+      "source": "computed here: inner-product search from one corner"
+    }
+  ],
+  "source_sha256": {
+    "data/algebras/steiner_quasigroups.parquet": "4a3dfc7f5f412f91933e7ecb5777a635526d12c4fd2e32facb7f86691e37c99f",
+    "data/combinatorics/geometries.parquet": "bcd829af6a04e12fb2e78354d4af9c9f5aabe15a9e9d185ef763b5e0aa2ee855",
+    "data/combinatorics/incidences.parquet": "cd9fe07fef715a7f0395a89fab1f3d471a82f280e598bbb4f3c317c623b6fa8b",
+    "data/combinatorics/steiner_triple_systems.parquet": "61ac9aaa54e682cfce93fbac8187acb3be0744a031680be88ba6e5f5dc47693b",
+    "data/shapes/pictures.json": "85102db8f53cdd4e18b82a7fa1f646901984f23f32786b033a6b99b1028d9f7d",
+    "data/shapes/relations.json": "27814b61f4b6a2aa465e080d433fa1d6ff7d2d569de8acd122071d0ae9a185ba",
+    "data/shapes/shapes.parquet": "2decf577dbddb5a3dfea702273f2461823839ed599e73235b9b79b880c152573",
+    "data/special/geometry_join.parquet": "b7d4f4831be1461646710cdea5f949451308e23014b377afaa942969d478865d"
+  },
+  "steiner": {
+    "labelled_systems": 840,
+    "one_system": "[[0, 1, 2], [0, 3, 4], [0, 5, 6], [0, 7, 8], [1, 3, 5], [1, 4, 7], [1, 6, 8], [2, 3, 8], [2, 4, 6], [2, 5, 7], [3, 6, 7], [4, 5, 8]]",
+    "points": 9,
+    "symmetries_of_one": 432,
+    "unique": true,
+    "v_factorial_over_symmetries": 840
+  }
+}

@@ -1,0 +1,7 @@
+distance 2 length 12 maximum weight allowed 1536 minimum needed 1792
+distance 3 length 15 maximum weight allowed 43520 minimum needed 50176
+base connected vertices 1536 one odd per triple 256 two odd per triple 256
+p16 connected vertices 1536 one odd per triple 256 two odd per triple 256
+add17 connected vertices 1536 one odd per triple 256 two odd per triple 256
+All three prefix relationships passed.
+All sign blocks, normalized sign changes and six unit selectors passed.

@@ -1,0 +1,3 @@
+18 primes verified by trial division, square roots and exact orders.
+12 common columns and 6 unit columns. All 1,536 words are different.
+All 1,178,880 distances checked. Minimum 4 attained 53760 times.

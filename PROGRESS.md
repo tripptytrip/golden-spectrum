@@ -2,6 +2,10 @@
 
 [Project overview](README.md) · [Current paper](gs80/evidence.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
 
+## 30 December 2026 · The original catalogue
+
+The [four studies from 21 December](README.md#the-original-prime-tests) trace the 1,536 pairs used in GS54 back to the original prime tests. [GS14](gs14/README.md) identifies a pair, [GS15](gs15/README.md) repairs wrong answers, [GS16](gs16/README.md) gives a lower bound and [GS17](gs17/README.md) compares the resulting geometry with the Geometry Atlas. [Reproduce the checks](VERIFICATION.md#prime-tests-and-reflection-pairs).
+
 ## 26 December 2026 · Learning the price of a reading
 
 [The scoring networks](benchmarks/learned-influence/README.md) trained on offers of two or three readings with no single-button price labels. The two-ticket average recovered the variance effect to within 0.00657 for a single four-colour purchase, and 0.02623 for any finite bundle. The [proof](benchmarks/learned-influence/influence.pdf#page=8) assumes a complete binary table with independent uniform colours. A separate predictor fitted to 8,192 labelled cases per layout supplied the tables for 98,304 new sequence tests. All 20 final fits matched every route, stop and answer.

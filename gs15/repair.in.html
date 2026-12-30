@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recover a prime fingerprint · GS15</title>
+<style>
+:root{--ink:#133535;--green:#006558;--bg:#f8f7f1;--mut:#4b6564;--line:#cdd9d5;--rust:#9c411d;--blue:#26578e;--good:#dbefe6;--orange:#fff0df;--ice:#e5f1ff;color:var(--ink);background:var(--bg);font:16px/1.48 system-ui,sans-serif}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}main{max-width:1152px;margin:auto;padding:22px clamp(12px,3vw,44px) 48px}
+header,footer,.line,.buttons,.title,.top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.line,.title,.top,header,footer{justify-content:space-between}header{border-bottom:2px solid var(--ink);padding-bottom:11px}
+.tag,header,.eyebrow{font-weight:750;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase}header,.tag{color:var(--green)}.eyebrow{color:var(--mut)}.title{margin:20px 0 5px}h1{font:normal clamp(2rem,4.3vw,3.25rem)/1.1 Georgia,serif;letter-spacing:-.04em}
+h2{font-weight:650;font-size:1.04rem}p{max-width:80ch}.hint,footer{color:var(--mut);font-size:.9rem}.intro{font-size:1.02rem}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid #abbeb6;border-radius:7px;background:white;min-width:0;max-width:100%;padding:8px 11px}button,select{font-size:.87rem;font-weight:620;cursor:pointer}button:hover,select:hover{border-color:var(--green);background:#eef7f1}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d18433;outline-offset:2px}
+input,textarea,code{font: .95rem/1.45 ui-monospace,monospace}code{overflow-wrap:anywhere}button[aria-pressed=true],.primary{background:var(--green);border-color:var(--green);color:#fff}
+.card{background:white;padding:clamp(12px,2vw,22px);margin:19px 0 15px;border-radius:14px;border:1px solid var(--line)}
+.top{gap:10px}.buttons{gap:6px}#mode{font-size:.94rem}
+#rule{max-width:none;margin:12px 0 14px;padding:9px 13px;border-radius:6px;background:#eff6f1;color:#285853;font-size:.92rem}
+.sample{display:flex;align-items:center;flex-wrap:wrap;gap:7px}label{font-size:.88rem;font-weight:600}#pair{width:92px}
+#observed{width:min(100%,320px);font:600 1.08rem ui-monospace,monospace;letter-spacing:.12em;background:#fafcf9}
+.strip{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}.strip .hint{font-size:.82rem}
+#slots{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:7px;margin:10px 0 6px}
+.slot{padding:7px 2px;display:grid;gap:1px;place-items:center;min-height:78px;background:#fcfdfa;border-color:var(--line);font-variant-numeric:tabular-nums}.slot b{font:bold 1.33rem ui-monospace,monospace}.slot small{font-size:.68rem;letter-spacing:.02em;color:var(--mut)}.slot span{font-size:.73rem}.slot.one{background:#edf6f1}.slot.bad,.slot.bad:hover{background:var(--orange);color:var(--rust);border-color:#df9f72}.slot.gap,.slot.gap:hover{background:var(--ice);color:var(--blue);border-color:#8fb1dc}
+.legend{font-size:.83rem;color:var(--mut)}.legend strong{color:var(--rust)}.legend b{color:var(--blue)}
+#verdict{border-radius:14px;background:var(--ink);color:#f7fdf6;padding:clamp(16px,2vw,24px)}
+#verdict.reject{background:#69321f}#verdict h2{font:1.65rem/1.14 Georgia,serif}#verdict .tag,#verdict .hint{color:#c5e5dc}#verdict.reject .tag,#verdict.reject .hint{color:#ffe6cf}
+#verdict p{margin-top:7px}#value{font-size:1.01rem;letter-spacing:.08em}#detail{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px;padding-top:11px;border-top:1px solid #7e9991}#detail div{min-width:0}#detail code{display:block;font-size:.88rem}
+#custom{display:flex;align-items:center;flex-wrap:wrap;gap:9px}#terms{padding:9px 0 0;border:0;margin:0}textarea{width:100%;display:block;margin:7px 0;padding:8px;resize:vertical}details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-size:.97rem;font-weight:650}details p{margin:.65rem 0;font-size:.92rem}
+footer{margin-top:15px}#err{color:var(--rust);font-weight:600;font-size:.87rem}
+[hidden]{display:none!important}
+@media(max-width:900px){#slots{grid-template-columns:repeat(6,minmax(0,1fr))}.sample .buttons{flex:1 0 100%}.sample .buttons button{flex-grow:1}}
+@media(max-width:680px){#slots{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.slot{min-height:70px}.slot span{font-size:.69rem}.slot b{font-size:1.14rem}#detail{grid-template-columns:1fr}.top select{width:100%}.buttons{gap:5px}header{font-size:.67rem}button{padding:8px 9px;font-size:.8rem}.top .buttons{width:100%}.top .buttons button{flex-grow:1}.hint{font-size:.84rem}}
+@media(max-width:390px){#slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<main>
+<header><span>Golden Spectrum &nbsp; / &nbsp; 15</span><span>1,536 reflection pairs</span></header>
+<div class="title"><h1>Recover a prime fingerprint</h1></div>
+<p class="intro">Can we still identify a sequence if a prime test gives the wrong answer? Start with one wrong answer and one missing answer, then change the damage or the number of tests.</p>
+<section class="card">
+<div class="top"><div class="buttons"><button id="demoTab" aria-pressed="true">Try an example</button><button id="readTab" aria-pressed="false">Decode answers</button></div>
+<select id="mode" aria-label="Test design">
+<optgroup label="Measure prime occurrence"><option value="p18">18 primes · mixed damage</option><option value="p16">16 primes · one error</option><option value="add17">Original 11 + 6 more primes</option><option value="add13">Original 11 + 2 more primes</option><option value="base">Original 11 primes</option></optgroup>
+<optgroup label="Protect a clean recording"><option value="file15">11 answers + 4 check bits</option><option value="file16">11 answers + 5 check bits</option></optgroup></select></div>
+<p id="rule"></p>
+<div id="example">
+<div class="sample"><label for="pair">Pair</label><input id="pair" type="number" min="1" max="1536" value="1002">
+<button id="another">Another pair</button><div class="buttons">
+<button data-kind="one">Flip one</button><button data-kind="two">Flip two</button><button data-kind="mix">Flip + erase</button><button data-kind="erase">Erase two</button><button data-kind="three">Erase three</button><button data-kind="clear">Restore</button></div></div>
+<details id="terms"><summary>Start from two consecutive terms</summary><p>Enter two positive forward terms of a catalogue sequence, up to 4,000 digits each. This loads the clean pair before you add damage.</p>
+<label>First term<textarea id="x" rows="2" spellcheck="false"></textarea></label><label>Next term<textarea id="y" rows="2" spellcheck="false"></textarea></label>
+<div class="buttons"><button id="identify" class="primary">Load sequence</button><button id="use">Use selected pair</button><span id="termStatus" class="hint"></span></div></details>
+</div>
+<div id="custom" hidden><label for="observed">Received bits</label><input id="observed" type="text" spellcheck="false" autocomplete="off" maxlength="60"><button id="copy">Load example</button><span class="hint">Use ? for a missing result. Keep the displayed order.</span></div>
+<div id="err" role="status"></div>
+<div class="strip">
+<div class="line"><h2 id="name">Received answers</h2><span class="hint">Select a tile to cycle through 0, 1 and ?</span></div>
+<div id="slots"></div>
+<div class="line"><span class="legend" id="legend"></span><code id="raw"></code></div>
+</div></section>
+<section id="verdict" aria-live="polite">
+<div class="line"><span id="label" class="tag"></span><code id="value"></code></div>
+<h2 id="title"></h2><p id="why"></p><p id="explain" class="hint"></p>
+<div id="detail"><div><span class="tag">Start A · (t, w)</span><code id="a"></code></div><div><span class="tag">Start B · (t, w)</span><code id="b"></code></div></div>
+</section>
+<details><summary>How to read the experiment</summary>
+<p>A 1 means the prime divides at least one term. A 0 rules out divisibility throughout the sequence. A short observation with no hit may leave the answer unknown. Use ? for that case. Each missing answer costs one unit and each wrong answer costs two. The total must be smaller than the minimum number of positions separating two fingerprints.</p>
+<p>For example, the 18-test design has minimum distance four. It repairs one wrong and one missing result, or three missing results. With two wrong results and no gaps it rejects every case. Beyond the stated guarantee a different valid pair can look closer. The example mode knows the source and can show you when this happens. In manual mode only the received bits are available.</p>
+<p>Every prime test in these designs refers to the cubic labels b³ and 4b³ for b = 11 × 19 × 29 × 31 × 41 × 59 × 61 × 71 × 79 × 89. The two starts in each reflection pair have identical occurrence answers. The two file modes assume the eleven answers were correct when the check bits were computed.</p>
+</details>
+<footer><span>All tests run locally on the GS14 catalogue.</span><span>Golden recurrence · successive terms satisfy uₙ₊₂ = 18uₙ₊₁ − uₙ</span></footer>
+</main>
+<script>
+'use strict';
+const D=/*DATA*/;
+/*LOGIC*/
+const el=id=>document.getElementById(id);
+const rules=['','Clean input only. A single error can point to another valid pair.','Recover one missing answer or flag a single wrong answer.','Correct one wrong answer or recover up to two missing answers.','Correct one wrong answer plus one missing answer, or recover up to three missing answers.'];
+let k='p18',manual=false,selected=1001,observed='',kind='mix';
+function orig(){return D.words[k][selected]}
+function setDamage(which){
+  kind=which;const s=[...orig()];
+  function flip(i){s[i]=s[i]==='1'?'0':'1'}
+  if(which==='one'||which==='mix'||which==='two') flip(2);
+  if(which==='two') flip(3);
+  if(which==='mix'||which==='erase'||which==='three')s[8]='?';
+  if(which==='erase'||which==='three')s[5]='?';
+  if(which==='three')s[1]='?';
+  observed=s.join('');show();
+}
+function loadSeeds(){
+  const [a,b]=seed(selected,0);el('x').value=a;el('y').value=b;el('termStatus').textContent='';
+}
+function choose(i){
+  if(!Number.isInteger(i)||i<0||i>=1536){el('pair').value=selected+1;return}
+  selected=i;el('pair').value=i+1;loadSeeds();setDamage(kind);
+}
+function show(){
+  const r=repair(k,observed),d=D.d[k],file=k.startsWith('file');
+  const tests=D.primes[k]||D.primes.base;
+  const n=orig().length;
+  el('rule').textContent='Distance '+d+'  ·  '+rules[d]+(file?' Protection starts after the clean answers are encoded.':'');
+  el('name').textContent=file?'Received record':'Received prime answers';
+  el('slots').style.setProperty('--cols',Math.ceil(n/2));
+  el('slots').replaceChildren();
+  el('raw').textContent=r.r||'';
+  el('err').textContent=r.error||'';
+  el('legend').innerHTML=manual?'1 = hit &nbsp; 0 = absent &nbsp; ? = unknown':'<strong>Orange</strong> = wrong &nbsp; <b>Blue</b> = missing';
+  for(let j=0;j<n;j++){
+    const val=r.r?r.r[j]:'·', prime=tests[j]||('Check '+(j-10));
+    const tile=document.createElement('button');
+    const wrong=r.r&&val!=='?'&&(manual?r.word&&val!==r.word[j]:val!==orig()[j]);
+    tile.className='slot '+(val==='?'?'gap':wrong?'bad':val==='1'?'one':'');
+    tile.setAttribute('aria-label','Position '+(j+1)+', '+(tests[j]?'prime ':'')+prime+', received '+val);
+    tile.innerHTML='<small>#'+(j+1)+'</small><b>'+val+'</b><span>'+prime+'</span>';
+    tile.disabled=!!r.error;
+    tile.onclick=()=>{
+      observed=r.r.slice(0,j)+({'0':'1','1':'?','?':'0'})[val]+r.r.slice(j+1);
+      el('observed').value=observed;show();el('slots').children[j].focus({preventScroll:true})
+    };
+    el('slots').append(tile);
+  }
+  const actual=manual?null:[...r.r].filter((c,i)=>c!=='?'&&c!==orig()[i]).length;
+  const lost=!manual&&r.id>=0&&r.id!==selected;
+  const rejected=r.id<0||r.error;
+  el('verdict').classList.toggle('reject',!!rejected||lost);el('detail').hidden=!!rejected;
+  el('label').textContent=r.error?'Waiting for input':manual?'Catalogue comparison':actual+' wrong · '+r.missing+' missing · cost '+(2*actual+r.missing)+' of '+(d-1);
+  el('value').textContent=r.word||'';
+  el('title').textContent=r.error?'Check the entered bits':rejected?'No safe correction':(lost?'Wrong match':manual?'Candidate':'Recovered')+' · pair '+(r.id+1).toLocaleString('en-US');
+  if(rejected){
+    el('why').textContent=r.error?'Expected '+n+' positions.':r.radius<0?'Too many positions are missing for the guaranteed decoder.':'The nearest fingerprint differs in '+r.min+' known positions. The allowed maximum is '+r.radius+'.';
+  }else{
+    const edits=[];
+    for(let j=0;j<n;j++)if(r.r[j]!==r.word[j])edits.push('#'+(j+1)+'  '+r.r[j]+' → '+r.word[j]);
+    el('why').textContent=(lost?'The source was pair '+(selected+1)+'. This exceeds the error budget. ':'')+(edits.length?'Repairs   '+edits.join('   ·   '):'All received positions match this fingerprint.');
+    const v=D.coords[r.id];
+    el('a').textContent='('+v[0]+', '+v[1]+')';el('b').textContent='('+v[2]+', '+v[3]+')';
+  }
+  el('explain').textContent=manual?'A candidate is reliable only within the stated error budget and this catalogue.':r.error?'':(2*actual+r.missing>=d?'Outside the guarantee. ':'Within the guarantee. ')+'Original   '+orig();
+}
+function changeTab(v){
+  manual=v;el('example').hidden=v;el('custom').hidden=!v;
+  el('demoTab').setAttribute('aria-pressed',String(!v));el('readTab').setAttribute('aria-pressed',String(v));
+  if(v){el('observed').value=observed;show()}else setDamage(kind);
+}
+el('mode').onchange=()=>{k=el('mode').value;if(manual){observed='';el('observed').value='';show()}else setDamage(kind)};
+el('demoTab').onclick=()=>changeTab(false);el('readTab').onclick=()=>changeTab(true);
+el('observed').oninput=()=>{observed=el('observed').value;show()};
+el('copy').onclick=()=>{observed=orig();el('observed').value=observed;show()};
+el('pair').onchange=()=>choose(Number(el('pair').value)-1);
+el('another').onclick=()=>choose((selected+631)%1536);
+document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>setDamage(b.dataset.kind));
+el('use').onclick=loadSeeds;
+el('identify').onclick=()=>{
+ const hit=fromTerms(el('x').value.trim(),el('y').value.trim());
+ if(!hit){el('termStatus').textContent='No catalogue sequence matches these terms. The selection is unchanged.';return}
+ selected=hit.i;el('pair').value=selected+1;setDamage('clear');
+ el('termStatus').textContent='Verified start '+(hit.side?'B':'A')+', index '+hit.n+'.';
+};
+choose(1001);
+</script></html>

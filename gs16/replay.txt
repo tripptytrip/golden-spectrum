@@ -1,0 +1,19 @@
+TeX prime, layer and distance tables agree with the calculated data.
+Layer costs and capacities passed for all 24 shapes and all 11 weights on ten columns.
+7 unit positions, 280 possible triples, 840 comparisons with a fixed representative of each shape.
+Seven columns. At most eight occupied neighbors around an empty cell.
+Seven columns. At most 384 edges between occupied cells, too few for 512 triples.
+8 unit positions, 2625 possible triples, 18375 comparisons with a fixed representative of each shape.
+9 unit positions, 17668 possible triples, 229684 comparisons with a fixed representative of each shape.
+Nine columns. 12 four-triple configurations with the first partition fixed.
+All cover the 36 pairs. Every possible edge obeys the occupancy inequality.
+18 primes verified by trial division, square roots and exact orders.
+12 common columns and 6 unit columns. All 1,536 words are different.
+All 1,178,880 distances checked. Minimum 4 attained 53760 times.
+GS15 cross-check passed for 1,536 stored words and 55,296 tests on both starts.
+TeX prime, layer and distance tables agree with the calculated data.
+The eight-page PDF contains the same prime, layer and distance tables.
+TeX prime, layer and distance tables agree with the calculated data.
+The eight-page PDF contains the same prime, layer and distance tables.
+Rebuilt PDF is byte-identical.
+Dependency audit passed for all 19 theorems.

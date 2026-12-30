@@ -2,7 +2,26 @@
 
 [Golden Spectrum](README.md) · [Progress](PROGRESS.md) · [Hypothesis](HYPOTHESIS.md) · Study plans for [GS54](gs54/plan.md), [GS55](gs55/plan.md), [GS56](gs56/plan.md), [GS57](gs57/plan.md), [GS58](gs58/plan.md), [GS59](gs59/plan.md), [GS60](gs60/plan.md), [GS61](gs61/plan.md), [GS62](gs62/plan.md), [GS63](gs63/plan.md), [GS64](gs64/plan.md), [GS65](gs65/plan.md), [GS66](gs66/plan.md), [GS67](gs67/plan.md), [GS68](gs68/plan.md), [GS69](gs69/plan.md), [GS70](gs70/plan.md), [GS71](gs71/plan.md), [GS72](gs72/plan.md), [GS73](gs73/plan.md), [GS74](gs74/plan.md), [GS75](gs75/plan.md), [GS76](gs76/plan.md), [GS77](gs77/plan.md), [GS78](gs78/plan.md), [GS79](gs79/plan.md) and [GS80](gs80/plan.md)
 
-The twenty-seven folders include source, saved observations, checksums, papers and offline demonstrations. The finite checks require no prime distribution theorem. [GS56, page 17](gs56/local.pdf#page=17) gives the local reduction. GS57 addresses the arithmetic existence question raised on [page 10 of GS55](gs55/four.pdf#page=10).
+The twenty-seven GS54–80 folders include source, saved observations, checksums, papers and offline demonstrations. The finite checks require no prime distribution theorem. [GS56, page 17](gs56/local.pdf#page=17) gives the local reduction. GS57 addresses the arithmetic existence question raised on [page 10 of GS55](gs55/four.pdf#page=10).
+
+## Prime tests and reflection pairs
+
+The four studies dated 21 December 2026 use the [GS14 catalogue](gs14/catalog.csv). The input saved with [GS54](gs54/inputs/catalog.csv) is identical. Keeping the two copies lets each study run offline. The [GS11 paper](gs14/inputs/densities.pdf) supplies the earlier distribution assumptions and the [GS13 paper](gs14/inputs/jumps.pdf) explains the motivating density ratio. The finite examples can be checked without those estimates.
+
+From the repository root on Linux, run `bash verify.sh --catalogue` with Bash, GNU core utilities and Python 3.10 or later. This checks the four manifests and regenerates the catalogues, the two decoder pages, the separation counts and the geometry tables in temporary directories. It also compares the GS14 and GS54 inputs when both are present. The saved logs record the original runs.
+
+For the optional checks, run the commands below from the same root. The census needs g++ with C++20 and OpenMP. The decoder tests use Node.js, Python Playwright and Chrome or Chromium. The papers use pdfLaTeX, pdftotext and Python Cairo. The GS16 audit uses Lean 4.35.0. The [GS17 source comparison](gs17/README.md#reproduce-and-inspect) separately needs a pinned Geometry Atlas checkout and PyArrow.
+
+~~~sh
+bash gs14/replay.sh --counts
+(cd gs14 && python3 -B browser_test.py)
+bash gs15/replay.sh --browser --search --engine
+bash gs16/replay.sh --project --paper --lean
+bash gs17/replay.sh --witness --paper
+python3 -B gs17/browser_test.py
+~~~
+
+The 19 Lean checks verify the GS16 arithmetic inequalities. The reduction to those inequalities and the proof that the candidate lists work still need separate review. The [GS17 extract](gs17/atlas.json) contains the selected Geometry Atlas records and hashes of all eight source files. Its [attribution and licence](gs17/README.md#reproduce-and-inspect) apply to the reused data.
 
 ## GS80 active measurements and verification
 

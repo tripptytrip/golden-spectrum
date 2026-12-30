@@ -1,0 +1,6 @@
+odd 5664 exclusive primes cover 512 of 512 pairs. Uncovered 0
+even 585 exclusive primes cover 454 of 1024 pairs. Uncovered 570
+both 6249 exclusive primes cover 966 of 1536 pairs. Uncovered 570
+Fixed primes 401 761 809 1049 1361 1721 3121 4001 6761 40519 50311
+Adaptive alternatives after the first nine 109 541 829 811 1279 1999 2251 3331
+All catalogue, test and offline decoder files matched.

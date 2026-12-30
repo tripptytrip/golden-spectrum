@@ -1,0 +1,2 @@
+12288 valid signatures from two starts at two offsets in two modes.
+Shift, reflection, adaptive choice, manual flags, invalid flags, input checks and five viewport checks passed.

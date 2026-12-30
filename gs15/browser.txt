@@ -1,0 +1,2 @@
+3072 shifted starts matched.
+Demo, entry, rejection, wrong-match warning and six viewport checks passed.

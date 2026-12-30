@@ -1,0 +1,17 @@
+36 test primes and 110592 individual occurrence checks passed.
+base length 11 distance 1 patterns 1536 minimum-distance pairs 7936
+   beyond radius 15872 wrong owners, 1024 no match
+add13 length 13 distance 2 patterns 21504 minimum-distance pairs 36096
+   beyond radius 0 wrong owners, 19968 no match
+p16 length 16 distance 3 patterns 235008 minimum-distance pairs 17920
+   beyond radius 107520 wrong owners, 76800 no match
+add17 length 17 distance 3 patterns 262656 minimum-distance pairs 11840
+   beyond radius 71040 wrong owners, 137856 no match
+p18 length 18 distance 4 patterns 2015232 minimum-distance pairs 53760
+   beyond radius 0 wrong owners, 235008 no match
+file15 length 15 distance 3 patterns 208896 minimum-distance pairs 23552
+   beyond radius 141312 wrong owners, 19968 no match
+file16 length 16 distance 4 patterns 1463808 minimum-distance pairs 91392
+   beyond radius 0 wrong owners, 184320 no match
+Every distance check used all 1178880 unordered pairs.
+All 4208640 in-budget cases passed including clean words.

@@ -1,0 +1,271 @@
+\documentclass[12pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={The geometry of prime fingerprints},pdfsubject={The affine plane, the octahedron and the cube in a golden recurrence},pdfauthor={Primes Research}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 17}
+\fancyhead[R]{\small\sffamily\color{muted}21 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.035}\begin{document}
+\color{ink}\raggedbottom
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\plate}[1]{\par\smallskip\includegraphics[width=\linewidth]{#1.pdf}\par}
+\tagline{01 \quad THE CONNECTION}
+\headline{The geometry of prime fingerprints}
+\lead{One prime, \textbf{372,121}, tells us which of two tetrahedra contains a sequence's pairing. The tetrahedra explain how a short list of divisibility tests can correct a mistake even with one answer missing.}
+
+For the recurrence $u_{j+2}=18u_{j+1}-u_j$, a test asks whether a particular prime ever divides a term. We compare 1,536 sources, grouped into 512 triples. A fingerprint is the string of yes or no answers. The list of primes is fixed before observing the source.
+
+\topic{Two appearances of geometry}
+In the proof excluding seventeen tests, one extreme configuration has to arrange nine test positions in twelve lines. We matched it line for line with the affine plane of order three in Geometry Atlas. It is a local possibility in a failed design.
+
+The successful eighteen-test list has twelve questions shared within each triple and six that distinguish its members. Each member answers yes to two of those six. Joining the two positions gives an edge of an octahedron. The three members use disjoint edges. Their pairing gives a corner of a cube.
+\plate{solids}
+\remark{Left, positions in the eighteen-test list. The three colored edges belong to one triple. Right, two corners are adjacent when their pairings share an edge. Color records the answer at position 17.}
+
+\topic{What the geometry predicts}
+When two triples disagree in only two of their shared answers, their corners are distinct vertices of one tetrahedron. Their pairings therefore share no edge. This supplies at least two more differences. We derive the full distance distribution on page 7 and check it against all $1,178,880$ comparisons.
+
+\startpage{02 \quad THE EXPERIMENT}{From a recurrence to three answers}
+\small
+Let $\eps=2+\sqrt5=\varphi^3$ with $\varphi=(1+\sqrt5)/2$. Conjugation changes the sign of $\sqrt5$. For $\gamma=u+w\sqrt5$, set
+\[
+ U(\gamma)=u^2+5uw+5w^2,\qquad u_j=U(\eps^j\gamma).
+\]
+The identity $4\eps U(\gamma)=\eps^2\gamma^2-\ol\gamma^2$ and $\eps^2+\eps^{-2}=18$ give the recurrence. Reversing or shifting the orbit preserves divisibility by every prime. Indeed, the recurrence is invertible modulo each prime and every modular orbit is periodic. Conjugation reverses the orbit up to shift and sign. A source in this study is a reflection pair, so its two reflected starts have the same fingerprint.
+
+\topic{The ten-factor catalogue}
+Write $\pi_i=a_i+b_i\sqrt5$. The table gives the generators and their absolute norms.
+\begin{center}
+\begin{tabular}{c|rrrrrrrrrr}
+$i$&1&2&3&4&5&6&7&8&9&10\\ \midrule
+$a_i$&3&1&7&6&11&8&9&3&1&13\\
+$b_i$&2&2&2&1&4&1&2&4&4&4\\
+$q_i$&11&19&29&31&41&59&61&71&79&89
+\end{tabular}
+\end{center}
+Put $b=\prod q_i$. Use one bit $s_i$ to choose $\eta_i=\pi_i$ for zero and $\eta_i=\ol\pi_i$ for one. Fix $s_{10}=0$. The nine free bits give 512 choices. Each gives three sources
+\[
+ \gamma_a=z_a\left(\prod_i\eta_i\right)^3,\qquad
+ (z_0,z_1,z_2)=(1,2\varphi,2\varphi^2).
+\]
+Their absolute norms, the family labels, are $b^3,4b^3,4b^3$.
+
+\topic{Why every test has one of two roles}
+At a split prime $p\nmid10b$ evaluate $\sqrt5$ at a modular root. With $R_a=\gamma_a/\ol{\gamma_a}$ and $H=\langle\eps^4\rangle$, the identity above gives
+\[
+   (\exists j\ge0,\ p\mid u_j)\quad\Longleftrightarrow\quad \eps^2 R_a^2\in H .
+\]
+Each step in $a$ multiplies the expression by $\varphi^4$, whose cube belongs to $H$. Its order modulo $H$ is one or three, independently of signs. Thus the column is \textbf{common} to the three members of each triple, or it is a \textbf{unit test} selecting at most one member in each triple. The remaining primes give constant answers, as shown in GS16, page 2.
+
+If $D$ is the order of $\eps^4$ modulo $p$, the exact test is $(\eps R_a)^{2D}=1$. Page 8 supplies explicit inputs and describes the finite verification.
+
+\startpage{03 \quad THE LOWER BOUND}{The same twelve lines}
+\small
+GS16 proves that 18 is the minimum number of fixed prime questions for distance four in this catalogue. Here we isolate the geometric step in its nine-unit case. Suppose a proposed list of 17 had eight common and nine unit positions. Group triples by their eight common answers. A group is called a cell.
+
+\topic{What a full cell would require}
+Within one triple the three sets of positive unit positions are disjoint. Call these sets blocks. Across two triples in the same cell, each of nine cross comparisons needs at least four differences. A unit position contributes at most four to the sum, so the lower and upper bounds both equal 36. Every position must be used on each side. Every cross distance is exactly four.
+
+A block of size $w$ has total distance $9+w$ to the opposite three blocks, since those blocks partition the nine positions. Consequently $9+w=12$ and $w=3$. Each block meets every block of the other triple in one point. A partition uses nine unordered pairs of points. No pair can be used again, so at most $\binom92/9=4$ partitions fit.
+
+\plate{plane}
+\remark{One color in a panel is a line. The colors partition all nine positions. The slanted lines wrap across the boundary. Subtract one from every number to recover the point labels of Atlas Stop 5.}
+
+\topic{An exact comparison with the earlier atlas}
+At four partitions, each pair of points lies together exactly once. In coordinates $(x,y)\in\F_3^2$ the four directions hold $x,y,y-x,x+y$ constant, respectively. With point $3x+y$ these are exactly the twelve stored lines of $AG(2,3)$. In the proof, point numbering starts at one.
+
+We enumerated all 280 partitions of nine positions into three triples. Each has 36 compatible partners and belongs to 12 full cells. This gives $280\cdot12/4=840$ labelled systems. Applying all $9!$ point permutations to the Atlas lines produced exactly this set, each system 432 times. For every labelling the third-point table was Latin, agreeing with Atlas Stop 58. In field coordinates the operation is $P*Q=-P-Q$, including $P*P=P$.
+
+The pair count also constrains neighboring cells. A singleton or a pair in a neighbor lies inside one of the twelve lines, violating the needed distance three. With no empty block a neighbor would give a fifth partition. This is the restriction used in GS16, pages 6--7.
+
+
+\startpage{04 \quad THE WORKING LIST}{An octahedron with eight pairings}
+\small
+The actual list uses six unit tests. Pair the six positions as follows, with subscripts 0 and 1 in the order shown.
+\[
+ A=(12,13),\qquad B=(14,15),\qquad C=(16,18).
+\]
+These are positions in the printed list. Define $\sigma_i=(-1)^{s_i}$ and $F=\sigma_3+\sigma_4-\sigma_6+\sigma_7-\sigma_9$. The six questions select the following unit indices modulo 3, with the plus choice first in each pair,
+\[
+ A:\ F\pm\sigma_1,\qquad B:\ F+\sigma_7\pm\sigma_6,\qquad C:\ F-\sigma_7\pm1 .
+\]
+These identities are finite equalities for all 512 sign patterns, verified directly from the primes. They explain the graph without relying on its appearance.
+
+\topic{Why the three edges are disjoint}
+Subtract $F$ from the unit index and divide by $\sigma_7$. This renames the three members of a triple without changing any pairing. The values selected by $A$ are $\{1,2\}$, by $B$ are $\{0,2\}$ and by $C$ are $\{0,1\}$. Every unit is selected twice. It therefore gives one edge between different groups, with exactly one edge of each kind $AB,AC,BC$. No edge joins the two members of an opposite pair.
+
+Let $A_aB_b$ be the first edge. The remaining member of $A$ pairs with some $C_c$. The last edge is forced. Thus a pairing has the form
+\[
+   M_{abc}=\{A_aB_b,\ A_{1-a}C_c,\ B_{1-b}C_{1-c}\}.
+\]
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+Corner & $AB$ & $AC$ & $BC$ & Triples & Test 17 \\ \midrule
+000 & 12--14 & 13--16 & 15--18 & 64 & 0\\
+001 & 12--14 & 13--18 & 15--16 & 64 & 1\\
+010 & 12--15 & 13--16 & 14--18 & 64 & 1\\
+011 & 12--15 & 13--18 & 14--16 & 64 & 0\\
+100 & 13--14 & 12--16 & 15--18 & 64 & 1\\
+101 & 13--14 & 12--18 & 15--16 & 64 & 0\\
+110 & 13--15 & 12--16 & 14--18 & 64 & 0\\
+111 & 13--15 & 12--18 & 14--16 & 64 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are twelve edges in total, each used 128 times. The graph is the octahedron $K_{2,2,2}$. In the order $A_0,A_1,B_0,B_1,C_0,C_1$, the corresponding Atlas vertices are $0,5,1,4,2,3$. The pairing for each corner has three disjoint edges. Ordinary face duality would instead associate three meeting edges with a triangular face.
+
+\startpage{05 \quad THE SELECTING PRIME}{Two tetrahedra inside the cube}
+\small
+Two different pairings share an edge if and only if their three-bit names differ in one bit. In fact, two fixed bits determine their common edge. This gives the ordinary cube on the eight pairings. The vertex numbers $4a+2b+c$ reproduce every edge of the Atlas cube.
+
+\topic{Which corner does the arithmetic select?}
+For $A_a B_b$ the normalized unit index must be 2. For $A_{1-a} C_c$ it must be 1. Substitution into the six formulas on page 4 gives the following relations, where $\oplus$ denotes addition modulo two,
+\[
+  a=1\oplus s_1\oplus s_7,\qquad b=s_6\oplus s_7,\qquad c=1\oplus s_7 .
+\]
+The three displayed bits determine $s_1,s_6,s_7$ uniquely. The other six signs can be chosen freely. Every corner therefore occurs $2^6=64$ times. The parity is
+\[
+       a\oplus b\oplus c=s_1\oplus s_6\oplus s_7.
+\]
+For the prime 372,121 this last expression is the exact occurrence bit. Page 8 gives a direct check. This prime at position 17 divides some term precisely for the odd corners.
+\plate{tetra}
+\remark{The four even corners are Atlas vertices $0,3,5,6$. The four odd corners are $1,2,4,7$. Each tetrahedron edge runs along a face diagonal of the cube.}
+
+\topic{Why parity matters}
+Different corners of the same parity differ in exactly two bits. Their Euclidean distance in a unit cube is always $\sqrt2$, hence each set of four is a regular tetrahedron. Their pairings cannot share an edge. An edge records two positive unit answers. Distinct edges differ in at least two of those six answers. Page 6 identifies when this extra separation is needed.
+
+\startpage{06 \quad THE COMMON ANSWERS}{Why the closest triples stay apart}
+\small
+Call the common answer at position 17 $s$. Split the other eleven common answers into three groups of lengths $4,4,3$ in printed order. Their parities are respectively
+\[
+                 1\oplus s,\qquad s,\qquad 1\oplus s .
+\]
+This follows by adding the binary masks on page 8. The masks have rank nine, so the 512 common strings are distinct. For fixed $s$ each group has $8,8,4$ choices respectively. All $8\cdot8\cdot4=256$ combinations occur since that many sign patterns have this value of $s$.
+
+\topic{The graph inside a parity class}
+Among four-bit strings of one parity, any distinct two differ in two positions unless they are complements, in which case they differ in four. Joining the pairs at distance two gives the eight vertices of a 16-cell, with only opposite pairs left unjoined. In three bits, all four fixed-parity strings are at distance two from one another, giving a tetrahedron.
+
+Consequently the graph of common strings at distance two has two components. Each is the Cartesian product of two 16-cell graphs and a tetrahedron. The Atlas graphs agree under explicit relabellings. Changing $s$ would change the parity of all three groups as well as position 17, requiring at least four differences.
+
+\topic{A short table of possible movements}
+Two common answers can change together only within one group. Write the three bits of a corner as a vector. Each line lists all pairs of changed positions that add the indicated vector to the corner, with addition modulo two.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Corner change & Positions 1--4 & Positions 5--8 & Positions 9--11\\ \midrule
+011 & $(1,2),(3,4)$ & $(5,6),(7,8)$ & $(9,10)$\\
+101 & $(1,3),(2,4)$ & $(5,7),(6,8)$ & $(10,11)$\\
+110 & $(1,4),(2,3)$ & $(5,8),(6,7)$ & $(9,11)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every change stays within one tetrahedron and moves to a different corner. Each of the 15 changes has 256 unordered instances. Thus all $15\cdot256=3,840$ nearest pairs of triples receive at least two extra differences. Each tetrahedron edge occurs $5\cdot64=320$ times.
+
+\lead{Within a triple, two disjoint edges already differ in four unit answers. Between triples, either four common positions differ, or two common positions differ and the tetrahedron supplies at least two more. This proves distance four, with equality inside every triple.}
+
+\startpage{07 \quad COUNTING FROM THE SHAPES}{Predicting every distance}
+\small
+The geometry gives more than a minimum. Let $z$ count common differences. For two triples, the number of positive edges in common controls their nine comparisons. A repeated edge contributes zero unit differences, an intersecting pair contributes two, and disjoint edges contribute four.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Cube distance & 0 unit differences & 2 unit differences & 4 unit differences\\ \midrule
+0 & 3 & 0 & 6\\
+1 & 1 & 4 & 4\\
+2 or 3 & 0 & 6 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $L_0,L_1,L_2$ be the three row polynomials, so $L_0=3+6z^4$, $L_1=1+4z^2+4z^4$ and $L_2=6z^2+3z^4$. Each row follows by counting common edges and then the six vertices, each incident to one edge from each pairing.
+
+\topic{Change the common answers, then read the corner}
+The map from differences of common strings to corner changes is linear. With $s$ unchanged, each four-bit group allows zero change, three kinds of two-bit change (twice each), and complementation. Complementation gives zero corner change by page 6. The three-bit group offers zero and each nonzero even corner change once.
+
+Let $E$ count all such changes and $E_0$ those giving zero corner change. Then
+\[
+ E=(1+6z^2+z^4)^2(1+3z^2),\qquad
+ E_0=\tfrac14\left(E+3(1-z^2)^5\right).
+\]
+Indeed, for each of the three nontrivial sign characters on the four even changes, one nonzero vector is positive and two are negative. The signed factors are $(1-z^2)^2$ twice and $1-z^2$ once. Averaging the four characters retains precisely zero.
+
+When $s$ changes, all three groups change by odd weight. In either four-bit group, the four choices of a single position produce four different corner contributions up to a fixed shift. Their complements give the same contributions. This follows by comparing any two choices on page 6. The four odd corner changes are therefore equally numerous. Each has polynomial
+\[
+ O=4z(z+z^3)^2(3z+z^3).
+\]
+Each nonzero common difference occurs $512/2=256$ times among unordered pairs of triples. Add the $3\cdot512$ pairs within triples and remove the zero change in $E_0$. The distance enumerator is
+\[
+ \boxed{1536z^4+256\big[(E_0-1)L_0+3O L_1+(E-E_0+O)L_2\big].}
+\]
+\remark{The counts from this expression, expanded independently in \texttt{enumerator.py}, appear on page 8.}
+
+\startpage{08 \quad CERTIFICATE}{From primes to the distance table}
+\small
+Each common bit is a fixed offset plus the parity of the sign bits in its mask. Bit $i-1$ of the decimal mask refers to $s_i$. The indicated order is that of $(2+\sqrt5)^4$ modulo the prime.
+\begin{center}
+\begin{tabular}{rrrrr@{\hskip 8mm}rrrrr}
+\toprule
+Pos.&Prime&Order&Mask&Offset&Pos.&Prime&Order&Mask&Offset\\ \midrule
+1&176489&22061&264&1&7&27409&1142&289&1\\
+2&440329&18347&81&0&8&123209&15401&334&0\\
+3&21929&2741&251&0&9&162889&6787&266&0\\
+4&157769&19721&451&0&10&260089&10837&28&1\\
+5&40361&5045&473&0&11&53609&6701&375&0\\
+6&128201&16025&471&1&17&372121&15505&97&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the unit positions $12,13,14,15,16,18$ respectively, the primes and orders are
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Prime &1649611&4282939&514711&1622359&3491011&5439619\\
+Order &91645&237941&28595&90131&193945&302201\\
+\bottomrule
+\end{tabular}
+\end{center}
+The modular roots are in \texttt{gs16/primes.csv}. Trial division certifies primality. To check an order $D$, raise the element to $D$ and to $D/\ell$ for each prime divisor $\ell$ of $D$. Only the first power gives one. The $D$ elements of the subgroup are all the roots of $X^D=1$. This proves the membership test on page 2.
+
+For each of the 512 sign choices and each unit, compare the resulting answers to the mask table and the six formulas on page 4. All $27,648$ answers agree. Independent enumeration of the actual fingerprints and the polynomial on page 7 give
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Distance &4&6&8&10&12&14\\
+Unordered pairs &53,760&180,480&433,920&354,816&138,240&17,664\\
+\bottomrule
+\end{tabular}
+\end{center}
+The total is $\binom{1536}{2}$. The first entry comprises 1,536 pairs inside triples, 23,040 from common distance two, and 29,184 from common distance four. The result protects against one wrong answer together with one known erasure. It assumes a source in this catalogue and an agreed test order.
+
+\topic{Evidence and scope}
+\remark{GS16, \emph{Why eighteen prime tests are optimal}, gives the complete lower bound. The present comparison uses the Geometry Atlas tables from Stops 5, 6 and 58 and the shape study, including graphs \texttt{3d-0001}, \texttt{3d-0002}, \texttt{3d-0003} and \texttt{4d-0002}. Data © 2026 PolyLabs Research, CC BY 4.0. See Michael Kerr and Claude, \emph{Wythoffian polytopes and the second eigenspace of their edge graphs} (2026), and the companion datasets. The geometric comparisons are retrospective. A separate experiment is required to establish how far the construction extends.}
+\end{document}

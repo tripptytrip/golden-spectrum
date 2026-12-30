@@ -1,5 +1,7 @@
 # Golden Spectrum
 
+[**Where the 1,536 pairs came from**](#the-original-prime-tests) · [Study index](#studies-in-v0250) · [Checks and limitations](VERIFICATION.md)
+
 ## GS80 · When should a network ask?
 
 **One extra bit can settle a choice while leaving the full answer unknown.** A policy trained on smaller systems learned which triple to inspect, whether to ask again and when to stop. It found all ten optimal first questions among 220 candidate triples in the GS79 boundary case.
@@ -549,7 +551,24 @@ All **9,720** full patterns appeared across the four catalogues. The five-factor
 
 All three trees pass the ordinary cube test. A stronger condition on diagonal rectangles forces the star with its leaves marked when the supports are known. GS57 addresses [the original arithmetic question](HYPOTHESIS.md) of why primes supply the required tests and attain that maximum. [Related work](REFERENCES.md) connects this to multidimensional consistency, VC theory, one-step nilspaces and affine Cartesian codes.
 
-### Read the twenty-seven studies
+## The original prime tests
+
+**How much can you learn about a sequence without seeing a single term?** Pick a prime and ask whether it divides any term. The answer is one bit. In a catalogue of 1,536 pairs, eleven carefully chosen answers identify the pair. The two reflected sequences in a pair give identical answers.
+
+Start with pair 1,002 in the [GS14 decoder](gs14/decoder.html). Advance the sequence by 17 steps, then switch to its reflection. The numbers change while the eleven answers stay the same. In the [GS15 repair demo](gs15/repair.html), try one wrong answer and one missing answer. Why do 18 tests now suffice? The [GS17 diagrams](gs17/geometry-match.html) show how the answers fit together. Download each HTML file and open it locally. All three work offline.
+
+| Study | Question | Evidence |
+|---|---|---|
+| [GS14](gs14/README.md) | Can eleven answers identify the pair? | [Catalogue](gs14/catalog.csv) · [Proof and assumptions](gs14/optimal.md) |
+| [GS15](gs15/README.md) | How many tests can correct one wrong answer? | [Proof](gs15/proof.md) · [Recovery trials](gs15/trials.csv) |
+| [GS16](gs16/README.md) | Why does one error plus a known missing position require 18 fixed tests? | [Paper](gs16/optimal.pdf) · [Lean checks](gs16/lean/Bounds.lean) |
+| [GS17](gs17/README.md) | Where do a nine-point plane and a cube appear? | [Illustrated paper](gs17/geometry.pdf) · [Pairings](gs17/matchings.csv) |
+
+[GS54](gs54/README.md) takes this same catalogue, hides the identities and asks which relationships survive. [GS74](gs74/README.md) studies a different geometry. Its missing-line example has thirteen points, while the grid in GS17 has nine. [Explore the four Emergent Mathematics experiments](https://github.com/PolyLabs-research/emergent-mathematics).
+
+The guarantees concern this known catalogue and precisely specified damage to the answers. A missing position must be marked. The general existence argument uses additional distribution assumptions. These AI-assisted working papers await independent review. To check all four studies from this repository, run `bash verify.sh --catalogue`. [Requirements and optional checks](VERIFICATION.md#prime-tests-and-reflection-pairs)
+
+## Studies in v0.25.0
 
 | Study | Question | Files |
 |---|---|---|
@@ -581,7 +600,7 @@ All three trees pass the ordinary cube test. A stronger condition on diagonal re
 | **GS55** | After removing every full observation, do four positive answers suffice? | [Paper](gs55/four.pdf) · [Methods](gs55/README.md) · [65,610 witnesses](gs55/data/complete.txt) |
 | **GS54** | How much geometry can anonymous intersections recover? When can pairwise counts mislead us? | [Paper](gs54/relations.pdf) · [Data and methods](gs54/README.md) |
 
-Download the [complete ZIP](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.25.0/golden-spectrum-v0.25.0.zip), extract it and open **gs80/explore.html** in a browser. Try choosing one group and then finding all groups in Archive III. All twenty-seven studies have offline demonstrations and a PDF in each study folder.
+Download the [v0.25.0 ZIP for GS54–80](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.25.0/golden-spectrum-v0.25.0.zip), extract it and open **gs80/explore.html** in a browser. Try choosing one group and then finding all groups in Archive III. All twenty-seven studies have offline demonstrations and a PDF in each study folder.
 
 ### Separate checks by Wren
 

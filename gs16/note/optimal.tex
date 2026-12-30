@@ -1,0 +1,322 @@
+\documentclass[12pt,a4paper]{article}
+% Keep temporary graphics paths and machine-specific identifiers out of the PDF.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143637}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{AA451C}
+\definecolor{muted}{HTML}{415D59}
+\definecolor{pale}{HTML}{E6F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Why eighteen prime tests are optimal},pdfsubject={Exact length of fixed prime-occurrence fingerprints at distance four},pdfauthor={Primes Research}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDEN SPECTRUM \quad / \quad RESEARCH NOTE \quad 16}
+\fancyhead[R]{\small\sffamily\color{muted}21 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Primes Research \quad / \quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{rust}#1\par}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\raggedright #1\par}\vspace{1mm}}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\remark}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\ph}{\varphi}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\startpage}[2]{\clearpage\tagline{#1}\headline{#2}}
+\linespread{1.035}\begin{document}
+\color{ink}\raggedbottom
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\sh}[1]{\ensuremath{\mathsf{#1}}}
+\tagline{01 \quad THE EXACT MINIMUM}
+\headline{Why eighteen prime tests are optimal}
+
+\lead{For the 1,536 reflection pairs in the ten-factor catalogue, exactly \textbf{18 fixed prime tests} suffice to identify the source with up to one wrong answer and up to one missing answer. The lower bound allows every prime, however large.}
+
+\topic{What is being measured}
+Fix $b=11\cdot19\cdot29\cdot31\cdot41\cdot59\cdot61\cdot71\cdot79\cdot89$. Each source is a reflection pair of sequences at label $b^3$ or $4b^3$ for the recurrence $u_{n+2}=18u_{n+1}-u_n$. Page 2 specifies every source. A question chooses a prime $p$ and records whether $p$ divides \emph{any} term. Choose all the primes before seeing any answers.
+
+A missing answer has a known position. The position of a wrong answer is unknown. A fingerprint is the binary string of correct answers. Distance counts positions at which two fingerprints differ.
+
+\topic{Why four differences suffice and are necessary}
+Erasing one position leaves distance at least three if the original distance was at least four. The sets of observations within one flip of different sources are then disjoint. Conversely, two words at distance at most three can be brought within distance two by erasing a disagreement if necessary. There is then a common observation within one flip of each. No decoder could always tell them apart.
+
+Distance four also recovers three known erasures. With all answers present, a decoder accepting only matches within one flip rejects every pattern of exactly two flips.
+
+\topic{Where a proposed list of seventeen fails}
+Every column is one of two kinds, proved on page 2. Let $t$ count the columns that can distinguish members of a triple. The table covers all possibilities.
+\begin{center}
+\begin{tabular}{clc}
+\toprule
+$t$ & Contradiction & Page\\
+\midrule
+$0$--$5$ & Too few disagreements inside one triple & 3\\
+$6$ & $16,896$ strings need $15,360$ places & 3\\
+$7$ & $5,120$ incidences can occupy at most $4,864$ places & 4\\
+$8$ & Equality in one count violates a second count & 5\\
+$9$ & A weighted count is at least $45,664$ and at most $44,544$ & 6--7\\
+$10$--$17$ & A weighted count is at least $15,360$ and at most $14,272$ & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+\remark{Page 8 gives the eighteen primes. The argument concerns fixed occurrence questions and a known catalogue. Adaptive choices and extra stored check bits are separate models.}
+
+\startpage{02 \quad THE ARITHMETIC}{Why the answers come in triples}
+\small
+Put $\ph=(1+\sqrt5)/2$, $\eps=\ph^3=2+\sqrt5$. Conjugation changes the sign of $\sqrt5$. For $\gamma=u+w\sqrt5$, set
+\[
+ U(\gamma)=u^2+5uw+5w^2,\qquad u_j=U(\eps^j\gamma),\qquad
+ \text{label}=|\gamma\ol\gamma|.
+\]
+The identity $4\eps U(\gamma)=\eps^2\gamma^2-\ol\gamma^2$ gives the recurrence on page 1 since $\eps^2+\eps^{-2}=18$.
+
+\topic{The catalogue in the GS14 order}
+Use $\pi_i=u_i'+w_i'\sqrt5$ from the ten entries below. Their absolute norms are the factors of $b$ in order.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ i&1&2&3&4&5&6&7&8&9&10\\ \hline
+ u_i'&3&1&7&6&11&8&9&3&1&13\\
+ w_i'&2&2&2&1&4&1&2&4&4&4
+\end{array}
+\]
+For each of the first nine entries independently take $\eta_i=\pi_i$ or $\ol\pi_i$. Fix $\eta_{10}=\pi_{10}$. Each of the $2^9=512$ choices gives a triple of sources
+\[
+ \gamma_a=z_a\left(\prod_{i=1}^{10}\eta_i\right)^3,\qquad
+ (z_0,z_1,z_2)=(1,2\ph,2\ph^2)=(1,1+\sqrt5,3+\sqrt5).
+\]
+Their labels are $b^3,4b^3,4b^3$. Shifting the start and reflecting it preserve occurrence. The recurrence is invertible and periodic modulo each prime, so shifts in either direction are harmless. Conjugation reverses the indices up to a shift and sign, as also follows from the identity above. These representatives suffice for the reflection pairs.
+
+\topic{Every prime obeys a single restriction}
+At 2 the coordinate pair is nonzero modulo 2 and $U$ never vanishes there. At 5 the norm is a unit and $U\equiv u^2$. For an odd prime where 5 is a nonsquare, $4U=(2u+5w)^2-5w^2$ cannot vanish since the norm is a unit. At $p\mid b$ exactly one of the two evaluations of $\gamma_a$ at $\pm\sqrt5$ vanishes, by the distinct generator norms. The identity for $4\eps U$ excludes a zero throughout the orbit.
+
+For every remaining prime, choose a square root of 5 modulo $p$. In the multiplicative group of nonzero residues put $R_a=\gamma_a/\ol{\gamma_a}$ and $H=\langle\eps^4\rangle$. The same identity gives
+\[
+ \exists j\ge0:\ p\mid u_j
+ \quad\Longleftrightarrow\quad
+ \exists j\ge0:\ \eps^{4j+2}R_a^2=1
+ \quad\Longleftrightarrow\quad \eps^2 R_a^2\in H.
+\]
+Since $\ph/\ol\ph=-\ph^2$, increasing $a$ multiplies $\eps^2 R_a^2$ by $\ph^4$, whose cube is $\eps^4\in H$. Its order modulo $H$ is therefore one or three, independently of the triple.
+\lead{A \textbf{common column} gives one answer across each triple. A \textbf{unit column} gives at most one yes per triple, possibly none. This restriction alone drives the lower bound.}
+\normalsize
+
+\startpage{03 \quad TWO COUNTING TOOLS}{How much room is available?}
+\small
+Suppose that 17 columns achieve distance four. A shorter list would also give such a list by appending columns. Let $t$ count the unit columns. In each triple record the sets of unit positions answering yes for its three members. These three \emph{blocks} are disjoint. Write their sizes in increasing order as a shape, for example \sh{223}. The two smallest sizes must sum to at least four, and all three sum to at most $t$.
+
+\topic{Cells in the binary cube}
+Group triples by their common answers. Each of the $2^{17-t}$ possible common strings labels one cell. Cells are neighbors if they differ in one bit. Two blocks from distinct sources in cells $h$ steps apart must differ in at least $4-h$ unit positions.
+
+Between two triples there are nine distances on the unit positions. A column used by both triples contributes four to their sum, one used by only one contributes three, and an unused column contributes zero. The sum is at most $4t$. In a single cell it must reach $9\cdot4=36$. Thus \textbf{for $t\le8$ each cell holds at most one triple}.
+
+\topic{Counting by the number of ones}
+Mark $k\le10$ unit positions. Delete one unmarked position, leaving length 16 and distance at least three. Take every resulting word together with its 16 single flips. The resulting sets of 17 strings are disjoint.
+
+Let $N_j$ count the original words with $j$ ones in the marked positions, with zero for out-of-range indices. The number $B_j$ of strings with $j$ marked ones after adding the flips is bounded by the number of available strings at that weight,
+\[
+ \boxed{B_j=(17-k)N_j+(k-j+1)N_{j-1}+(j+1)N_{j+1}
+     \ \le\ \binom{k}{j}2^{16-k}.}
+\]
+The first term counts the center and flips outside the marked positions. The others count flips that add or remove a marked one.
+
+\topic{Five or fewer, and exactly six}
+The three internal distances of any triple sum to at least 12. Each unit column contributes at most two, so $t\ge6$. If $t=6$, every triple has shape \sh{222}. Mark all six. Then $B_2=11\cdot1536=16,896>15\cdot1024=15,360$.
+
+\topic{Ten or more}
+Mark any ten unit positions. The weighted count $13B_0+2B_2+B_3$ is at most
+\[
+   (13+2\cdot45+120)64=14,272.
+\]
+A word of marked weight $j=0,1,2,3,4$ contributes respectively $91,31,22,13,4$. Larger weights contribute zero. These numbers are always at least $40-9j$. The total weight is at most $10\cdot512$, so the count is at least $40\cdot1536-9\cdot5120=15,360$. This leaves only $t=7,8,9$.
+\normalsize
+
+\startpage{04 \quad SEVEN UNIT COLUMNS}{Too few places for the neighbors}
+\small
+There are $2^{10}=1,024$ cells, exactly 512 occupied. Each cell has ten neighbors. The only shapes are \sh{133}, \sh{222} and \sh{223}.
+
+\topic{Which occupied cells can be neighbors?}
+The nine cross distances on unit positions must each be at least three. Their sum lies between 27 and 28. If both triples cover all seven positions, a block of size $w$ faces three opposite blocks at total distance $7+w$. Indeed, each of its positions contributes twice and each other position once. Thus $w\ge2$ on both sides, forcing \sh{223} on both sides. The two size-two blocks on each side use four positions. The two sets of four must intersect, giving two size-two blocks at distance at most two. This is impossible.
+
+Hence the sum is 27. Exactly one position is missed by one side and all nine distances are three. Every block on the deficient side faces a full triple, so $7+w=9$ gives \sh{222}. A block on the full side has total distance $6+w+2m=9$, where $m=1$ if it contains the missed position and $m=0$ otherwise. This forces \sh{133}, with the singleton at the missed position.
+
+Two distinct neighbors of the same cell differ in two common bits. Their unit blocks must therefore differ in at least two positions. A \sh{222} cell can have at most one occupied neighbor, since all such neighbors would share the same singleton. Each neighbor of a \sh{133} cell pairs the two size-three blocks across to one another. Every pair must cross because a pair inside a size-three block would have distance one from it. There are nine crossing pairs and no repeats, hence at most three neighbors.
+
+If $E$ counts edges with both ends occupied, they require at least $E$ cells of shape \sh{222} and $E/3$ of shape \sh{133}. Thus $E\le384$.
+
+\topic{No cell can have nine occupied neighbors}
+Suppose nine such neighbors are chosen. Let $x,y,z$ count the shapes \sh{133}, \sh{222}, \sh{223}. Their $x$ singletons are distinct. No size-two block can contain one of them, since that would give distance one. All size-two blocks are distinct, so
+\[
+   2(9-x)\le 3y+2z\le \binom{7-x}{2}.
+\]
+For $x=1,\ldots,7$ the left side runs from 16 down to 4 in steps of two, while the right side takes the values $15,10,6,3,1,0,0$. For $x=0$ there must be at least 18 distinct pairs. If $z\le1$, at least 26 pairs are needed. If $z\ge2$, two different size-three blocks forbid at least five of the 21 pairs by containment. Only 16 are available.
+
+\lead{Counting from every occupied cell gives $512\cdot10=5,120$ neighbor incidences. At most $512\cdot8$ end at empty cells and at most $2E$ at occupied cells. The total is at most $4,864$, a contradiction.}
+\normalsize
+
+\startpage{05 \quad EIGHT UNIT COLUMNS}{Equality in one count rules out another}
+
+There are $2^9=512$ cells, each with room for just one triple. Every cell is occupied, so \emph{all nine} neighbors of each cell must work. Mark all eight unit positions in the counting formula of page 3.
+
+\topic{A singleton restricts its neighbors}
+An empty block would force all three blocks in a neighboring cell to have size at least three. This would need nine unit positions. The shape \sh{044} is therefore excluded.
+
+Suppose a block consists of a single position $s$. Each block in a neighboring cell must have size at least two. A block containing $s$ must have size at least four to differ from $\{s\}$ in three positions. If the neighbor misses $s$, the three sizes sum to at most seven. Either way, the two smallest sizes in the neighboring cell must both be two.
+
+Let $X$ count cells with a singleton and $Y$ count cells with at least two size-two blocks. All $9X$ edges from the first group end in the second, where each cell receives at most nine. Thus $X\le Y$.
+
+\topic{Use two layers of the count}
+The formulas are $B_1=9N_1+2N_2$ and $B_2=7N_1+9N_2+3N_3$. The table gives the contribution of one triple in each possible shape.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Group & Shape & Contribution to $B_1$ & Contribution to $B_2$\\ \midrule
+$X$ & \sh{133} & 9 & 13\\
+    & \sh{134} & 9 & \textbf{10}\\ \midrule
+$Y$ & \sh{222} & 6 & 27\\
+    & \sh{223} & 4 & 21\\
+    & \sh{224} & 4 & \textbf{18}\\ \midrule
+Remaining & \sh{233} & 2 & 15\\
+\bottomrule
+\end{tabular}
+\end{center}
+Put $R=512-X-Y$. The second layer satisfies
+\[
+  28\cdot256\ \ge\ B_2\ \ge\ 10X+18Y+15R
+   =14\cdot512+4(Y-X)+R .
+\]
+Both constants equal $7,168$. Equality forces $X=Y=256$ and $R=0$. Only shapes \sh{134} and \sh{224} can occur.
+
+\lead{The 256 singleton cells alone contribute $9\cdot256=2,304$ to $B_1$. The whole layer has only $8\cdot256=2,048$ places. Thus eight unit columns are impossible.}
+
+\startpage{06 \quad NINE UNIT COLUMNS}{Four triples can fill one cell}
+
+There are now $2^8=256$ cells and 512 triples. We need to control how many triples can share each cell and what their neighbors can contain.
+
+\topic{Two triples in the same cell}
+All nine unit distances are at least four. They sum to at most $4\cdot9=36$, so every distance is four and both triples use all nine positions. Each block of size $w$ contributes $9+w$ to that sum. It faces three distances of four, so $w=3$.
+
+Every block meets each block of the other triple in exactly one point, since two size-three blocks at distance four have one common point. Call two such partitions \emph{orthogonal}. Each partition uses nine unordered pairs of points inside its three blocks. Orthogonal partitions share none of these pairs. There are only $\binom92=36$ pairs, so a cell contains at most four triples.
+
+\topic{How four triples share nine positions}
+Here is an example on positions 1 through 9. In each square the letters show how one partition groups the positions. The three occurrences of a letter form one block.
+
+\begingroup\renewcommand{\arraystretch}{1.13}\setlength{\arraycolsep}{3.5pt}
+\newcommand{\squaregrid}[2]{\begin{minipage}[c]{.187\linewidth}\centering
+  \colorbox{pale}{\strut$\begin{array}{ccc}#2\end{array}$}\\[4pt]
+  \textcolor{teal}{\sffamily\small\bfseries #1}\end{minipage}}
+\begin{center}
+\squaregrid{Positions}{1&2&3\\4&5&6\\7&8&9}
+\squaregrid{Rows}{A&A&A\\B&B&B\\C&C&C}
+\squaregrid{Columns}{A&B&C\\A&B&C\\A&B&C}
+\squaregrid{Diagonals}{A&B&C\\C&A&B\\B&C&A}
+\squaregrid{Diagonals}{A&B&C\\B&C&A\\C&A&B}
+\end{center}
+\endgroup
+Every pair lies together exactly once. This conclusion holds for any four partitions in one cell by the pair count alone.
+
+\topic{The cost to the neighboring cells}
+Two \sh{333} triples at neighboring cells are also orthogonal. Their cross distances are even and at least three, hence at least four. The pair count therefore applies jointly to both cells whenever each contains at least two triples.
+
+Next to a cell of four triples, a singleton is impossible. It would have distance two to a block containing its point. A size-two block is impossible too, because its pair of points lies in a size-three block, at distance one. Without an empty block the neighbor would have to be \sh{333}, a fifth orthogonal partition. Thus any occupied neighbor of a full cell must have an empty block.
+
+\startpage{07 \quad NINE UNIT COLUMNS CONTINUED}{Why the average cannot be two}
+
+\topic{An inequality for every edge}
+For a cell $v$, let $k_v$ be its number of triples. Let $u_v$ indicate a singleton block and $z_v$ an empty block. Either type occurs at most once in a cell and forces $k_v=1$. For adjacent $v,w$ we claim
+\[
+        k_v+k_w+u_v+u_w\ \le\ 4+z_v+z_w .
+\]
+If there is a singleton, its neighbor cannot have two triples. Such a neighbor would have a \sh{333} partition and the singleton would lie in one of its blocks. Both occupancies are therefore at most one, so the inequality holds.
+
+Without a singleton, two cells of occupancy at least two have at most four triples between them by orthogonality. The only other way to exceed four is $4+1$. Page 6 shows that the single triple then has an empty block, which supplies the extra unit on the right.
+
+Let $U=\sum_v u_v$ and $Z=\sum_v z_v$. There are $8\cdot256/2=1,024$ edges. Summing gives
+\[
+   8\cdot512+8U\le4\cdot1024+8Z,\qquad\text{hence}\quad U\le Z .
+\]
+Mark all nine unit positions. Since $N_0=Z$ and $N_1=U$, the bound $B_0=8Z+U\le128$ gives $Z\le16$.
+
+\topic{The decisive count}
+From page 3,
+\[
+ W=5B_2+2B_3=40N_1+54N_2+31N_3+8N_4
+   \le (5\cdot36+2\cdot84)128=44,544.
+\]
+For clarity, here are the possible shapes and their contributions to $W$.
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Shape & \sh{044}&\sh{045}&\sh{133}&\sh{134}&\sh{135}&\sh{144}&\\
+Contribution &16&8&102&79&71&56&\\ \midrule
+Shape &\sh{222}&\sh{223}&\sh{224}&\sh{225}&\sh{233}&\sh{234}&\sh{333}\\
+Contribution &162&139&116&108&116&93&93\\
+\bottomrule
+\end{tabular}
+\end{center}
+A triple contributes at least 93 unless it contains an empty block or a singleton. The maximum respective shortfalls are 85 and 37. Thus
+\[
+ W\ge93\cdot512-85Z-37U\ \ge\ 47,616-122\cdot16=45,664 .
+\]
+\lead{This exceeds the available $44,544$. Every possible number of unit columns has now led to a contradiction. Seventeen fixed questions cannot suffice.}
+
+\startpage{08 \quad THE ATTAINING LIST}{Eighteen explicit prime tests}
+\small
+The following GS15 list uses twelve common columns and six unit columns. For each prime $p$, the table gives $s$ with $s^2\equiv5\bmod p$ and the order $D$ of $(2+s)^4$ modulo $p$.
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{rrrrl}
+\toprule
+Position & Prime $p$ & Root $s$ & Order $D$ & Column\\
+\midrule
+1 & 176489 & 34551 & 22061 & common\\
+2 & 440329 & 51383 & 18347 & common\\
+3 & 21929 & 1649 & 2741 & common\\
+4 & 157769 & 77815 & 19721 & common\\
+5 & 40361 & 5553 & 5045 & common\\
+6 & 128201 & 47127 & 16025 & common\\
+7 & 27409 & 2943 & 1142 & common\\
+8 & 123209 & 20404 & 15401 & common\\
+9 & 162889 & 23012 & 6787 & common\\
+10 & 260089 & 5679 & 10837 & common\\
+11 & 53609 & 21290 & 6701 & common\\
+\midrule
+12 & 1649611 & 331567 & 91645 & unit\\
+13 & 4282939 & 50226 & 237941 & unit\\
+14 & 514711 & 29371 & 28595 & unit\\
+15 & 1622359 & 85832 & 90131 & unit\\
+16 & 3491011 & 465219 & 193945 & unit\\
+\midrule
+17 & 372121 & 121643 & 15505 & common\\
+18 & 5439619 & 949452 & 302201 & unit\\
+\bottomrule
+\end{tabular}
+\end{center}
+\topic{A reproducible finite certificate}
+Trial division verifies primality. Check $(2+s)^{4D}=1$ and $(2+s)^{4D/\ell}\ne1$ for each prime $\ell\mid D$ modulo $p$. This proves the order. The $D$ elements of the subgroup are all the roots of $X^D=1$ since the polynomial has degree $D$.
+
+For each of the 512 sign choices and each of its three units, form $R_a$ on page 2 by replacing every $\sqrt5$ in $\gamma_a$ by $s$ and in the denominator by $-s$. The answer at this position is exactly
+\[
+                \bigl((2+s)R_a\bigr)^{2D}\equiv1\pmod p .
+\]
+The program \texttt{witness.py} implements these operations directly. Counting unequal positions for each unordered pair of distinct rows gives
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Distance & 4 & 6 & 8 & 10 & 12 & 14\\
+Pairs & 53,760 & 180,480 & 433,920 & 354,816 & 138,240 & 17,664\\
+\bottomrule
+\end{tabular}
+\end{center}
+These counts sum to $\binom{1536}2=1,178,880$. The minimum is exactly four. Together with pages 2--7 this proves the claimed optimum of \textbf{18}.
+
+\remark{The lower bound uses no assumption on prime densities. The upper bound is a finite check for the stated ten-factor base. The companion scripts check local configurations and arithmetic. Lean verifies the integer lemmas from their stated counting hypotheses.}
+\end{document}

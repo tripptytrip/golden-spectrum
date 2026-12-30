@@ -1,0 +1,19 @@
+The local Atlas extract and all eight source file hashes match.
+18 primes verified by trial division, square roots and exact orders.
+12 common columns and 6 unit columns. All 1,536 words are different.
+All 1,178,880 distances checked. Minimum 4 attained 53760 times.
+Reproduced the illustrated paper byte for byte.
+All 12 printed lines match Atlas with its indices increased by one. All 36 point pairs occur once.
+GS16 constraints alone give 280 partitions, 12 completions per partition and 840 full cells.
+All 362,880 point permutations give exactly those 840 systems, 432 times each.
+All 840 third-point tables are Latin, agreeing with Stops 5, 6 and 58.
+Octahedron. All 12 Atlas edges, 128 uses per edge, with three opposite pairs absent.
+Cube. All 8 matchings, 64 triples per matching. All 12 overlap edges agree with Atlas.
+Common positions. Each of two groups is a full 8 by 8 by 4 product of two 16-cell graphs and a tetrahedron.
+Prime 372121 identifies the tetrahedron. Its bit equals the parity of sign bits 1, 6 and 7.
+All 3,840 closest pairs of common strings land on the two inscribed tetrahedra. All 12 edges occur.
+All 1,178,880 distances tallied from the geometry agree with the direct histogram and GS16.
+Distance four. 1,536 within triples, 23040 at common distance two and 29184 at common distance four.
+All 27,648 answers agree with the printed prime masks and unit formulas.
+Distance polynomial (degree, count) [(4, 53760), (6, 180480), (8, 433920), (10, 354816), (12, 138240), (14, 17664)]
+The closed formula accounts for all 1178880 pairs.

@@ -1,0 +1,8 @@
+Layer costs and capacities passed for all 24 shapes and all 11 weights on ten columns.
+7 unit positions, 280 possible triples, 840 comparisons with a fixed representative of each shape.
+Seven columns. At most eight occupied neighbors around an empty cell.
+Seven columns. At most 384 edges between occupied cells, too few for 512 triples.
+8 unit positions, 2625 possible triples, 18375 comparisons with a fixed representative of each shape.
+9 unit positions, 17668 possible triples, 229684 comparisons with a fixed representative of each shape.
+Nine columns. 12 four-triple configurations with the first partition fixed.
+All cover the 36 pairs. Every possible edge obeys the occupancy inequality.
