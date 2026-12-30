@@ -1,0 +1,35 @@
+{
+  "counts": {
+    "held": {
+      "network": {
+        "A": {
+          "tp": 308,
+          "fp": 0,
+          "fn": 0,
+          "tn": 626,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alarm": 0.0
+        },
+        "B": {
+          "tp": 300,
+          "fp": 0,
+          "fn": 0,
+          "tn": 634,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alarm": 0.0
+        },
+        "C": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 934,
+          "precision": null,
+          "recall": null,
+          "false_alarm": 0.0
+        }
+      }
+    }
+  }
+}

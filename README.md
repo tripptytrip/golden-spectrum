@@ -2,9 +2,17 @@
 
 **Can you identify a sequence from the primes that divide its terms?** Start with the [original catalogue and its limits](#the-original-prime-tests). Then try correcting one wrong answer when another is missing.
 
-[**Download the repair experiment**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.26.0/repair.html) · [GS14–17 and full archive](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.26.0) · [GS54–80](#studies-in-v0250) · [Checks and limitations](VERIFICATION.md)
+[**Download the repair experiment**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.26.0/repair.html) · [GS14–17 archive](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.26.0) · [GS54–80](#studies-in-v0250) · [Checks and limitations](VERIFICATION.md)
 
 **[Read and check the Lean proofs](LEAN.md)** · Start with why a triple needs at least six tests that can tell its members apart. The guide pairs each formal result with its assumptions and the part of the argument left to the paper or experiment.
+
+[**Download the complete edition with 132 Lean source files**](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.27.0) · [GS7–13 and GS29 proof guide](EARLY-PROOFS.md) · [Studies 240–243](prime-gaps/README.md)
+
+## Studies 240–243 · What can one more observation tell us?
+
+Each of two prime pairs is 42 apart. The same 48 divisibility clues leave six places where another prime might hide. One pair is consecutive. The other contains three more primes. **Which single check tells them apart?**
+
+[Compare the two records](prime-gaps/prime-selection/README.md) or [download all four offline exercises](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.27.0/prime-gaps.zip). The next two studies ask how to choose a measurement and when a first answer can be useful even if it leaves the odds unchanged. The [reports and mathematical arguments](prime-gaps/README.md#what-is-included) separate the prime observations from the constructed decisions. Run `bash verify.sh --prime-gaps` for the finite examples.
 
 ## GS80 · When should a network ask?
 

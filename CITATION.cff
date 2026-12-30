@@ -5,16 +5,19 @@ type: software
 authors:
   - name: "Michael (tripptytrip)"
     website: "https://github.com/tripptytrip"
-version: "0.26.0"
+version: "0.27.0"
 date-released: 2026-12-30
 repository-code: "https://github.com/tripptytrip/golden-spectrum"
-url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.26.0"
+url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.27.0"
 abstract: >-
   Working papers, observations from prime divisibility tests on recurrence
   sequences, and software for replaying reconstructions of a ternary code
   on a folded cube. GS14–17 trace the original catalogue of 1,536 pairs,
   show how fixed tests recover a pair with erroneous or missing answers,
   and compare the geometry of the test panels with the Geometry Atlas.
+  Studies 240–243 examine prime gaps, observational limits and the value
+  of a first question. This edition includes Lean source and dependency
+  checks for GS7–13, GS16, GS29 and later studies and benchmarks.
   GS57 gives a proposed proof of realisation and density
   for every admissible catalogue. GS58 studies prime frequencies, a finite
   five-neighbour rule and recognition from repeated observations. GS59 reconstructs

@@ -1,0 +1,12 @@
+{
+  "tasks": {
+    "B": {
+      "all": {
+        "accepted": true,
+        "draws": 196608,
+        "positive": 15539,
+        "errors_if_used": 0
+      }
+    }
+  }
+}

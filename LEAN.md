@@ -8,6 +8,8 @@ Each pair must therefore disagree in at least four positions. Three pairs need a
 
 Read [the first lemma](gs16/lean/Bounds.lean#L10-L12). The letters `d`, `e` and `f` stand for the three distances, and `t` counts the available questions that can distinguish members. Lean checks that the four inequalities imply `6 ≤ t`. The [paper](gs16/optimal.pdf#page=3) explains why those inequalities hold in this experiment. The other eighteen lemmas check further steps in the counting argument. The full proof that eighteen fixed prime tests are optimal also uses the paper and a [finite construction](gs16/primes.csv).
 
+The two guides together cover 132 Lean files. Lean 4.35.0 checked 455 entries across the audit logs, representing **451 distinct declaration names**. Four names appear twice. The checks show which axioms the named declarations use. The guides explain which results also rely on experimental data or mathematical hypotheses supplied separately.
+
 [Earlier proofs for GS7–13 and GS29](EARLY-PROOFS.md) have a separate guide and checks.
 
 ## How to read the tables

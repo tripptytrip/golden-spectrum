@@ -6,6 +6,10 @@ The twenty-seven GS54–80 folders include source, saved observations, checksums
 
 [The Lean proof guide](LEAN.md) links the formal statements, explains which steps they cover and gives commands for replaying the axiom checks.
 
+## Prime gaps and the value of one more observation
+
+Run `bash verify.sh --prime-gaps` from the repository root. The [public edition](prime-gaps/README.md) includes four reports, written arguments, worked examples, selected measurements and offline exercises. The script verifies file hashes and the finite examples, including every possible first choice in the four-row decision. Full training runs and census reconstruction lie outside its scope.
+
 ## Prime tests and reflection pairs
 
 The four studies dated 21 December 2026 use the [GS14 catalogue](gs14/catalog.csv). The input saved with [GS54](gs54/inputs/catalog.csv) is identical. Keeping the two copies lets each study run offline. The [GS11 paper](gs14/inputs/densities.pdf) supplies the earlier distribution assumptions and the [GS13 paper](gs14/inputs/jumps.pdf) explains the motivating density ratio. The finite examples can be checked without those estimates.

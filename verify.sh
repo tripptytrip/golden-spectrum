@@ -5,6 +5,10 @@ export PYTHONDONTWRITEBYTECODE=1
 unset PYTHONOPTIMIZE
 mode=${1:---quick}
 case "$mode" in
+  --prime-gaps)
+    (cd prime-gaps && sha256sum --check --quiet SHA256SUMS && python3 check.py)
+    exit 0
+    ;;
   --catalogue)
     for study in gs14 gs15 gs16 gs17; do
       echo "Checking $study"
@@ -19,7 +23,7 @@ case "$mode" in
     exit 0
     ;;
   --quick|--full|--search) ;;
-  *) echo 'Usage: bash verify.sh [--quick | --full | --search | --catalogue]' >&2; exit 2 ;;
+  *) echo 'Usage: bash verify.sh [--quick | --full | --search | --catalogue | --prime-gaps]' >&2; exit 2 ;;
 esac
 for study in gs54 gs55 gs56 gs57 gs58 gs59 gs60 gs61 gs62 gs63 gs64 gs65 gs66 gs67 gs68 gs69 gs70 gs71 gs72 gs73 gs74 gs75 gs76 gs77 gs78 gs79 gs80; do
   echo "Checking $study"
