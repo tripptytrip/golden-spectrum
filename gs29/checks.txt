@@ -1,0 +1,7 @@
+'GS29.small_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS29.next_row' depends on axioms: [propext, Quot.sound]
+'GS29.project' depends on axioms: [propext, Quot.sound]
+'GS29.split_limit' depends on axioms: [propext, Quot.sound]
+'GS29.six_remainder' depends on axioms: [propext, Quot.sound]
+'GS29.component_bound' depends on axioms: [propext, Quot.sound]
+'GS29.contradiction' depends on axioms: [propext, Quot.sound]

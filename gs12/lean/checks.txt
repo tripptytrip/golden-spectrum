@@ -1,0 +1,20 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking Overlaps
+Checking Bounds
+'Golden.Overlaps.exclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Overlaps.flip' depends on axioms: [propext, Quot.sound]
+'Golden.Overlaps.even_mod' depends on axioms: [propext]
+'Golden.Overlaps.odd_mod' depends on axioms: [propext, Quot.sound]
+'Golden.Overlaps.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Overlaps.ternary_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Overlaps.rank_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Overlaps.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Overlaps.signed_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Overlaps.common_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Overlaps.strict_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Overlaps.same_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Overlaps.compare_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Overlaps.two_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Overlaps.removed_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Overlaps.without_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 16 declarations passed the dependency audit.

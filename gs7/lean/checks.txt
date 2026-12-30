@@ -1,0 +1,67 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking Golden.Arithmetic
+Checking Golden.Return
+Checking Golden.ManyFactors
+Checking Golden.Compare
+Checking Golden.Local
+Checking Golden.Lucas
+Checking Golden.Equivalence
+Checking Golden.Fixed
+Checking Golden.Affine
+Checking Golden.Quotient
+Checking Golden.Clusters
+Checking Golden.Examples
+'Golden.recurrence' depends on axioms: [propext]
+'Golden.label_point' depends on axioms: [propext, Quot.sound]
+'Golden.prime_forces_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.start59' depends on axioms: [propext]
+'Golden.prev59' depends on axioms: [propext]
+'Golden.five_primes_59' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.infinite_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.fixed59_infinite_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.fixed59_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.fixed59_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.rough_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.fixed59_rough_composites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.affine_gcd59' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.no_affine_division59' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.doubling59' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.no_strong_quotient59' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.factor19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.finite_sieve_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.factor_constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.infinitely_many_linear_cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.odd_lucas_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.weighted_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.clusters_of_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.recurring_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.two_of_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Golden.affine_gcd59 (a b c d : ℕ) (ha : 0 < a) (he : (a, b) ≠ (c, d)) :
+  ∃ B, 0 < B ∧ ∀ (n : ℕ), (Golden.term (3, 2) (a * n + b)).gcd (Golden.term (3, 2) (c * n + d)) ∣ B
+Golden.no_affine_division59 (a b c d : ℕ) (ha : 0 < a) (he : (a, b) ≠ (c, d)) :
+  ∃ N, ∀ n > N, ¬Golden.term (3, 2) (a * n + b) ∣ Golden.term (3, 2) (c * n + d)
+Golden.doubling59 (n : ℕ) : (Golden.term (3, 2) n).Coprime (Golden.term (3, 2) (2 * n + 1))
+Golden.no_strong_quotient59 (a b c d k : ℕ) (ha : 0 < a) (hc : 0 < c) (hk : 0 < k) (x : ℕ → ℕ)
+  (h : Golden.StrongDiv x) : ¬∃ N, ∀ n > N, x (k * (c * n + d)) = x (c * n + d) * Golden.term (3, 2) (a * n + b)
+Golden.fixed59_rough_composites (B : ℕ) :
+  {n | ¬Nat.Prime (Golden.term (3, 2) n) ∧ ∀ (p : ℕ), Nat.Prime p → p ∣ Golden.term (3, 2) n → B < p}.Infinite
+Golden.finite_sieve_counterexample :
+  (∀ (B N : ℕ), ∃ n > N, ∀ (p : ℕ), Nat.Prime p → p ∣ Golden.term (2, 1) n → B < p) ∧
+    ∀ (n : ℕ), Nat.Prime (Golden.term (2, 1) n) ↔ n = 0
+Golden.odd_lucas_iff : Golden.oddLucasIndices.Infinite ↔ Golden.infinitePrimes (1, 1) ∨ Golden.infinitePrimes (3, 1)
+def Golden.SingleEstimates : ℕ → Finset ℕ → Prop :=
+fun m J =>
+  ∀ (B : ℕ),
+    ∃ S w A b,
+      0 < A ∧
+        0 < b ∧
+          23 * b * (↑m - 1) ≤ 1 ∧
+            (∀ v ∈ S, 0 < v.1 ∧ v.1 < v.2 ∧ B < Golden.label v ∧ 0 ≤ w v) ∧
+              ∑ v ∈ S, w v ≤ 101 / 100 * ↑J.card * b * A ∧ ∀ n ∈ J, 95 / 100 * A ≤ 21 * ∑ v ∈ S, w v * Golden.score v n
+Golden.clusters_of_estimates (m : ℕ) (hm : 2 ≤ m) (J : Finset ℕ) (hj : J.Nonempty) (h : Golden.SingleEstimates m J) :
+  (Golden.labelsWith m J).Infinite
+Golden.two_of_estimates (J : Finset ℕ) (hj : J.Nonempty) (h : Golden.SingleEstimates 2 J) :
+  ∃ i ∈ J, ∃ j ∈ J, i ≠ j ∧ (Golden.pairLabels i j).Infinite
+All 27 declarations passed the dependency audit.

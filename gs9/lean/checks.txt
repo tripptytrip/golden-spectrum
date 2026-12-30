@@ -1,0 +1,153 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking Golden.Arithmetic
+Checking Golden.Return
+Checking Golden.Local
+Checking Geometry
+Checking Unique
+Checking Power
+Checking Primitive
+Checking Transfer
+Checking Parity
+Checking Hierarchy
+Checking Infinite
+Checking Compose
+Checking Signature
+Checking Split
+Checking Agreement
+Checking Lift
+Checking Divisor
+Checking Example
+Checking Four
+Checking Towers
+'Golden.Powers.shifted' depends on axioms: [propext]
+'Golden.Powers.raw_odd' depends on axioms: [propext, Quot.sound]
+'Golden.Powers.content_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.all_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.odd_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.even_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.exact_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.even_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.infinitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.compose_indices' depends on axioms: [propext]
+'Golden.Powers.occurs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.powered_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.inherited_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.split_at_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.all_branches_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.every_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.has_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.lift_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.lift_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.order_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.strong_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.gcd_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.small_709' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.prime22129' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.starts209' depends on axioms: [propext]
+'Golden.Powers.same_label_different_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.hit709_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.hit709_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.hit22129_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Powers.hit22129_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+Golden.Powers.reduction {v : Golden.Seed} (hv : Golden.start v) {k : ℕ} (hk : 0 < k) :
+  ∃ w d,
+    Golden.start w ∧
+      Golden.Powers.power v k = Golden.Powers.scale (Golden.Powers.content (Golden.Powers.power v k)) (Golden.point w d)
+Golden.Powers.all_families {v : Golden.Seed} (hv : Golden.start v) (h : ℕ) :
+  ∃ w d,
+    Golden.start w ∧
+      Golden.Powers.content (Golden.Powers.power v (2 * h + 1)) ^ 2 * Golden.label w = Golden.label v ^ (2 * h + 1) ∧
+        ∀ (i : ℕ), Golden.term v i ∣ Golden.term w ((2 * h + 1) * i + h + d)
+Golden.Powers.odd_label {v : Golden.Seed} (hv : Golden.start v) (ho : ¬2 ∣ Golden.label v) (h : ℕ) :
+  ∃ w d,
+    Golden.start w ∧
+      Golden.label w = Golden.label v ^ (2 * h + 1) ∧
+        ∀ (i : ℕ), Golden.term v i ∣ Golden.term w ((2 * h + 1) * i + h + d)
+Golden.Powers.even_label {v : Golden.Seed} (hv : Golden.start v) (he : 2 ∣ Golden.label v) (h : ℕ) :
+  have m := Golden.label v / 4;
+  have k := 2 * h + 1;
+  ∃ w d,
+    Golden.start w ∧
+      (Golden.label w = if 3 ∣ k then m ^ k else 4 * m ^ k) ∧ ∀ (i : ℕ), Golden.term v i ∣ Golden.term w (k * i + h + d)
+Golden.Powers.infinitely_many {v : Golden.Seed} (hv : Golden.start v) (hm : 1 < Golden.label v)
+  (h4 : Golden.label v ≠ 4) :
+  {M |
+      ∃ w h d,
+        Golden.start w ∧
+          Golden.label w = M ∧ ∀ (i : ℕ), Golden.term v i ∣ Golden.term w ((2 * h + 1) * i + h + d)}.Infinite
+Golden.Powers.unique {v w z : Golden.Seed} (hv : Golden.start v) {k d a : ℕ} (hk : 0 < k)
+  (hw : Golden.Powers.Reduced v k w d) (hz : Golden.Powers.Reduced v k z a) : w = z ∧ d = a
+Golden.Powers.compose {v w z : Golden.Seed} {k d l a : ℕ} (hw : Golden.Powers.Reduced v k w d)
+  (hz : Golden.Powers.Reduced w l z a) : Golden.Powers.Reduced v (k * l) z (l * d + a)
+Golden.Powers.powered_iff {p : ℕ} [Fact (Nat.Prime p)] {s : ZMod p} {d : ℕ} [NeZero d] (hs : s ^ 2 = 5) (h4 : 4 ≠ 0)
+  (hd : IsPrimitiveRoot ((2 + s) ^ 4) d) {v w : Golden.Seed} (hn : Golden.Powers.ev (-s) v ≠ 0) {k c a : ℕ}
+  (he : Golden.Powers.power v k = Golden.Powers.scale c (Golden.point w a)) :
+  Golden.Powers.occurs p w ↔ ((2 + s) ^ 2) ^ d * (Golden.Powers.ratio s v ^ d) ^ k = 1
+Golden.Powers.inherited_iff {p : ℕ} [Fact (Nat.Prime p)] {s : ZMod p} {d : ℕ} [NeZero d] (hs : s ^ 2 = 5) (h4 : 4 ≠ 0)
+  (hd : IsPrimitiveRoot ((2 + s) ^ 4) d) {v w : Golden.Seed} (hn : Golden.Powers.ev (-s) v ≠ 0)
+  (hit : Golden.Powers.occurs p v) {k c a : ℕ}
+  (he : Golden.Powers.power v k = Golden.Powers.scale c (Golden.point w a)) :
+  Golden.Powers.occurs p w ↔ Odd k ∨ ((2 + s) ^ 2) ^ d = 1
+Golden.Powers.every_label {p : ℕ} [Fact (Nat.Prime p)] {v : Golden.Seed} (hv : Golden.start v)
+  (hit : Golden.Powers.occurs p v) :
+  ∃ s d,
+    s ^ 2 = 5 ∧
+      0 < d ∧
+        IsPrimitiveRoot ((2 + s) ^ 4) d ∧
+          ∀ (k : ℕ),
+            0 < k →
+              ((∀ (x : Golden.Seed),
+                  Golden.start x →
+                    Golden.label x = Golden.label v →
+                      ∀ (w : Golden.Seed) (a : ℕ), Golden.Powers.Reduced x k w a → Golden.Powers.occurs p w) ↔
+                (Odd k ∨ ((2 + s) ^ 2) ^ d = 1) ∧
+                  ∀ (x : Golden.Seed),
+                    Golden.start x →
+                      Golden.label x = Golden.label v →
+                        orderOf (Golden.Powers.ratio s x ^ d / Golden.Powers.ratio s v ^ d) ∣ k)
+def Golden.Powers.Reduced : Golden.Seed → ℕ → Golden.Seed → ℕ → Prop :=
+fun v k w d =>
+  Golden.start w ∧
+    Golden.Powers.power v k = Golden.Powers.scale (Golden.Powers.content (Golden.Powers.power v k)) (Golden.point w d)
+def Golden.Powers.Lift : Golden.Seed → ℕ → ℕ → ℕ → Prop :=
+fun v i k n => Odd k ∧ ∃ w a, Golden.Powers.Reduced v k w a ∧ n = Golden.term w (k * i + k / 2 + a)
+Golden.Powers.has_lift {v : Golden.Seed} (hv : Golden.start v) (i : ℕ) {k : ℕ} (ho : Odd k) :
+  ∃! n, Golden.Powers.Lift v i k n
+Golden.Powers.order_test {v : Golden.Seed} (hv : Golden.start v) (i : ℕ) {q : ℕ} (h2 : q.Coprime 2)
+  (hm : q.Coprime (Golden.label v)) : ∃ o, ∀ (k n : ℕ), Golden.Powers.Lift v i k n → (q ∣ n ↔ o ∣ k)
+Golden.Powers.strong_divisibility {v : Golden.Seed} (hv : Golden.start v) {i k l A B C : ℕ}
+  (ha : Golden.Powers.Lift v i k A) (hb : Golden.Powers.Lift v i l B) (hc : Golden.Powers.Lift v i (k.gcd l) C) :
+  A.gcd B = C
+Golden.Powers.gcd_lift {v : Golden.Seed} (hv : Golden.start v) (i : ℕ) {k l : ℕ} (hk : Odd k) (hl : Odd l) :
+  ∃ A B, Golden.Powers.Lift v i k A ∧ Golden.Powers.Lift v i l B ∧ Golden.Powers.Lift v i (k.gcd l) (A.gcd B)
+Golden.Powers.starts209 :
+  Golden.start (17, 4) ∧
+    Golden.start (14, 9) ∧
+      Golden.start (6, 7) ∧
+        Golden.start (23, 8) ∧
+          Golden.label (17, 4) = 209 ∧
+            Golden.label (14, 9) = 209 ∧
+              Golden.label (6, 7) = 209 ∧
+                Golden.label (23, 8) = 209 ∧ Golden.term (17, 4) 0 = 709 ∧ Golden.term (14, 9) 1 = 22129
+Golden.Powers.same_label_different_hits :
+  Golden.start (17, 4) ∧
+    Golden.U (17, 4) = 709 ∧
+      Golden.label (17, 4) = 209 ∧
+        Golden.start (631913, 10352) ∧
+          Golden.start (739223, 171856) ∧
+            Golden.label (631913, 10352) = 209 ^ 5 ∧
+              Golden.label (739223, 171856) = 209 ^ 5 ∧
+                Golden.Powers.occurs 709 (631913, 10352) ∧ ¬Golden.Powers.occurs 709 (739223, 171856)
+Golden.Powers.hit709_A {v w : Golden.Seed} (h : v = (17, 4) ∨ v = (14, 9)) {k c a : ℕ}
+  (e : Golden.Powers.power v k = Golden.Powers.scale c (Golden.point w a)) : Golden.Powers.occurs 709 w
+Golden.Powers.hit709_B {v w : Golden.Seed} (h : v = (6, 7) ∨ v = (23, 8)) {k c a : ℕ}
+  (e : Golden.Powers.power v k = Golden.Powers.scale c (Golden.point w a)) : Golden.Powers.occurs 709 w ↔ 3 ∣ k
+Golden.Powers.hit22129_A {v w : Golden.Seed} (h : v = (17, 4) ∨ v = (14, 9)) {k c a : ℕ}
+  (e : Golden.Powers.power v k = Golden.Powers.scale c (Golden.point w a)) : Golden.Powers.occurs 22129 w ↔ Odd k
+Golden.Powers.hit22129_B {v w : Golden.Seed} (h : v = (6, 7) ∨ v = (23, 8)) {k c a : ℕ}
+  (e : Golden.Powers.power v k = Golden.Powers.scale c (Golden.point w a)) : ¬Golden.Powers.occurs 22129 w
+All 34 declarations passed the dependency audit.

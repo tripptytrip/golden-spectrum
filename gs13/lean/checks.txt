@@ -1,0 +1,22 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking Jump
+Checking Intervals
+'Golden.Jump.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Jump.zero_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Jump.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Jump.singleton_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Jump.extension_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Jump.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Jump.delete_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Jump.delete_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Jump.ordering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Jump.unique_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Jump.local_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Jump.moment_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Jump.limit_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Jump.enclose6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Jump.enclose7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Jump.enclose8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Jump.enclose9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Jump.enclose10' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 18 declarations passed the dependency audit.

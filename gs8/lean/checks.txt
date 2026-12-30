@@ -1,0 +1,53 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking Golden.Arithmetic
+Checking Golden.Return
+Checking Golden.Local
+Checking Geometry
+Checking Unique
+Checking Two
+Checking Nearest
+Checking Shared
+Checking Mirror
+Checking Infinite
+Checking Tracking
+'Golden.Maps.lines_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Maps.descent' depends on axioms: [propext, Quot.sound]
+'Golden.Maps.prime_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Maps.no_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Maps.proper_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Maps.two_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Maps.values' depends on axioms: [propext, Quot.sound]
+'Golden.Maps.constructed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Maps.label_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Maps.gap253' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Maps.nearest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Maps.cubic_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Maps.proper_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Maps.infinitely_in_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Maps.shared_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Golden.Maps.lines_iff {p : ℕ} [Fact (Nat.Prime p)] {v : Golden.Seed} (h : Golden.start v) (i : ℕ)
+  (hv : p ∣ Golden.term v i) (w : Golden.Seed) :
+  p ∣ Golden.U w ↔ Golden.Maps.Same p (Golden.point v i) w ∨ Golden.Maps.Other p (Golden.point v i) w
+Golden.Maps.prime_unique {v w : Golden.Seed} (hv : Golden.start v) (hw : Golden.start w) {i j p : ℕ} (hp : Nat.Prime p)
+  (ev : Golden.term v i = p) (ew : Golden.term w j = p) : v = w ∧ i = j
+Golden.Maps.proper_lower_bound {v : Golden.Seed} (h : Golden.start v) (i p : ℕ) (hd : p ∣ Golden.term v i)
+  (hlt : p < Golden.term v i) : 11 * p ≤ Golden.term v i
+Golden.Maps.gap253 (i : ℕ) :
+  have v := Golden.point (3, 2) i;
+  Golden.label (Golden.Maps.A v) + 253 = Golden.label (Golden.Maps.B v) ∨
+    Golden.label (Golden.Maps.B v) + 253 = Golden.label (Golden.Maps.A v)
+Golden.Maps.nearest_iff (i : ℕ) (hp : Nat.Prime (Golden.term (3, 2) i)) {w : Golden.Seed} (hw : Golden.start w)
+  (j : ℕ) :
+  have v := Golden.point (3, 2) i;
+  Golden.term w j = 11 * Golden.term (3, 2) i ↔ j = 0 ∧ (w = Golden.Maps.A v ∨ w = Golden.Maps.B v)
+Golden.Maps.cubic_embed (i : ℕ) :
+  Golden.term (56, 19) (3 * i + 2) = Golden.term (3, 2) i * (16 * Golden.term (3, 2) i ^ 2 + 363)
+Golden.Maps.infinitely_in_41 {q : ℕ} (hq : 0 < q) (i : ℕ) (hd : q ∣ Golden.term (3, 2) i) :
+  {j | q ∣ Golden.term (4, 1) j}.Infinite
+Golden.Maps.shared_labels {P : ℕ} (hP : 0 < P) :
+  {M |
+      ∃ v,
+        Golden.start v ∧
+          Golden.label v = M ∧
+            v ≠ (3, 2) ∧ ∀ (p : ℕ), p ∣ P → ∀ (i : ℕ), p ∣ Golden.term (3, 2) i → p ∣ Golden.term v i}.Infinite
+All 15 declarations passed the dependency audit.

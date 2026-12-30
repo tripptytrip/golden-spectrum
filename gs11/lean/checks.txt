@@ -1,0 +1,40 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking Golden.Arithmetic
+Checking Golden.Return
+Checking Golden.Local
+Checking Geometry
+Checking Unique
+Checking Power
+Checking Primitive
+Checking Transfer
+Checking Parity
+Checking Hierarchy
+Checking Signature
+Checking Signs
+Checking Stages
+Checking Densities
+'Golden.Powers.occurs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.score_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.signs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.unit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Density.exact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Density.at_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Density.gcd_test' depends on axioms: [propext]
+'Golden.Density.lower_digit' depends on axioms: [propext, Quot.sound]
+'Golden.Density.next_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Density.unique_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Density.cube_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Density.early_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Density.sole_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Density.occurrence_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Density.layer_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Density.layer_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Density.early_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Density.delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Density.one_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Density.two_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Density.prime_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Density.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Density.strict_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Density.first_ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 24 declarations passed the dependency audit.

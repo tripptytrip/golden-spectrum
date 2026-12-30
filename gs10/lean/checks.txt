@@ -1,0 +1,113 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking Golden.Arithmetic
+Checking Golden.Return
+Checking Golden.Local
+Checking Geometry
+Checking Unique
+Checking Power
+Checking Primitive
+Checking Transfer
+Checking Parity
+Checking Hierarchy
+Checking Signature
+Checking Compose
+Checking LocalTest
+Checking Synchronize
+Checking Signs
+Checking Higher
+Checking Complete
+'Golden.Separation.annihilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.isolate_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.isolate_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.score_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.signs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.unit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.prime42571' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.root473' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.valid_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.table_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.higher_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.delays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.none_before_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.exactly_at_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.witness42571' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Separation.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Golden.Separation.Data {p : ℕ} [Fact (Nat.Prime p)] (s : ZMod p) (n D : ℕ) : Prop
+number of parameters: 5
+fields:
+  Golden.Separation.Data.root : s ^ 2 = 5
+  Golden.Separation.Data.four : 4 ≠ 0
+  Golden.Separation.Data.size : 2 * n * D = p - 1
+  Golden.Separation.Data.step : ((2 + s) ^ 2) ^ n = 1
+constructor:
+  Golden.Separation.Data.mk {p : ℕ} [Fact (Nat.Prime p)] {s : ZMod p} {n D : ℕ} (root : s ^ 2 = 5) (four : 4 ≠ 0)
+    (size : 2 * n * D = p - 1) (step : ((2 + s) ^ 2) ^ n = 1) : Golden.Separation.Data s n D
+structure Golden.Separation.Certificate (V S : Set Golden.Seed) (p n D : ℕ) : Prop
+number of parameters: 5
+fields:
+  Golden.Separation.Certificate.prime : Nat.Prime p
+  Golden.Separation.Certificate.spec : let x := ⋯;
+    ∃ s,
+      Golden.Separation.Data s n D ∧
+        ∀ v ∈ V, Golden.Powers.ev s v ≠ 0 ∧ Golden.Powers.ev (-s) v ≠ 0 ∧ (Golden.Powers.ratio s v ^ n = 1 ↔ v ∈ S)
+constructor:
+  Golden.Separation.Certificate.mk {V S : Set Golden.Seed} {p n D : ℕ} (prime : Nat.Prime p)
+    (spec :
+      let x := ⋯;
+      ∃ s,
+        Golden.Separation.Data s n D ∧
+          ∀ v ∈ V, Golden.Powers.ev s v ≠ 0 ∧ Golden.Powers.ev (-s) v ≠ 0 ∧ (Golden.Powers.ratio s v ^ n = 1 ↔ v ∈ S)) :
+    Golden.Separation.Certificate V S p n D
+def Golden.Separation.Separates : Set Golden.Seed → Set Golden.Seed → ℕ → ℕ → Prop :=
+fun V S p k =>
+  ∀ v ∈ V,
+    (∃ w b, Golden.Powers.Reduced v k w b) ∧
+      ∀ (w : Golden.Seed) (b : ℕ),
+        Golden.Powers.Reduced v k w b →
+          (Golden.Powers.occurs p w ↔ v ∈ S) ∧ (v ∈ S → ∀ (i : ℕ), p ∣ Golden.term w (k * i + k / 2 + b))
+Golden.Separation.isolate_only {p : ℕ} [Fact (Nat.Prime p)] {s : ZMod p} {n D : ℕ} (a : Golden.Separation.Data s n D)
+  {v w : Golden.Seed} (ht : Golden.Powers.ev s v ≠ 0) (hb : Golden.Powers.ev (-s) v ≠ 0) {k c b : ℕ} (hc : k.Coprime D)
+  (e : Golden.Powers.power v k = Golden.Powers.scale c (Golden.point w b)) (hit : Golden.Powers.occurs p w) :
+  Golden.Powers.ratio s v ^ n = 1
+Golden.Separation.isolate_all {p : ℕ} [Fact (Nat.Prime p)] {s : ZMod p} {n D : ℕ} (a : Golden.Separation.Data s n D)
+  {v w : Golden.Seed} (hb : Golden.Powers.ev (-s) v ≠ 0) {h c b : ℕ} (hk : n ∣ 2 * h + 1)
+  (e : Golden.Powers.power v (2 * h + 1) = Golden.Powers.scale c (Golden.point w b))
+  (good : Golden.Powers.ratio s v ^ n = 1) (i : ℕ) : p ∣ Golden.term w ((2 * h + 1) * i + h + b)
+Golden.Separation.certified {V S : Set Golden.Seed} (hv : ∀ v ∈ V, Golden.start v) {p n D k : ℕ}
+  (cert : Golden.Separation.Certificate V S p n D) (odd : Odd k) (hd : n ∣ k) (hc : k.Coprime D) :
+  Golden.Separation.Separates V S p k
+Golden.Separation.schedule {ι : Type} [Fintype ι] (n : ι → ℕ) {M : ℕ} (hm : 0 < M) (hp : ∀ (i : ι), 0 < n i)
+  (hc : ∀ (i : ι), (n i).Coprime M) :
+  ∃ L, 0 < L ∧ ∀ (j : ℕ), L * (1 + M * j) ≡ 1 [MOD M] ∧ (L * (1 + M * j)).Coprime M ∧ ∀ (i : ι), n i ∣ L * (1 + M * j)
+Golden.Separation.simultaneous {ι : Type} [Fintype ι] (V : Set Golden.Seed) (S : ι → Set Golden.Seed) (p n : ι → ℕ)
+  {D M : ℕ} (hm : 0 < M) (h2 : 2 ∣ M) (hD : D ∣ M) (hv : ∀ v ∈ V, Golden.start v) (hp : ∀ (i : ι), 0 < n i)
+  (hc : ∀ (i : ι), (n i).Coprime M) (cert : ∀ (i : ι), Golden.Separation.Certificate V (S i) (p i) (n i) D) :
+  ∃ L,
+    0 < L ∧
+      ∀ (j : ℕ),
+        have k := L * (1 + M * j);
+        Odd k ∧ k ≡ 1 [MOD M] ∧ ∀ (i : ι), Golden.Separation.Separates V (S i) (p i) k
+Golden.Separation.signs_iff {ι : Type} [Fintype ι] {l : ℕ} (hl : 2 * Fintype.card ι < l) (x y : ι → Bool) :
+  ↑l ∣ Golden.Separation.score x y ↔ x = y
+Golden.Separation.unit_iff {G : Type} [CommMonoid G] {u : G} (hu : IsPrimitiveRoot u 3) (a b : Fin 3) :
+  u ^ (2 * ↑a) = u ^ (2 * ↑b) ↔ a = b
+Golden.Separation.higher_only {v w : Golden.Seed} {z : ZMod 42571} {o : ℕ} (hr : (v, z, o) ∈ Golden.Separation.rows)
+  {k c a : ℕ} (e : Golden.Powers.power v k = Golden.Powers.scale c (Golden.point w a)) :
+  Golden.Powers.occurs 42571 w ↔ o ∣ k
+Golden.Separation.complete {v : Golden.Seed} (hv : v ∈ Golden.Separation.V) : ∃ z o, (v, z, o) ∈ Golden.Separation.rows
+Golden.Separation.none_before_five {v w : Golden.Seed} (hv : v ∈ Golden.Separation.V) {k b : ℕ} (hk : 0 < k)
+  (lt : k < 5) (e : Golden.Powers.Reduced v k w b) : ¬Golden.Powers.occurs 42571 w
+Golden.Separation.exactly_at_five {v w : Golden.Seed} (hv : v ∈ Golden.Separation.V) {b : ℕ}
+  (e : Golden.Powers.Reduced v 5 w b) : Golden.Powers.occurs 42571 w ↔ v ∈ Golden.Separation.A
+Golden.Separation.witness42571 : Golden.Separation.Certificate Golden.Separation.V Golden.Separation.A 42571 2365 9
+Golden.Separation.aligned (j : ℕ) :
+  Golden.Separation.Separates Golden.Separation.V Golden.Separation.A 42571 (2365 * (1 + 18 * j))
+All 24 declarations passed the dependency audit.
