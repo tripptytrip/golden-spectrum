@@ -1,6 +1,8 @@
 # Golden Spectrum
 
-[**Where the 1,536 pairs came from**](#the-original-prime-tests) · [Study index](#studies-in-v0250) · [Checks and limitations](VERIFICATION.md)
+**Can you identify a sequence from the primes that divide its terms?** Start with the [original catalogue and its limits](#the-original-prime-tests). Then try correcting one wrong answer when another is missing.
+
+[**Download the repair experiment**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.26.0/repair.html) · [GS14–17 and full archive](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.26.0) · [GS54–80](#studies-in-v0250) · [Checks and limitations](VERIFICATION.md)
 
 ## GS80 · When should a network ask?
 
@@ -555,7 +557,7 @@ All three trees pass the ordinary cube test. A stronger condition on diagonal re
 
 **How much can you learn about a sequence without seeing a single term?** Pick a prime and ask whether it divides any term. The answer is one bit. In a catalogue of 1,536 pairs, eleven carefully chosen answers identify the pair. The two reflected sequences in a pair give identical answers.
 
-Start with pair 1,002 in the [GS14 decoder](gs14/decoder.html). Advance the sequence by 17 steps, then switch to its reflection. The numbers change while the eleven answers stay the same. In the [GS15 repair demo](gs15/repair.html), try one wrong answer and one missing answer. Why do 18 tests now suffice? The [GS17 diagrams](gs17/geometry-match.html) show how the answers fit together. Download each HTML file and open it locally. All three work offline.
+Start with pair 1,002 in the [GS14 decoder](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.26.0/decoder.html). Advance the sequence by 17 steps, then switch to its reflection. The numbers change while the eleven answers stay the same. In the [GS15 repair demo](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.26.0/repair.html), try one wrong answer and one missing answer. Why do 18 tests now suffice? The [GS17 diagrams](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.26.0/geometry-match.html) show how the answers fit together. Download each HTML file and open it locally. All three work offline.
 
 | Study | Question | Evidence |
 |---|---|---|
