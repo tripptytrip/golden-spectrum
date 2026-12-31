@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>What did we leave out? · PolyLabs Study 276</title>
+<style>
+:root{--ink:#142f32;--pine:#006657;--paper:#fbfcf9;--mint:#d5f1e4;--line:#d5e1d9;--dim:#4a6364;--rust:#963d1c;--sand:#fff0df;--back:#f1f4ee;--ring:#2381c9;--gray:#eaf0ed}
+*{box-sizing:border-box}
+body{margin:0;background:var(--back);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+main,header,footer{width:min(1090px,93%);margin:auto}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+p,small,footer{color:var(--dim)}
+button,summary{cursor:pointer;color:inherit;font:inherit;touch-action:manipulation}
+button{padding:10px 14px;font-weight:630;font-size:14px;line-height:1.28;border:1px solid #a0b8ac;border-radius:9px;background:white;min-height:42px}
+button:disabled{cursor:default}
+button:hover:not(:disabled){border-color:var(--pine);background:#edf8f2}
+button:active:not(:disabled){transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px;z-index:2}
+header{padding:25px 0 23px}
+.mast,.bar,.scenarios,.measure,.debrief,.topline,.cover,.split,.totals{display:flex;align-items:center}
+.mast,.topline,.bar,.cover,.split,.totals{justify-content:space-between}
+.mast,.eyebrow,#where{font-size:11px;font-weight:750;letter-spacing:.115em;text-transform:uppercase}
+.mast{color:var(--pine);border-bottom:1px solid #c7d6ca;padding-bottom:15px}
+.mast b{font-size:14px;letter-spacing:-.025em;text-transform:none;display:inline-flex;align-items:center;gap:9px;color:var(--ink)}
+.brand{display:inline-grid;grid-template-columns:repeat(3,6px);grid-template-rows:repeat(3,6px);gap:2px;transform:rotate(-12deg)}
+.brand i{border-radius:2px;background:var(--pine)}
+.brand i:nth-child(3),.brand i:nth-child(7){background:#82c4ab}
+.brand i:nth-child(5){background:var(--back);border:1px solid var(--pine)}
+.hero{padding-top:25px;display:grid;grid-template-columns:1fr 282px;gap:24px;align-items:center}
+h1{font:normal clamp(37px,5vw,62px)/1.05 Georgia,serif;letter-spacing:-.046em;margin-bottom:12px}
+em{color:var(--pine)}
+.hero p{max-width:690px;font-size:16px}
+.hero strong{color:var(--ink)}
+.gauge{background:#fff;border-radius:14px;padding:15px 18px 14px;border:1px solid var(--line)}
+.gauge .eyebrow{color:var(--pine);font-size:10px}
+#score{font:bold 20px/1.1 ui-monospace,monospace}
+.scale{display:flex;gap:2px;height:7px;margin:11px auto 9px}
+.scale i{background:var(--gray);flex:1;border-radius:2px}
+.scale i.hot{background:var(--pine)}
+small{display:block;font-size:12px;line-height:1.45}
+.shell{border:1px solid #cad9ce;border-radius:19px;background:white;box-shadow:0 8px 35px #24423106;overflow:hidden}
+.bar{background:var(--paper);padding:13px 22px;gap:11px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.scenarios{padding:4px;background:#e7eee8;border-radius:11px;gap:2px}
+.scenarios button{border:0;background:none;min-height:36px;padding:6px 12px;color:var(--dim)}
+.scenarios button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 3px #1c34251d}
+#reset{display:flex;align-items:center;gap:7px;background:none;border-color:transparent;color:var(--pine);padding:5px 8px}
+#reset:hover{border-color:var(--line)}
+#reset svg{width:17px;height:17px}
+.status{display:grid;grid-template-columns:1fr auto;align-items:center;background:var(--ink);color:white;padding:19px 24px;gap:18px}
+.status .eyebrow{color:#a2e4c8}
+.status.refuted .eyebrow{color:#ffd0ad}
+#decision{font-size:23px;line-height:1.2;font-weight:620;letter-spacing:-.034em;margin-top:3px}
+#reason{color:#d1e2de;font-size:14px;margin-top:5px}
+.totals{justify-content:end;gap:25px}
+.totals div{padding-left:23px;border-left:1px solid #456060}
+.totals b{font-size:25px;font-weight:650;line-height:1.2;display:block}
+.totals small{font-size:13px;color:#d1e2de;margin-top:4px}
+.scene{display:grid;grid-template-columns:41fr 59fr}
+section{padding:23px 24px;min-width:0}
+section+section{border-left:1px solid var(--line)}
+section .eyebrow{color:var(--pine)}
+h2{font-size:22px;font-weight:650;line-height:1.2;letter-spacing:-.035em}
+.fine{font-size:13px;line-height:1.44}
+section>p{margin:6px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:center;table-layout:fixed}
+th,td{height:35px;padding:3px 1px;border-bottom:1px solid var(--line)}
+thead th{font-size:12px;color:var(--dim);font-weight:620}
+th:first-child{width:25%;text-align:left}
+.tablebox{max-height:388px;overflow:auto}
+thead{position:sticky;top:0;background:white;z-index:1}
+#jump{display:none}
+button#jump:hover{background:var(--pine)}
+button#jump:focus-visible{outline-color:var(--mint)}
+#lessonTitle{scroll-margin-top:26px}
+tbody th{font:600 15px/1.3 ui-monospace,monospace;letter-spacing:.035em}
+td span{display:block;margin:auto;width:33px;height:26px;font-size:15px;line-height:26px;border-radius:6px}
+.win span{color:var(--pine);font-weight:780;background:var(--mint)}
+.probe th{color:var(--rust)}
+.probe:first-child th,.probe:first-child td{border-top:2px solid #cb936d}
+tbody#paid tr:first-child{background:var(--sand)}
+#paid th:after{content:" +";color:var(--rust)}
+.note{border-radius:10px;margin-top:17px;padding:15px;background:#f2f6f0}
+.note b{display:block;margin-bottom:4px;font-size:14px}
+.note p{font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:14px 0}
+.cell{display:flex;align-items:center;flex-direction:column;padding:8px 2px 6px;min-height:54px;gap:4px;color:var(--ink);border-color:#bdcec4}
+.cell b{font:650 16px/1.1 ui-monospace,monospace;letter-spacing:.025em}
+.cell small{font-size:11px;font-weight:570;line-height:1.28}
+.cell[data-state=free]{background:var(--mint);border-color:var(--mint);color:var(--pine)}
+.cell[data-state=bought]{background:var(--sand);border-color:#edd8bd;color:var(--rust)}
+.cell:disabled small{color:inherit}
+.cell[data-state=closed]{color:#68807b;border-color:#dde5df;background:#f5f7f4}
+.cell.next{border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
+.cell.next small{color:var(--pine)}
+#controls{padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+#controls .split{gap:12px}
+#controls p{margin:0;flex:1}
+.primary{color:white;background:var(--pine);border-color:var(--pine)}
+button.primary:hover:not(:disabled){background:var(--ink);border-color:var(--ink)}
+#feedback{font-size:14px;line-height:1.45;color:var(--ink);font-weight:590;margin:15px 0 0}
+#outcome{padding:17px;border-radius:12px;background:var(--mint);margin-top:12px}
+#outcome.refuted{background:var(--sand)}
+h3{font-size:17px;letter-spacing:-.022em}
+#outcome p{font-size:14px;margin:5px 0 13px;color:var(--ink)}
+#outcome button{font-size:13px}
+details{margin-top:20px;border-top:1px solid #c7d6ca;padding:14px 2px}
+summary{font-weight:630}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:22px;color:var(--dim);margin:15px 0;font-size:14px}
+.details strong{display:block;color:var(--ink);margin-bottom:5px}
+footer{font-size:12px;padding:5px 0 24px}
+#where{font-size:10px;color:var(--dim)}
+@media(max-width:920px){
+ .hero{grid-template-columns:1fr 240px;gap:18px}
+ h2{font-size:20px}
+ section{padding:20px 16px}
+ .cell b{font-size:14px}
+ .cell small{font-size:10px}
+ .grid{gap:4px}
+ #controls .split{flex-direction:column;align-items:stretch;gap:9px}
+}
+@media(max-width:740px){
+ .hero,.scene,.details{grid-template-columns:1fr}
+ .hero{padding-top:19px;gap:14px}
+ header{padding:16px 0}
+ .hero p{font-size:14px}
+ .gauge{padding:11px 14px;display:grid;grid-template-columns:1fr;gap:3px}
+ .scale{display:none}
+ .gauge .topline{gap:12px}
+ .bar{padding:9px 12px;gap:4px}
+ .status{padding:15px;grid-template-columns:1fr;gap:11px}
+ #decision{font-size:21px}
+ .totals{justify-content:flex-start;gap:22px}
+ .totals div{display:flex;gap:5px;align-items:baseline;border:none;padding:0}
+ .totals b{font-size:20px}
+ .totals small{font-size:12px}
+ section+section{border-left:none;border-top:1px solid var(--line)}
+ section{padding:17px 15px}
+ .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:12px 0}
+ .cell b{font-size:15px}
+ .cell small{font-size:11px}
+ .tablebox{max-height:250px}
+ #jump{display:inline-block;color:white;border:1px solid #9fc4b6;background:none;font-weight:650;font-size:13px;min-height:37px;padding:6px 10px;margin-left:auto}
+ .totals{flex-wrap:wrap;row-gap:5px}
+ .note{margin-top:11px;padding:11px}
+ section>p{margin:5px 0 8px}
+ .scenarios button,#reset{font-size:13px;padding:6px 8px}
+ #controls .split{flex-direction:row;align-items:center}
+ .details{gap:14px}
+ .mast{font-size:10px;letter-spacing:.08em}
+}
+@media(max-width:515px){
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #controls .split{flex-direction:column;align-items:stretch}
+ .mast b{font-size:13px}
+ .mast{font-size:10px}
+ .scenarios button{font-size:12px;padding:6px 7px}
+ #reset{font-size:12px;padding:4px 1px;gap:4px}
+ .bar{padding:7px 8px}
+ #score{font-size:17px}
+}
+@media(max-width:370px){
+ .bar{padding:5px 7px}
+ .scenarios button{padding:6px 5px;font-size:11.5px}
+ .mast{letter-spacing:.03em;gap:10px}
+ .mast>span{max-width:77px;text-align:right}
+ .mast b{font-size:12px}
+ .totals small{font-size:11px}
+ .totals div:nth-child(2){padding-left:4px}
+ .brand{gap:1px}
+ .hero{padding-top:15px}
+ section{padding:15px 11px}
+ #where{font-size:9px;letter-spacing:.04em}
+ .totals{gap:5px}
+ .totals b{font-size:17px}
+ .totals div{gap:3px}
+ #jump{font-size:12px;padding:4px 5px}
+}
+@media(prefers-reduced-motion:reduce){button:active:not(:disabled){transform:none}}
+@media(max-width:515px){.mast>span{max-width:108px;text-align:right}}
+</style>
+</head>
+<body>
+<header>
+ <div class="mast"><b><span class="brand" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> The PolyLabs Experiments</b><span>Study 276 · Development</span></div>
+ <div class="hero">
+  <div><h1>What did we <em>leave out?</em></h1>
+  <p>The same opening route wins or ties in four arrangements of the final boards. Twenty orders remain untested. <strong>How cheaply can you disprove the apparent agreement?</strong></p></div>
+  <aside class="gauge">
+    <div class="topline"><span class="eyebrow">Initial risk score</span><b id="score"></b></div>
+    <div class="scale" id="scale" aria-hidden="true"></div>
+    <small>Higher scores suggest a hidden conflict. Use this to prioritise checks. The actual conflict rate can differ substantially.</small>
+  </aside>
+ </div>
+</header>
+<main>
+ <noscript>This offline experiment requires JavaScript.</noscript>
+ <div class="shell">
+  <div class="bar">
+   <div class="scenarios" role="group" aria-label="Choose a scenario. Changing scenario resets the tests.">
+    <button id="original" aria-pressed="true">Recorded game</button>
+    <button id="alternative" aria-pressed="false">Alternative table</button>
+   </div>
+   <button id="reset"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Reset</button>
+  </div>
+  <div class="status" id="status">
+   <div role="status" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="phase"></div><div id="decision"></div><p id="reason"></p></div>
+   <div class="totals"><div><b id="count"></b><small>orders seen</small></div><div><b id="spent"></b><small>units spent</small></div><button id="jump">Test ↓</button></div>
+  </div>
+  <div class="scene">
+   <section aria-labelledby="seenTitle">
+    <div class="topline"><h2 id="seenTitle">What we know</h2><span id="where"></span></div>
+    <p class="fine">Scores count levels cleared. Each row shows one order of boards 2 to 5. <strong>Bold green</strong> marks every best score, including ties.</p>
+    <div class="tablebox" id="scroll" tabindex="0" role="region" aria-label="Scores on tested orders">
+     <table aria-label="Measured scores by board order and route"><thead><tr id="heads"></tr></thead><tbody id="initial"></tbody><tbody id="paid"></tbody></table>
+    </div>
+    <div class="note"><b id="lessonTitle"></b><p id="lesson"></p></div>
+   </section>
+   <section aria-labelledby="buyTitle">
+    <h2 id="buyTitle" tabindex="-1">Which order would you test?</h2>
+    <p id="pricing" class="fine">Choose an order to reveal its scores. Matching more boards at the start of an original order reduces the price.</p>
+    <div id="controls">
+     <div class="split"><p class="fine" id="hint"></p><button id="step" class="primary"></button></div>
+    </div>
+    <p id="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+    <div id="outcome" hidden>
+     <h3 id="conclusion"></h3><p id="compare"></p>
+     <button id="change">Switch scenario</button>
+    </div>
+    <div class="grid" id="grid" role="group" aria-label="Orders and prices"></div>
+    <small>Green orders came free. Amber orders are paid tests. Prices are illustrative. No money changes hands.</small>
+   </section>
+  </div>
+ </div>
+ <details id="notes">
+  <summary>Why can’t the first four orders settle the question?</summary>
+  <div class="details">
+   <p><strong>Same evidence, different conclusions</strong>Both tables start with the same observations and risk score. The alternative table copies the first observed score row into every hidden position. This guarantees continued agreement. It demonstrates what unrestricted hidden scores could do. The game simulator may impose extra constraints. The four shared observations alone cannot distinguish the two tables.</p>
+   <p><strong>What the researcher sees</strong>This example comes from the development games, selected before evaluation on the new games. The researcher saw only revealed scores, order labels and the price rule. The recorded sequence replays a trained policy. When you choose a different test, restart to follow that policy again.</p>
+   <p><strong>Price of a test</strong>Start at four units. Subtract one for each consecutive board that matches from the start of the closest initial order. For example, 2345 and 2354 share two positions. Testing the second would cost two units if the first were already in the initial set. Later tests do not change the prices.</p>
+   <p><strong>What counts as proof?</strong>If every route has lost at least once, no route can be best everywhere. A route that continues to win or tie needs checking in all 24 orders to certify it without further assumptions. The minimum price uses knowledge of the whole table in hindsight. The researcher does not have that advantage.</p>
+  </div>
+ </details>
+</main>
+<footer>PolyLabs Research · Simulated game · Study 276 · Offline experiment</footer>
+<script id="example" type="application/json">{"id":"k0146","mode":"common","rows":[[5,4,5,2],[5,5,5,2],[4,5,5,4],[4,5,4,4],[5,2,3,5],[4,2,3,5],[5,4,5,2],[5,5,5,2],[5,5,5,2],[5,5,5,2],[5,5,5,2],[5,5,5,2],[5,5,5,5],[3,3,3,3],[5,5,5,5],[5,5,5,5],[2,2,3,2],[2,2,3,2],[4,5,5,5],[3,3,3,3],[4,5,5,5],[4,5,5,5],[2,2,2,2],[2,2,2,2]],"seen":[1,6,17,19],"trace":[3],"risk":0.5140793316636361,"orders":["2345","2354","2435","2453","2534","2543","3245","3254","3425","3452","3524","3542","4235","4253","4325","4352","4523","4532","5234","5243","5324","5342","5423","5432"],"price":[2,0,3,3,3,3,0,2,3,3,3,3,3,3,3,3,2,0,2,0,3,3,3,3],"oracle":[3]}</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("example").textContent);
+const {rows,seen,trace,risk,orders,price,oracle}=data;
+const $=id=>document.getElementById(id);
+const routes=rows[0].map((_,i)=>i+1);
+const units=n=>n+" unit"+(n===1?"":"s");
+const cost=path=>path.reduce((v,i)=>v+price[i],0);
+const list=items=>items.length===1?String(items[0]):items.slice(0,-1).join(", ")+" and "+items.at(-1);
+const labels=r=>r.length===1?"Route "+r[0]:"Routes "+list(r);
+let alternate=false,tests=[],preview=false;
+const row=i=>alternate&&!seen.includes(i)?rows[seen[0]]:rows[i];
+const rowWinners=i=>routes.filter(r=>row(i)[r-1]===Math.max(...row(i)));
+const remains=indices=>routes.filter(r=>indices.every(i=>rowWinners(i).includes(r)));
+const matrixRow=i=>'<tr data-index="'+i+'" class="'+(seen.includes(i)?'start':'probe')+'"><th scope="row">'+orders[i]+'</th>'+row(i).map((score,j)=>{
+ const win=rowWinners(i).includes(j+1);
+ return '<td'+(win?' class="win" aria-label="'+score+', best score"':'')+'><span>'+score+'</span></td>';
+}).join("")+'</tr>';
+
+$("heads").innerHTML='<th scope="col">Order</th>'+routes.map(r=>'<th scope="col">R'+r+'</th>').join("");
+$("initial").innerHTML=seen.map(matrixRow).join("");
+$("where").textContent=data.id+" · 4 routes";
+$("score").textContent=risk.toFixed(3);
+$("scale").innerHTML=Array.from({length:32},(_,i)=>'<i class="'+(i<Math.round(risk*32)?'hot':'')+'"></i>').join("");
+const cells=orders.map((order,i)=>{
+ const b=document.createElement("button");
+ b.className="cell"; b.id="cell"+i;
+ b.addEventListener("click",()=>buy(i));
+ $("grid").appendChild(b);
+ return b;
+});
+
+function restart(useAlternative){
+ alternate=useAlternative;
+ tests=[];
+ preview=false;
+ draw();
+}
+function buy(i){
+ if(!seen.includes(i)&&!tests.includes(i)&&remains(seen.concat(tests)).length){
+  tests.push(i);preview=false;draw();
+ }
+}
+function draw(){
+ const observed=seen.concat(tests), current=remains(observed);
+ const lost=!current.length, finished=lost||observed.length===24;
+ const follows=!alternate&&tests.every((i,j)=>i===trace[j]);
+ const next=follows&&preview?trace[tests.length]:undefined;
+ const last=tests.at(-1);
+ const remaining=orders.map((_,i)=>i).filter(i=>!observed.includes(i));
+ const onGrid=cells.includes(document.activeElement);
+ const onStep=document.activeElement===$("step");
+ $("original").setAttribute("aria-pressed",String(!alternate));
+ $("alternative").setAttribute("aria-pressed",String(alternate));
+ $("count").textContent=observed.length+" / 24";
+ $("spent").textContent=cost(tests);
+ $("status").classList.toggle("refuted",lost);
+ $("phase").textContent=lost?"Conflict proved":finished?"Agreement proved":"Provisional agreement";
+ $("decision").textContent=lost?"No route is best everywhere":labels(current)+(current.length===1?" is":" are")+(finished?" best everywhere":" best so far");
+ $("reason").textContent=lost?"Every opening has lost in at least one observed order.":finished?"All 24 orders have now been checked.":"A different order could still overturn this. "+remaining.length+(remaining.length===1?" order remains unseen.":" orders remain unseen.");
+ $("paid").innerHTML=tests.slice().reverse().map(matrixRow).join("");
+ $("scroll").scrollTop=0;
+ $("lessonTitle").textContent=lost?"Where the agreement broke":alternate?"The same four observations":"How to challenge the agreement";
+ const firstChoices=remains(seen);
+ $("lesson").textContent=lost?firstChoices.map(r=>"Route "+r+" lost on "+orders[tests.find(i=>!rowWinners(i).includes(r))]+".").join(" ")+" Every other route had already lost on an initial order.":alternate?"Here every hidden row repeats the first original row. This deliberately constructed table has the same starting evidence and risk score.":"Try to make every route lose at least once. A single loss rules out that opening as a universal choice. A tie at the top keeps it in contention.";
+ $("controls").hidden=finished;
+ $("buyTitle").textContent=finished?"What did the tests establish?":"Which order would you test?";
+ $("pricing").hidden=finished;
+ $("jump").textContent=finished?"Result ↓":"Test ↓";
+ $("hint").textContent=alternate?"You can buy the remaining checks together. Their full price still counts.":preview&&follows?"The recorded policy selected "+orders[next]+". Run the test to see its scores.":follows?"Try your own test or reveal the trained researcher’s next choice.":"You’re choosing your own tests. Restart to replay the researcher’s recorded path.";
+ $("step").textContent=alternate?"Check all · "+units(cost(remaining)):follows&&!finished?(preview?"Test "+orders[next]+" · "+units(price[next]):"Show its choice"):"Restart replay";
+ $("step").onclick=()=>{
+  if(alternate){tests=tests.concat(remaining);draw();}
+  else if(follows&&!preview){preview=true;draw();}
+  else if(follows)buy(next);
+  else restart(false);
+ };
+ $("feedback").hidden=!tests.length;
+ if(tests.length){
+  const winners=rowWinners(last);
+  $("feedback").textContent=orders[last]+" scored "+row(last).join(" / ")+". "+labels(winners)+(winners.length===1?" wins.":" tie.")+" "+(lost?"No common winner remains.":labels(current)+(current.length===1?" remains.":" remain."))+" Total cost "+units(cost(tests))+".";
+ }
+ $("outcome").hidden=!finished;
+ $("outcome").classList.toggle("refuted",lost);
+ if(finished){
+  $("conclusion").textContent=lost?"The agreement broke":"The agreement held";
+  const cheapChecks=price.flatMap((p,i)=>p>0&&p<cost(oracle)?[i]:[]);
+  const under=remains(seen.concat(cheapChecks));
+  const lower=under.length&&cheapChecks.length?" Checking all "+cheapChecks.length+" cheaper orders together still leaves "+labels(under).toLowerCase()+" unbeaten.":"";
+  $("compare").textContent=lost?"Your tests cost "+units(cost(tests))+". The researcher spent "+units(cost(trace))+" on "+list(trace.map(i=>orders[i]))+". With the full table in view, the cheapest proof costs "+units(cost(oracle))+"."+lower:"All 20 extra checks cost "+units(cost(tests))+". The recorded game and this table began with identical evidence and reached opposite conclusions. Without assumptions on unobserved scores, any unchecked order could defeat a named route.";
+  $("change").textContent=alternate?"Replay the recorded game":"Try the alternative table";
+ }
+ cells.forEach((button,i)=>{
+  const free=seen.includes(i), paid=tests.includes(i);
+  const state=free?"free":paid?"bought":finished?"closed":"open";
+  button.dataset.state=state;
+  button.disabled=state!=="open";
+  button.classList.toggle("next",i===next&&!finished);
+  const text=free?"Initial":paid?"Paid "+price[i]:finished?"Unseen":units(price[i]);
+  button.innerHTML="<b>"+orders[i]+"</b><small>"+text+"</small>";
+  button.setAttribute("aria-label",orders[i]+", "+text+(i===next&&!finished?", researcher’s next test":""));
+ });
+ if(onGrid||onStep){
+  if(finished)$("change").focus({preventScroll:true});
+  else if(onGrid)cells[remaining.find(i=>i>last)??remaining[0]].focus({preventScroll:true});
+ }
+}
+$("jump").onclick=()=>{$("buyTitle").focus({preventScroll:true});$("buyTitle").scrollIntoView({block:"start"});};
+$("original").onclick=()=>{if(alternate)restart(false)};
+$("alternative").onclick=()=>{if(!alternate)restart(true)};
+$("reset").onclick=()=>restart(alternate);
+$("change").onclick=()=>{restart(!alternate);$("status").scrollIntoView({block:"start"});$(alternate?"alternative":"original").focus({preventScroll:true});};
+draw();
+</script>
+</body>
+</html>

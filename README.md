@@ -12,6 +12,12 @@ Ignore the missing ninth answer and compare each row with the reported one. Only
 
 [**Download the complete edition with 132 Lean source files**](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.27.0) · [GS7–13 and GS29 proof guide](EARLY-PROOFS.md) · [Studies 240–243](prime-gaps/README.md)
 
+## Study 276 · Which observation could overturn a unanimous decision?
+
+Two games agree on ten tests. One more test can tell them apart for three units. Can it also show the leading route losing? [**Play the matched games offline**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.28.0/matched-games.html) or [download both experiments and the checks](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.28.0/study-276.zip).
+
+In [577 simulated views with a hidden conflict](study-276/README.md), the learned investigator spent 24.9% less than a trained frequency table to expose it. Including every safe case reduced the saving to 0.23%. Moving only the hidden evidence reversed the search advantage. [Read the argument](study-276/proofs/weighted.md) · [Check the results](VERIFICATION.md#study-276)
+
 ## Studies 240–243 · What can one more observation tell us?
 
 Each of two prime pairs is 42 apart. The same 48 divisibility clues leave six places where another prime might hide. One pair is consecutive. The other contains three more primes. **Which single check tells them apart?**

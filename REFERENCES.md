@@ -4,6 +4,10 @@
 
 This is a targeted comparison with established results. A full search for prior work on the combined theorem remains open.
 
+## Finding a conflict in Study 276
+
+Thomas Lidbetter, [Search Games with Multiple Hidden Objects](https://epubs.siam.org/doi/10.1137/120893938), *SIAM Journal on Control and Optimization* 51(4), 3056–3074 (2013). The [weighted argument](study-276/proofs/weighted.md) applies the product-weighted search strategy to fixed observation prices. It reduces the upper bound to finding one sufficient set of rows and the lower bound to finding indispensable exclusions.
+
 ## Active evidence in GS80
 
 The [slice argument](gs80/evidence.pdf#page=3) uses the characterisation of minimum combinatorial trades in [Ghorbani and colleagues, Lemma 4](https://arxiv.org/pdf/1810.02296#page=6). The study derives that special case directly, then uses cancellation across slices to restrict the possible tables. The decision cost is a minimum over measurements of the maximum cost of either reply. [GS78](gs78/transfer.pdf) instead considers the total request count across all cases of a known diagnostic table.

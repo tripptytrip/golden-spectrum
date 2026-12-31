@@ -6,6 +6,12 @@ The twenty-seven GS54–80 folders include source, saved observations, checksums
 
 [The Lean proof guide](LEAN.md) links the formal statements, explains which steps they cover and gives commands for replaying the axiom checks.
 
+## Study 276
+
+Run `bash verify.sh --study-276` at the repository root with GNU core utilities and Python 3.10 or later. It verifies the study checksums, calculates the prices of the worked examples from the scores embedded in the two offline pages, recomputes aggregate comparisons and runs the finite mathematical checks. [Study 276](study-276/README.md) also documents optional bootstrap and browser tests.
+
+The [public evidence](study-276/evidence/README.md) contains per-rule and per-batch totals. The checks cannot repeat training, reconstruct the original games or validate individual predictions from the aggregate records. The proofs are written arguments supported by exact finite checks, with no claim of formal verification.
+
 ## Prime gaps and the value of one more observation
 
 Run `bash verify.sh --prime-gaps` from the repository root. The [public edition](prime-gaps/README.md) includes four reports, written arguments, worked examples, selected measurements and offline exercises. The script verifies file hashes and the finite examples, including every possible first choice in the four-row decision. Full training runs and census reconstruction lie outside its scope.

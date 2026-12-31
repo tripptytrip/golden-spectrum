@@ -2,6 +2,10 @@
 
 [Project overview](README.md) · [Current paper](gs80/evidence.pdf) · [Verification and limits](VERIFICATION.md) · [All releases](https://github.com/tripptytrip/golden-spectrum/releases)
 
+## 31 December 2026 · Testing an apparently unanimous decision
+
+[Study 276](study-276/README.md) compares the cost of finding a conflict with the cost of certifying a decision. The [matched games](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.28.0/matched-games.html) let readers distinguish competing explanations and test whether the evidence itself disproves a decision. The [release](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.28.0) includes both offline exercises, proofs, aggregate results and verification scripts.
+
 ## 30 December 2026 · Prime gaps and Lean proofs
 
 The [four prime-gap studies](prime-gaps/README.md) compare what a set of clues can establish with what one extra observation reveals. The [earlier formal results](EARLY-PROOFS.md) and the [catalogue and measurement proofs](LEAN.md) now include their Lean source, axiom reports and replay instructions.

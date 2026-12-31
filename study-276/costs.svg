@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 416" width="920" height="416" role="img" aria-labelledby="title desc">
+<title id="title">Moving the hidden evidence reverses the search advantage</title>
+<desc id="desc">Average replay cost per hidden conflict across 577 views. On the original games learned search is cheapest. After reassigning only hidden scores the cheapest-first strategy costs least.</desc>
+<rect width="920" height="416" rx="14" fill="#f4f7f2"/>
+<g font-family="system-ui, sans-serif" fill="#122f32">
+<text x="32" y="43" font-size="25" font-weight="700">How much did it cost to find the conflict?</text>
+<text x="32" y="75" font-size="18">Average replay units across 577 conflicting views. Shorter bars cost less.</text>
+<text x="206" y="126" font-size="19" font-weight="700">Original orders</text>
+<text x="551" y="126" font-size="19" font-weight="700">Hidden scores shuffled</text>
+<text x="32" y="170" font-size="19" font-weight="600">Learned</text>
+<rect x="206" y="149" width="103.49" height="27" fill="#007565" rx="3"/><text x="318.5" y="170" font-weight="600" font-size="18">12.32</text>
+<rect x="551" y="149" width="190.84" height="27" fill="#75949c" rx="3"/><text x="750.8" y="170" font-weight="600" font-size="18">22.72</text>
+<text x="32" y="228" font-size="19" font-weight="600">Frequency</text>
+<rect x="206" y="207" width="137.81" height="27" fill="#75949c" rx="3"/><text x="352.8" y="228" font-weight="600" font-size="18">16.41</text>
+<rect x="551" y="207" width="177.70" height="27" fill="#75949c" rx="3"/><text x="737.7" y="228" font-weight="600" font-size="18">21.15</text>
+<text x="32" y="286" font-size="19" font-weight="600">Random</text>
+<rect x="206" y="265" width="176.19" height="27" fill="#75949c" rx="3"/><text x="391.2" y="286" font-weight="600" font-size="18">20.97</text>
+<rect x="551" y="265" width="175.76" height="27" fill="#75949c" rx="3"/><text x="735.8" y="286" font-weight="600" font-size="18">20.92</text>
+<text x="32" y="344" font-size="19" font-weight="600">Cheapest first</text>
+<rect x="206" y="323" width="260.08" height="27" fill="#75949c" rx="3"/><text x="475.1" y="344" font-weight="600" font-size="18">30.96</text>
+<rect x="551" y="323" width="148.58" height="27" fill="#007565" rx="3"/><text x="708.6" y="344" font-weight="600" font-size="18">17.69</text>
+<text x="32" y="394" font-size="16">Both panels use the same starting observations and prices. Random search shows its exact mean.</text></g></svg>

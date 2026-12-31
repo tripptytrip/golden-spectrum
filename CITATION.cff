@@ -5,10 +5,10 @@ type: software
 authors:
   - name: "Michael (tripptytrip)"
     website: "https://github.com/tripptytrip"
-version: "0.27.0"
-date-released: 2026-12-30
+version: "0.28.0"
+date-released: 2026-12-31
 repository-code: "https://github.com/tripptytrip/golden-spectrum"
-url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.27.0"
+url: "https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.28.0"
 abstract: >-
   Working papers, observations from prime divisibility tests on recurrence
   sequences, and software for replaying reconstructions of a ternary code
@@ -16,7 +16,9 @@ abstract: >-
   show how fixed tests recover a pair with erroneous or missing answers,
   and compare the geometry of the test panels with the Geometry Atlas.
   Studies 240–243 examine prime gaps, observational limits and the value
-  of a first question. This edition includes Lean source and dependency
+  of a first question. Study 276 examines hidden conflicts in simulated
+  decisions and the cost of direct evidence. This edition includes
+  Lean source and dependency
   checks for GS7–13, GS16, GS29 and later studies and benchmarks.
   GS57 gives a proposed proof of realisation and density
   for every admissible catalogue. GS58 studies prime frequencies, a finite
