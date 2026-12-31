@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 547" width="1240" height="547" role="img" aria-labelledby="title desc">
+<title id="title">Which pair fits the damaged record?</title>
+<desc id="desc">Of 1,536 pairs, only pair 1,002 disagrees with one reported answer. Ignore position nine and compare the 17 readable answers. The three runners-up disagree twice each.</desc>
+<!-- GS15. Compare the p18 column of gs15/catalogue.csv with the reported word from gs15/README.md, ignoring the question mark. Sort by the number of disagreements, then by pair ID. -->
+<rect x="0" y="0" width="1240" height="547" rx="20" fill="#0B1A2A"/>
+<text x="40" y="63" text-anchor="start" fill="#F4F8FD" font-family="Arial, Liberation Sans, sans-serif" font-size="42" font-weight="700">One wrong answer. One missing.</text>
+<text x="1200" y="61" text-anchor="end" fill="#75E2C6" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="600">18 prime tests</text>
+<path d="M40 90H1200" fill="none" stroke="#2D4458" stroke-width="2" stroke-linecap="round"/>
+<text x="238" y="132" text-anchor="middle" fill="#A9BED0" font-family="'DejaVu Sans Mono', monospace" font-size="21" font-weight="400">1</text>
+<text x="287" y="132" text-anchor="middle" fill="#A9BED0" font-family="'DejaVu Sans Mono', monospace" font-size="21" font-weight="400">2</text>
+<text x="336" y="132" text-anchor="middle" fill="#A9BED0" font-family="'DejaVu Sans Mono', monospace" font-size="21" font-weight="400">3</text>
+<text x="385" y="132" text-anchor="middle" fill="#A9BED0" font-family="'DejaVu Sans Mono', monospace" font-size="21" font-weight="400">4</text>
+<text x="434" y="132" text-anchor="middle" fill="#A9BED0" font-family="'DejaVu Sans Mono', monospace" font-size="21" font-weight="400">5</text>
+<text x="483" y="132" text-anchor="middle" fill="#A9BED0" font-family="'DejaVu Sans Mono', monospace" font-size="21" font-weight="400">6</text>
+<text x="532" y="132" text-anchor="middle" fill="#A9BED0" font-family="'DejaVu Sans Mono', monospace" font-size="21" font-weight="400">7</text>
+<text x="581" y="132" text-anchor="middle" fill="#A9BED0" font-family="'DejaVu Sans Mono', monospace" font-size="21" font-weight="400">8</text>
+<text x="630" y="132" text-anchor="middle" fill="#FFC171" font-family="'DejaVu Sans Mono', monospace" font-size="21" font-weight="400">9</text>
+<text x="679" y="132" text-anchor="middle" fill="#A9BED0" font-family="'DejaVu Sans Mono', monospace" font-size="21" font-weight="400">10</text>
+<text x="728" y="132" text-anchor="middle" fill="#A9BED0" font-family="'DejaVu Sans Mono', monospace" font-size="21" font-weight="400">11</text>
+<text x="777" y="132" text-anchor="middle" fill="#A9BED0" font-family="'DejaVu Sans Mono', monospace" font-size="21" font-weight="400">12</text>
+<text x="826" y="132" text-anchor="middle" fill="#A9BED0" font-family="'DejaVu Sans Mono', monospace" font-size="21" font-weight="400">13</text>
+<text x="875" y="132" text-anchor="middle" fill="#A9BED0" font-family="'DejaVu Sans Mono', monospace" font-size="21" font-weight="400">14</text>
+<text x="924" y="132" text-anchor="middle" fill="#A9BED0" font-family="'DejaVu Sans Mono', monospace" font-size="21" font-weight="400">15</text>
+<text x="973" y="132" text-anchor="middle" fill="#A9BED0" font-family="'DejaVu Sans Mono', monospace" font-size="21" font-weight="400">16</text>
+<text x="1022" y="132" text-anchor="middle" fill="#A9BED0" font-family="'DejaVu Sans Mono', monospace" font-size="21" font-weight="400">17</text>
+<text x="1071" y="132" text-anchor="middle" fill="#A9BED0" font-family="'DejaVu Sans Mono', monospace" font-size="21" font-weight="400">18</text>
+<text x="42" y="132" text-anchor="start" fill="#A9BED0" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400">Test position</text>
+<text x="1157" y="132" text-anchor="middle" fill="#A9BED0" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400">Errors</text>
+<g id="reported">
+<path d="M40 218 H1200" fill="none" stroke="#30475A" stroke-width="2" stroke-linecap="round"/>
+<text x="42" y="184" text-anchor="start" fill="#F4F8FD" font-family="Arial, Liberation Sans, sans-serif" font-size="28" font-weight="700">Reported</text>
+<rect x="218" y="153" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="238" y="185" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="267" y="153" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="287" y="185" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="316" y="153" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="336" y="185" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="365" y="153" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="385" y="185" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="414" y="153" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="434" y="185" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="463" y="153" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="483" y="185" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="512" y="153" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="532" y="185" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="561" y="153" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="581" y="185" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="610" y="153" width="40" height="44" rx="7" fill="#362D2A" stroke="#FFC171" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="630" y="185" text-anchor="middle" fill="#FFC171" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">?</text>
+<rect x="659" y="153" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="679" y="185" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="708" y="153" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="728" y="185" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="757" y="153" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="777" y="185" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="806" y="153" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="826" y="185" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="855" y="153" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="875" y="185" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="904" y="153" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="924" y="185" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="953" y="153" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="973" y="185" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="1002" y="153" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="1022" y="185" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="1051" y="153" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="1071" y="185" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+</g>
+<g id="pair-1002">
+<rect x="24" y="229" width="1192" height="64" rx="12" fill="#123943"/>
+<text x="42" y="270" text-anchor="start" fill="#75E2C6" font-family="Arial, Liberation Sans, sans-serif" font-size="28" font-weight="700">Pair 1,002</text>
+<rect x="218" y="239" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="238" y="271" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="267" y="239" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="287" y="271" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="316" y="239" width="40" height="44" rx="7" fill="#FF9A83"/>
+<text x="336" y="271" text-anchor="middle" fill="#251B20" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="365" y="239" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="385" y="271" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="414" y="239" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="434" y="271" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="463" y="239" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="483" y="271" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="512" y="239" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="532" y="271" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="561" y="239" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="581" y="271" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="610" y="239" width="40" height="44" rx="7" fill="#362D2A" stroke="#FFC171" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="630" y="271" text-anchor="middle" fill="#FFC171" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="659" y="239" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="679" y="271" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="708" y="239" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="728" y="271" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="757" y="239" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="777" y="271" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="806" y="239" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="826" y="271" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="855" y="239" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="875" y="271" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="904" y="239" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="924" y="271" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="953" y="239" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="973" y="271" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="1002" y="239" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="1022" y="271" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="1051" y="239" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="1071" y="271" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<text x="1157" y="272" text-anchor="middle" fill="#75E2C6" font-family="'DejaVu Sans Mono', monospace" font-size="34" font-weight="700">1</text>
+</g>
+<g id="pair-298">
+<text x="42" y="335" text-anchor="start" fill="#A9BED0" font-family="Arial, Liberation Sans, sans-serif" font-size="28" font-weight="400">Pair 298</text>
+<rect x="218" y="304" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="238" y="336" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="267" y="304" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="287" y="336" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="316" y="304" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="336" y="336" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="365" y="304" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="385" y="336" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="414" y="304" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="434" y="336" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="463" y="304" width="40" height="44" rx="7" fill="#FF9A83"/>
+<text x="483" y="336" text-anchor="middle" fill="#251B20" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="512" y="304" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="532" y="336" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="561" y="304" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="581" y="336" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="610" y="304" width="40" height="44" rx="7" fill="#362D2A" stroke="#FFC171" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="630" y="336" text-anchor="middle" fill="#FFC171" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="659" y="304" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="679" y="336" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="708" y="304" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="728" y="336" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="757" y="304" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="777" y="336" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="806" y="304" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="826" y="336" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="855" y="304" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="875" y="336" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="904" y="304" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="924" y="336" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="953" y="304" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="973" y="336" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="1002" y="304" width="40" height="44" rx="7" fill="#FF9A83"/>
+<text x="1022" y="336" text-anchor="middle" fill="#251B20" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="1051" y="304" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="1071" y="336" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<text x="1157" y="337" text-anchor="middle" fill="#F4F8FD" font-family="'DejaVu Sans Mono', monospace" font-size="34" font-weight="700">2</text>
+</g>
+<g id="pair-995">
+<text x="42" y="400" text-anchor="start" fill="#A9BED0" font-family="Arial, Liberation Sans, sans-serif" font-size="28" font-weight="400">Pair 995</text>
+<rect x="218" y="369" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="238" y="401" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="267" y="369" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="287" y="401" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="316" y="369" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="336" y="401" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="365" y="369" width="40" height="44" rx="7" fill="#FF9A83"/>
+<text x="385" y="401" text-anchor="middle" fill="#251B20" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="414" y="369" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="434" y="401" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="463" y="369" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="483" y="401" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="512" y="369" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="532" y="401" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="561" y="369" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="581" y="401" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="610" y="369" width="40" height="44" rx="7" fill="#362D2A" stroke="#FFC171" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="630" y="401" text-anchor="middle" fill="#FFC171" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="659" y="369" width="40" height="44" rx="7" fill="#FF9A83"/>
+<text x="679" y="401" text-anchor="middle" fill="#251B20" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="708" y="369" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="728" y="401" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="757" y="369" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="777" y="401" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="806" y="369" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="826" y="401" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="855" y="369" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="875" y="401" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="904" y="369" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="924" y="401" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="953" y="369" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="973" y="401" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="1002" y="369" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="1022" y="401" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="1051" y="369" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="1071" y="401" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<text x="1157" y="402" text-anchor="middle" fill="#F4F8FD" font-family="'DejaVu Sans Mono', monospace" font-size="34" font-weight="700">2</text>
+</g>
+<g id="pair-1427">
+<text x="42" y="465" text-anchor="start" fill="#A9BED0" font-family="Arial, Liberation Sans, sans-serif" font-size="28" font-weight="400">Pair 1,427</text>
+<rect x="218" y="434" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="238" y="466" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="267" y="434" width="40" height="44" rx="7" fill="#FF9A83"/>
+<text x="287" y="466" text-anchor="middle" fill="#251B20" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="316" y="434" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="336" y="466" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="365" y="434" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="385" y="466" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="414" y="434" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="434" y="466" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="463" y="434" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="483" y="466" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="512" y="434" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="532" y="466" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="561" y="434" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="581" y="466" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="610" y="434" width="40" height="44" rx="7" fill="#362D2A" stroke="#FFC171" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="630" y="466" text-anchor="middle" fill="#FFC171" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="659" y="434" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="679" y="466" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="708" y="434" width="40" height="44" rx="7" fill="#FF9A83"/>
+<text x="728" y="466" text-anchor="middle" fill="#251B20" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="757" y="434" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="777" y="466" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="806" y="434" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="826" y="466" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="855" y="434" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="875" y="466" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="904" y="434" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="924" y="466" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="953" y="434" width="40" height="44" rx="7" fill="#82CDC9"/>
+<text x="973" y="466" text-anchor="middle" fill="#112935" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">1</text>
+<rect x="1002" y="434" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="1022" y="466" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<rect x="1051" y="434" width="40" height="44" rx="7" fill="#22354A"/>
+<text x="1071" y="466" text-anchor="middle" fill="#D4E2EF" font-family="'DejaVu Sans Mono', monospace" font-size="28" font-weight="700">0</text>
+<text x="1157" y="467" text-anchor="middle" fill="#F4F8FD" font-family="'DejaVu Sans Mono', monospace" font-size="34" font-weight="700">2</text>
+</g>
+<g id="legend">
+<rect x="42" y="501" width="22" height="22" rx="5" fill="#FF9A83"/>
+<text x="76" y="521" text-anchor="start" fill="#F4F8FD" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400">Disagreement</text>
+<rect x="281" y="501" width="22" height="22" rx="5" fill="#362D2A" stroke="#FFC171" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="315" y="521" text-anchor="start" fill="#F4F8FD" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400">Missing test</text>
+<text x="1200" y="521" text-anchor="end" fill="#A9BED0" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400">Four closest pairs out of 1,536</text>
+</g>
+</svg>

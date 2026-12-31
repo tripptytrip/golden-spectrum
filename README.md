@@ -1,6 +1,10 @@
 # Golden Spectrum
 
-**Can you identify a sequence from the primes that divide its terms?** Start with the [original catalogue and its limits](#the-original-prime-tests). Then try correcting one wrong answer when another is missing.
+**Can you identify a sequence from the primes that divide its terms?** Each column below asks whether a particular prime divides at least one term. A **1** means yes and a **0** means no. Two sequences that reflect each other give the same answers, so we look for their pair in the [catalogue](#the-original-prime-tests).
+
+[![Of 1,536 pairs, only pair 1,002 disagrees with just one of the 17 readable answers. The other three closest pairs each disagree twice.](figures/prime-record.svg)](https://polylabs-research.net/assets/studies/repair)
+
+Ignore the missing ninth answer and compare each row with the reported one. Only **pair 1,002** fits if just one answer is wrong. It changes the third answer to **1** and fills the gap with **0**. [Try a different error](https://polylabs-research.net/assets/studies/repair) or [check the 18-test example](gs15/README.md).
 
 [**Download the repair experiment**](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.26.0/repair.html) · [GS14–17 archive](https://github.com/tripptytrip/golden-spectrum/releases/tag/v0.26.0) · [GS54–80](#studies-in-v0250) · [Checks and limitations](VERIFICATION.md)
 
